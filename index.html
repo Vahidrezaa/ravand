@@ -144,7 +144,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
   background-image:radial-gradient(var(--border2) 1px,transparent 1px);background-size:22px 22px}
 #canvas-wrap{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
 #canvas-wrap.grabbing{cursor:grabbing}
-#svg-host{position:absolute;left:0;top:0;transform-origin:0 0;direction:ltr}
+#svg-host{position:absolute;left:0;top:0;transform-origin:0 0;direction:ltr;will-change:transform}
 #svg-host svg{display:block}
 /* plus buttons on edges */
 .plus{cursor:pointer}
@@ -212,7 +212,7 @@ html[data-theme="dark"]{color-scheme:dark}
 
 /* console pane */
 #console{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-m);padding:var(--sp2);
-  font-family:var(--mono);font-size:13px;direction:ltr;white-space:pre-wrap;min-height:120px;max-height:240px;overflow:auto}
+  font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:plaintext;white-space:pre-wrap;min-height:120px;max-height:240px;overflow:auto}
 #console .pending{color:var(--muted)}
 /* input feed */
 #input-rows{display:flex;flex-direction:column;gap:6px}
@@ -239,6 +239,7 @@ table.trace tr.sub{background:color-mix(in srgb,var(--primary-soft) 55%,transpar
 table.trace th.grp{border-inline:1px solid var(--border);color:var(--text2);font-size:11px}
 table.trace.course td{white-space:pre-line}
 table.trace td.fresh{background:var(--primary-soft);font-weight:700}
+.link-btn{background:none;border:0;color:var(--primary);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 table.trace tr.gap td{text-align:center;color:var(--muted);background:var(--primary-soft);font-size:11px;padding:4px 10px;letter-spacing:.3px}
 .trace-nested{padding-inline-start:14px;border-inline-start:2px solid var(--border2)}
 .trace-empty{color:var(--muted);text-align:center;padding:var(--sp5);font-size:var(--fs-s)}
@@ -560,6 +561,15 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 .f-err{margin:8px 0 0;padding:8px 12px;border:1px solid var(--danger);border-radius:8px;background:rgba(179,38,30,.07);color:var(--danger);font-size:var(--fs-s);line-height:1.8}
 #modal-body input.bad,#modal-body textarea.bad{border-color:var(--danger)!important;box-shadow:0 0 0 2px rgba(179,38,30,.15)!important}
 .ask-row{display:flex;gap:8px;align-items:stretch}
+/* نوار ورودی چسبیده به پایین: خروجی همیشه بالای آن دیده می‌شود و روی آن را نمی‌پوشاند */
+#ask-dock{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0 auto;max-width:640px;background:var(--bg);border:1px solid var(--border,#c9d2e0);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(20,30,50,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#ask-dock[hidden]{display:none}
+#ask-title{font-size:13px;font-weight:700}
+#ask-out{margin:0;max-height:min(26vh,180px);overflow:auto;font:12px/1.55 "JetBrains Mono",monospace;background:var(--primary-soft);border-radius:8px;padding:6px 10px;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;text-align:start}
+#ask-out:empty{display:none}
+#ask-dock .ask-row input{font-size:16px;padding:8px 10px;direction:ltr;text-align:left}
+body.ask-open #toast{bottom:calc(var(--ask-h,150px) + 14px)}
+body.ask-open #fast-hud{display:none}
 .ask-row input{flex:1;min-width:0}
 #ask-pm{flex:none;min-width:48px;font-size:18px;line-height:1}
 </style>
@@ -746,6 +756,11 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
   </div>
 </div>
 
+<div id="ask-dock" role="dialog" aria-label="ورودی برنامه" hidden>
+  <div id="ask-title"></div>
+  <pre id="ask-out" dir="ltr"></pre>
+  <div class="ask-row"><input id="ask-input" inputmode="decimal" autocomplete="off" aria-label="مقدار ورودی"><button type="button" id="ask-pm" class="btn" title="مثبت/منفی کردن عدد" aria-label="مثبت/منفی کردن عدد">±</button><button type="button" id="ask-ok" class="btn primary">ادامه</button><button type="button" id="ask-stop" class="btn" title="توقف اجرا">توقف</button></div>
+</div>
 <div id="first-hint" role="status" aria-live="polite"></div><div id="toast" role="status" aria-live="polite"></div>
 
 <div id="tour"><div class="t-block"></div><div class="t-hole"></div><div class="t-card"><h4 id="t-title"></h4><div id="t-text"></div><div class="t-foot"><button class="btn sm ghost" id="t-skip">رد کردن</button><span class="spacer"></span><span class="t-dots" id="t-dots"></span><button class="btn sm" id="t-auto" style="display:none">برایم انجام بده</button><button class="btn sm" id="t-prev">قبلی</button><button class="btn sm primary" id="t-next">بعدی</button></div></div></div>
@@ -779,7 +794,7 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
         <button class="st-link" id="wc-sample"><span class="st-ic">◇</span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۰ · <a href="#" id="wc-install" style="display:none;color:inherit">📲 نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit">📲 نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -870,7 +885,7 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 <p><strong>اجرا</strong>
 - اجرای خودکار با شش سرعت (از «خیلی آرام» تا «فوری»)، <strong>گام‌به‌گام</strong>، <strong>اجرای سریع</strong> (کامپایل‌شده؛ صدها میلیون گام در چند ثانیه — سقفش زمان است نه تعداد گام)، توقف، <strong>نقطه‌ی توقف</strong> (Breakpoint).
 - دنبال کردن شکل در حال اجرا، نمایش مقدار متغیرها و آرایه‌ها در هر لحظه.
-- گرفتن ورودی در لحظه (پنجره‌ی پرسش) یا از پیش در تب «ورودی‌ها».</p>
+- گرفتن ورودی در لحظه یا از پیش در تب «ورودی‌ها». وقتی برنامه ورودی می‌خواهد، <strong>نوار ورودی</strong> پایین صفحه باز می‌شود: خروجی تا همان لحظه بالای فیلد نشان داده می‌شود و کیبورد موبایل رویش را نمی‌پوشاند. <code>Enter</code> = ادامه، <code>±</code> = عوض‌کردن علامت.</p>
 <p><strong>ردیابی</strong>
 - دو شکل جدول: <strong>«جدول درسی»</strong> (ورودی | محلی | خروجی؛ هر ردیف یک دور) و <strong>«گام‌به‌گام دقیق»</strong> (هر دستور یک ردیف).
 - حالت <strong>تمرین</strong>: خودت جدول را پر می‌کنی و برنامه درستی هر خانه را می‌سنجد.
@@ -1301,6 +1316,7 @@ do "میانگین را حساب کن"
 <li><strong>حالت تمرین:</strong> جدول خالی می‌شود، خودت خانه‌ها را پر می‌کنی و «بررسی» درستی هر خانه را با رنگ نشان می‌دهد.</li>
 <li><strong>کلیک روی ردیف:</strong> شکل مربوط روی فلوچارت برجسته می‌شود.</li>
 <li><strong>خروجی:</strong> CSV، تصویر PNG، یا همراه فلوچارت در PDF/PNG/SVG.</li>
+<li>جدول‌های خیلی بلند: فقط ۱۰۰ ردیف اول و ۲۰۰ ردیف آخر ساخته می‌شود (دکمه‌ی «نمایش همه» بقیه را می‌آورد) و برای آرایه‌های بزرگ فقط ۲۴ خانه‌ی نخست ستون می‌گیرد؛ این‌طور برنامه‌های سنگین کند نمی‌شوند.</li>
 <li>سقف ردیف‌ها برای اجراهای خیلی طولانی: ابتدا و انتها نگه داشته می‌شود و میانه خلاصه می‌شود (برای سبک ماندن مرورگر).</li>
 </ul>
 <hr/>
@@ -3713,7 +3729,7 @@ function syncUndoBtns() {
 /* every structural edit goes through here */
 function mutate(fn, label) {
   stopRun();
-  if (R.rows.length || R.status === "done") { R = newRun(); S.practice = null; }
+  if (R.rows.length || R.status === "done") { R = newRun(); S.practice = null; TRACE_ALL = false; }
   pushUndo(label); fn(); refresh(); autoSol(); syncUndoBtns();
 }
 
@@ -4247,7 +4263,10 @@ function editStmt(st, onSave) {
       if (st.k === "if" || st.k === "while") n = { cond: parseCondOrConcept(a, 0) };
       if (st.k === "for") n = (({ init, cond, step }) => ({ init, cond, step }))(parseOne(`for (${a}; ${v("f-b")}; ${v("f-c")}) {\n}`));
       closeModal();
-      mutate(() => { Object.assign(st, n); if (onSave) onSave(); else S.sel = st; }, (onSave ? "افزودن «" : "ویرایش «") + (NAMES[callLike ? "callstmt" : kind] || "شکل") + "»");
+      mutate(() => {
+        // جایگزینی کامل شکل (وقتی نوع/ساختار عوض می‌شود): بقایای ساختار قبلی (مثل body/sub شکل چندسطری) نباید بماند
+        if (n.k) for (const key of ["sub", "body", "vars", "args", "expr", "call", "value", "text", "cond", "init", "step", "then", "else", "target", "op"]) if (!(key in n)) delete st[key];
+        Object.assign(st, n); if (onSave) onSave(); else S.sel = st; }, (onSave ? "افزودن «" : "ویرایش «") + (NAMES[callLike ? "callstmt" : kind] || "شکل") + "»");
     } catch (e) {
       // خطای درون‌فرمی: پیام دقیق زیر فیلد + کادر قرمز + مکان‌نما نزدیک محل خطا (به‌جای توست کلی که محل خطا را نشان نمی‌داد)
       const f = last || $("#modal-body input, #modal-body textarea");
@@ -4465,12 +4484,12 @@ function step() {
 }
 function stopRun() {
   clearTimeout(R.timer); $("#fast-hud").style.display = "none";
-  if (R.status === "waiting") closeModal();
+  if (R.status === "waiting") { closeModal(); hideAskDock(); }
   if (busy()) { R.status = "idle"; R.gen = null; R.compiled = null; R.active = R.cond = null; if (S.layout) renderRun(true); }
 }
 function resetRun() { stopRun(); R = newRun(); if (S.practice) S.practice = { answers: {}, checked: false }; renderRun(true); }
 function resumeWith(value, mode) {
-  closeModal(); R.send = value; R.status = mode;
+  closeModal(); hideAskDock(); R.send = value; R.status = mode;
   if (R.compiled) { const C = R.compiled; C.journal.push(String(value)); C.skip = C.evc; runCompiledFast(); return; } // اجرای کامپایل‌شده: از نو با ژورنالِ کامل؛ خروجی‌های تکراری حذف می‌شوند
   if (mode === "running") loop(); else { pump(); renderRun(true); }
 }
@@ -4478,16 +4497,33 @@ function waitForUser(open) {
   const mode = R.status; R.status = "waiting";
   setTimeout(() => open(mode), 0);
 }
+function hideAskDock() {
+  const d = $("#ask-dock"); if (!d || d.hidden) return;
+  d.hidden = true; document.body.classList.remove("ask-open");
+  if (window.visualViewport) { visualViewport.removeEventListener("resize", placeAskDock); visualViewport.removeEventListener("scroll", placeAskDock); }
+}
+function placeAskDock() { // کیبورد موبایل: نوار را بالای کیبورد نگه دار
+  const d = $("#ask-dock"), vv = window.visualViewport; if (!d || d.hidden) return;
+  d.style.bottom = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px" : "0";
+  document.documentElement.style.setProperty("--ask-h", d.offsetHeight + "px");
+}
 function askInput(name) {
   waitForUser(mode => {
-    const ok = () => { const v = $("#ask-input").value.trim(); if (v === "" || !Number.isFinite(Number(v))) return toast("یک عدد معتبر وارد کن.", "err"); resumeWith(v, mode); };
-    // کیبورد عددی موبایل (decimal) + دکمه‌ی ± برای علامت منفی (کیبورد اعشاری iOS علامت منفی ندارد)
-    openModal("ورودی", `<p style="margin-bottom:12px">مقدار <b dir="ltr">${esc(name)}</b> را وارد کن:</p><div class="ask-row"><input id="ask-input" inputmode="decimal" autocomplete="off"><button type="button" id="ask-pm" class="btn" title="مثبت/منفی کردن عدد" aria-label="مثبت/منفی کردن عدد">±</button></div>`,
-      [{ label: "ادامه", primary: true, fn: ok }, { label: "توقف اجرا", fn: dismissModal }], stopRun);
-    const inp = $("#ask-input");
-    inp.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); ok(); } }; // Enter = ادامه
-    $("#ask-pm").onclick = () => { const t = inp.value.trim(); inp.value = t.startsWith("-") ? t.slice(1) : (t ? "-" + t : t); inp.focus(); };
-    inp.focus();
+    const d = $("#ask-dock"), inp = $("#ask-input"), out = $("#ask-out");
+    const ok = () => { const v = inp.value.trim(); if (v === "" || !Number.isFinite(Number(v))) { toast("یک عدد معتبر وارد کن.", "err"); inp.focus(); return; } hideAskDock(); resumeWith(v, mode); };
+    $("#ask-title").innerHTML = `مقدار <b dir="ltr">${esc(name)}</b> را وارد کن:`;
+    out.textContent = R.lines.slice(-40).map(l => l.slice(-3000).join(" ")).join("\n"); // خروجی تا همین لحظه، کنار فیلد ورودی
+    inp.value = "";
+    d.hidden = false; document.body.classList.add("ask-open");
+    out.scrollTop = out.scrollHeight;
+    inp.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); ok(); } else if (ev.key === "Escape") { ev.preventDefault(); $("#ask-stop").click(); } };
+    $("#ask-ok").onclick = ok;
+    $("#ask-stop").onclick = () => { hideAskDock(); stopRun(); };
+    $("#ask-pm").onclick = () => { const t = inp.value.trim(); inp.value = t.startsWith("-") ? t.slice(1) : (t ? "-" + t : t); inp.focus(); }; // کیبورد اعشاری iOS علامت منفی ندارد
+    $("#ask-pm").onpointerdown = e => e.preventDefault(); // کیبورد بسته نشود
+    if (window.visualViewport) { visualViewport.addEventListener("resize", placeAskDock); visualViewport.addEventListener("scroll", placeAskDock); }
+    placeAskDock();
+    inp.focus({ preventScroll: true });
   });
 }
 function askConcept(text) {
@@ -4933,6 +4969,12 @@ function renderInputRows() {
 let TRACE_MODE = "course";
 try { if (localStorage.getItem("fc.tracemode") === "detail") TRACE_MODE = "detail"; } catch (e) {}
 /* جدول درسی: هر ردیف یک «دور» است؛ ستون‌ها: ورودی | محلی | (شرط) | خروجی */
+const ARR_COLS = 24; let traceNotes = [];
+function capCells(n, cells) { // آرایه‌ی بزرگ: صدها ستون جدول را قفل می‌کند؛ فقط چند خانه‌ی نخست ستون می‌گیرد
+  if (cells.length <= ARR_COLS) return cells;
+  traceNotes.push(`از آرایه‌ی «${n}» فقط ${faNum(ARR_COLS)} خانه‌ی نخست از ${faNum(cells.length)} خانه‌ی دست‌خورده در جدول آمده است.`);
+  return cells.slice(0, ARR_COLS);
+}
 function courseTraceTables() {
   if (!R.rows.length && !(R.inits || []).length) return null;
   const showCond = $("#opt-condcol").checked, repeat = $("#opt-repeat").checked;
@@ -4950,7 +4992,7 @@ function courseTraceTables() {
     const colsOf = n => {
       const cells = [...new Set(assigned.filter(a => a.startsWith(n + "[")))].sort((a, b) => parseInt(a.slice(n.length + 1)) - parseInt(b.slice(n.length + 1)));
       const isArr = cells.length || rows.some(([r]) => r.frame.vars.get(n) && r.frame.vars.get(n).cells);
-      return isArr ? cells : [n];
+      return isArr ? capCells(n, cells) : [n];
     };
     const inCols = [], locCols = [];
     for (const n of [...new Set(declared)]) (inputs.has(n) ? inCols : locCols).push(...colsOf(n));
@@ -5010,6 +5052,7 @@ function courseTraceTables() {
   return table(R.rows.length ? R.rows[0].frame : R.inits[0].frame, "main", true);
 }
 function traceTables() {
+  traceNotes = [];
   if (TRACE_MODE === "course") return courseTraceTables();
   if (!R.rows.length) return null;
   const showCond = $("#opt-condcol").checked, repeat = $("#opt-repeat").checked;
@@ -5027,7 +5070,7 @@ function traceTables() {
     for (const n of ordered) {
       const cells = [...new Set(rows.filter(([r]) => r.kind === "assign" && r.name.startsWith(n + "[")).map(([r]) => r.name))].sort((a, b) => parseInt(a.slice(n.length + 1)) - parseInt(b.slice(n.length + 1)));
       const isArr = cells.length || rows.some(([r]) => r.frame.vars.get(n) && r.frame.vars.get(n).cells);
-      cols.push(...(isArr ? cells : [n]));
+      cols.push(...(isArr ? capCells(n, cells) : [n]));
     }
     const head = ["گام", ...cols, ...(showCond ? ["شرط"] : []), "خروجی"], cur = {}, out = [];
     let gapShown = false;
@@ -5052,12 +5095,24 @@ function traceTables() {
   return table(R.rows[0].frame.id, "main", true);
 }
 let traceRowRefs = [];
+const TRACE_WIN_HEAD = 100, TRACE_WIN_TAIL = 200; let TRACE_ALL = false;
 function traceHtml(t) {
   const practice = S.practice;
   let html = t.groups
     ? `<table class="trace course"><thead><tr><th rowspan="2">${esc(t.head[0])}</th>${t.groups.map(g => `<th class="grp" colspan="${g.span}">${esc(g.label)}</th>`).join("")}</tr><tr>${t.head.slice(1).map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`
     : `<table class="trace"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`;
-  for (const r of t.rows) {
+  // جدول‌های بسیار بلند: فقط سرِ جدول و آخرین ردیف‌ها ساخته می‌شود (ساختن هزاران ردیف × ده‌ها ستون صفحه را قفل می‌کرد)
+  let rowsList = t.rows;
+  const plain = t.rows.reduce((n, r) => n + (r.gap || r.call ? 0 : 1), 0);
+  let hidden = 0;
+  if (!TRACE_ALL && plain > TRACE_WIN_HEAD + TRACE_WIN_TAIL) {
+    let seen = 0, headEnd = -1, tailStart = -1;
+    t.rows.forEach((r, i) => { if (r.gap || r.call) return; seen++; if (seen === TRACE_WIN_HEAD) headEnd = i; if (seen === plain - TRACE_WIN_TAIL + 1) tailStart = i; });
+    hidden = plain - TRACE_WIN_HEAD - TRACE_WIN_TAIL;
+    rowsList = [...t.rows.slice(0, headEnd + 1), { windowGap: true }, ...t.rows.slice(tailStart)];
+  }
+  for (const r of rowsList) {
+    if (r.windowGap) { html += `<tr class="gap more"><td colspan="${t.head.length}">… ${faNum(hidden)} ردیف میانی برای سبک ماندن صفحه نمایش داده نمی‌شود — <button type="button" class="trace-all link-btn">نمایش همه (ممکن است کند شود)</button></td></tr>`; continue; }
     if (r.gap) { html += `<tr class="gap"><td colspan="${t.head.length}">${r.root ? "… " + faNum(R.omitted) + " رخداد میانی خلاصه شد …" : "…"}</td></tr>`; continue; }
     if (r.call) {
       if (r.child && r.child.rows.length) html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}()</div>${traceHtml(r.child)}</div></td></tr>`;
@@ -5075,13 +5130,22 @@ function traceHtml(t) {
   }
   return html + "</tbody></table>";
 }
+let traceSig = "", runIdSeq = 0, lastAllRun = null; const runIds = new WeakMap();
+function traceSignature() {
+  if (!runIds.has(R)) runIds.set(R, ++runIdSeq);
+  const o = id => { const e = document.getElementById(id); return e && e.checked ? 1 : 0; };
+  return [runIds.get(R), R.rows.length, R.omitted, R.status, TRACE_MODE, TRACE_ALL, o("opt-condcol"), o("opt-repeat"), S.practice ? (S.practice.checked ? 2 : 1) : 0, R.rows.length ? S.prog.funcs.length : -1].join("|");
+}
+function renderTraceIfChanged() { if (traceSignature() !== traceSig) renderTrace(); } // refresh() عمومی: اگر ردیابی تغییری نکرده، دوباره نساز
 function renderTrace() {
+  traceSig = traceSignature(); if (lastAllRun !== R) { TRACE_ALL = false; lastAllRun = R; traceSig = traceSignature(); }
   const wrap = $("#trace-scroll"), t = traceTables();
   $("#btn-trace-practice").textContent = S.practice ? "خروج از تمرین" : "حالت تمرین";
   $("#btn-trace-check").style.display = S.practice && t ? "" : "none";
   if (!t) { wrap.innerHTML = `<div class="trace-empty">${S.practice ? "حالت تمرین روشن است؛ برنامه را اجرا کن و خانه‌ها را پر کن." : "هنوز گامی اجرا نشده است."}</div>`; return; }
   traceRowRefs = [];
-  wrap.innerHTML = (R.omitted ? `<div class="hint">${R.fastc ? `اجرای کامپایل‌شده: برنامه ${faNum(R.steps || 0)} گام داشت؛ برای سرعتِ اجرای سریع فقط ${faNum(ROW_HEAD)} رخداد نخست ضبط شد و ${faNum(R.omitted)} رخداد بعدی حذف شد.` : `اجرای برنامه ${faNum(R.steps || 0)} گام داشت؛ برای خوانایی جدول خلاصه شد: ${faNum(R.omitted)} رخداد میانی حذف شد و فقط ${faNum(ROW_HEAD)} رخداد اول و ${faNum(ROW_TAIL)} رخداد آخر نمایش داده می‌شود.`}</div>` : "") + traceHtml(t);
+  wrap.innerHTML = (R.omitted ? `<div class="hint">${R.fastc ? `اجرای کامپایل‌شده: برنامه ${faNum(R.steps || 0)} گام داشت؛ برای سرعتِ اجرای سریع فقط ${faNum(ROW_HEAD)} رخداد نخست ضبط شد و ${faNum(R.omitted)} رخداد بعدی حذف شد.` : `اجرای برنامه ${faNum(R.steps || 0)} گام داشت؛ برای خوانایی جدول خلاصه شد: ${faNum(R.omitted)} رخداد میانی حذف شد و فقط ${faNum(ROW_HEAD)} رخداد اول و ${faNum(ROW_TAIL)} رخداد آخر نمایش داده می‌شود.`}</div>` : "") + (traceNotes.length ? `<div class="hint">${[...new Set(traceNotes)].map(esc).join("<br>")}</div>` : "") + traceHtml(t);
+  wrap.querySelectorAll("button.trace-all").forEach(b => b.onclick = ev => { ev.stopPropagation(); TRACE_ALL = true; traceSig = ""; toast("در حال ساختن همهٔ ردیف‌ها…"); setTimeout(() => { renderTrace(); }, 30); });
   wrap.querySelectorAll("input.practice").forEach(i => { i.onclick = e => e.stopPropagation(); i.oninput = () => { S.practice.answers[i.dataset.key] = i.value; i.classList.remove("good", "bad"); }; });
   wrap.querySelectorAll("tr[data-k]").forEach(tr => tr.onclick = ev => {
     ev.stopPropagation();
@@ -5650,7 +5714,7 @@ function placePanes() {
   if (!isMobile()) $("#app").classList.remove("expanded-panel");
 }
 function refresh() {
-  showProblems(); renderTabs(); renderCanvas(); renderActionBar(); renderVars(); renderConsole(); renderTrace(); setRunButtons(); saveLocal();
+  showProblems(); renderTabs(); renderCanvas(); renderActionBar(); renderVars(); renderConsole(); renderTraceIfChanged(); setRunButtons(); saveLocal();
 }
 
 /* ---------- init ---------- */
