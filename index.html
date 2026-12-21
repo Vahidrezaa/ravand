@@ -833,7 +833,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1467,7 +1467,7 @@ do "میانگین را حساب کن"
 </tr>
 </tbody>
 </table>
-<p>گزینه‌ها: <strong>رنگی / سیاه‌وسفید</strong>، زمینه‌ی روشن/شفاف، افزودن <strong>نام و شماره‌ی دانشجویی و تاریخ</strong>، انتخاب محتوا: فلوچارت فعلی، همه‌ی فلوچارت‌ها (اصلی و زیرفلوچارت‌ها)، با یا بدون جدول ردیابی (همراه جدول زیرفلوچارت‌ها)، یا فقط ردیابی.</p>
+<p>گزینه‌ها: <strong>رنگی / سیاه‌وسفید</strong>، زمینه‌ی روشن/شفاف، افزودن <strong>نام و شماره‌ی دانشجویی و تاریخ</strong>، انتخاب محتوا با سه تیک مستقل: <strong>فلوچارت اصلی</strong>، <strong>زیرفلوچارت‌ها (توابع)</strong> و <strong>جدول ردیابی</strong> (همراه جدول هر تابع). هر ترکیبی ممکن است، مثلاً فقط ردیابی یا هر سه با هم.</p>
 <p><strong>چند پروژه در یک فایل:</strong> وقتی بیش از یک تب باز است، در پنجرهٔ خروجی پروژه‌ها را تیک بزن؛ همه با همان تنظیمات در یک PDF (یا PNG/SVG) می‌آیند و هر پروژه از صفحهٔ جدید شروع می‌شود. جدول ردیابی پروژه‌های غیرفعال با ورودی‌هایی که برایشان ذخیره شده ساخته می‌شود.</p>
 <p><strong>PDF:</strong> دکمهٔ PDF پنجرهٔ چاپ مرورگر را باز می‌کند؛ مقصد را «ذخیره به‌صورت PDF» بگذار. (برای حذف سربرگ و پانویس مرورگر لازم نیست کاری کنی.)</p>
 <blockquote>
@@ -5355,7 +5355,7 @@ function togglePractice() {
 }
 
 /* ---------- export ---------- */
-const EXP = { comments: true, content: "current", scale: 2, bg: "white", style: "color", layout: "portrait", fit: "one", header: false, title: "", student: "", sid: "", date: "", svgfont: "embed" };
+const EXP = { comments: true, parts: { main: true, funcs: true, trace: false }, scale: 2, bg: "white", style: "color", layout: "portrait", fit: "one", header: false, title: "", student: "", sid: "", date: "", svgfont: "embed" };
 function fontCss() {
   let out = "";
   for (const sheet of document.styleSheets) try { for (const r of sheet.cssRules) if (r instanceof CSSFontFaceRule) out += r.cssText; } catch (e) {}
@@ -5395,10 +5395,7 @@ function traceItem(t, c, from, to) {
   return { inner: s, w: W, h: H, tbl: part ? { t, c, n: allRows.length, off } : null };
 }
 /* ---- محتوای خروجی: یک یا چند پروژه (تب) ---- */
-function contentParts() {
-  const k = EXP.content;
-  return { flows: k === "trace" ? "none" : (k === "current" || k === "withtrace") ? "current" : "all", trace: k === "trace" || k === "withtrace" || k === "alltrace" };
-}
+function contentParts() { const q = EXP.parts; return { main: !!q.main, funcs: !!q.funcs, trace: !!q.trace }; }
 function exportProjects() { // پروژه‌های انتخاب‌شده برای خروجی، به ترتیب تب‌ها؛ پیش‌فرض فقط پروژه‌ی فعلی
   const t = ensureTab(); captureTab(t);
   const ids = EXP.projects && EXP.projects.length ? TABS.list.map(x => x.id).filter(id => EXP.projects.includes(id)) : [];
@@ -5432,7 +5429,8 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
   const c = EXP.style === "bw" ? BW : LIGHT, projs = exportProjects(), multi = projs.length > 1, parts = contentParts(), doc = [];
   for (const p of projs) {
     const items = [];
-    const names = parts.flows === "none" ? [] : parts.flows === "all" ? ["main", ...p.prog.funcs.map(f => f.name)] : [flowDefOf(p.prog, p.flow) ? p.flow : "main"];
+    const names = [...(parts.main ? ["main"] : []), ...(parts.funcs ? p.prog.funcs.map(f => f.name) : [])];
+    if (!names.length && !parts.trace) throw new Error("حداقل یکی از موردها (فلوچارت اصلی، زیرفلوچارت‌ها، جدول ردیابی) را تیک بزن.");
     for (const n of names) { const l = layoutFlow(p.prog, n, { comments: EXP.comments !== false }); items.push({ inner: l.render(c), w: l.width, h: l.height }); }
     if (parts.trace) {
       let tables, note = "";
@@ -5442,12 +5440,12 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
       if (!tables.length) items.push(textItem(["جدول ردیابی: " + (note || "برنامه چیزی اجرا نکرد.")], c, 12));
       else { tables.forEach(t => items.push(traceItem(t, c))); if (note) items.push(textItem([note], c, 11)); }
     }
-    if (multi) items.unshift(textItem([p.name], c, 18));
+    if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; items.unshift(ti); }
     doc.push({ name: p.name, items });
   }
   if (EXP.header && doc.length && doc[0].items.length) {
     const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
-    if (lines.length) doc[0].items.unshift(textItem(lines, c, 16));
+    if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; doc[0].items.unshift(hi); }
   }
   return doc;
 }
@@ -5514,11 +5512,16 @@ function printPagesHtml(doc, pw, ph) {
   const M = 28, aw = pw - 2 * M, ah = ph - 2 * M - 14, pages = [];
   for (const proj of doc) {
     let cur = null;
-    for (const it of proj.items) for (const pc of splitForPage(it, aw, ah)) {
+    let glued = false; // سربرگ/عنوان پروژه به شکل بعدی می‌چسبد: شکل بعدی در فضای باقی‌مانده‌ی همان صفحه جا می‌شود
+    for (const it of proj.items) {
+      const avail = glued && cur ? ah - cur.y : ah;
+      for (const pc of splitForPage(it, aw, avail)) {
       const hh = pc.part * pc.sc;
       if (!cur || (cur.y + hh > ah && cur.els.length)) { cur = { els: [], y: 0 }; pages.push(cur); }
       cur.els.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${(pc.w * pc.sc).toFixed(2)}pt" height="${hh.toFixed(2)}pt" viewBox="0 ${pc.top} ${pc.w} ${pc.part}" style="display:block;margin:0 auto ${pc.sc < 1 ? 8 : 10}pt">${pc.inner}</svg>`);
       cur.y += hh + 10;
+      }
+      glued = !!it.glue;
     }
   }
   return pages.map((pg, i) => `<section class="pp" style="width:${pw}pt;height:${ph}pt;padding:${M}pt">${pg.els.join("")}<div class="pn">${faNum(i + 1)} / ${faNum(pages.length)}</div></section>`).join("");
@@ -5526,7 +5529,7 @@ function printPagesHtml(doc, pw, ph) {
 function pdfPrint() {
   const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842];
   const doc = exportDoc(), html = printPagesHtml(doc, pw, ph);
-  $$("#print-root, #print-style").forEach(e => e.remove());
+  $$("#print-root, #print-style").forEach(e => e.remove()); if (pdfPrint.oldTitle) { document.title = pdfPrint.oldTitle; pdfPrint.oldTitle = null; }
   const st = document.createElement("style"); st.id = "print-style";
   st.textContent = `@page{size:${pw}pt ${ph}pt;margin:0}
 #print-root{display:none}
@@ -5539,8 +5542,10 @@ body>*:not(#print-root){display:none!important}
   const root = document.createElement("div"); root.id = "print-root"; root.innerHTML = html;
   document.head.appendChild(st); document.body.appendChild(root);
   const oldTitle = document.title; document.title = doc.length > 1 ? "مجموعه " + faNum(doc.length) + " پروژه" : fileBase();
-  const done = () => { document.title = oldTitle; root.remove(); st.remove(); };
-  window.addEventListener("afterprint", done, { once: true });
+  // در موبایل afterprint تقریباً بلافاصله می‌آید (پیش از ساخته‌شدن پیش‌نمایش چاپ)؛ پس صفحه‌ی چاپ را زود پاک نمی‌کنیم
+  // (روی صفحه display:none است) و تا خروجی بعدی یا چند دقیقه نگه می‌داریم
+  clearTimeout(pdfPrint.t); pdfPrint.t = setTimeout(() => { document.title = oldTitle; root.remove(); st.remove(); }, 180000);
+  pdfPrint.oldTitle = pdfPrint.oldTitle || oldTitle;
   setTimeout(() => window.print(), 80); // فونت‌ها/تصویر فرصت رندر داشته باشند
 }
 function buildPdf(pages, pw, ph) {
@@ -5575,6 +5580,7 @@ function download(blob, name) {
 }
 const fileBase = () => ((S.name || "").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ").trim()) || "flowchart";
 function openExport() {
+  EXP.projects = null; // هر بار پیش‌فرض: فقط پروژه‌ی فعلی
   const seg = (key, label, opts) => `<div class="opt-row" id="row-${key}"><label>${label}</label><div class="seg" data-key="${key}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(EXP[key]) === v ? "active" : ""}">${t}</button>`).join("")}</div></div>`;
   if (!EXP.date) EXP.date = new Date().toLocaleDateString("fa-IR");
   const field = (k, label) => `<div class="form-row"><label>${label}</label><input class="fa" data-f="${k}" value="${attr(EXP[k])}"></div>`;
@@ -5584,12 +5590,16 @@ function openExport() {
       if (kind === "png") download(await pngBlob(), fileBase() + ".png");
       if (kind === "svg") download(new Blob([combinedSvg(EXP.bg === "transparent", EXP.svgfont === "light").svg], { type: "image/svg+xml" }), fileBase() + ".svg");
       if (kind === "pdf") { if (typeof window.print === "function") { pdfPrint(); toast("در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را انتخاب کن."); } else download(await pdfBlob(), fileBase() + ".pdf"); }
+      if (kind === "pdfimg") download(await pdfBlob(), fileBase() + ".pdf");
       if (kind === "csv") download(new Blob([csvText()], { type: "text/csv;charset=utf-8" }), fileBase() + "-trace.csv");
     } catch (e) { toast(e.message, "err"); }
   };
   openModal("خروجی گرفتن",
-    seg("content", "محتوا", [["current", "فلوچارت فعلی"], ["all", "همهٔ فلوچارت‌ها"], ["withtrace", "فعلی + Trace"], ["alltrace", "همه + Trace"], ["trace", "فقط Trace"]]) +
-    (TABS.list.length > 1 ? `<div class="opt-row"><label>پروژه‌ها (چندتا = یک فایل)</label><div id="exp-projs">${TABS.list.map(t => `<label class="checkline"><input type="checkbox" data-p="${t.id}" ${(EXP.projects && EXP.projects.length ? EXP.projects.includes(t.id) : t.id === TABS.active) ? "checked" : ""}> ${esc((t.id === TABS.active ? S.name : t.name) || "بدون‌نام")}</label>`).join("")}</div></div>` : "") +
+    `<div class="opt-row"><label>چه چیزی در خروجی باشد؟</label><div id="exp-parts">
+      <label class="checkline"><input type="checkbox" data-part="main" ${EXP.parts.main ? "checked" : ""}> فلوچارت اصلی</label>
+      <label class="checkline"><input type="checkbox" data-part="funcs" ${EXP.parts.funcs ? "checked" : ""}> زیرفلوچارت‌ها (توابع)</label>
+      <label class="checkline"><input type="checkbox" data-part="trace" ${EXP.parts.trace ? "checked" : ""}> جدول ردیابی (با جدول توابع)</label></div></div>` +
+    (TABS.list.length > 1 ? `<div class="opt-row"><label>پروژه‌ها (چندتا = یک فایل) <button class="link-btn" id="exp-all" type="button">همه</button></label><div id="exp-projs">${TABS.list.map(t => `<label class="checkline"><input type="checkbox" data-p="${t.id}" ${(EXP.projects && EXP.projects.length ? EXP.projects.includes(t.id) : t.id === TABS.active) ? "checked" : ""}> ${esc((t.id === TABS.active ? S.name : t.name) || "بدون‌نام")}</label>`).join("")}</div></div>` : "") +
     seg("style", "سبک", [["color", "رنگی"], ["bw", "سیاه‌وسفید"]]) + seg("bg", "پس‌زمینه (PNG/SVG)", [["white", "سفید"], ["transparent", "شفاف"]]) +
     seg("svgfont", "فونت در فایل SVG", [["embed", "جاسازی‌شده (همه‌جا درست)"], ["light", "سبک (حجم کم)"]]) +
     seg("scale", "مقیاس PNG", [["1", "۱×"], ["2", "۲×"], ["4", "۴×"]]) + seg("layout", "صفحه‌ی PDF", [["portrait", "A4 عمودی"], ["landscape", "A4 افقی"]]) +
@@ -5597,7 +5607,7 @@ function openExport() {
     (hasComments(S.prog) ? `<label class="checkline"><input type="checkbox" id="exp-cm" ${EXP.comments !== false ? "checked" : ""}> کامنت‌ها را در خروجی بیاور</label>` : "") +
     `<label class="checkline"><input type="checkbox" id="exp-header" ${EXP.header ? "checked" : ""}> سربرگ</label>
     <div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div><div id="export-preview"></div>`,
-    [{ label: "PNG", primary: true, fn: save("png") }, { label: "SVG", fn: save("svg") }, { label: "PDF", fn: save("pdf") }, { label: "CSV ردیابی", fn: save("csv") },
+    [{ label: "PNG", primary: true, fn: save("png") }, { label: "SVG", fn: save("svg") }, { label: "PDF", fn: save("pdf") }, { label: "PDF تصویری (دانلود مستقیم)", fn: save("pdfimg") }, { label: "CSV ردیابی", fn: save("csv") },
      { label: "کپی", fn: () => { try { navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob() })]).then(() => toast("کپی شد.", "ok"), () => toast("کپی در این مرورگر ممکن نیست.", "err")); } catch (e) { toast("کپی در این مرورگر ممکن نیست.", "err"); } } },
      { label: "اشتراک‌گذاری", fn: async () => { try { const file = new File([await pngBlob()], fileBase() + ".png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else download(file, file.name); } catch (e) { if (e.name !== "AbortError") toast(e.message, "err"); } } }]);
   const preview = () => {
@@ -5607,6 +5617,8 @@ function openExport() {
     } catch (e) { $("#export-preview").innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
   };
   $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; preview(); });
+  $$("#exp-parts input").forEach(i => i.onchange = () => { EXP.parts = { ...EXP.parts, [i.dataset.part]: i.checked }; preview(); });
+  if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); preview(); };
   $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); preview(); });
   if ($("#exp-cm")) $("#exp-cm").onchange = e => { EXP.comments = e.target.checked; preview(); };
   $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = EXP.header ? "" : "none"; preview(); };
@@ -5774,7 +5786,7 @@ function openCode() {
 function exportText() { download(new Blob([serializeProgram(S.prog)], { type: "text/plain;charset=utf-8" }), fileBase() + ".txt"); }
 function importText() {
   openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:220px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div>`,
-    [{ label: "بارگذاری", primary: true, fn: () => { try { const p = parseProgram($("#txt-in").value); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); } } }, { label: "انصراف", fn: closeModal }]);
+    [{ label: "بارگذاری", primary: true, fn: () => { try { const p = parseProgram($("#txt-in").value.replace(/^\s*```[A-Za-z]*[ \t]*\r?\n/, "").replace(/\r?\n[ \t]*```\s*$/, "")); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); } } }, { label: "انصراف", fn: closeModal }]);
   $("#txt-in").focus();
 }
 function loadFixture(fx) {
@@ -6085,7 +6097,7 @@ function init() {
   on("#btn-follow", () => { S.follow = !S.follow; toast(S.follow ? "دنبال‌کردن روشن" : "دنبال‌کردن خاموش"); });
   on("#btn-add-input", () => { S.inputs.push(""); renderInputRows(); autoSol(); const all = $$("#input-rows input"); all[all.length - 1].focus(); });
   on("#btn-trace-csv", () => { try { download(new Blob([csvText()], { type: "text/csv;charset=utf-8" }), fileBase() + "-trace.csv"); } catch (e) { toast(e.message, "err"); } });
-  on("#btn-trace-png", async () => { const keep = { ...EXP }; try { EXP.content = "trace"; EXP.header = false; EXP.bg = "white"; download(await pngBlob(), fileBase() + "-trace.png"); } catch (e) { toast(e.message, "err"); } Object.assign(EXP, keep); });
+  on("#btn-trace-png", async () => { const keep = { ...EXP }; try { EXP.parts = { main: false, funcs: false, trace: true }; EXP.header = false; EXP.bg = "white"; download(await pngBlob(), fileBase() + "-trace.png"); } catch (e) { toast(e.message, "err"); } Object.assign(EXP, keep); });
   on("#btn-trace-practice", togglePractice); on("#btn-trace-check", checkPractice);
   const syncMode = () => $$("#trace-mode button").forEach(b => b.classList.toggle("active", b.dataset.v === TRACE_MODE));
   syncMode();
