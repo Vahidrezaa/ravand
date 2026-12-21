@@ -833,7 +833,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1451,7 +1451,7 @@ do "میانگین را حساب کن"
 </tr>
 <tr>
 <td><strong>PDF</strong></td>
-<td>آماده‌ی چاپ</td>
+<td>برداری (متن و شکل‌ها واقعی، کیفیت بی‌نهایت، حجم کم)؛ می‌تواند چند پروژه را در یک فایل جمع کند</td>
 </tr>
 <tr>
 <td><strong>CSV</strong></td>
@@ -1467,7 +1467,9 @@ do "میانگین را حساب کن"
 </tr>
 </tbody>
 </table>
-<p>گزینه‌ها: <strong>رنگی / سیاه‌وسفید</strong>، زمینه‌ی روشن/شفاف، افزودن <strong>نام و شماره‌ی دانشجویی و تاریخ</strong>، انتخاب محتوا: فقط فلوچارت، فقط ردیابی، یا هر دو.</p>
+<p>گزینه‌ها: <strong>رنگی / سیاه‌وسفید</strong>، زمینه‌ی روشن/شفاف، افزودن <strong>نام و شماره‌ی دانشجویی و تاریخ</strong>، انتخاب محتوا: فلوچارت فعلی، همه‌ی فلوچارت‌ها (اصلی و زیرفلوچارت‌ها)، با یا بدون جدول ردیابی (همراه جدول زیرفلوچارت‌ها)، یا فقط ردیابی.</p>
+<p><strong>چند پروژه در یک فایل:</strong> وقتی بیش از یک تب باز است، در پنجرهٔ خروجی پروژه‌ها را تیک بزن؛ همه با همان تنظیمات در یک PDF (یا PNG/SVG) می‌آیند و هر پروژه از صفحهٔ جدید شروع می‌شود. جدول ردیابی پروژه‌های غیرفعال با ورودی‌هایی که برایشان ذخیره شده ساخته می‌شود.</p>
+<p><strong>PDF:</strong> دکمهٔ PDF پنجرهٔ چاپ مرورگر را باز می‌کند؛ مقصد را «ذخیره به‌صورت PDF» بگذار. (برای حذف سربرگ و پانویس مرورگر لازم نیست کاری کنی.)</p>
 <blockquote>
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
@@ -2431,7 +2433,7 @@ function layoutFlow(prog, flowName, hooks) {
   const isMain = flowName === "main";
   const f = isMain ? prog.main : prog.funcs.find(x => x.name === flowName);
   const names = new Set(prog.funcs.map(x => x.name));
-  const nodes = [], slots = [];
+  const nodes = [], slots = [], edgeInfo = [];
   function leaf(type, text, stmt, extra) {
     const s = shapeBox(type, text);
     return { l: s.l, r: s.r + (extra ? 34 : 0), h: s.h, draw(x, y, c, out) {
@@ -2457,7 +2459,8 @@ function layoutFlow(prog, flowName, hooks) {
   }
   function edge(stmt, label, pts, c, out, arrow) {
     const a = hooks.activeLabel && hooks.activeLabel(stmt) === label;
-    out.e += `<g class="g-edge${a ? " active-run" : ""}">${svgLine(pts, c)}${arrow ? svgArrow(pts[pts.length - 1][0], pts[pts.length - 1][1], arrow, c) : ""}</g>`;
+    const ei = hooks.deferEdges ? ` data-ei="${edgeInfo.push({ stmt, label }) - 1}"` : "";
+    out.e += `<g class="g-edge${a ? " active-run" : ""}"${ei}>${svgLine(pts, c)}${arrow ? svgArrow(pts[pts.length - 1][0], pts[pts.length - 1][1], arrow, c) : ""}</g>`;
   }
   const lbl = (x, y, t, c) => svgText(x, y, t ? "True" : "False", t ? c.t : c.f, 12);
   function block(s) {
@@ -2582,7 +2585,7 @@ function layoutFlow(prog, flowName, hooks) {
     const notes = withCm ? renderNotes(c, out) : "";
     return out.e + out.n + notes + plus;
   }
-  return { width: Math.ceil(width), height: Math.ceil(height), nodes, slots, render };
+  return { width: Math.ceil(width), height: Math.ceil(height), nodes, slots, edgeInfo, render };
 }
 
 // ---------------- static checks + interpreter ----------------
@@ -3941,11 +3944,17 @@ function renderCanvas() {
     cls: s => !s ? "" : [(s === S.sel || (S.multi && S.multi.includes(s) && S.multi.includes(S.sel))) ? "selected" : "", S.errStmts.has(s) ? "err" : "", busy() && R.active === s ? "active-run" : "", R.error === s ? "err active-run-err" : "", S.breakpoints.has(s) ? "bp" : ""].join(" "),
     activeLabel: s => busy() && R.cond && R.cond.stmt === s ? (R.cond.result ? "true" : "false") : null,
   };
+  // کلاس‌های حالت (انتخاب، خطا، گام فعال…) جدا از ساختار اعمال می‌شوند: اگر خودِ تصویر عوض نشده، SVG دوباره ساخته نمی‌شود
+  const clsFn = hooks.cls, labelFn = hooks.activeLabel; hooks.cls = null; hooks.activeLabel = null; hooks.deferEdges = true;
   const lay = layoutFlow(S.prog, S.flow, hooks);
   S.layout = lay;
   const cmb = $("#btn-cm"); if (cmb) { const any = hasComments(S.prog); cmb.style.display = any ? "" : "none"; cmb.classList.toggle("off", S.showCm === false); cmb.title = "کامنت‌ها: " + ({ full: "باز", icons: "جمع‌شده", off: "پنهان" })[cmMode()] + " — برای تغییر بزن"; }
   const body = lay.render(palette());
-  $("#svg-host").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${lay.width}" height="${lay.height}" viewBox="0 0 ${lay.width} ${lay.height}">${body}</svg>`;
+  const host = $("#svg-host"), html = `<svg xmlns="http://www.w3.org/2000/svg" width="${lay.width}" height="${lay.height}" viewBox="0 0 ${lay.width} ${lay.height}">${body}</svg>`;
+  if (html !== renderCanvas.last || !renderCanvas.els || !host.firstChild) { host.innerHTML = html; renderCanvas.last = html; renderCanvas.els = host.querySelectorAll(".g-node"); renderCanvas.edges = host.querySelectorAll("[data-ei]"); }
+  const els = renderCanvas.els;
+  { const eds = renderCanvas.edges, info = lay.edgeInfo; for (let i = 0; i < eds.length; i++) { const el = eds[i]; if (el) { const k = +el.dataset.ei; el.classList.toggle("active-run", labelFn(info[k].stmt) === info[k].label); } } }
+  for (let i = 0; i < lay.nodes.length; i++) { const el = els[i]; if (!el) continue; const c = "g-node " + clsFn(lay.nodes[i].stmt, lay.nodes[i].type).trim().replace(/\s+/g, " "); if (el.getAttribute("class") !== c.trim()) el.setAttribute("class", c.trim()); }
   if (busy() && R.active) { // the start/end node of the active statement is never highlighted
   }
   applyTransform();
@@ -4523,7 +4532,7 @@ function deleteFunc(name) {
 }
 
 /* ---------- execution ---------- */
-const DELAYS = [900, 500, 260, 120, 30, 0], ROW_HEAD = 2000, ROW_TAIL = 2000, SUBTABLE_LIMIT = 400, TRACE_THROTTLE = 250;
+const DELAYS = [900, 500, 260, 120, 30, 0], ROW_HEAD = 2000, ROW_TAIL = 2000, SUBTABLE_LIMIT = 60, TRACE_THROTTLE = 250;
 let lastTraceAt = 0;
 function startRun(mode) {
   const errs = validateAll().filter(e => e.level === "error");
@@ -5143,7 +5152,7 @@ function renderInputRows() {
 let TRACE_MODE = "course";
 try { if (localStorage.getItem("fc.tracemode") === "detail") TRACE_MODE = "detail"; } catch (e) {}
 /* جدول درسی: هر ردیف یک «دور» است؛ ستون‌ها: ورودی | محلی | (شرط) | خروجی */
-const ARR_COLS = 24; let traceNotes = [];
+const ARR_COLS = 12; let traceNotes = [];
 function capCells(n, cells) { // آرایه‌ی بزرگ: صدها ستون جدول را قفل می‌کند؛ فقط چند خانه‌ی نخست ستون می‌گیرد
   if (cells.length <= ARR_COLS) return cells;
   traceNotes.push(`از آرایه‌ی «${n}» فقط ${faNum(ARR_COLS)} خانه‌ی نخست از ${faNum(cells.length)} خانه‌ی دست‌خورده در جدول آمده است.`);
@@ -5270,6 +5279,7 @@ function traceTables() {
 }
 let traceRowRefs = [];
 const TRACE_WIN_HEAD = 100, TRACE_WIN_TAIL = 200; let TRACE_ALL = false;
+let TRACE_BUDGET = 0, TRACE_SKIPPED = 0; const TRACE_CELLS = 5000; // سقفِ کلِ خانه‌های ساخته‌شده؛ جدول‌های تودرتوی زیاد صفحه را قفل می‌کردند
 function traceHtml(t) {
   const practice = S.practice;
   let html = t.groups
@@ -5279,20 +5289,23 @@ function traceHtml(t) {
   let rowsList = t.rows;
   const plain = t.rows.reduce((n, r) => n + (r.gap || r.call ? 0 : 1), 0);
   let hidden = 0;
-  if (!TRACE_ALL && plain > TRACE_WIN_HEAD + TRACE_WIN_TAIL) {
+  const cap = Math.max(45, Math.floor(TRACE_CELLS / Math.max(1, t.head.length))), WH = Math.min(TRACE_WIN_HEAD, Math.floor(cap / 3)), WT = Math.min(TRACE_WIN_TAIL, cap - WH); // جدول پهن → ردیف کمتر
+  if (!TRACE_ALL && plain > WH + WT) {
     let seen = 0, headEnd = -1, tailStart = -1;
-    t.rows.forEach((r, i) => { if (r.gap || r.call) return; seen++; if (seen === TRACE_WIN_HEAD) headEnd = i; if (seen === plain - TRACE_WIN_TAIL + 1) tailStart = i; });
-    hidden = plain - TRACE_WIN_HEAD - TRACE_WIN_TAIL;
+    t.rows.forEach((r, i) => { if (r.gap || r.call) return; seen++; if (seen === WH) headEnd = i; if (seen === plain - WT + 1) tailStart = i; });
+    hidden = plain - WH - WT;
     rowsList = [...t.rows.slice(0, headEnd + 1), { windowGap: true }, ...t.rows.slice(tailStart)];
   }
   for (const r of rowsList) {
     if (r.windowGap) { html += `<tr class="gap more"><td colspan="${t.head.length}">… ${faNum(hidden)} ردیف میانی برای سبک ماندن صفحه نمایش داده نمی‌شود — <button type="button" class="trace-all link-btn">نمایش همه (ممکن است کند شود)</button></td></tr>`; continue; }
     if (r.gap) { html += `<tr class="gap"><td colspan="${t.head.length}">${r.root ? "… " + faNum(R.omitted) + " رخداد میانی خلاصه شد …" : "…"}</td></tr>`; continue; }
     if (r.call) {
-      if (r.child && r.child.rows.length) html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}()</div>${traceHtml(r.child)}</div></td></tr>`;
+      if (r.child && r.child.rows.length && TRACE_BUDGET <= 0) { html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}() — برای سبک ماندن صفحه باز نشد</div></div></td></tr>`; TRACE_SKIPPED++; }
+      else if (r.child && r.child.rows.length) html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}()</div>${traceHtml(r.child)}</div></td></tr>`;
       else html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}() — خلاصه شد</div></div></td></tr>`;
       continue;
     }
+    TRACE_BUDGET -= t.head.length;
     html += `<tr data-k="${traceRowRefs.push(r.row) - 1}"><td class="step">${faNum(r.n)}</td>` + r.cells.map((c, i) => {
       if (practice && c.fresh) {
         const key = r.n + ":" + i, given = practice.answers[key] || "";
@@ -5317,8 +5330,9 @@ function renderTrace() {
   $("#btn-trace-practice").textContent = S.practice ? "خروج از تمرین" : "حالت تمرین";
   $("#btn-trace-check").style.display = S.practice && t ? "" : "none";
   if (!t) { wrap.innerHTML = `<div class="trace-empty">${S.practice ? "حالت تمرین روشن است؛ برنامه را اجرا کن و خانه‌ها را پر کن." : "هنوز گامی اجرا نشده است."}</div>`; return; }
-  traceRowRefs = [];
+  traceRowRefs = []; TRACE_BUDGET = TRACE_ALL ? Infinity : TRACE_CELLS; TRACE_SKIPPED = 0;
   wrap.innerHTML = (R.omitted ? `<div class="hint">${R.fastc ? `اجرای کامپایل‌شده: برنامه ${faNum(R.steps || 0)} گام داشت؛ برای سرعتِ اجرای سریع فقط ${faNum(ROW_HEAD)} رخداد نخست ضبط شد و ${faNum(R.omitted)} رخداد بعدی حذف شد.` : `اجرای برنامه ${faNum(R.steps || 0)} گام داشت؛ برای خوانایی جدول خلاصه شد: ${faNum(R.omitted)} رخداد میانی حذف شد و فقط ${faNum(ROW_HEAD)} رخداد اول و ${faNum(ROW_TAIL)} رخداد آخر نمایش داده می‌شود.`}</div>` : "") + (traceNotes.length ? `<div class="hint">${[...new Set(traceNotes)].map(esc).join("<br>")}</div>` : "") + traceHtml(t);
+  if (TRACE_SKIPPED) wrap.insertAdjacentHTML("afterbegin", `<div class="hint">در این اجرا ${faNum(TRACE_SKIPPED)} فراخوانیِ تابع به‌خاطر سبک ماندن صفحه باز نشد؛ «نمایش همه» همه را می‌سازد.<button class="link-btn trace-all">نمایش همه</button></div>`);
   wrap.querySelectorAll("button.trace-all").forEach(b => b.onclick = ev => { ev.stopPropagation(); TRACE_ALL = true; traceSig = ""; toast("در حال ساختن همهٔ ردیف‌ها…"); setTimeout(() => { renderTrace(); }, 30); });
   wrap.querySelectorAll("input.practice").forEach(i => { i.onclick = e => e.stopPropagation(); i.oninput = () => { S.practice.answers[i.dataset.key] = i.value; i.classList.remove("good", "bad"); }; });
   wrap.querySelectorAll("tr[data-k]").forEach(tr => tr.onclick = ev => {
@@ -5354,11 +5368,12 @@ function flatTraces(t, list) {
   for (const r of t.rows) if (r.call) flatTraces(r.child, list);
   return list;
 }
-function traceItem(t, c) {
-  const rows = t.rows.filter(r => !r.call).map(r => [String(r.n), ...r.cells.map(x => String(x.v).replace(/\n/g, " ↵ "))]);
-  const widths = t.head.map((h, i) => Math.max(48, textWidth(h) + 20, ...rows.map(r => textWidth(r[i]) + 20)));
+function traceItem(t, c, from, to) {
+  const allRows = t.rows.filter(r => !r.call && !r.gap && r.cells).map(r => [String(r.n), ...r.cells.map(x => String(x.v).replace(/\n/g, " ↵ "))]);
+  const widths = t.head.map((h, i) => Math.max(48, textWidth(h) + 20, ...allRows.map(r => textWidth(r[i]) + 20)));
   if (t.groups) { let gi = 1; for (const g of t.groups) { const end = gi + g.span - 1; let sum = 0; for (let k = gi; k <= end; k++) sum += widths[k]; const need = textWidth(g.label) + 24; if (need > sum) widths[end] += need - sum; gi = end + 1; } }
-  const off = t.groups ? 30 : 0;
+  const off = t.groups ? 30 : 0, part = from === undefined;
+  const rows = part ? allRows : allRows.slice(from, to);
   const W = widths.reduce((a, b) => a + b, 0) + 40, H = 30 + off + 30 * (rows.length + 1) + 20;
   let s = svgText(W / 2, 14, t.title === "main" ? "Trace — main" : "Trace — " + t.title + "()", c.text);
   if (t.groups) {
@@ -5377,27 +5392,67 @@ function traceItem(t, c) {
       x += widths[i];
     });
   });
-  return { inner: s, w: W, h: H };
+  return { inner: s, w: W, h: H, tbl: part ? { t, c, n: allRows.length, off } : null };
 }
-function exportItems() {
-  const c = EXP.style === "bw" ? BW : LIGHT, items = [];
-  const names = EXP.content === "all" ? ["main", ...S.prog.funcs.map(f => f.name)] : EXP.content === "trace" ? [] : [S.flow];
-  for (const n of names) { const l = layoutFlow(S.prog, n, { comments: EXP.comments !== false }); items.push({ inner: l.render(c), w: l.width, h: l.height }); }
-  if (EXP.content === "trace" || EXP.content === "withtrace") {
-    const tables = flatTraces(traceTables());
-    if (!tables.length) throw new Error("جدول ردیابی خالی است؛ اول برنامه را اجرا کن.");
-    tables.forEach(t => items.push(traceItem(t, c)));
-  }
-  if (EXP.header && items.length) {
-    const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
-    if (lines.length) {
-      const it = items[0], w = Math.max(it.w, ...lines.map(x => textWidth(x) + 60)), head = lines.length * 24 + 10;
-      it.inner = lines.map((x, i) => svgText(w / 2, 20 + i * 24, x, c.text, i ? 12 : 16)).join("") + `<g transform="translate(${(w - it.w) / 2},${head})">${it.inner}</g>`;
-      it.w = w; it.h += head;
+/* ---- محتوای خروجی: یک یا چند پروژه (تب) ---- */
+function contentParts() {
+  const k = EXP.content;
+  return { flows: k === "trace" ? "none" : (k === "current" || k === "withtrace") ? "current" : "all", trace: k === "trace" || k === "withtrace" || k === "alltrace" };
+}
+function exportProjects() { // پروژه‌های انتخاب‌شده برای خروجی، به ترتیب تب‌ها؛ پیش‌فرض فقط پروژه‌ی فعلی
+  const t = ensureTab(); captureTab(t);
+  const ids = EXP.projects && EXP.projects.length ? TABS.list.map(x => x.id).filter(id => EXP.projects.includes(id)) : [];
+  if (!ids.length) ids.push(TABS.active);
+  return ids.map(id => {
+    if (id === TABS.active) return { name: S.name, prog: S.prog, inputs: S.inputs, flow: S.flow, live: true };
+    const rec = TABS.list.find(x => x.id === id);
+    try { return { name: rec.name || "بدون‌نام", prog: parseProgram(rec.text), inputs: rec.inputs || [], flow: "main", live: false }; } catch (e) { return null; }
+  }).filter(Boolean);
+}
+/* اجرای بی‌صدا (بدون دست‌زدن به صفحه) برای ساختن جدول ردیابیِ پروژه‌های غیرفعال */
+function silentTraceTables(prog, inputs) {
+  const sv = { prog: S.prog, inputs: S.inputs, flow: S.flow, practice: S.practice, R, toast, askInput };
+  try {
+    S.prog = prog; S.inputs = inputs.slice(); S.practice = null;
+    if (validateAll().some(e => e.level === "error")) return { tables: [], note: "برنامه خطای ساختاری دارد؛ جدول ردیابی ساخته نشد." };
+    R = newRun(); R.opt = { maxSteps: CONVENTIONS.maxSteps }; R.gen = runProgram(prog, R.opt); R.status = "running";
+    toast = () => {}; askInput = () => {};
+    const t0 = performance.now(); let r, n = 0;
+    do { r = pump(); n++; } while (r === "node" && (n % 500 || performance.now() - t0 < 3000));
+    const tables = R.rows.length ? flatTraces(traceTables()) : [];
+    const note = r === "wait" ? "ورودی‌های ذخیره‌شده کافی نبود؛ جدول تا همان‌جا رسم شد." : r === "node" ? "اجرا طولانی بود؛ جدول تا همان‌جا رسم شد." : "";
+    return { tables, note };
+  } finally { S.prog = sv.prog; S.inputs = sv.inputs; S.flow = sv.flow; S.practice = sv.practice; R = sv.R; toast = sv.toast; askInput = sv.askInput; }
+}
+function textItem(lines, c, size) {
+  const w = Math.max(200, ...lines.map(x => textWidth(x) + 60)), h = lines.length * 24 + 4;
+  return { inner: lines.map((x, i) => svgText(w / 2, 14 + i * 24, x, c.text, i ? 12 : size || 16)).join(""), w, h };
+}
+function exportDoc() { // [{name, items}] — هر پروژه یک بخش
+  const c = EXP.style === "bw" ? BW : LIGHT, projs = exportProjects(), multi = projs.length > 1, parts = contentParts(), doc = [];
+  for (const p of projs) {
+    const items = [];
+    const names = parts.flows === "none" ? [] : parts.flows === "all" ? ["main", ...p.prog.funcs.map(f => f.name)] : [flowDefOf(p.prog, p.flow) ? p.flow : "main"];
+    for (const n of names) { const l = layoutFlow(p.prog, n, { comments: EXP.comments !== false }); items.push({ inner: l.render(c), w: l.width, h: l.height }); }
+    if (parts.trace) {
+      let tables, note = "";
+      if (p.live && R.rows.length) tables = flatTraces(traceTables());
+      else if (!multi) throw new Error("جدول ردیابی خالی است؛ اول برنامه را اجرا کن.");
+      else ({ tables, note } = silentTraceTables(p.prog, p.inputs));
+      if (!tables.length) items.push(textItem(["جدول ردیابی: " + (note || "برنامه چیزی اجرا نکرد.")], c, 12));
+      else { tables.forEach(t => items.push(traceItem(t, c))); if (note) items.push(textItem([note], c, 11)); }
     }
+    if (multi) items.unshift(textItem([p.name], c, 18));
+    doc.push({ name: p.name, items });
   }
-  return items;
+  if (EXP.header && doc.length && doc[0].items.length) {
+    const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
+    if (lines.length) doc[0].items.unshift(textItem(lines, c, 16));
+  }
+  return doc;
 }
+const flowDefOf = (prog, name) => name === "main" ? prog.main : prog.funcs.find(f => f.name === name);
+function exportItems() { return exportDoc().flatMap(d => d.items); }
 function wrapSvg(inner, w, h, transparent, light) {
   // حالت «سبک»: فونت جاسازی نمی‌شود (حجم کم)؛ متن‌ها با فونت سیستمِ خانواده‌ی Vazirmatn/Tahoma رندر می‌شوند
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${light ? "svg text{font-family:Vazirmatn,Tahoma,sans-serif}" : fontCss()}</style>${transparent ? "" : `<rect width="100%" height="100%" fill="#ffffff"/>`}${inner}</svg>`;
@@ -5440,6 +5495,54 @@ async function pdfBlob() {
   }
   return buildPdf(pages, pw, ph);
 }
+/* PDF برداری: صفحه‌ها (SVG واقعی + متن واقعی) ساخته و با موتور چاپِ مرورگر به PDF تبدیل می‌شوند */
+function splitForPage(it, aw, ah) {
+  if (it.tbl) { // جدول ردیابی بلند: ردیف‌ها بین صفحه‌ها تقسیم می‌شود و سرستون هر صفحه تکرار می‌شود
+    const { t, c, n, off } = it.tbl, sc = Math.min(aw / it.w, 1), per = Math.max(1, Math.floor((ah / sc - 30 - off - 30 - 20) / 30));
+    if (n <= per) return [{ inner: it.inner, w: it.w, h: it.h, sc, top: 0, part: it.h }];
+    const out = [];
+    for (let i = 0; i < n; i += per) { const ch = traceItem(t, c, i, Math.min(n, i + per)); out.push({ inner: ch.inner, w: ch.w, h: ch.h, sc, top: 0, part: ch.h }); }
+    return out;
+  }
+  const w = Math.ceil(it.w), h = Math.ceil(it.h);
+  if (EXP.fit === "one") return [{ inner: it.inner, w, h, sc: Math.min(aw / w, ah / h, 1), top: 0, part: h }];
+  const sc = Math.min(aw / w, 0.75), sliceH = Math.floor(ah / sc), out = [];
+  for (let top = 0; top < h; top += sliceH) out.push({ inner: it.inner, w, h, sc, top, part: Math.min(sliceH, h - top) });
+  return out;
+}
+function printPagesHtml(doc, pw, ph) {
+  const M = 28, aw = pw - 2 * M, ah = ph - 2 * M - 14, pages = [];
+  for (const proj of doc) {
+    let cur = null;
+    for (const it of proj.items) for (const pc of splitForPage(it, aw, ah)) {
+      const hh = pc.part * pc.sc;
+      if (!cur || (cur.y + hh > ah && cur.els.length)) { cur = { els: [], y: 0 }; pages.push(cur); }
+      cur.els.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${(pc.w * pc.sc).toFixed(2)}pt" height="${hh.toFixed(2)}pt" viewBox="0 ${pc.top} ${pc.w} ${pc.part}" style="display:block;margin:0 auto ${pc.sc < 1 ? 8 : 10}pt">${pc.inner}</svg>`);
+      cur.y += hh + 10;
+    }
+  }
+  return pages.map((pg, i) => `<section class="pp" style="width:${pw}pt;height:${ph}pt;padding:${M}pt">${pg.els.join("")}<div class="pn">${faNum(i + 1)} / ${faNum(pages.length)}</div></section>`).join("");
+}
+function pdfPrint() {
+  const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842];
+  const doc = exportDoc(), html = printPagesHtml(doc, pw, ph);
+  $$("#print-root, #print-style").forEach(e => e.remove());
+  const st = document.createElement("style"); st.id = "print-style";
+  st.textContent = `@page{size:${pw}pt ${ph}pt;margin:0}
+#print-root{display:none}
+@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+body>*:not(#print-root){display:none!important}
+#print-root{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print-root .pp{box-sizing:border-box;position:relative;overflow:hidden;background:#fff;break-after:page;page-break-after:always}
+#print-root .pp:last-child{break-after:auto;page-break-after:auto}
+#print-root .pn{position:absolute;bottom:12pt;left:0;right:0;text-align:center;font:9pt Vazirmatn,sans-serif;color:#666}}`;
+  const root = document.createElement("div"); root.id = "print-root"; root.innerHTML = html;
+  document.head.appendChild(st); document.body.appendChild(root);
+  const oldTitle = document.title; document.title = doc.length > 1 ? "مجموعه " + faNum(doc.length) + " پروژه" : fileBase();
+  const done = () => { document.title = oldTitle; root.remove(); st.remove(); };
+  window.addEventListener("afterprint", done, { once: true });
+  setTimeout(() => window.print(), 80); // فونت‌ها/تصویر فرصت رندر داشته باشند
+}
 function buildPdf(pages, pw, ph) {
   const enc = new TextEncoder(), chunks = [], offsets = [];
   let len = 0;
@@ -5480,12 +5583,13 @@ function openExport() {
     try {
       if (kind === "png") download(await pngBlob(), fileBase() + ".png");
       if (kind === "svg") download(new Blob([combinedSvg(EXP.bg === "transparent", EXP.svgfont === "light").svg], { type: "image/svg+xml" }), fileBase() + ".svg");
-      if (kind === "pdf") download(await pdfBlob(), fileBase() + ".pdf");
+      if (kind === "pdf") { if (typeof window.print === "function") { pdfPrint(); toast("در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را انتخاب کن."); } else download(await pdfBlob(), fileBase() + ".pdf"); }
       if (kind === "csv") download(new Blob([csvText()], { type: "text/csv;charset=utf-8" }), fileBase() + "-trace.csv");
     } catch (e) { toast(e.message, "err"); }
   };
   openModal("خروجی گرفتن",
-    seg("content", "محتوا", [["current", "فلوچارت فعلی"], ["all", "همه"], ["withtrace", "فلوچارت + Trace"], ["trace", "فقط Trace"]]) +
+    seg("content", "محتوا", [["current", "فلوچارت فعلی"], ["all", "همهٔ فلوچارت‌ها"], ["withtrace", "فعلی + Trace"], ["alltrace", "همه + Trace"], ["trace", "فقط Trace"]]) +
+    (TABS.list.length > 1 ? `<div class="opt-row"><label>پروژه‌ها (چندتا = یک فایل)</label><div id="exp-projs">${TABS.list.map(t => `<label class="checkline"><input type="checkbox" data-p="${t.id}" ${(EXP.projects && EXP.projects.length ? EXP.projects.includes(t.id) : t.id === TABS.active) ? "checked" : ""}> ${esc((t.id === TABS.active ? S.name : t.name) || "بدون‌نام")}</label>`).join("")}</div></div>` : "") +
     seg("style", "سبک", [["color", "رنگی"], ["bw", "سیاه‌وسفید"]]) + seg("bg", "پس‌زمینه (PNG/SVG)", [["white", "سفید"], ["transparent", "شفاف"]]) +
     seg("svgfont", "فونت در فایل SVG", [["embed", "جاسازی‌شده (همه‌جا درست)"], ["light", "سبک (حجم کم)"]]) +
     seg("scale", "مقیاس PNG", [["1", "۱×"], ["2", "۲×"], ["4", "۴×"]]) + seg("layout", "صفحه‌ی PDF", [["portrait", "A4 عمودی"], ["landscape", "A4 افقی"]]) +
@@ -5503,6 +5607,7 @@ function openExport() {
     } catch (e) { $("#export-preview").innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
   };
   $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; preview(); });
+  $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); preview(); });
   if ($("#exp-cm")) $("#exp-cm").onchange = e => { EXP.comments = e.target.checked; preview(); };
   $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = EXP.header ? "" : "none"; preview(); };
   $$("#exp-fields input").forEach(i => i.oninput = () => { EXP[i.dataset.f] = i.value; preview(); });
