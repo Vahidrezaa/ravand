@@ -17,7 +17,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#f7f8fa">
 <meta name="description" content="روند — فلوچارت‌ساز و اجراکننده با قراردادهای درس مبانی کامپیوتر و برنامه‌سازی؛ بساز، اجرا کن، جدول ردیابی ببین.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -104,6 +104,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .spacer{flex:1}
 
 /* tabs (main + subflows) */
+/* تب‌های پروژه (مثل VSCode) */
+#doc-tabs{display:flex;align-items:flex-end;gap:2px;height:36px;padding:4px var(--sp3) 0;background:var(--surface2);border-bottom:1px solid var(--border);overflow-x:auto;flex:none;scrollbar-width:none}
+#doc-tabs::-webkit-scrollbar{display:none}
+.dtab{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 4px 0 10px;border:1px solid var(--border);border-bottom:0;border-radius:9px 9px 0 0;background:var(--surface);color:var(--text2);font-size:13px;white-space:nowrap;max-width:190px;flex:none;cursor:pointer;opacity:.78}
+.dtab.active{opacity:1;background:var(--surface);color:var(--text);font-weight:600;border-color:var(--primary);box-shadow:inset 0 2px 0 var(--primary)}
+.dtab .dt-name{overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.dtab .dt-x{width:22px;height:22px;border:0;border-radius:6px;background:none;color:inherit;font-size:14px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.dtab .dt-x:hover{background:var(--primary-soft)}
+.dtab-new{flex:none;width:30px;height:30px;margin-bottom:1px;border:0;border-radius:8px;background:none;color:var(--text2);font-size:20px;line-height:1;cursor:pointer}
+.dtab-new:hover{background:var(--primary-soft)}
+@media(max-width:1023px){#doc-tabs.solo{display:none}}
+#drop-veil{position:fixed;inset:0;z-index:300;background:rgba(40,80,150,.55);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#drop-veil[hidden]{display:none}
+#drop-veil>div{background:var(--surface);color:var(--text);border:2px dashed var(--primary);border-radius:18px;padding:28px 36px;font-size:18px;font-weight:700;text-align:center}
+#drop-veil .ic{width:24px;height:24px;vertical-align:-5px;margin-inline-end:6px;color:var(--primary)}
+#drop-veil small{display:block;margin-top:6px;font-size:12px;font-weight:400;color:var(--muted)}
 #flow-tabs{display:flex;align-items:center;gap:var(--sp1);height:38px;padding:0 var(--sp3);
   background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;flex:none;scrollbar-width:thin}.ftab{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:999px;
   font-size:var(--fs-s);color:var(--text2);border:1px solid transparent;white-space:nowrap;min-height:38px}
@@ -212,7 +228,7 @@ html[data-theme="dark"]{color-scheme:dark}
 
 /* console pane */
 #console{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-m);padding:var(--sp2);
-  font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:plaintext;white-space:pre-wrap;min-height:120px;max-height:240px;overflow:auto}
+  font-family:var(--mono);font-size:13px;direction:ltr;white-space:pre-wrap;min-height:120px;max-height:240px;overflow:auto}
 #console .pending{color:var(--muted)}
 /* input feed */
 #input-rows{display:flex;flex-direction:column;gap:6px}
@@ -305,6 +321,9 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 
 /* validation panel */
 #problems{display:flex;flex-direction:column;gap:6px}
+.problem .pi{flex:none;display:flex;color:var(--danger,#c0392b)}
+.problem.warning .pi{color:var(--warn)}
+.problem .pi .ic{width:18px;height:18px}
 .problem{display:flex;gap:var(--sp2);align-items:flex-start;padding:9px 12px;border-radius:var(--r-s);
   background:var(--surface2);font-size:var(--fs-s);cursor:pointer;border-inline-start:3px solid var(--danger)}
 .problem.warning{border-inline-start-color:var(--warn)}
@@ -338,6 +357,15 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 #sheet .grip{width:44px;height:4px;border-radius:99px;background:var(--border2);margin:10px auto 4px;flex:none}
 #sheet .s-title{font-weight:700;padding:6px var(--sp4);flex:none}
 #sheet .s-body{padding:0 var(--sp4) var(--sp4);overflow:auto}
+.more-sec{font-size:12px;font-weight:700;color:var(--muted);margin:12px 2px 6px}
+.more-sec:first-child{margin-top:2px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more-row{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.more-row:active{border-color:var(--primary);background:var(--primary-soft)}
+.more-row .mi{flex:none;width:26px;display:flex;justify-content:center;color:var(--primary)}
+.more-row .mi .ic{width:20px;height:20px}
+.more-row .mt{display:flex;flex-direction:column;line-height:1.35;font-size:14px;font-weight:600}
+.more-row small{font-size:10.5px;font-weight:400;color:var(--muted)}
 .insert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp2)}
 .insert-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--surface2);
   border:1px solid var(--border);border-radius:var(--r-m);padding:14px 8px;min-height:86px;font-size:var(--fs-s);text-align:center}
@@ -367,7 +395,9 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 .st-link.primary{background:var(--primary);color:#fff}
 .st-link.primary small{color:#ffffffcc}
 .st-link.primary:hover{background:var(--primary);filter:brightness(1.08)}
-.st-ic{width:30px;text-align:center;font-size:20px;flex:none}
+.st-ic{width:30px;display:flex;justify-content:center;flex:none;color:var(--primary)}
+.st-ic .ic{width:22px;height:22px}
+.st-link.primary .st-ic{color:#fff}
 .st-link b{display:block;font-weight:600;font-size:var(--fs-m)}
 .st-link small{display:block;color:var(--text2);font-size:12px;margin-top:1px}
 .st-recent{display:flex;flex-direction:column;gap:2px;max-height:48vh;overflow:auto}
@@ -439,7 +469,7 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 @media(max-width:1023px){
   /* موبایل: نوار بالا فقط برند + undo/redo/copy/paste/delete + نمونه/خروجی/بیشتر؛
      بقیه (اجرای برنامه) در نوار اجرای پایین و عملیات پروژه در منوی ⋯ */
-  #btn-open,#btn-save-json,#btn-import-text,#btn-export-text,#btn-new,#btn-code,#btn-share{display:none}
+  #btn-open,#btn-save-json,#btn-import-text,#btn-new,#btn-code,#btn-share{display:none}
   #btn-run,#btn-step,#btn-stop,#btn-reset,#btn-speed{display:none}
   #btn-copy,#btn-paste,#btn-delete{display:none}
   #btn-draw,#btn-exercises,#btn-samples{display:none} /* همه در منوی ⋯ هستند؛ جای نوار برای خودِ ⋯ آزاد می‌شود */
@@ -561,15 +591,24 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 .f-err{margin:8px 0 0;padding:8px 12px;border:1px solid var(--danger);border-radius:8px;background:rgba(179,38,30,.07);color:var(--danger);font-size:var(--fs-s);line-height:1.8}
 #modal-body input.bad,#modal-body textarea.bad{border-color:var(--danger)!important;box-shadow:0 0 0 2px rgba(179,38,30,.15)!important}
 .ask-row{display:flex;gap:8px;align-items:stretch}
-/* نوار ورودی چسبیده به پایین: خروجی همیشه بالای آن دیده می‌شود و روی آن را نمی‌پوشاند */
-#ask-dock{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0 auto;max-width:640px;background:var(--bg);border:1px solid var(--border,#c9d2e0);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(20,30,50,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
-#ask-dock[hidden]{display:none}
+/* ورودی برنامه: همان‌جا زیر خروجی (مثل ترمینال)، چسبیده به پایین پنل تا همیشه خروجی بالایش دیده شود */
+#ask-inline{position:sticky;bottom:0;z-index:5;margin:10px -2px 0;padding:10px;background:var(--surface);border:1.5px solid var(--primary);border-radius:12px;box-shadow:0 -6px 16px rgba(20,30,50,.12);display:flex;flex-direction:column;gap:8px}
+#ask-inline[hidden]{display:none}
 #ask-title{font-size:13px;font-weight:700}
-#ask-out{margin:0;max-height:min(26vh,180px);overflow:auto;font:12px/1.55 "JetBrains Mono",monospace;background:var(--primary-soft);border-radius:8px;padding:6px 10px;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;text-align:start}
-#ask-out:empty{display:none}
-#ask-dock .ask-row input{font-size:16px;padding:8px 10px;direction:ltr;text-align:left}
-body.ask-open #toast{bottom:calc(var(--ask-h,150px) + 14px)}
-body.ask-open #fast-hud{display:none}
+#ask-inline .ask-row input{font-size:16px;padding:8px 10px;direction:ltr;text-align:left;min-width:0}
+#console.asking{border-color:var(--primary)}
+body.asking #app{height:var(--vvh,100dvh)}
+/* هنگام پرسیدن ورودی: خروجی کل جای خالی را می‌گیرد و خودش اسکرول می‌خورد؛ فیلد ورودی زیرش ثابت می‌ماند */
+body.asking #pane-out.active{display:flex;flex-direction:column;overflow:hidden}
+body.asking #pane-out > :not(#console):not(#ask-inline){display:none}
+body.asking #console{flex:1 1 auto;min-height:44px;max-height:none;overflow:auto}
+body.asking #ask-inline{flex:none;position:static;margin:8px 0 0}
+/* موبایل: هنگام ورودی، پنل خروجی تمام‌صفحه (به اندازه‌ی بخش دیدنیِ صفحه، بالای کیبورد) می‌شود */
+@media(max-width:1023px){
+  body.asking #app.expanded-panel #mobile-panel{position:fixed;left:0;right:0;top:0;bottom:auto;height:var(--vvh,100dvh);z-index:200;border-top:0;padding-bottom:env(safe-area-inset-bottom)}
+  body.asking #mp-close{display:none}
+}
+body.asking #fast-hud{display:none}
 .ask-row input{flex:1;min-width:0}
 #ask-pm{flex:none;min-width:48px;font-size:18px;line-height:1}
 </style>
@@ -586,12 +625,11 @@ body.ask-open #fast-hud{display:none}
       <button class="btn" id="btn-samples" title="نمونه‌ها"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="lbl">نمونه‌ها</span></button>
       <button class="btn" id="btn-open" title="باز کردن فایل پروژه (JSON)"><svg class="ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="lbl">بازکردن</span></button>
       <button class="btn" id="btn-save-json" title="ذخیره فایل پروژه (JSON)"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span class="lbl">ذخیره</span></button>
-      <button class="btn" id="btn-import-text" title="ورود متن (نشانه‌گذاری درس)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 5v14M7 19h4"/></svg><span class="lbl">ورود متن</span></button>
+      <button class="btn" id="btn-import-text" title="ورود متن (نشانه‌گذاری درس)"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span class="lbl">ورود متن</span></button>
       <button class="btn" id="btn-share" title="لینک اشتراک — فلوچارت را با یک لینک برای دیگران بفرست"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">لینک</span></button>
       <button id="btn-backup" style="display:none" aria-hidden="true" tabindex="-1"></button>
       <button class="btn" id="btn-code" title="مشاهده و کپی کد برنامه (بدون نیاز به خروجی گرفتن)"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">کد</span></button>
-      <button class="btn" id="btn-export-text" title="خروجی متن"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7V5h16v2M9 5v14M7 19h4"/></svg><span class="lbl">خروجی متن</span></button>
-      <button id="btn-rename" hidden></button>
+      <button id="btn-rename" hidden></button><button id="btn-tabs" hidden></button>
     </div>
     <div class="tb-sep"></div>
     <div class="tb-group">
@@ -620,7 +658,9 @@ body.ask-open #fast-hud{display:none}
     </div>
   </div>
 
+  <div id="doc-tabs" role="tablist" aria-label="پروژه‌های باز"></div>
   <div id="flow-tabs"></div>
+  <div id="drop-veil" hidden><div><i data-ic="import"></i> فایل را رها کن تا در تب جدید باز شود<small>json یا txt</small></div></div>
 
   <div id="taskbar">
     <div class="tb-head">
@@ -675,6 +715,10 @@ body.ask-open #fast-hud{display:none}
       <div class="pane" id="pane-out">
         <div style="font-size:12px;color:var(--text2);margin-bottom:8px">خروجی صفحه‌نمایش</div>
         <div id="console" dir="ltr"></div>
+        <div id="ask-inline" hidden role="group" aria-label="ورودی برنامه">
+          <div id="ask-title"></div>
+          <div class="ask-row"><input id="ask-input" inputmode="decimal" autocomplete="off" aria-label="مقدار ورودی"><button type="button" id="ask-pm" class="btn" title="مثبت/منفی کردن عدد" aria-label="مثبت/منفی کردن عدد">±</button><button type="button" id="ask-ok" class="btn primary">ادامه</button><button type="button" id="ask-stop" class="btn" title="توقف اجرا">توقف</button></div>
+        </div>
         <div style="font-size:12px;color:var(--text2);margin:14px 0 8px">ورودی‌ها <span style="color:var(--muted)">(به‌ترتیب مصرف؛ هنگام اجرا پرسیده می‌شوند)</span></div>
         <div id="input-rows"></div>
         <button class="btn sm" id="btn-add-input" style="margin-top:8px">+ افزودن ورودی</button>
@@ -756,11 +800,6 @@ body.ask-open #fast-hud{display:none}
   </div>
 </div>
 
-<div id="ask-dock" role="dialog" aria-label="ورودی برنامه" hidden>
-  <div id="ask-title"></div>
-  <pre id="ask-out" dir="ltr"></pre>
-  <div class="ask-row"><input id="ask-input" inputmode="decimal" autocomplete="off" aria-label="مقدار ورودی"><button type="button" id="ask-pm" class="btn" title="مثبت/منفی کردن عدد" aria-label="مثبت/منفی کردن عدد">±</button><button type="button" id="ask-ok" class="btn primary">ادامه</button><button type="button" id="ask-stop" class="btn" title="توقف اجرا">توقف</button></div>
-</div>
 <div id="first-hint" role="status" aria-live="polite"></div><div id="toast" role="status" aria-live="polite"></div>
 
 <div id="tour"><div class="t-block"></div><div class="t-hole"></div><div class="t-card"><h4 id="t-title"></h4><div id="t-text"></div><div class="t-foot"><button class="btn sm ghost" id="t-skip">رد کردن</button><span class="spacer"></span><span class="t-dots" id="t-dots"></span><button class="btn sm" id="t-auto" style="display:none">برایم انجام بده</button><button class="btn sm" id="t-prev">قبلی</button><button class="btn sm primary" id="t-next">بعدی</button></div></div></div>
@@ -776,25 +815,25 @@ body.ask-open #fast-hud{display:none}
     <div class="st-grid">
       <section class="st-col">
         <h2>شروع</h2>
-        <button class="st-link primary" id="wc-start"><span class="st-ic">▶</span><span><b id="wc-start-t">ادامه‌ی کار</b><small id="wc-start-s">بازگشت به بوم</small></span></button>
-        <button class="st-link" id="wc-new"><span class="st-ic">＋</span><span><b>فلوچارت جدید</b><small>یک بوم خالی با نام دلخواه</small></span></button>
-        <button class="st-link" id="wc-open"><span class="st-ic">📂</span><span><b>باز کردن فایل…</b><small>پروژه‌ی ذخیره‌شده (JSON) یا متن</small></span></button>
-        <button class="st-link" id="wc-draw"><span class="st-ic">✎</span><span><b>تمرین رسم</b><small>خودت شکل‌ها را بکش؛ برنامه فقط بررسی می‌کند</small></span></button>
+        <button class="st-link primary" id="wc-start"><span class="st-ic"><i data-ic="play"></i></span><span><b id="wc-start-t">ادامه‌ی کار</b><small id="wc-start-s">بازگشت به بوم</small></span></button>
+        <button class="st-link" id="wc-new"><span class="st-ic"><i data-ic="plus"></i></span><span><b>فلوچارت جدید</b><small>یک بوم خالی با نام دلخواه</small></span></button>
+        <button class="st-link" id="wc-open"><span class="st-ic"><i data-ic="folder"></i></span><span><b>باز کردن فایل…</b><small>پروژه‌ی ذخیره‌شده (JSON) یا متن</small></span></button>
+        <button class="st-link" id="wc-draw"><span class="st-ic"><i data-ic="pencil"></i></span><span><b>تمرین رسم</b><small>خودت شکل‌ها را بکش؛ برنامه فقط بررسی می‌کند</small></span></button>
         <h2>اخیر</h2>
         <div id="st-recent" class="st-recent"></div>
       </section>
       <section class="st-col">
         <h2>یادگیری</h2>
-        <button class="st-link" id="wc-tour2"><span class="st-ic">🚀</span><span><b>اولین فلوچارت من</b><small>تور عملی، حدود ۵ دقیقه</small></span></button>
-        <button class="st-link" id="wc-tour"><span class="st-ic">🎓</span><span><b>تور آموزشی</b><small>آشنایی با بخش‌های برنامه، ۲ دقیقه</small></span></button>
-        <button class="st-link" id="wc-help"><span class="st-ic">❓</span><span><b>راهنما و میانبرها</b><small>قوانین زبان و کلیدها</small></span></button>
+        <button class="st-link" id="wc-tour2"><span class="st-ic"><i data-ic="flow"></i></span><span><b>اولین فلوچارت من</b><small>تور عملی، حدود ۵ دقیقه</small></span></button>
+        <button class="st-link" id="wc-tour"><span class="st-ic"><i data-ic="compass"></i></span><span><b>تور آموزشی</b><small>آشنایی با بخش‌های برنامه، ۲ دقیقه</small></span></button>
+        <button class="st-link" id="wc-help"><span class="st-ic"><i data-ic="help"></i></span><span><b>راهنما و میانبرها</b><small>قوانین زبان و کلیدها</small></span></button>
         <h2>تمرین و نمونه</h2>
-        <button class="st-link" id="wc-exercises"><span class="st-ic">📚</span><span><b>تمرین‌های کتاب</b><small>۶۰ تمرین؛ حل کن و با جواب درست مقایسه کن</small></span></button>
-        <button class="st-link" id="wc-samples2"><span class="st-ic">🗂</span><span><b>فهرست نمونه‌های درس</b><small>مثال‌های آماده‌ی جزوه</small></span></button>
-        <button class="st-link" id="wc-sample"><span class="st-ic">◇</span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
+        <button class="st-link" id="wc-exercises"><span class="st-ic"><i data-ic="book"></i></span><span><b>تمرین‌های کتاب</b><small>۶۰ تمرین؛ حل کن و با جواب درست مقایسه کن</small></span></button>
+        <button class="st-link" id="wc-samples2"><span class="st-ic"><i data-ic="grid"></i></span><span><b>فهرست نمونه‌های درس</b><small>مثال‌های آماده‌ی جزوه</small></span></button>
+        <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit">📲 نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -815,16 +854,17 @@ body.ask-open #fast-hud{display:none}
 <li>ساختن فلوچارت (راهنمای رابط)</li>
 <li><a data-go="ab-8" href="#ab-8">اجرا و اشکال‌زدایی</a></li>
 <li>جدول ردیابی (Trace)</li>
-<li><a data-go="ab-10" href="#ab-10">تمرین‌های کتاب</a></li>
-<li><a data-go="ab-11" href="#ab-11">تمرین رسم</a></li>
-<li><a data-go="ab-12" href="#ab-12">حلقه‌ی قدیمی و جدید</a></li>
-<li><a data-go="ab-13" href="#ab-13">فرمت متنی پروژه</a></li>
-<li><a data-go="ab-14" href="#ab-14">خروجی‌گرفتن و ذخیره</a></li>
+<li><a data-go="ab-10" href="#ab-10">تب‌های پروژه</a></li>
+<li><a data-go="ab-11" href="#ab-11">تمرین‌های کتاب</a></li>
+<li><a data-go="ab-12" href="#ab-12">تمرین رسم</a></li>
+<li><a data-go="ab-13" href="#ab-13">حلقه‌ی قدیمی و جدید</a></li>
+<li><a data-go="ab-14" href="#ab-14">فرمت متنی پروژه</a></li>
+<li><a data-go="ab-15" href="#ab-15">خروجی‌گرفتن و ذخیره</a></li>
 <li>میان‌برها</li>
-<li><a data-go="ab-16" href="#ab-16">محدودیت‌ها و پیام‌های خطا</a></li>
-<li><a data-go="ab-17" href="#ab-17">نصب و انتشار</a></li>
-<li><a data-go="ab-18" href="#ab-18">پرسش‌های پرتکرار</a></li>
-<li><a data-go="ab-19" href="#ab-19">مجوز، سازنده و مرجع</a></li>
+<li><a data-go="ab-17" href="#ab-17">محدودیت‌ها و پیام‌های خطا</a></li>
+<li><a data-go="ab-18" href="#ab-18">نصب و انتشار</a></li>
+<li><a data-go="ab-19" href="#ab-19">پرسش‌های پرتکرار</a></li>
+<li><a data-go="ab-20" href="#ab-20">مجوز، سازنده و مرجع</a></li>
 </ol>
 <hr/>
 <h2 id="ab-1">شروع سریع</h2>
@@ -836,7 +876,7 @@ body.ask-open #fast-hud{display:none}
 </ol>
 <hr/>
 <h2 id="ab-2">صفحه‌ی شروع</h2>
-<p>مثل صفحه‌ی Welcome در VS Code، هنگام باز کردن برنامه می‌آید و با دکمه‌ی 🏠 در نوار ابزار یا <code>Ctrl+Shift+H</code> هر وقت خواستی برمی‌گردد.</p>
+<p>مثل صفحه‌ی Welcome در VS Code، هنگام باز کردن برنامه می‌آید و با دکمه‌ی «صفحه‌ی شروع» (آیکون خانه) در نوار ابزار یا <code>Ctrl+Shift+H</code> هر وقت خواستی برمی‌گردد.</p>
 <table>
 <thead>
 <tr>
@@ -871,8 +911,8 @@ body.ask-open #fast-hud{display:none}
 - ویرایش، جابه‌جایی، حذف و <strong>Undo/Redo</strong> نامحدود؛ با هر برگرداندن یا بازانجام، پیام کوتاهی می‌گوید دقیقاً چه کاری برگشت (مثلاً «برگشت: حذف انتساب»). بعد از حذف هم دکمه‌ی «برگردان» می‌آید.
 - <strong>انتخاب چند شکل پشت‌سرهم:</strong> روی رایانه شکل اول را انتخاب کن و روی شکل آخر <code>Ctrl+کلیک</code> بزن؛ روی موبایل «انتخاب محدوده» را بزن و شکل آخر را لمس کن. سپس کپی، حذف یا چسباندن.
 - <strong>چسباندن هر جا:</strong> بعد از کپی، روی دایره‌ی ＋ همان نقطه بزن و «چسباندن همین‌جا» را انتخاب کن (یک یا چند شکل).
-- <strong>کامنت (اختیاری):</strong> شکلی را انتخاب کن و «💬 کامنت» را بزن تا یادداشت کوتاهی کنارش بنویسی. کامنت روی اجرا اثری ندارد و اگر هیچ کامنتی ننویسی هیچ چیزی در برنامه اضافه نمی‌شود. هر کامنت را می‌شود با دکمه‌ی «−» روی خودش <strong>جمع کرد</strong> (فقط یک آیکون 💬 می‌ماند؛ با لمس آیکون دوباره باز می‌شود). دکمه‌ی 💬 روی بوم (فقط وقتی کامنتی هست) همه را یک‌جا چرخش می‌دهد: باز ← جمع‌شده ← پنهان و در پنجره‌ی «خروجی» می‌توانی انتخاب کنی در PNG/SVG/PDF بیایند یا نه. در متن برنامه به‌صورت <code>// ...</code> در انتهای همان سطر ذخیره می‌شود.
-- <strong>لینک اشتراک (🔗):</strong> فلوچارت (با ورودی‌ها و کامنت‌ها) را داخل یک لینک می‌گذارد؛ در تلگرام بفرست و گیرنده با یک کلیک آن را ببیند. چیزی روی سرور ذخیره نمی‌شود. این لینک فقط وقتی برای دیگران کار می‌کند که خودِ برنامه روی یک آدرس اینترنتی (مثل GitHub Pages) باشد، نه یک فایل روی رایانه‌ات. گیرنده قبل از باز شدن می‌پرسد و پروژه‌ی فعلی‌اش از بین نمی‌رود.
+- <strong>کامنت (اختیاری):</strong> شکلی را انتخاب کن و «کامنت» را بزن تا یادداشت کوتاهی کنارش بنویسی. کامنت روی اجرا اثری ندارد و اگر هیچ کامنتی ننویسی هیچ چیزی در برنامه اضافه نمی‌شود. هر کامنت را می‌شود با دکمه‌ی «−» روی خودش <strong>جمع کرد</strong> (فقط یک آیکون حبابِ کامنت می‌ماند؛ با لمس آیکون دوباره باز می‌شود). دکمه‌ی کامنت روی بوم (فقط وقتی کامنتی هست) همه را یک‌جا چرخش می‌دهد: باز ← جمع‌شده ← پنهان و در پنجره‌ی «خروجی» می‌توانی انتخاب کنی در PNG/SVG/PDF بیایند یا نه. در متن برنامه به‌صورت <code>// ...</code> در انتهای همان سطر ذخیره می‌شود.
+- <strong>لینک اشتراک:</strong> فلوچارت (با ورودی‌ها و کامنت‌ها) را داخل یک لینک می‌گذارد؛ در تلگرام بفرست و گیرنده با یک کلیک آن را ببیند. چیزی روی سرور ذخیره نمی‌شود. این لینک فقط وقتی برای دیگران کار می‌کند که خودِ برنامه روی یک آدرس اینترنتی (مثل GitHub Pages) باشد، نه یک فایل روی رایانه‌ات. گیرنده قبل از باز شدن می‌پرسد و پروژه‌ی فعلی‌اش از بین نمی‌رود.
 - <strong>پشتیبان‌گیری:</strong> پروژه‌ها و پیشرفت تمرین‌ها فقط در همان مرورگر ذخیره می‌شوند. از «پشتیبان‌گیری» (صفحه‌ی شروع یا منوی ⋯) یک فایل بگیر؛ بازیابی چیزی را بازنویسی نمی‌کند و فقط موارد تازه را اضافه می‌کند.
 - دکمه‌ی <strong><code>&lt;/&gt;</code></strong> متن برنامه را همان‌جا نشان می‌دهد و با یک کلیک کپی می‌کند، بدون نیاز به خروجی گرفتن.
 - بار اولی که روی هر دکمه می‌زنی، توضیح کوتاهی درباره‌ی کارش می‌بینی؛ کنار نام پروژه هم نشانگر «ذخیره شد ✓» هست. روی موبایل دکمه‌ی «⋯» کنار نام پروژه است و بقیه‌ی گزینه‌ها آن‌جاست.
@@ -1320,7 +1360,18 @@ do "میانگین را حساب کن"
 <li>سقف ردیف‌ها برای اجراهای خیلی طولانی: ابتدا و انتها نگه داشته می‌شود و میانه خلاصه می‌شود (برای سبک ماندن مرورگر).</li>
 </ul>
 <hr/>
-<h2 id="ab-10">تمرین‌های کتاب</h2>
+<h2 id="ab-10">تب‌های پروژه</h2>
+<p>چند فلوچارت را هم‌زمان باز نگه دار، مثل تب‌های VS Code:</p>
+<ul>
+<li>نوار تب زیر نوار ابزار است. <code>＋</code> تب تازه می‌سازد، <code>✕</code> (یا کلیک وسط ماوس) تب را می‌بندد، و دوبار کلیک روی نام تب فعال، نام پروژه را عوض می‌کند. تب بسته‌شده چند ثانیه «برگردان» دارد.</li>
+<li>هر تب وضعیت خودش را دارد: برنامه، ورودی‌ها، تاریخچه‌ی برگشت (undo)، زوم و تمرینِ در حال حل. با عوض‌کردن تب، اجرای در جریان متوقف می‌شود.</li>
+<li>بازکردن فایل، نمونه، تمرین، پروژه‌ی اخیر، لینک اشتراک و «ورود متن» هرکدام در <strong>تب جدید</strong> باز می‌شوند. اگر تب فعلی خالی و دست‌نخورده باشد همان استفاده می‌شود. حداکثر ۱۲ تب.</li>
+<li><strong>کپی و چسباندن بین تب‌ها</strong> کار می‌کند (کلیپ‌بورد برنامه مشترک است).</li>
+<li><strong>درگ‌ودراپ:</strong> فایل‌های <code>.json</code> و <code>.txt</code> را (یک یا چندتا) روی هر جای صفحه رها کن؛ هرکدام در یک تب جدید باز می‌شود. «بازکردن» هم چند فایل را با هم می‌پذیرد.</li>
+<li>فهرست تب‌ها بعد از بستن و باز کردن دوباره‌ی برنامه برمی‌گردد (تاریخچه‌ی undo نه).</li>
+<li><strong>موبایل:</strong> نوار تب فقط وقتی بیش از یک تب باز باشد دیده می‌شود. فهرست و بستن تب‌ها هم از منوی ⋯ ← «تب‌های باز» است.</li>
+</ul>
+<h2 id="ab-11">تمرین‌های کتاب</h2>
 <p>از «تمرین‌ها» یکی از <strong>۶۰ تمرین</strong> جزوه (با شماره‌ی صفحه) را انتخاب کن.</p>
 <ul>
 <li><strong>حل در ویرایشگر:</strong> صورت کامل سؤال بالای بوم می‌آید (روی موبایل با دکمه‌ی «جمع کردن» فضای بیشتری برای بوم داری). فلوچارت را بساز و اجرا کن، سپس «بررسی جواب» خروجی‌ات را با خروجی درست هر آزمون مقایسه می‌کند (شکل چندخطی خروجی مثل مثلث ستاره‌ها حفظ می‌شود).</li>
@@ -1330,10 +1381,10 @@ do "میانگین را حساب کن"
 <li>راه‌حلت برای هر تمرین ذخیره می‌شود و بعداً ادامه می‌دهی.</li>
 </ul>
 <hr/>
-<h2 id="ab-11">تمرین رسم</h2>
+<h2 id="ab-12">تمرین رسم</h2>
 <p>برای یادگرفتن قراردادها <strong>بدون کمک خودکار</strong>: شکل‌ها را از نوار پایین انتخاب و روی بوم می‌گذاری، با کشیدن/لمس دایره‌ی خروجی هر شکل به شکل بعدی وصل می‌کنی؛ دکمه‌ی «بررسی» فقط می‌سنجد (قوانین اتصال، شکل درست و رفتار برنامه با آزمون‌ها) و چیزی را خودکار درست نمی‌کند.</p>
 <hr/>
-<h2 id="ab-12">حلقه‌ی قدیمی و جدید</h2>
+<h2 id="ab-13">حلقه‌ی قدیمی و جدید</h2>
 <p>دکمه‌ی «حلقه: قدیمی/جدید» کنار زوم سبک را عوض می‌کند (در اوایل ترم استاد حلقه را قدیمی درس می‌دهد):</p>
 <table>
 <thead>
@@ -1363,8 +1414,8 @@ do "میانگین را حساب کن"
 </table>
 <p>نمایش فلوچارت، تمرین رسم و بررسی همه با همین سبک هماهنگ می‌شوند. انتخاب شما یادش می‌ماند.</p>
 <hr/>
-<h2 id="ab-13">فرمت متنی پروژه</h2>
-<p>هر فلوچارت را می‌شود به <strong>متن</strong> تبدیل یا از متن ساخت («ورود متن» / «خروجی متن»):</p>
+<h2 id="ab-14">فرمت متنی پروژه</h2>
+<p>هر فلوچارت را می‌شود به <strong>متن</strong> تبدیل یا از متن ساخت («ورود متن» برای ساختن از متن، و دکمهٔ <code>&lt;/&gt;</code> برای دیدن، کپی یا ذخیرهٔ <code>.txt</code>):</p>
 <pre><code>main {
   decl int N, i
   input(N)
@@ -1380,7 +1431,7 @@ do "میانگین را حساب کن"
 <li>هر فایل <code>JSON</code> ذخیره‌شده، متن برنامه را به‌همراه نام، ورودی‌ها و تابع فعال دارد.</li>
 </ul>
 <hr/>
-<h2 id="ab-14">خروجی‌گرفتن و ذخیره</h2>
+<h2 id="ab-15">خروجی‌گرفتن و ذخیره</h2>
 <p>از دکمه‌ی «خروجی»:</p>
 <table>
 <thead>
@@ -1421,7 +1472,7 @@ do "میانگین را حساب کن"
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
 <hr/>
-<h2 id="ab-15">میانبرها</h2>
+<h2 id="ab-16">میانبرها</h2>
 <table>
 <thead>
 <tr>
@@ -1493,7 +1544,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-16">محدودیت‌ها و پیام‌های خطا</h2>
+<h2 id="ab-17">محدودیت‌ها و پیام‌های خطا</h2>
 <table>
 <thead>
 <tr>
@@ -1580,7 +1631,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-17">نصب و انتشار</h2>
+<h2 id="ab-18">نصب و انتشار</h2>
 <p>پوشه‌ی برنامه این فایل‌ها را دارد: <code>index.html</code> (خود برنامه)، <code>manifest.webmanifest</code> و <code>sw.js</code> (برای نصب و آفلاین‌شدن)، و پوشه‌ی <code>icons/</code>. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
 <p><strong>استفاده‌ی شخصی:</strong> <code>index.html</code> را دانلود کن و با مرورگر باز کن.</p>
 <p><strong>انتشار با لینک ثابت (GitHub Pages):</strong>
@@ -1590,11 +1641,11 @@ do "میانگین را حساب کن"
 4. در <code>index.html</code> عبارت <code>vahidrezaa</code> را (در دو جای <code>og:url</code> و <code>og:image</code>) با نام کاربری GitHub خودت عوض کن تا پیش‌نمایش لینک در تلگرام درست دیده شود.
 5. لینک <code>https://&lt;نام‌کاربری&gt;.github.io/ravand/</code> را به بقیه بده. برای به‌روزرسانی فایل‌ها را جایگزین کن؛ کاربران پیام «نسخه‌ی تازه آماده است» می‌بینند.</p>
 <p><strong>نصب مثل اپ:</strong>
-- <strong>Chrome/Edge (کامپیوتر و اندروید):</strong> در صفحه‌ی شروع روی «📲 نصب برنامه» بزن (یا از منوی مرورگر «Install»).
+- <strong>Chrome/Edge (کامپیوتر و اندروید):</strong> در صفحه‌ی شروع روی «نصب برنامه» بزن (یا از منوی مرورگر «Install»).
 - <strong>iPhone/iPad (Safari):</strong> دکمه‌ی Share ← «Add to Home Screen».
 - بعد از اولین بارگذاری روی لینک https، برنامه <strong>بدون اینترنت</strong> هم باز می‌شود.</p>
 <hr/>
-<h2 id="ab-18">پرسش‌های پرتکرار</h2>
+<h2 id="ab-19">پرسش‌های پرتکرار</h2>
 <p><strong>پروژه‌ام کجا ذخیره می‌شود؟</strong> خودکار در مرورگر همین دستگاه. برای انتقال به دستگاه دیگر، «ذخیره (JSON)» بگیر.</p>
 <p><strong>می‌شود فایل را برای دوستم بفرستم؟</strong> بله؛ همان JSON را بفرست و او با «بازکردن» یا از صفحه‌ی شروع آن را باز کند.</p>
 <p><strong>چرا خروجی <code>-7 / 2</code> برابر <code>-3</code> است؟</strong> تقسیم صحیح مثل C به سمت صفر برش می‌دهد. (با <code>[-7 / 2.0]</code> جزء صحیح اعشاری به سمت پایین می‌رود و <code>-4</code> می‌شود.)</p>
@@ -1605,7 +1656,7 @@ do "میانگین را حساب کن"
 <p><strong>نصب نمی‌شود / آفلاین کار نمی‌کند.</strong> نصب و آفلاین‌شدن فقط روی لینک https کار می‌کند، نه وقتی فایل را مستقیم باز کرده‌ای.</p>
 <p><strong>باگی دیدم.</strong> نسخه‌ی مرورگر، برنامه‌ی کوچکی که خطا می‌دهد (متن یا JSON) و پیام خطا را برای سازنده بفرست.</p>
 <hr/>
-<h2 id="ab-19">مجوز، سازنده و مرجع</h2>
+<h2 id="ab-20">مجوز، سازنده و مرجع</h2>
 <p><strong>مجوز: MIT</strong> — یکی از آزادترین مجوزهای متن‌باز. یعنی می‌توانی برنامه را <strong>رایگان استفاده، کپی، تغییر، منتشر و حتی بفروشی</strong>. تنها شرط این است که متن مجوز (و نام دارنده‌ی حق نشر) در کپی‌های کامل <strong>سورس</strong> برنامه بماند. نیازی نیست نامی داخل خود برنامه یا خروجی‌ها نمایش داده شود. برنامه «همان‌طور که هست» عرضه می‌شود و سازنده مسئول خطا یا خسارت نیست.</p>
 <blockquote>
 <p>In short (English): you may use, copy, modify, merge, publish, distribute, sublicense and sell copies of this software. The only condition is that the copyright notice and this permission notice are included in copies or substantial portions of the <em>source code</em>. The software is provided “as is”, without warranty of any kind.</p>
@@ -3582,9 +3633,113 @@ const newRun = () => ({ status: "idle", gen: null, send: undefined, timer: 0, in
 let R = newRun();
 const faNum = n => Number(n).toLocaleString("fa-IR");
 const attr = s => esc(s);
+const ICO = {"play": "<path d=\"M6 4l14 8-14 8z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "folder": "<path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/>", "pencil": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "flow": "<rect x=\"8\" y=\"3\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M12 12H6.5v3M12 12h5.5v3\"/><rect x=\"3\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4M12 17.5v.01\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "tabs": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M8 4v5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "save": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M7 10l5 5 5-5M12 15V3\"/>", "code": "<path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/>", "import": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "backup": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "timer": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/>", "loop": "<path d=\"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3\"/>", "theme": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/>", "home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10M10 20v-6h4v6\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z\"/>", "comment": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "paste": "<path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 2h6v4H9z\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "error": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/>", "doc": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>"};
+const ic = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ""}</svg>`;
+function hydrateIcons(root) { (root || document).querySelectorAll("i[data-ic]").forEach(i => { i.outerHTML = ic(i.dataset.ic); }); }
+
 const busy = () => R.status === "running" || R.status === "paused" || R.status === "waiting";
 const flowDef = name => name === "main" ? S.prog.main : S.prog.funcs.find(f => f.name === name);
 const emptyProg = () => ({ funcs: [], main: { body: [] } });
+
+/* ---------- تب‌های پروژه: هر تب وضعیت خودش (برنامه، ورودی‌ها، undo، زوم) را دارد؛ تب فعال همان S زنده است ---------- */
+const TABS = { list: [], active: null, closed: [] };
+const MAX_TABS = 12;
+const tabId = () => "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const activeTab = () => TABS.list.find(t => t.id === TABS.active);
+function captureTab(t) { // وضعیت زنده‌ی S را در رکورد تب می‌ریزد
+  if (!t || !S.prog) return;
+  t.name = S.name; t.text = serializeProgram(S.prog); t.inputs = S.inputs.slice(); t.flow = S.flow;
+  t.ex = S.ex ? S.ex.id : null; t.undo = S.undo; t.redo = S.redo; t.view = { zoom: S.zoom, panX: S.panX, panY: S.panY };
+}
+function ensureTab() { // اولین بار: تب فعال را بر پایه‌ی S می‌سازد
+  if (!TABS.list.length) { const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id; captureTab(t); }
+  return activeTab();
+}
+function tabIsBlank() { return !!S.prog && !progHasWork(S.prog) && !S.ex && !S.undo.length; }
+/* باز کردن پروژه در تب جدید؛ اگر تب فعلی دست‌نخورده و خالی است همان را استفاده می‌کند */
+function openInTab(name, prog, inputs) {
+  ensureTab();
+  if (!tabIsBlank()) {
+    if (TABS.list.length >= MAX_TABS) { toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err"); return false; }
+    stopRun(); captureTab(activeTab());
+    const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id;
+    S.ex && solveSave(S.ex); S.ex = null; // setProject هم همین‌کار را می‌کند؛ اینجا فقط مطمئن می‌شویم تمرین تب قبلی نمی‌ماند
+  }
+  setProject(name, prog, inputs);
+  renderTabbar(); saveLocal();
+  return true;
+}
+function loadTabRec(t) {
+  const keep = { undo: t.undo, redo: t.redo, view: t.view, flow: t.flow, ex: t.ex }; // setProject → saveLocal رکورد تب را با حالت خالی بازنویسی می‌کند
+  let prog; try { prog = parseProgram(t.text || ""); } catch (e) { prog = emptyProg(); }
+  setProject(t.name || "پروژه", prog, t.inputs);
+  S.undo = keep.undo || []; S.redo = keep.redo || [];
+  if (keep.flow && flowDef(keep.flow)) S.flow = keep.flow;
+  if (keep.ex) { const ex = EXERCISES.find(e => e.id === keep.ex); if (ex) S.ex = ex; }
+  renderTaskbar(); refresh();
+  if (keep.view && Number.isFinite(keep.view.zoom)) { S.zoom = keep.view.zoom; S.panX = keep.view.panX; S.panY = keep.view.panY; if (typeof applyTransform === "function") applyTransform(); }
+  syncUndoBtns && syncUndoBtns();
+}
+function switchTab(id) {
+  const next = TABS.list.find(t => t.id === id); if (!next || id === TABS.active) return;
+  stopRun(); closeSheet();
+  captureTab(activeTab()); TABS.active = id; loadTabRec(next); renderTabbar(); saveLocal();
+}
+function newTab() {
+  openModal("پروژه‌ی جدید", `<div class="form-row"><label>نام پروژه‌ی جدید</label><input id="np-name" class="fa" value="پروژه‌ی جدید" spellcheck="false"></div>`,
+    [{ label: "ساخت تب", primary: true, fn: () => { const v = ($("#np-name").value || "").trim() || "پروژه‌ی جدید"; closeModal(); openNewBlankTab(v); } }, { label: "انصراف", fn: closeModal }]);
+  const i = $("#np-name"); i.focus(); i.select();
+}
+function openNewBlankTab(name) { // تب فعلی هرچقدر پر باشد، تب تازه می‌سازد
+  ensureTab();
+  if (TABS.list.length >= MAX_TABS) return toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err");
+  stopRun(); captureTab(activeTab());
+  const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id;
+  setProject(name, emptyProg(), []); renderTabbar(); saveLocal();
+}
+function closeTab(id) {
+  const i = TABS.list.findIndex(t => t.id === id); if (i < 0) return;
+  const wasActive = id === TABS.active;
+  if (wasActive) { stopRun(); captureTab(activeTab()); }
+  const rec = TABS.list[i];
+  if (rec.text && /\S/.test(rec.text.replace(/^main\s*\{\s*\}\s*$/m, ""))) { TABS.closed.push(rec); if (TABS.closed.length > 10) TABS.closed.shift(); }
+  TABS.list.splice(i, 1);
+  if (!TABS.list.length) { const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id; setProject("پروژه‌ی من", emptyProg(), []); }
+  else if (wasActive) { const nx = TABS.list[Math.min(i, TABS.list.length - 1)]; TABS.active = nx.id; loadTabRec(nx); }
+  renderTabbar(); saveLocal();
+  if (rec.text && TABS.closed.includes(rec)) toast("تب «" + (rec.name || "پروژه") + "» بسته شد.", "", { label: "برگردان", fn: reopenTab });
+}
+function reopenTab() {
+  const rec = TABS.closed.pop(); if (!rec) return;
+  if (TABS.list.length >= MAX_TABS) { TABS.closed.push(rec); return toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err"); }
+  stopRun(); captureTab(activeTab());
+  TABS.list.push(rec); TABS.active = rec.id; loadTabRec(rec); renderTabbar(); saveLocal();
+}
+function renderTabbar() {
+  const bar = $("#doc-tabs"); if (!bar) return;
+  ensureTab();
+  bar.classList.toggle("solo", TABS.list.length < 2);
+  bar.innerHTML = TABS.list.map(t => {
+    const nm = t.id === TABS.active ? (S.name || "بدون نام") : (t.name || "بدون نام");
+    return `<div class="dtab${t.id === TABS.active ? " active" : ""}" role="tab" aria-selected="${t.id === TABS.active}" data-id="${t.id}" title="${attr(nm)}"><span class="dt-name">${esc(nm)}</span><button type="button" class="dt-x" aria-label="بستن تب" data-x="${t.id}">✕</button></div>`;
+  }).join("") + `<button type="button" class="dtab-new" id="tab-new" title="تب جدید" aria-label="تب جدید">＋</button>`;
+  bar.querySelectorAll(".dtab").forEach(d => {
+    d.onclick = ev => { if (ev.target.closest(".dt-x")) return; switchTab(d.dataset.id); };
+    d.onauxclick = ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(d.dataset.id); } };
+    d.ondblclick = ev => { if (!ev.target.closest(".dt-x") && d.dataset.id === TABS.active) renameProject(); };
+  });
+  bar.querySelectorAll(".dt-x").forEach(b => b.onclick = ev => { ev.stopPropagation(); closeTab(b.dataset.x); });
+  $("#tab-new").onclick = newTab;
+  const act = bar.querySelector(".dtab.active"); if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+/* موبایل: مدیریت تب‌ها از منوی ⋯ */
+function openTabsSheet() {
+  ensureTab(); captureTab(activeTab());
+  openSheet("تب‌های باز", `<div class="more-grid" style="grid-template-columns:1fr">${TABS.list.map(t => `<div class="more-row" data-tab="${t.id}" style="justify-content:space-between${t.id === TABS.active ? ";border-color:var(--primary);background:var(--primary-soft)" : ""}"><span class="mt">${esc(t.name || "بدون نام")}${t.id === TABS.active ? "<small>تب فعال</small>" : ""}</span><button type="button" class="btn" data-x="${t.id}" aria-label="بستن">✕</button></div>`).join("")}</div><div style="margin-top:10px"><button type="button" class="btn primary" id="ts-new" style="width:100%">＋ تب جدید</button></div>`);
+  $$("#sheet [data-tab]").forEach(r => r.onclick = ev => { if (ev.target.closest("[data-x]")) return; switchTab(r.dataset.tab); });
+  $$("#sheet [data-x]").forEach(b => b.onclick = ev => { ev.stopPropagation(); closeTab(b.dataset.x); openTabsSheet(); });
+  $("#ts-new").onclick = () => { closeSheet(); newTab(); };
+}
 
 function toast(msg, kind, act) {
   const t = $("#toast");
@@ -3606,7 +3761,7 @@ const FIRST_HINTS = {
   "btn-step":"<b>گام‌به‌گام</b> — هر بار فقط یک شکل را اجرا می‌کند (F10).", "btn-stop":"<b>توقف</b> — اجرای جاری را متوقف می‌کند.", "btn-reset":"<b>از نو</b> — اجرا و جدول ردگیری را پاک می‌کند تا دوباره شروع کنید.",
   "btn-speed":"<b>سرعت</b> — سرعت اجرای انیمیشنی را عوض می‌کند.", "btn-export":"<b>خروجی</b> — شکل یا جدول را به‌صورت PNG، SVG یا PDF می‌گیرد.", "btn-theme":"<b>پوسته</b> — بین حالت روشن و تیره عوض می‌کند.",
   "btn-more":"<b>بیشتر</b> — بقیهٔ گزینه‌ها اینجاست.", "btn-start":"<b>صفحهٔ شروع</b> — برمی‌گردد به صفحهٔ خوش‌آمد.", "btn-help":"<b>راهنما</b> — تور آموزشی، قوانین و دربارهٔ برنامه.",
-  "btn-zoom-in":"<b>بزرگ‌نمایی</b> فلوچارت.", "btn-zoom-out":"<b>کوچک‌نمایی</b> فلوچارت.", "btn-cm":"<b>کامنت‌ها</b> — هر بار که می‌زنید: باز ← جمع‌شده (فقط 💬) ← پنهان. روی هر کامنت هم می‌توانید جداگانه − بزنید.", "btn-fit":"<b>جا دادن</b> — کل شکل را در صفحه جا می‌دهد.",
+  "btn-zoom-in":"<b>بزرگ‌نمایی</b> فلوچارت.", "btn-zoom-out":"<b>کوچک‌نمایی</b> فلوچارت.", "btn-cm":"<b>کامنت‌ها</b> — هر بار که می‌زنید: باز ← جمع‌شده (فقط نماد کامنت) ← پنهان. روی هر کامنت هم می‌توانید جداگانه − بزنید.", "btn-fit":"<b>جا دادن</b> — کل شکل را در صفحه جا می‌دهد.",
   "btn-loopstyle":"<b>سبک حلقه</b> — حلقه‌ها را با شکل‌های قدیمی یا جدید نشان می‌دهد.", "btn-follow":"<b>دنبال کردن</b> — هنگام اجرا نما خودکار روی شکل جاری می‌رود.",
   "btn-add-input":"<b>مقدار ورودی</b> — ورودی‌های برنامه را از قبل وارد کنید تا هر بار نپرسد.", "btn-trace-csv":"<b>CSV</b> — جدول ردگیری را برای اکسل ذخیره می‌کند.", "btn-trace-png":"<b>تصویر</b> — جدول ردگیری را به‌صورت عکس ذخیره می‌کند.",
   "btn-trace-practice":"<b>تمرین جدول</b> — خودتان جدول را پر کنید و درستی‌اش را بسنجید.", "btn-trace-check":"<b>بررسی</b> — جدولی را که پر کرده‌اید با جدول واقعی می‌سنجد.",
@@ -3620,7 +3775,7 @@ function firstHint(id) {
   let seen = {}; try { seen = JSON.parse(localStorage.getItem("fc.hints") || "{}"); } catch (e) {}
   if (seen[id]) return;
   seen[id] = 1; try { localStorage.setItem("fc.hints", JSON.stringify(seen)); } catch (e) {}
-  const h = $("#first-hint"); h.innerHTML = "💡 " + msg; h.classList.add("show");
+  const h = $("#first-hint"); h.innerHTML = ic("bulb") + " " + msg; h.classList.add("show");
   clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove("show"), 4200);
 }
 document.addEventListener("click", ev => {
@@ -3634,6 +3789,8 @@ function saveLocal() {
     const text = serializeProgram(S.prog);
     localStorage.setItem("fc.current", JSON.stringify({ name: S.name, text, inputs: S.inputs, flow: S.flow, ex: S.ex ? S.ex.id : null }));
     pushRecent(S.name, text, S.inputs);
+    const at = activeTab(); if (at) { at.name = S.name; at.text = text; at.inputs = S.inputs.slice(); at.flow = S.flow; at.ex = S.ex ? S.ex.id : null; at.undo = S.undo; at.redo = S.redo; at.view = { zoom: S.zoom, panX: S.panX, panY: S.panY }; }
+    if (TABS.list.length) localStorage.setItem("fc.tabs", JSON.stringify({ active: TABS.active, list: TABS.list.map(t => ({ id: t.id, name: t.name, text: t.text, inputs: t.inputs, flow: t.flow, ex: t.ex })) }));
     if (saveLocal.last !== undefined && saveLocal.last !== text + "|" + S.name) {
       const i = $("#save-ind"); if (i) { i.classList.add("on"); clearTimeout(i._t); i._t = setTimeout(() => i.classList.remove("on"), 1800); }
     }
@@ -3658,10 +3815,10 @@ function ago(t) { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); i
 function showStart() {
   closeModal(); closeSheet();
   const list = recentList(), box = $("#st-recent");
-  box.innerHTML = list.length ? list.map((r, i) => `<button class="st-link" data-ri="${i}"><span class="st-ic">🗎</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
+  box.innerHTML = list.length ? list.map((r, i) => `<button class="st-link" data-ri="${i}"><span class="st-ic">${ic("doc")}</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
   $$("#st-recent [data-ri]").forEach(b => b.onclick = () => {
     const r = list[+b.dataset.ri]; if (!r) return;
-    try { setProject(r.name, parseProgram(r.text), r.inputs || []); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
+    try { openInTab(r.name, parseProgram(r.text), r.inputs || []); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
   });
   const hasWork = S.prog && ((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length));
   $("#wc-start-t").textContent = hasWork ? "ادامه‌ی «" + (S.name || "پروژه") + "»" : "شروع طراحی";
@@ -3671,7 +3828,19 @@ function showStart() {
 }
 function hideStart() { $("#welcome").classList.add("hidden"); try { localStorage.setItem("fc.seen", "1"); } catch (e) {} }
 function programFrom(d) { return parseProgram(typeof d.text === "string" ? d.text : serializeProgram(d.prog)); }
+function loadTabsLocal() {
+  try {
+    const d = JSON.parse(localStorage.getItem("fc.tabs"));
+    if (!d || !Array.isArray(d.list) || !d.list.length) return false;
+    const list = d.list.filter(t => t && typeof t.id === "string" && typeof t.text === "string").slice(0, MAX_TABS);
+    if (!list.length) return false;
+    TABS.list = list; TABS.active = list.some(t => t.id === d.active) ? d.active : list[0].id;
+    loadTabRec(activeTab()); renderTabbar();
+    return true;
+  } catch (e) { TABS.list = []; TABS.active = null; return false; }
+}
 function loadLocal() {
+  if (loadTabsLocal()) return true;
   try {
     const d = JSON.parse(localStorage.getItem("fc.current"));
     if (!d) return false;
@@ -3694,6 +3863,7 @@ function renderProjectName() {
   const el = document.querySelector("#proj-name");
   if (el) el.textContent = S.name || "بدون نام";
   document.title = (S.name ? S.name + " — " : "") + "روند — فلوچارت‌ساز و اجراکننده";
+  if (typeof renderTabbar === "function" && TABS.list.length) renderTabbar();
 }
 function renameProject() {
   openModal("نام پروژه", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی PNG/SVG/PDF/CSV/TXT/JSON می‌آید)</label><input id="p-name" class="fa" value="${attr(S.name || "")}" spellcheck="false" autocomplete="off"></div>`,
@@ -3744,7 +3914,7 @@ function showProblems() {
   const errs = validateAll();
   S.errStmts = new Set(errs.filter(e => e.level === "error" && e.stmt).map(e => e.stmt));
   const box = $("#problems");
-  box.innerHTML = errs.length ? errs.map((e, i) => `<div class="problem ${e.level === "warning" ? "warning" : ""}" data-i="${i}"><span>${e.level === "warning" ? "⚠" : "⛔"}</span><span>${esc(e.msg)}</span></div>`).join("")
+  box.innerHTML = errs.length ? errs.map((e, i) => `<div class="problem ${e.level === "warning" ? "warning" : ""}" data-i="${i}"><span class="pi">${ic(e.level === "warning" ? "warn" : "error")}</span><span>${esc(e.msg)}</span></div>`).join("")
     : `<div style="color:var(--accent);font-size:13px;padding:10px">✓ ایرادی یافت نشد.</div>`;
   box.querySelectorAll(".problem").forEach(el => el.onclick = () => {
     const e = errs[+el.dataset.i];
@@ -3938,7 +4108,7 @@ function openInsertMenu(slot) {
   if (S.clip && S.clip.length) {
     const g = $("#sheet .insert-grid"), b = document.createElement("button");
     b.className = "insert-card"; b.style.cssText = "grid-column:1/-1;height:46px;min-height:0;font-weight:700;color:var(--accent);border-color:var(--accent)"; b.dataset.paste = "1";
-    b.innerHTML = "📋 چسباندن همین‌جا" + (S.clip.length > 1 ? " (" + faNum(S.clip.length) + " شکل)" : ""); g.insertBefore(b, g.firstChild);
+    b.innerHTML = ic("paste") + " چسباندن همین‌جا" + (S.clip.length > 1 ? " (" + faNum(S.clip.length) + " شکل)" : ""); g.insertBefore(b, g.firstChild);
     b.onclick = () => { closeSheet(); pasteAt(slot); };
   }
   $$("#sheet .insert-card[data-ins]").forEach(b => b.onclick = () => { closeSheet(); doInsert(b.dataset.ins, slot); });
@@ -4036,10 +4206,10 @@ function renderActionBar() {
   const acts = many
     ? [["کپی (" + faNum(ms.length) + ")", copySel, true], ["چسباندن", pasteClip, !!S.clip], ["حذف (" + faNum(ms.length) + ")", delSel, true], ["لغو انتخاب", () => { S.multi = null; renderCanvas(); renderActionBar(); }, true]]
     : [["ویرایش", () => editStmt(s), s.k !== "newline"], ["کپی", copySel, s.k !== "return"], ["چسباندن", pasteClip, !!S.clip], ["↑", () => moveStmt(s, -1), true], ["↓", () => moveStmt(s, 1), true],
-    ["انتخاب محدوده", startRange, canRange && s.k !== "return"], [s.cm ? "💬 کامنت ✎" : "💬 کامنت", () => editComment(s), true], ["تا / باز", () => toggleFold(s), ["if", "for", "while"].includes(s.k)], ["توقف‌گاه", () => toggleBreakpoint(s), true], ["حذف", () => removeStmt(s), s.k !== "return"]];
+    ["انتخاب محدوده", startRange, canRange && s.k !== "return"], [s.cm ? "کامنت •" : "کامنت", () => editComment(s), true], ["تا / باز", () => toggleFold(s), ["if", "for", "while"].includes(s.k)], ["توقف‌گاه", () => toggleBreakpoint(s), true], ["حذف", () => removeStmt(s), s.k !== "return"]];
   bar.innerHTML = "";
   for (const [label, fn, show] of acts) if (show) {
-    const b = document.createElement("button"); b.className = "btn sm"; b.textContent = label; b.onclick = fn;
+    const b = document.createElement("button"); b.className = "btn sm"; if (label.startsWith("کامنت")) b.innerHTML = ic("comment") + " " + esc(label); else b.textContent = label; b.onclick = fn;
     if (label === "↑") { b.title = "جابه‌جایی به بالا"; b.setAttribute("aria-label", "جابه‌جایی به بالا"); }
     if (label === "↓") { b.title = "جابه‌جایی به پایین"; b.setAttribute("aria-label", "جابه‌جایی به پایین"); }
     bar.appendChild(b);
@@ -4304,7 +4474,7 @@ function renderTabs() {
   for (const f of [null, ...S.prog.funcs]) {
     const name = f ? f.name : "main", b = document.createElement("button");
     b.className = "ftab" + (S.flow === name ? " active" : "");
-    b.innerHTML = `<span dir="ltr">${esc(f ? f.ret + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">✎</span><span class="x" role="button" aria-label="حذف تابع" data-a="del" title="حذف تابع">✕</span>` : "");
+    b.innerHTML = `<span dir="ltr">${esc(f ? f.ret + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">${ic("pencil")}</span><span class="x" role="button" aria-label="حذف تابع" data-a="del" title="حذف تابع">✕</span>` : "");
     b.onclick = ev => {
       const a = ev.target.dataset.a;
       if (a === "del") return deleteFunc(name);
@@ -4403,7 +4573,7 @@ function pump() {
   } catch (e) {
     const msg = e instanceof RunError ? e.message : "خطای اجرا: " + e.message;
     R.status = "done"; R.active = R.cond = null; R.error = e.stmt || null;
-    R.lines.push(["⛔ " + msg]);
+    R.lines.push(["✗ " + msg]);
     if (e.flow && flowDef(e.flow)) S.flow = e.flow;
     toast(msg, "err");
     return "done";
@@ -4469,7 +4639,7 @@ function fastLoop() {
   } while (r === "node" && R.status === "running" && (++n % 500 || performance.now() - t < 60));
   const hud = $("#fast-hud");
   if (R.status === "running") {
-    hud.textContent = "⚡ در حال اجرای سریع… " + faNum(R.steps || 0) + " گام"; hud.style.display = "block";
+    hud.textContent = "در حال اجرای سریع… " + faNum(R.steps || 0) + " گام"; hud.style.display = "block";
     setRunButtons(); R.timer = setTimeout(loop, 0); return;
   }
   hud.style.display = "none";
@@ -4498,32 +4668,36 @@ function waitForUser(open) {
   setTimeout(() => open(mode), 0);
 }
 function hideAskDock() {
-  const d = $("#ask-dock"); if (!d || d.hidden) return;
-  d.hidden = true; document.body.classList.remove("ask-open");
+  const d = $("#ask-inline"); if (!d || d.hidden) return;
+  d.hidden = true; document.body.classList.remove("asking"); $("#console").classList.remove("asking");
+  document.documentElement.style.removeProperty("--vvh");
   if (window.visualViewport) { visualViewport.removeEventListener("resize", placeAskDock); visualViewport.removeEventListener("scroll", placeAskDock); }
+  if (hideAskDock.reclose && isMobile()) closePanel();
+  hideAskDock.reclose = false;
 }
-function placeAskDock() { // کیبورد موبایل: نوار را بالای کیبورد نگه دار
-  const d = $("#ask-dock"), vv = window.visualViewport; if (!d || d.hidden) return;
-  d.style.bottom = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) + "px" : "0";
-  document.documentElement.style.setProperty("--ask-h", d.offsetHeight + "px");
+function placeAskDock() { // کیبورد موبایل: اندازه‌ی برنامه = بخش دیدنیِ صفحه، تا پنل (و ورودی) بالای کیبورد بماند
+  const vv = window.visualViewport; if (!vv || $("#ask-inline").hidden) return;
+  document.documentElement.style.setProperty("--vvh", vv.height + "px");
+  window.scrollTo(0, 0);
+  const c = $("#console"); c.scrollTop = c.scrollHeight;
 }
 function askInput(name) {
   waitForUser(mode => {
-    const d = $("#ask-dock"), inp = $("#ask-input"), out = $("#ask-out");
+    const d = $("#ask-inline"), inp = $("#ask-input");
     const ok = () => { const v = inp.value.trim(); if (v === "" || !Number.isFinite(Number(v))) { toast("یک عدد معتبر وارد کن.", "err"); inp.focus(); return; } hideAskDock(); resumeWith(v, mode); };
+    hideAskDock.reclose = isMobile() && !$("#app").classList.contains("expanded-panel");
+    showPane("pane-out"); renderConsole();
     $("#ask-title").innerHTML = `مقدار <b dir="ltr">${esc(name)}</b> را وارد کن:`;
-    out.textContent = R.lines.slice(-40).map(l => l.slice(-3000).join(" ")).join("\n"); // خروجی تا همین لحظه، کنار فیلد ورودی
     inp.value = "";
-    d.hidden = false; document.body.classList.add("ask-open");
-    out.scrollTop = out.scrollHeight;
+    d.hidden = false; document.body.classList.add("asking"); $("#console").classList.add("asking");
     inp.onkeydown = ev => { if (ev.key === "Enter") { ev.preventDefault(); ok(); } else if (ev.key === "Escape") { ev.preventDefault(); $("#ask-stop").click(); } };
     $("#ask-ok").onclick = ok;
     $("#ask-stop").onclick = () => { hideAskDock(); stopRun(); };
     $("#ask-pm").onclick = () => { const t = inp.value.trim(); inp.value = t.startsWith("-") ? t.slice(1) : (t ? "-" + t : t); inp.focus(); }; // کیبورد اعشاری iOS علامت منفی ندارد
     $("#ask-pm").onpointerdown = e => e.preventDefault(); // کیبورد بسته نشود
     if (window.visualViewport) { visualViewport.addEventListener("resize", placeAskDock); visualViewport.addEventListener("scroll", placeAskDock); }
-    placeAskDock();
-    inp.focus({ preventScroll: true });
+    inp.focus({ preventScroll: true }); placeAskDock();
+    const c = $("#console"); c.scrollTop = c.scrollHeight;
   });
 }
 function askConcept(text) {
@@ -4924,7 +5098,7 @@ function runCompiledFast() {
     if (e && e.__needInput) { askInput(e.__needInput); renderRun(true); return; } // waiting؛ پاسخ مودال با ژورنال ادامه می‌دهد
     if (e instanceof RunError) {
       R.status = "done"; R.compiled = null; R.active = R.cond = null; R.error = e.stmt || null;
-      R.lines.push(["⛔ " + e.message]);
+      R.lines.push(["✗ " + e.message]);
       if (e.flow && flowDef(e.flow)) S.flow = e.flow;
       $("#fast-hud").style.display = "none";
       renderRun(true); toast(e.message, "err");
@@ -5301,7 +5475,7 @@ function openExport() {
   const seg = (key, label, opts) => `<div class="opt-row" id="row-${key}"><label>${label}</label><div class="seg" data-key="${key}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(EXP[key]) === v ? "active" : ""}">${t}</button>`).join("")}</div></div>`;
   if (!EXP.date) EXP.date = new Date().toLocaleDateString("fa-IR");
   const field = (k, label) => `<div class="form-row"><label>${label}</label><input class="fa" data-f="${k}" value="${attr(EXP[k])}"></div>`;
-  if (!EXP.title) EXP.title = S.name;
+  if (!EXP.title || EXP.title === EXP.titleAuto) { EXP.title = S.name; EXP.titleAuto = S.name; } // عنوان خودکار با نام پروژه‌ی فعلی همگام می‌ماند؛ عنوانی که خودت تایپ کرده‌ای دست نمی‌خورد
   const save = (kind) => async () => {
     try {
       if (kind === "png") download(await pngBlob(), fileBase() + ".png");
@@ -5339,22 +5513,40 @@ function openExport() {
 function saveProjectFile() {
   download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs }, null, 2)], { type: "application/json" }), fileBase() + ".json");
 }
-function openProjectFile() {
-  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,.txt,application/json,text/plain";
-  inp.onchange = () => {
-    const f = inp.files[0]; if (!f) return;
+function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
+  const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
+  if (d && d.app === "flowchart-backup") throw new Error("این فایل پشتیبان است؛ از «پشتیبان‌گیری» بازیابی کن.");
+  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs };
+}
+function openFilesInTabs(files) { // هر فایل json/txt در یک تب
+  files = [...files]; if (!files.length) return;
+  let ok = 0, bad = [];
+  const readOne = f => new Promise(res => {
+    if (!/\.(json|txt)$/i.test(f.name) && !/^text\//.test(f.type)) { bad.push(f.name + " (فقط json و txt)"); return res(); }
+    if (f.size > 3e6) { bad.push(f.name + " (بزرگ‌تر از ۳ مگابایت)"); return res(); }
     const r = new FileReader();
-    r.onload = () => {
-      try {
-        const isJson = /^\s*\{/.test(r.result), d = isJson ? JSON.parse(r.result) : { text: r.result };
-        setProject(d.name || f.name.replace(/\.\w+$/, ""), programFrom(d), d.inputs);
-        toast("پروژه باز شد.", "ok");
-      } catch (e) { toast("خطا در بازکردن: " + e.message, "err"); }
-    };
+    r.onload = () => { try { const p = readProjectText(f.name, String(r.result)); if (openInTab(p.name, p.prog, p.inputs)) ok++; else bad.push(f.name + " (تب‌ها پر است)"); } catch (e) { bad.push(f.name + " (" + e.message + ")"); } res(); };
+    r.onerror = () => { bad.push(f.name); res(); };
     r.readAsText(f);
-  };
+  });
+  files.reduce((pr, f) => pr.then(() => readOne(f)), Promise.resolve()).then(() => {
+    hideStart(); fitToScreen();
+    if (bad.length) toast((ok ? ok + " فایل باز شد. " : "") + "بازنشد: " + bad.join("، "), "err"); else toast(ok > 1 ? faNum(ok) + " فایل در تب‌های جدا باز شد." : "فایل باز شد.", "ok");
+  });
+}
+function openProjectFile() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.multiple = true; inp.accept = ".json,.txt,application/json,text/plain";
+  inp.onchange = () => openFilesInTabs(inp.files);
   inp.click();
 }
+/* درگ‌ودراپ: فایل‌ها را روی هر جای صفحه رها کن */
+(() => {
+  let depth = 0; const veil = () => $("#drop-veil"), hasFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files");
+  window.addEventListener("dragenter", e => { if (!hasFiles(e)) return; e.preventDefault(); depth++; veil().hidden = false; });
+  window.addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+  window.addEventListener("dragleave", e => { if (!hasFiles(e)) return; depth = Math.max(0, depth - 1); if (!depth) veil().hidden = true; });
+  window.addEventListener("drop", e => { if (!hasFiles(e)) return; e.preventDefault(); depth = 0; veil().hidden = true; closeModal(); closeSheet(); openFilesInTabs(e.dataTransfer.files); });
+})();
 
 /* ---------- اشتراک با لینک (بدون سرور: کل برنامه، فشرده، در قسمت # آدرس) ---------- */
 const b64u = {
@@ -5384,8 +5576,8 @@ async function openShare() {
   if (!progHasWork(S.prog)) return toast("فلوچارت خالی است؛ اول چیزی بساز.");
   let tok; try { tok = await makeShareToken(); } catch (e) { return toast("ساختن لینک ممکن نشد.", "err"); }
   const url = location.href.split("#")[0] + "#s=" + tok, isFile = location.protocol === "file:", long = url.length > 6000;
-  const warn = (isFile ? `<p class="f-warn">⚠ این برنامه الان از روی فایل روی همین دستگاه باز شده؛ این لینک فقط روی همین دستگاه کار می‌کند. برای دیگران، برنامه باید روی یک آدرس اینترنتی (مثل GitHub Pages) باشد؛ تا آن موقع «ذخیره» (فایل JSON) یا «کپی کد» را بفرست.</p>` : "") +
-    (long ? `<p class="f-warn">⚠ لینک بلند است (${faNum(url.length)} نویسه)؛ بعضی پیام‌رسان‌ها آن را می‌برند. اگر باز نشد، فایل JSON بفرست.</p>` : "");
+  const warn = (isFile ? `<p class="f-warn">${ic("warn")} این برنامه الان از روی فایل روی همین دستگاه باز شده؛ این لینک فقط روی همین دستگاه کار می‌کند. برای دیگران، برنامه باید روی یک آدرس اینترنتی (مثل GitHub Pages) باشد؛ تا آن موقع «ذخیره» (فایل JSON) یا «کپی کد» را بفرست.</p>` : "") +
+    (long ? `<p class="f-warn">${ic("warn")} لینک بلند است (${faNum(url.length)} نویسه)؛ بعضی پیام‌رسان‌ها آن را می‌برند. اگر باز نشد، فایل JSON بفرست.</p>` : "");
   const btns = [{ label: "کپی لینک", primary: true, fn: () => { copyText(url); } }];
   if (navigator.share) btns.push({ label: "اشتراک‌گذاری…", fn: () => navigator.share({ title: S.name || "فلوچارت", url }).catch(() => {}) });
   btns.push({ label: "بستن", fn: closeModal });
@@ -5401,7 +5593,7 @@ async function handleShareHash() {
   try { d = await readShareToken(m[1]); prog = parseProgram(d.text); } catch (e) { clearShareHash(); toast("لینک اشتراک باز نشد" + (e && /[\u0600-\u06FF]/.test(e.message) ? ": " + e.message : "؛ لینک ناقص یا خراب است (شاید هنگام فرستادن بریده شده)."), "err"); return true; }
   let name = d.name; if (name === S.name || recentList().some(r => r && r.name === name && r.text !== d.text)) name += " (اشتراکی)";
   openModal("فلوچارت اشتراکی", `<p>برایتان فلوچارت «<b>${esc(d.name)}</b>» فرستاده شده. بازش کنم؟</p><p style="font-size:12px;opacity:.8">پروژهٔ فعلی شما از بین نمی‌رود؛ در «پروژه‌های اخیر» صفحهٔ شروع می‌ماند.</p>`,
-    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); setProject(name, prog, d.inputs); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
+    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
      { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
   return true;
 }
@@ -5423,7 +5615,7 @@ function restoreBackup(b) {
   let added = 0;
   try {
     for (const n of Object.keys(k)) {
-      if (n === "fc.current") continue;
+      if (n === "fc.current" || n === "fc.tabs") continue;
       if (n === "fc.recent") {
         const [mine, theirs] = mergeList(n), seen = new Set(mine.filter(Boolean).map(r => r.name));
         const extra = (Array.isArray(theirs) ? theirs : []).filter(r => r && typeof r.text === "string" && !seen.has(r.name));
@@ -5477,12 +5669,12 @@ function openCode() {
 function exportText() { download(new Blob([serializeProgram(S.prog)], { type: "text/plain;charset=utf-8" }), fileBase() + ".txt"); }
 function importText() {
   openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:220px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div>`,
-    [{ label: "بارگذاری", primary: true, fn: () => { try { const p = parseProgram($("#txt-in").value); closeModal(); setProject(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); } } }, { label: "انصراف", fn: closeModal }]);
+    [{ label: "بارگذاری", primary: true, fn: () => { try { const p = parseProgram($("#txt-in").value); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); } } }, { label: "انصراف", fn: closeModal }]);
   $("#txt-in").focus();
 }
 function loadFixture(fx) {
   const test = (fx.tests[0] || "").split("=>")[0].replace(/^@test/, "").trim();
-  setProject(fx.id + " — " + fx.title, parseProgram(fx.code), test.startsWith("answers") ? [] : test.split(/\s+/).filter(Boolean));
+  openInTab(fx.id + " — " + fx.title, parseProgram(fx.code), test.startsWith("answers") ? [] : test.split(/\s+/).filter(Boolean));
   toast(S.inputs.length ? "نمونه بارگذاری شد؛ ورودی‌های آزمون در تب «خروجی» قابل تغییرند." : "نمونه بارگذاری شد.", "ok");
 }
 function openSamples() {
@@ -5508,7 +5700,7 @@ function openShortcuts() {
 }
 function openHelp() {
   openModal("راهنما", `<div class="help">
-    <p><button class="btn" id="help-keys">⌨ میان‌برهای صفحه‌کلید</button> <button class="btn" id="help-about">📖 درباره و راهنمای کامل (README)</button></p><p><button class="btn primary" id="help-tour">🎓 شروع تور آموزشی</button> <button class="btn" id="help-tour2">🚀 تور عملی «اولین فلوچارت من»</button></p><h3>ساخت فلوچارت</h3><p>روی ＋ هر فلش بزن و دستور را درج کن؛ دایره‌ها و فلش‌ها خودکار ساخته می‌شوند (کلیک نزدیک دایره‌ی ＋ هم در نظر گرفته می‌شود). با لمس یک شکل نوار عملیات (ویرایش، کپی، جابه‌جایی، حذف…) باز می‌شود و دوبار لمس، ویرایش است.</p><p><b>چند دستور در یک شکل:</b> در فرم‌های انتساب، فراخوانی، تعریف متغیر، ورودی و خروجی می‌توانی چند سطر بنویسی (هر سطر یک دستور؛ جداکردن با Enter یا ؛) تا مثلاً دو انتساب در یک شکل جا بگیرند. سطرهای شکلِ خروجی هرکدام یک خط چاپ می‌کنند و در متن پروژه با ؛ جدا می‌شوند.</p><p><b>نام پروژه:</b> روی نام پروژه در نوار بالا (کنار عنوان) کلیک کن یا از منوی عملیات «نام پروژه» را بزن. نام همه‌ی خروجی‌ها (PNG/SVG/PDF/CSV/TXT/JSON) از همین نام گرفته می‌شود.</p>
+    <p><button class="btn" id="help-keys">⌨ میان‌برهای صفحه‌کلید</button> <button class="btn" id="help-about">درباره و راهنمای کامل (README)</button></p><p><button class="btn primary" id="help-tour">شروع تور آموزشی</button> <button class="btn" id="help-tour2">تور عملی «اولین فلوچارت من»</button></p><h3>ساخت فلوچارت</h3><p>روی ＋ هر فلش بزن و دستور را درج کن؛ دایره‌ها و فلش‌ها خودکار ساخته می‌شوند (کلیک نزدیک دایره‌ی ＋ هم در نظر گرفته می‌شود). با لمس یک شکل نوار عملیات (ویرایش، کپی، جابه‌جایی، حذف…) باز می‌شود و دوبار لمس، ویرایش است.</p><p><b>چند دستور در یک شکل:</b> در فرم‌های انتساب، فراخوانی، تعریف متغیر، ورودی و خروجی می‌توانی چند سطر بنویسی (هر سطر یک دستور؛ جداکردن با Enter یا ؛) تا مثلاً دو انتساب در یک شکل جا بگیرند. سطرهای شکلِ خروجی هرکدام یک خط چاپ می‌کنند و در متن پروژه با ؛ جدا می‌شوند.</p><p><b>نام پروژه:</b> روی نام پروژه در نوار بالا (کنار عنوان) کلیک کن یا از منوی عملیات «نام پروژه» را بزن. نام همه‌ی خروجی‌ها (PNG/SVG/PDF/CSV/TXT/JSON) از همین نام گرفته می‌شود.</p>
     <h3>حل تمرین‌های کتاب</h3><p>از «تمرین‌ها» یکی از ۶۰ تمرین کتاب را انتخاب کن: «حل در ویرایشگر» صورتِ کامل مسئله را بالای بوم می‌آورد؛ فلوچارت را با ＋ بساز، اجرا کن و با «بررسی جواب» خروجی‌ات را با خروجی درستِ هر آزمون مقایسه کن. «رسم شکل‌به‌شکل» حالت قبلی است: خودت شکل‌ها را می‌کشی و وصل می‌کنی.</p>
     <h3>رسم شکل‌به‌شکل</h3><p>برای افزودن شکل به شکل موجود، دایره‌ی کوچکِ خروجی آن را بزن؛ بعد یا شکل مقصد را لمس کن یا نوع شکلِ تازه را از نوار پایین انتخاب کن و روی بوم بزن تا وصل‌شده ساخته شود.</p><h3>حلقه‌های قدیمی</h3><p>دکمهٔ «حلقه: قدیمی/جدید» (کنار زوم) نمایش حلقه‌ها را عوض می‌کند: در سبک قدیمی، حلقه یک دایرهٔ کوچک + لوزی شرط است و برگشت از سمت چپ به دایره می‌رسد (در for، مقداردهی پیش از دایره و بروزرسانی در انتهای بدنه). در تمرین رسم هم همین سبک کنترل می‌شود.</p><p>توابع آماده: <code>sqrt abs ceil round min max</code></p><h3>قراردادها</h3><ul><li>دو فلش مستقیم به یک شکل وارد نمی‌شوند؛ هر if دایره‌ی اتصال خودش را دارد.</li><li>حلقه: ورود از بالا، بازگشت از چپ، خروج False از راست.</li><li>متغیرها در ابتدای فلوچارت تعریف می‌شوند؛ هر تابع یک return در انتها دارد.</li><li>چند دستورِ هم‌نوع می‌توانند در یک شکل بیایند (انتساب/فراخوانی، تعریف، ورودی یا خروجی)؛ در متن پروژه سطرهایشان با ؛ جدا می‌شود.</li><li>پارامترهای عددیِ تابع کپی می‌شوند (مانند C): تابعی مثل swap(x, y) مقادیر فراخوان‌کننده را عوض نمی‌کند؛ جابه‌جایی را با متغیر کمکی در خودِ main انجام بده. فقط آرایه‌ها ارجاع می‌شوند.</li></ul>
     <h3>زبان</h3><p><code>int</code>، <code>real</code>، <code>int A[10]</code>، مقداردهی هنگام تعریف <code>int x = 5</code> و <code>int A[3] = &#123;1, 2, 3&#125;</code>، <code>+ - * / %</code>، توان <code>a^b</code> (یا <code>a**b</code>)، جزء صحیح <code>[x]</code> یا <code>⌊x⌋</code>، <code>== != &lt; &gt; &amp;&amp; || !</code>، <code>sqrt(x)</code>.</p>
@@ -5516,7 +5708,7 @@ function openHelp() {
 }
 /* ================= تور آموزشی ================= */
 const TOUR = [
-  { t: "به روند خوش آمدی 👋", x: "این تور کوتاه، بخش‌های اصلی را نشان می‌دهد. هر وقت خواستی با «رد کردن» ببندش؛ بعداً از دکمهٔ راهنما (؟) دوباره در دسترس است.", sel: null },
+  { t: "به روند خوش آمدی", x: "این تور کوتاه، بخش‌های اصلی را نشان می‌دهد. هر وقت خواستی با «رد کردن» ببندش؛ بعداً از دکمهٔ راهنما (؟) دوباره در دسترس است.", sel: null },
   { t: "بوم رسم", x: "فلوچارت اینجا ساخته می‌شود. با کشیدن، جابه‌جایش می‌کنی؛ با چرخ ماوس یا دو انگشت زوم می‌کنی؛ دکمهٔ «جا دادن» همه را در صفحه می‌آورد.", sel: "#canvas-wrap" },
   { t: "زبان شکل‌ها", x: "هر شکل معنای مشخصی دارد: مستطیل = محاسبه و تعریف متغیر، متوازی‌الأضلاع = ورودی و خروجی، لوزی = شرط و تصمیم. «شروع» و «پایان» را برنامه خودش می‌گذارد. هنگام اجرا، شکلِ در حال اجرا سبز می‌شود و اگر خطایی رخ دهد قرمز؛ توضیح خطا هم در تب «بررسی» می‌آید.", sel: "#canvas-wrap" },
   { t: "ساختن فلوچارت: دایره‌های ＋", x: "روی هر ＋ روی فلش‌ها بزن و شکل مورد نظر را انتخاب کن (ورودی، خروجی، شرط، حلقه، فراخوانی…). فلش‌ها و دایرهٔ اتصال را برنامه خودش می‌گذارد. مسیرهای True و False هم هرکدام ＋ مخصوص خود را دارند؛ دسکتاپ و موبایل یکسان است. برنامه همین حالا هم فعال است — می‌توانی امتحانش کنی.", sel: "#svg-host .plus" },
@@ -5525,11 +5717,11 @@ const TOUR = [
   { t: "اجرا", x: "«اجرا» با انیمیشن، «گام» شکل‌به‌شکل (برای فهمیدن)، و «سریع» بدون انیمیشن (برای حلقه‌های طولانی) اجرا می‌کند. شکلِ در حال اجرا سبز می‌شود.", sel: "#btn-run", m: "#mobile-runbar" },
   { t: "متغیرها، خروجی، ردیابی و بررسی", x: "«متغیرها»: مقدار لحظه‌ای متغیرها هنگام اجرا. «خروجی»: چاپ‌های برنامه و ورودی‌های از پیش تعیین‌شده. «ردیابی» دو حالت دارد: «جدول درسی» مثل جدول کتاب (هر ردیف یک دورِ کامل) و «گام‌به‌گام دقیق» که هر گام اجرا را جدا نشان می‌دهد؛ «حالت تمرین» خانه‌ها را خالی می‌کند تا خودت پر کنی و بسنجی. تب «بررسی» هم خطاها و هشدارهای برنامه را فهرست می‌کند.", sel: "#side .tabs", m: "#mobile-tabs" },
   { t: "زیرفلوچارت (تابع)", x: "با «+ زیرفلوچارت» تابع تازه می‌سازی؛ هر تابع تب مخصوص خود را دارد و دقیقاً یک return در انتها.", sel: "#flow-tabs" },
-  { t: "تمرین‌های کتاب 📚", x: "همهٔ تمرین‌ها با صورت کامل هستند. «حل در ویرایشگر» را که بزنی، برنامه را می‌سازی و «بررسی جواب» خروجی تو و خروجی درست را کنار هم می‌آورد؛ راهنمایی مرحله‌به‌مرحله هم دارد. صورت سؤال طولانی است؟ دکمهٔ «جمع کردن» متن را جمع می‌کند تا فقط فلوچارت بماند.", sel: "#btn-exercises", m: "#btn-more" },
-  { t: "تمرین رسم ✎", x: "اینجا خودت شکل‌ها را می‌گذاری و با نقطه‌های سبز فلش‌ها را وصل می‌کنی. برنامه فقط بررسی می‌کند: اول رعایت قراردادها (مثلاً دو فلش مستقیم به یک شکل)، بعد درستی خروجی.", sel: "#btn-draw", m: "#btn-more" },
+  { t: "تمرین‌های کتاب", x: "همهٔ تمرین‌ها با صورت کامل هستند. «حل در ویرایشگر» را که بزنی، برنامه را می‌سازی و «بررسی جواب» خروجی تو و خروجی درست را کنار هم می‌آورد؛ راهنمایی مرحله‌به‌مرحله هم دارد. صورت سؤال طولانی است؟ دکمهٔ «جمع کردن» متن را جمع می‌کند تا فقط فلوچارت بماند.", sel: "#btn-exercises", m: "#btn-more" },
+  { t: "تمرین رسم", x: "اینجا خودت شکل‌ها را می‌گذاری و با نقطه‌های سبز فلش‌ها را وصل می‌کنی. برنامه فقط بررسی می‌کند: اول رعایت قراردادها (مثلاً دو فلش مستقیم به یک شکل)، بعد درستی خروجی.", sel: "#btn-draw", m: "#btn-more" },
   { t: "حلقه‌های قدیمی و جدید", x: "اوایل ترم حلقه را با لوزی و دایرهٔ کوچک می‌کشند. این دکمه بین سبک قدیمی و جدید (شکل‌های for و while) جابه‌جا می‌شود و بر بوم، خروجی و تمرین رسم اثر دارد.", sel: "#btn-loopstyle" },
   { t: "نمونه‌ها، خروجی و ذخیره", x: "«نمونه‌ها» برنامه‌های آمادهٔ درس را باز می‌کند. «خروجی» PNG/SVG/PDF/CSV می‌سازد. «ذخیره» فایل پروژه می‌دهد؛ پیشرفتت فقط در همین مرورگر می‌ماند، پس فایل را نگه دار.", sel: "#btn-export", m: "#btn-more" },
-  { t: "آماده‌ای! 🎉", x: "قدم بعدی: تور عملی «اولین فلوچارت من» — با هم یک برنامهٔ واقعی می‌سازیم و اجرا می‌کنیم. بعدش از «تمرین‌های کتاب» با E05 شروع کن. هر وقت گیر کردی، دکمهٔ راهنما (؟) همیشه آنجاست.", sel: null },
+  { t: "آماده‌ای!", x: "قدم بعدی: تور عملی «اولین فلوچارت من» — با هم یک برنامهٔ واقعی می‌سازیم و اجرا می‌کنیم. بعدش از «تمرین‌های کتاب» با E05 شروع کن. هر وقت گیر کردی، دکمهٔ راهنما (؟) همیشه آنجاست.", sel: null },
 ];
 /* ---------- تور عملی: اولین فلوچارت من ---------- */
 const t2Body = () => flowDef("main").body;
@@ -5543,16 +5735,18 @@ function t2Insert(code, asDecl) { // همان کاری که «ثبت» در فر
     list.splice(index, 0, st); S.sel = st;
   });
 }
+const tracePaneTarget = () => { const p = $("#pane-trace"); return p && p.classList.contains("active") && p.getBoundingClientRect().height > 40 ? p : $("#side .tabs"); }; // وقتی جدول باز است کل جدول هایلایت شود (نه فقط تب‌ها) تا تاریک نشود
+const traceMobTarget = () => $("#app").classList.contains("expanded-panel") && $("#pane-trace").classList.contains("active") ? $("#mobile-panel") : $("#mobile-tabs");
 const TOUR2 = [
-  { t: "اولین فلوچارت من 🚀", x: "با هم یک برنامهٔ واقعی می‌سازیم: یک عدد می‌گیریم، مربعش را حساب می‌کنیم و چاپش می‌کنیم. برنامه همین حالا که تور باز است هم واقعاً فعال است — هر گام را خودت با دایره‌های ＋ انجام بده؛ همین که درست شود، خودکار می‌رویم سراغ گام بعد. اگر جایی گیر کردی، «برایم انجام بده» را بزن.", sel: "#canvas-wrap", fit: true },
+  { t: "اولین فلوچارت من", x: "با هم یک برنامهٔ واقعی می‌سازیم: یک عدد می‌گیریم، مربعش را حساب می‌کنیم و چاپش می‌کنیم. برنامه همین حالا که تور باز است هم واقعاً فعال است — هر گام را خودت با دایره‌های ＋ انجام بده؛ همین که درست شود، خودکار می‌رویم سراغ گام بعد. اگر جایی گیر کردی، «برایم انجام بده» را بزن.", sel: "#canvas-wrap", fit: true },
   { t: "گام ۱ از ۷: تعریف متغیرها", x: "قرارداد درس: متغیرها اولِ فلوچارت تعریف می‌شوند. روی ＋ زیر «شروع» بزن، کارت «تعریف متغیر» را انتخاب کن و بنویس: int n = 0, s = 0 — یعنی n (عدد ورودی) و s (جواب) صحیح‌اند.", sel: () => $$("#svg-host .plus").pop(), fit: true, check: () => t2Has("decl", s => s.vars.some(v => v.name === "n") && s.vars.some(v => v.name === "s")), auto: () => t2Insert("decl int n = 0, s = 0", true) },
   { t: "گام ۲ از ۷: ورودی", x: "عدد را از کاربر بگیر: روی ＋ زیرِ آخرین شکل بزن، کارت «ورودی» را انتخاب کن و در کادر بنویس: n (هنگام تایپ، پیشنهاد خودکار متغیرها را می‌بینی؛ با Tab قبول کن).", sel: () => $$("#svg-host .plus").pop(), fit: true, check: () => t2Has("input", s => s.args.some(a => a.replace(/\[.*/, "").trim() === "n")), auto: () => t2Insert("input(n)") },
   { t: "گام ۳ از ۷: محاسبه", x: "مربع را حساب کن: ＋ زیرِ آخرین شکل → کارت «انتساب / محاسبه» → بنویس: s = n * n", sel: () => $$("#svg-host .plus").pop(), fit: true, check: () => t2Has("assign", s => s.expr && s.expr.target && s.expr.target.name === "s"), auto: () => t2Insert("s = n * n") },
   { t: "گام ۴ از ۷: خروجی", x: "جواب را چاپ کن: ＋ زیرِ آخرین شکل → کارت «خروجی» → بنویس: s", sel: () => $$("#svg-host .plus").pop(), fit: true, check: () => t2Has("output", s => s.args.some(a => a.replace(/\[.*/, "").trim() === "s")), auto: () => t2Insert("output(s)") },
   { t: "گام ۵ از ۷: اجرا! ▶", x: "اول ورودی آزمون را بده: در تب «خروجی» روی «+ افزودن ورودی» بزن و ۵ را بنویس. بعد «اجرا» را بزن. باید ۲۵ چاپ شود؛ اگر نشد، به گام محاسبه برگرد و s = n * n را درست کن.", sel: "#btn-run", m: "#mobile-runbar", check: () => R.status === "done" && !R.error && R.lines.some(l => l.join(" ").includes("25")), auto: () => { if (!S.inputs.length) { S.inputs.push("5"); renderInputRows(); } runFast(); } },
-  { t: "گام ۶ از ۷: جدول ردیابی 📋", x: "به تب «ردیابی» برو و ببین مقدار n و s چطور عوض شد. این، «جدول درسی» است — همان جدول کتاب: هر ردیف یک دورِ کاملِ اجراست و خانهٔ خالی یعنی «تغییری نکرده». روی هر ردیف بزنی، همان شکل روی بوم هایلایت می‌شود.", sel: "#side .tabs", m: "#mobile-tabs", mt: true, hold: 4500, check: () => $("#pane-trace").classList.contains("active"), auto: () => showPane("pane-trace") },
-  { t: "گام ۷ از ۷: دو نوع جدول 📊", x: "تفاوتشان: «جدول درسی» فقط مقدار متغیرها را در پایان هر دور می‌دهد — مختصر، مثل کتاب. «گام‌به‌گام دقیق» هر گام اجرا — حتی شرط‌ها و چاپ‌ها — را جداگانه و به‌ترتیب می‌آورد؛ برای فهمیدن این‌که برنامه دقیقاً چه‌کار می‌کند بهتر است. حالا با کلیدهای بالای جدول بین دو حالت جابه‌جا شو و تفاوت را ببین.", sel: "#trace-mode", mt: true, enter: () => { t2Mode0 = TRACE_MODE; }, hold: 4500, check: () => TRACE_MODE !== t2Mode0, auto: () => { showPane("pane-trace"); const b = document.querySelector('#trace-mode button[data-v="' + (TRACE_MODE === "course" ? "detail" : "course") + '"]'); if (b) b.click(); } },
-  { t: "تمام شد! 🎉", x: "اولین برنامه‌ات ساخته شد، اجرا شد و ردیابی‌اش را دیدی. ادامه‌اش: n را real کن و با ۲.۵ امتحان کن، به برنامه شرط اضافه کن (اگر n منفی بود…)، یا از «تمرین‌های کتاب» با E05 شروع کن.", sel: null },
+  { t: "گام ۶ از ۷: جدول ردیابی", x: "به تب «ردیابی» برو و ببین مقدار n و s چطور عوض شد. این، «جدول درسی» است — همان جدول کتاب: هر ردیف یک دورِ کاملِ اجراست و خانهٔ خالی یعنی «تغییری نکرده». روی هر ردیف بزنی، همان شکل روی بوم هایلایت می‌شود.", sel: tracePaneTarget, m: traceMobTarget, mt: true, hold: 4500, check: () => $("#pane-trace").classList.contains("active"), auto: () => showPane("pane-trace") },
+  { t: "گام ۷ از ۷: دو نوع جدول", x: "تفاوتشان: «جدول درسی» فقط مقدار متغیرها را در پایان هر دور می‌دهد — مختصر، مثل کتاب. «گام‌به‌گام دقیق» هر گام اجرا — حتی شرط‌ها و چاپ‌ها — را جداگانه و به‌ترتیب می‌آورد؛ برای فهمیدن این‌که برنامه دقیقاً چه‌کار می‌کند بهتر است. حالا با کلیدهای بالای جدول بین دو حالت جابه‌جا شو و تفاوت را ببین.", sel: tracePaneTarget, m: traceMobTarget, mt: true, enter: () => { t2Mode0 = TRACE_MODE; }, hold: 4500, check: () => TRACE_MODE !== t2Mode0, auto: () => { showPane("pane-trace"); const b = document.querySelector('#trace-mode button[data-v="' + (TRACE_MODE === "course" ? "detail" : "course") + '"]'); if (b) b.click(); } },
+  { t: "تمام شد!", x: "اولین برنامه‌ات ساخته شد، اجرا شد و ردیابی‌اش را دیدی. ادامه‌اش: n را real کن و با ۲.۵ امتحان کن، به برنامه شرط اضافه کن (اگر n منفی بود…)، یا از «تمرین‌های کتاب» با E05 شروع کن.", sel: null },
 ];
 let t2Backup = null; // پروژه‌ی پیش از تور عملی، برای بازگرداندن
 function t2Save() { try { t2Backup = { name: S.name, text: serializeProgram(S.prog), inputs: S.inputs.slice(), ex: S.ex || null }; } catch (e) { t2Backup = null; } }
@@ -5609,14 +5803,14 @@ function endTour(done) {
   if (TOUR_SET === TOUR2 && TRACE_MODE !== t2Mode0) { const mb = $('#trace-mode [data-v="' + t2Mode0 + '"]'); if (mb) mb.click(); } // حالتِ جدولِ قبل از تور برگردد
   if (TOUR_SET === TOUR2 && t2Backup) { // پروژه‌ی قبلی کاربر کنار گذاشته شده بود؛ بازگرداندنش را پیشنهاد بده
     const b = t2Backup; t2Backup = null;
-    openModal(done ? "اولین فلوچارتت ساخته شد! 🎓" : "تور بسته شد", `<p style="line-height:2">پروژه‌ی قبلی‌ات «${esc(b.name || "بدون نام")}» برای تور کنار گذاشته شده بود. می‌خواهی برگردد؟</p>`,
+    openModal(done ? "اولین فلوچارتت ساخته شد!" : "تور بسته شد", `<p style="line-height:2">پروژه‌ی قبلی‌ات «${esc(b.name || "بدون نام")}» برای تور کنار گذاشته شده بود. می‌خواهی برگردد؟</p>`,
       [{ label: "بازگرداندن پروژه‌ی قبلی", primary: true, fn: () => { closeModal(); try { setProject(b.name, parseProgram(b.text), b.inputs); if (b.ex) { S.ex = b.ex; renderTaskbar(); } } catch (e) { toast("بازگرداندن ممکن نشد.", "err"); } } }, { label: "نگه داشتن فلوچارت تور", fn: closeModal }]);
     return;
   }
   if (!done) return;
-  if (TOUR_SET === TOUR2) { toast("اولین فلوچارتت ساخته شد! 🎓", "ok"); return; }
-  openModal("حالا وقت ساختن است! 🚀", `<p style="line-height:2">در تور عملیِ «اولین فلوچارت من» با هم از صفر یک برنامه می‌سازیم: ورودی، محاسبه، خروجی، اجرا و جدول ردیابی. حدود پنج دقیقه.</p>`,
-    [{ label: "بزن بریم 🚀", primary: true, fn: () => { closeModal(); startTour2(); } }, { label: "بعداً", fn: closeModal }]);
+  if (TOUR_SET === TOUR2) { toast("اولین فلوچارتت ساخته شد!", "ok"); return; }
+  openModal("حالا وقت ساختن است!", `<p style="line-height:2">در تور عملیِ «اولین فلوچارت من» با هم از صفر یک برنامه می‌سازیم: ورودی، محاسبه، خروجی، اجرا و جدول ردیابی. حدود پنج دقیقه.</p>`,
+    [{ label: "بزن بریم", primary: true, fn: () => { closeModal(); startTour2(); } }, { label: "بعداً", fn: closeModal }]);
 }
 function renderTour() {
   if (tourI < 0 || !TOUR_SET) return;
@@ -5641,6 +5835,13 @@ function positionTour(st) { // جدا از renderTour: هنگام پن/زوم/د
     card.style.left = Math.max(12, (W - cw) / 2) + "px"; card.style.top = "12px"; return;
   }
   let left, top;
+  if (el && W >= 1024 && el.closest && el.closest("#side")) { // هدف داخل پنل کناری است: کارت کنار پنل بیاید، نه روی جدول/خروجی
+    const r = el.getBoundingClientRect(), side = $("#side").getBoundingClientRect();
+    const toRight = W - side.right - 16 >= cw;
+    left = toRight ? side.right + 16 : Math.max(12, side.left - cw - 16);
+    top = Math.max(12, Math.min(r.top, H - ch - 24));
+    card.style.left = left + "px"; card.style.top = top + "px"; return;
+  }
   if (el) {
     const r = el.getBoundingClientRect(), big = r.height > H * .6;
     left = Math.min(W - cw - 12, Math.max(12, r.left + r.width / 2 - cw / 2));
@@ -5757,10 +5958,10 @@ function init() {
   on("#btn-new", () => openModal("پروژه‌ی جدید", `<div class="form-row"><label>نام پروژه‌ی جدید</label><input id="np-name" class="fa" value="پروژه‌ی جدید" spellcheck="false" autocomplete="off"></div>` + (progHasWork(S.prog)
     ? `<p style="line-height:2;margin-top:6px">فلوچارت فعلی کنار گذاشته می‌شود. اگر لازم است اول آن را ذخیره کن.</p>` // هشدار فقط وقتی کارِ واقعی هست
     : `<p class="hint" style="margin-top:8px">بوم خالی است؛ هرچه بسازی همین‌جا ذخیره می‌شود.</p>`),
-    [{ label: "پروژه‌ی جدید", primary: true, fn: () => { const v = ($("#np-name").value || "").trim() || "پروژه‌ی جدید"; closeModal(); setProject(v, emptyProg()); } }, { label: "انصراف", fn: closeModal }]));
-  on("#btn-samples", openSamples); on("#btn-open", openProjectFile); on("#btn-save-json", saveProjectFile);
+    [{ label: "پروژه‌ی جدید", primary: true, fn: () => { const v = ($("#np-name").value || "").trim() || "پروژه‌ی جدید"; closeModal(); openInTab(v, emptyProg()); } }, { label: "انصراف", fn: closeModal }]));
+  on("#btn-samples", openSamples); on("#btn-open", openProjectFile); on("#btn-tabs", openTabsSheet); on("#btn-save-json", saveProjectFile);
   on("#btn-rename", renameProject); on("#proj-name", renameProject);
-  on("#btn-code", openCode); on("#btn-import-text", importText); on("#btn-export-text", exportText);
+  on("#btn-code", openCode); on("#btn-import-text", importText);
   on("#btn-undo", undo); on("#btn-redo", redo); on("#btn-copy", copySel); on("#btn-paste", pasteClip); on("#btn-delete", delSel);
   for (const p of ["#btn-", "#mr-"]) { on(p + "run", run); on(p + "step", step); on(p + "stop", stopRun); on(p + "reset", resetRun); on(p + "fast", runFast); }
   initTour();
@@ -5774,7 +5975,7 @@ function init() {
     const m = cmMode();
     if (m === "full") { S.cmIcons = true; S.showCm = true; } else if (m === "icons") { S.cmIcons = false; S.showCm = false; } else { S.cmIcons = false; S.showCm = true; S.cmFold = new Set(); }
     try { localStorage.setItem("fc.cmmode", cmMode()); } catch (e) {}
-    renderCanvas(); toast({ full: "کامنت‌ها باز شدند.", icons: "کامنت‌ها جمع شدند؛ روی 💬 بزنید تا باز شود.", off: "کامنت‌ها پنهان شدند." }[cmMode()]);
+    renderCanvas(); toast({ full: "کامنت‌ها باز شدند.", icons: "کامنت‌ها جمع شدند؛ روی نماد کامنت بزنید تا باز شود.", off: "کامنت‌ها پنهان شدند." }[cmMode()]);
   });
   on("#btn-follow", () => { S.follow = !S.follow; toast(S.follow ? "دنبال‌کردن روشن" : "دنبال‌کردن خاموش"); });
   on("#btn-add-input", () => { S.inputs.push(""); renderInputRows(); autoSol(); const all = $$("#input-rows input"); all[all.length - 1].focus(); });
@@ -5797,8 +5998,12 @@ function init() {
   (() => { let seen = false; try { seen = localStorage.getItem("fc.moreSeen") === "1"; } catch (e) {} if (!seen) $("#btn-more").classList.add("pulse"); })();
   on("#btn-more", () => {
     $("#btn-more").classList.remove("pulse"); try { localStorage.setItem("fc.moreSeen", "1"); } catch (e) {}
-    const items = [["✎ تمرین رسم", "#btn-draw"], ["📚 تمرین‌ها (حل و مقایسه)", "#btn-exercises"], ["جدید", "#btn-new"], ["✏️ نام پروژه", "#btn-rename"], ["نمونه‌ها", "#btn-samples"], ["بازکردن", "#btn-open"], ["ذخیره", "#btn-save-json"], ["ورود متن", "#btn-import-text"], ["🔗 لینک اشتراک", "#btn-share"], ["💾 پشتیبان‌گیری و بازیابی", "#btn-backup"], ["</> مشاهده و کپی کد", "#btn-code"], ["خروجی متن", "#btn-export-text"], ["سرعت اجرا", "#btn-speed"], ["🏠 صفحه‌ی شروع", "#btn-start"], ["راهنما", "#btn-help"], ["حالت روشن/تیره", "#btn-theme"], ["سبک حلقه (قدیمی/جدید)", "#btn-loopstyle"]];
-    openSheet("عملیات", `<div class="insert-grid">${items.map(([t, id]) => `<button class="insert-card" data-go="${id}">${t}</button>`).join("")}</div>`);
+    const sec = (title, rows) => `<div class="more-sec">${title}</div><div class="more-grid">${rows.map(([icn, t, id, hint]) => `<button class="more-row" data-go="${id}"><span class="mi">${ic(icn)}</span><span class="mt">${t}${hint ? `<small>${hint}</small>` : ""}</span></button>`).join("")}</div>`;
+    openSheet("عملیات", sec("پروژه", [["tabs", "تب‌های باز", "#btn-tabs", faNum(TABS.list.length || 1) + " پروژه"], ["plus", "جدید", "#btn-new"], ["pencil", "نام پروژه", "#btn-rename"], ["folder", "بازکردن", "#btn-open", "فایل پروژه"], ["save", "ذخیره", "#btn-save-json", "فایل پروژه"]]) +
+      sec("تمرین و یادگیری", [["pencil", "تمرین رسم", "#btn-draw"], ["book", "تمرین‌های کتاب", "#btn-exercises"], ["grid", "نمونه‌ها", "#btn-samples"]]) +
+      sec("کد و اشتراک", [["code", "دیدن و کپی کد", "#btn-code", "یا ذخیره .txt"], ["import", "ورود متن", "#btn-import-text", "بچسبان و بساز"], ["link", "لینک اشتراک", "#btn-share"], ["backup", "پشتیبان‌گیری", "#btn-backup", "همه‌ی پروژه‌ها"]]) +
+      sec("نمایش و اجرا", [["timer", "سرعت اجرا", "#btn-speed"], ["loop", "سبک حلقه", "#btn-loopstyle", "قدیمی / جدید"], ["theme", "روشن / تیره", "#btn-theme"]]) +
+      sec("برنامه", [["home", "صفحه‌ی شروع", "#btn-start"], ["help", "راهنما", "#btn-help"]]));
     $$("#sheet [data-go]").forEach(b => b.onclick = () => { closeSheet(); $(b.dataset.go).click(); });
   });
   const seenWelcome = hideStart;
@@ -5819,6 +6024,7 @@ function init() {
   $("#hero-art").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="112" height="112"><rect width="512" height="512" rx="100" fill="#4c78b8"/><path d="M256 112 L388 244 L256 376 L124 244 Z" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 48 V110" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 378 V448 M214 408 L256 452 L298 408" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/></svg>`;
   initCanvasEvents(); initKeys(); initDraw();
   if (!loadLocal()) setProject("پروژه‌ی من", emptyProg());
+  hydrateIcons(); ensureTab(); renderTabbar();
   const sharing = /^#s=/.test(location.hash);
   if (sharing || get("fc.nostart") === "1") $("#welcome").classList.add("hidden"); else showStart();
   if (sharing) setTimeout(handleShareHash, 150);
@@ -5997,7 +6203,7 @@ function drawAll() {
   D.flows.forEach((f, i) => {
     const b = document.createElement("button");
     b.className = "ftab" + (i === D.cur ? " active" : "");
-    b.innerHTML = `<span dir="ltr">${esc(i ? `${f.ret} ${f.name}(${f.params})` : "main")}</span>` + (i && i === D.cur ? `<span class="x" data-a="edit">✎</span><span class="x" data-a="del">✕</span>` : "");
+    b.innerHTML = `<span dir="ltr">${esc(i ? `${f.ret} ${f.name}(${f.params})` : "main")}</span>` + (i && i === D.cur ? `<span class="x" data-a="edit">${ic("pencil")}</span><span class="x" data-a="del">✕</span>` : "");
     b.onclick = ev => {
       const a = ev.target.dataset.a;
       if (a === "edit") return drawFuncDialog(i);
@@ -6360,7 +6566,7 @@ function checkDrawing() {
   }
   drawAll(); D.attempts++; saveDraw();
   const open = `<div><button class="btn sm" id="d-run">اجرای گام‌به‌گامِ رسم من</button></div>`;
-  const wire = () => { const b = $("#d-run"); if (b) b.onclick = () => { closeDraw(); setProject(D.ex ? D.ex.id + " (رسم من)" : "رسم من", parseProgram(serializeProgram(prog)), D.ex ? fixedTests(D.ex)[0].inputs : []); }; };
+  const wire = () => { const b = $("#d-run"); if (b) b.onclick = () => { closeDraw(); openInTab(D.ex ? D.ex.id + " (رسم من)" : "رسم من", parseProgram(serializeProgram(prog)), D.ex ? fixedTests(D.ex)[0].inputs : []); }; };
   if (!D.ex) { showResult("✓ رسم تو با قراردادها سازگار است." + open, true); return wire(); }
   if (parseProgram(D.ex.fx.code).funcs.length && !prog.funcs.length) return showResult("این تمرین باید با زیرفلوچارت حل شود.");
   const tests = exerciseTests(D.ex);
@@ -6463,7 +6669,7 @@ function freshSolve() { // شروع دوباره‌ی تمرین: راه‌حل 
 function exerciseRows(curMode) {
   const dS = solvedSet(), sS = solvedSolveSet();
   return EXERCISES.map(e => `<div class="ex-row" data-ex="${e.id}">
-    <div class="ex-main"><b>${e.id} — ${esc(e.fx.title)}</b><small>${esc(e.fx.page)}${dS.has(e.id) ? " · رسم ✅" : ""}${sS.has(e.id) ? " · حل ✅" : ""}</small></div>
+    <div class="ex-main"><b>${e.id} — ${esc(e.fx.title)}</b><small>${esc(e.fx.page)}${dS.has(e.id) ? " · رسم ✓" : ""}${sS.has(e.id) ? " · حل ✓" : ""}</small></div>
     <button class="btn sm${curMode === "solve" ? " primary" : ""}" data-a="solve">حل در ویرایشگر</button>
     <button class="btn sm${curMode === "draw" ? " primary" : ""}" data-a="draw">رسم شکل‌به‌شکل</button>
   </div>`).join("");
@@ -6491,7 +6697,7 @@ function exercisePicker() {
 function solveExercise(ex) {
   stopRun(); closeSheet(); closeDraw();
   const saved = store.get(solKey(ex.id)), t = fixedTests(ex)[0];
-  setProject(ex.id + " — حل من", saved && saved.code ? parseProgram(saved.code) : emptyProg(), saved && Array.isArray(saved.inputs) ? saved.inputs : (t && t.inputs.length ? t.inputs : []));
+  if (!openInTab(ex.id + " — حل من", saved && saved.code ? parseProgram(saved.code) : emptyProg(), saved && Array.isArray(saved.inputs) ? saved.inputs : (t && t.inputs.length ? t.inputs : []))) return;
   S.ex = ex; ex._tries = 0;   // بعد از setProject چون آن حالت تمرین را خاتمه می‌دهد
   renderTaskbar();
   toast(saved && saved.code ? "راه‌حل قبلی‌ات برگردانده شد؛ ادامه بده و «بررسی جواب» را بزن." : "صورت تمرین بالای بوم است؛ فلوچارت را با دکمه‌های ＋ بساز، بعد «بررسی جواب» را بزن.", "ok");
@@ -6567,7 +6773,7 @@ function checkSolve() {
     rows.push({ t, got, error, ok, rnd: t.rnd });
   }
   const pre = s => `<pre dir="ltr">${esc(String(s).length > 400 ? String(s).slice(0, 400) + " …" : s) || "(هیچ)"}</pre>`;
-  const rowHtml = rows.map((r, i) => `<div class="t-row ${r.ok ? "good" : "bad"}"><b>${r.ok ? "✓" : "✗"} آزمون ${faNum(i + 1)}${r.rnd ? " 🎲" : ""}</b>` +
+  const rowHtml = rows.map((r, i) => `<div class="t-row ${r.ok ? "good" : "bad"}"><b>${r.ok ? "✓" : "✗"} آزمون ${faNum(i + 1)}${r.rnd ? " (تصادفی)" : ""}</b>` +
     (r.t.inputs.length ? `<div>ورودی: <code dir="ltr">${esc(r.t.inputs.join(" "))}</code></div>` : "") +
     (r.t.answers.length ? `<div>پاسخ پرسش‌ها: <code dir="ltr">${esc(r.t.answers.join(" "))}</code></div>` : "") +
     `<div class="t-cols"><div><span>خروجی درست:</span>${pre(r.t.expected)}</div><div><span>خروجی تو:</span>${r.error ? `<div class="hint" style="color:var(--danger)">خطا: ${esc(r.error)}</div>` : pre(r.got)}</div></div></div>`).join("");
@@ -6575,7 +6781,7 @@ function checkSolve() {
   if (all) { const s = solvedSolveSet(); s.add(ex.id); store.set("fc.solve.solved", [...s]); }
   renderTaskbar();
   const nRnd = tests.filter(t => t.rnd).length, next = nextExercise(ex);
-  const goNext = () => { closeModal(); if (next) solveExercise(next); else toast("همه‌ی تمرین‌ها حل شده‌اند! 🎉", "ok"); };
+  const goNext = () => { closeModal(); if (next) solveExercise(next); else toast("همه‌ی تمرین‌ها حل شده‌اند!", "ok"); };
   if (!all) {
     const fb = [{ label: "باشه", primary: true, fn: closeModal }];
     if (ex._tries >= 3) fb.push({ label: "دیدن یک جواب", fn: () => { closeModal(); showRefSolution(ex); } });
@@ -6587,7 +6793,7 @@ function checkSolve() {
   const better = betterSolution(ex, tests);
   const powerNote = usesPower(S.prog) ? POWER_NOTE : "";
   const head = powerNote + (needFunc ? `<div class="hint" style="color:var(--danger)">خروجی درست است، ولی طبق صورت کتاب این تمرین باید با زیرفلوچارت (تابع) حل شود؛ برای تمرین کامل‌تر آن را هم بساز.</div>` : "") +
-    `<p><b>آفرین! تمرین ${ex.id} را درست انجام دادی 🎉</b> هر ${faNum(tests.length)} آزمون${nRnd ? ` — شامل ${faNum(nRnd)} آزمونِ تصادفیِ تازه 🎲 — ` : " "}درست شد.</p>` +
+    `<p><b>آفرین! تمرین ${ex.id} را درست انجام دادی.</b> هر ${faNum(tests.length)} آزمون${nRnd ? ` — شامل ${faNum(nRnd)} آزمونِ تصادفیِ تازه — ` : " "}درست شد.</p>` +
     (better ? `<div class="hint" style="border:1px solid var(--primary);border-radius:8px;padding:8px 10px;margin:4px 0">به نظر می‌رسد راه‌حل <b>ساده‌تر یا بهینه‌تری</b> هم برای این تمرین وجود داشته باشد. خودت پیدایش می‌کنی، می‌بینیش، یا می‌روی تمرین بعدی؟</div>` : "");
   const buttons = better ? [
     { label: "خودم فکر می‌کنم", fn: closeModal },
