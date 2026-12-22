@@ -141,6 +141,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0
 .ex-row .ex-main small{color:var(--text2);font-size:var(--fs-xs)}
 .ex-row .ex-main:hover b{color:var(--primary-strong)}
 @media (max-width:640px){.ex-row{flex-wrap:wrap}.ex-row .ex-main{flex:1 1 100%}.ex-row .btn{flex:1}}
+/* تب آزمون‌ها */
+#tests-ui .t-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+#tests-ui .t-sum{font-size:12px;color:var(--text2);margin:2px 0 10px}
+#tests-ui .t-sum.good{color:var(--accent);font-weight:700}#tests-ui .t-sum.bad{color:var(--danger);font-weight:700}
+#tests-ui .t-opts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;color:var(--text2);padding:8px;border:1px solid var(--border);border-radius:var(--r-m);background:var(--surface2);margin-bottom:10px}
+#tests-ui .t-opts input[type=number],#tests-ui .t-opts input[type=text]{width:90px;min-height:30px;border:1px solid var(--border2);border-radius:6px;padding:0 6px;background:var(--surface);color:var(--text);direction:ltr}
+#tests-ui .tcase{border:1px solid var(--border);border-radius:var(--r-m);padding:10px;margin-bottom:10px;background:var(--surface)}
+#tests-ui .tcase.ok{border-color:var(--accent)}#tests-ui .tcase.bad{border-color:var(--danger)}
+#tests-ui .tc-head{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+#tests-ui .tc-head .tc-name{flex:1;min-width:0;min-height:32px;border:1px solid var(--border);border-radius:6px;padding:0 8px;background:var(--surface);color:var(--text)}
+#tests-ui .tc-row{margin-bottom:8px}#tests-ui .tc-row>label{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+#tests-ui .tc-in,#tests-ui .tc-exp{width:100%;box-sizing:border-box;border:1px solid var(--border2);border-radius:6px;padding:6px 8px;background:var(--surface);color:var(--text);font-family:var(--mono);font-size:12.5px;direction:ltr}
+#tests-ui .tc-exp{min-height:52px;resize:vertical}
+#tests-ui .tc-acts{display:flex;flex-wrap:wrap;gap:6px}
+#tests-ui .tc-res{font-size:12px;margin-top:8px}
+#tests-ui .tc-res .st{font-weight:700}#tests-ui .tc-res .st.ok{color:var(--accent)}#tests-ui .tc-res .st.no{color:var(--danger)}
+#tests-ui .tc-res pre{margin:4px 0;padding:6px 8px;background:var(--surface2);border-radius:6px;white-space:pre-wrap;word-break:break-word;direction:ltr;font-family:var(--mono);font-size:12px;max-height:120px;overflow:auto}
+#tests-ui .t-empty{font-size:12.5px;color:var(--text2);line-height:1.9;padding:10px;border:1px dashed var(--border2);border-radius:var(--r-m)}
 /* test result rows (check answers) */
 .t-row{border:1px solid var(--border);border-radius:var(--r-m);padding:8px 10px;margin-bottom:8px;font-size:var(--fs-s);line-height:1.8}
 .t-row.good{border-color:var(--accent);background:rgba(46,158,91,.08)}
@@ -305,6 +323,11 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:
 #save-ind{margin-inline-start:8px;font-size:11px;color:var(--text2);opacity:0;transition:opacity .4s;white-space:nowrap}
 #save-ind.on{opacity:.95}
 @media(max-width:600px){#save-ind{font-size:0}#save-ind::before{content:"✓";font-size:12px}}
+
+.ai-help p{line-height:1.9;margin:6px 0}.ai-sec{font-weight:700;margin:14px 0 6px}.ai-btns{display:flex;flex-wrap:wrap;gap:8px}.ai-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ai-row span{flex:1 1 100%;font-size:13px;opacity:.8}
+.ai-err{margin-top:10px;padding:10px;border-radius:var(--r-m);border:1px solid rgba(214,69,69,.5);background:rgba(214,69,69,.08)}.ai-err[hidden]{display:none}.ai-msg{line-height:1.8;margin-bottom:8px;word-break:break-word}
+.set-form .form-row{margin-bottom:14px}.set-form input{width:100%;max-width:200px}.set-form small{display:block;margin-top:4px;opacity:.75;line-height:1.7}
+.cg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}.cg-bar .seg{display:flex;gap:6px}.cg-code{max-height:50vh}#cg-note{margin:6px 0;line-height:1.8}.cg-mode[hidden]{display:none}
 .code-view{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;background:var(--surface2,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.25));border-radius:var(--r-m);padding:10px 0;max-height:58vh;overflow:auto;white-space:pre;user-select:text}
 .code-view{--h-k:#8250df;--h-t:#0b7e8a;--h-s:#1a7f37;--h-n:#c2570c;--h-c:#8b949e;--h-f:#0969da;--h-b:#0969da;--h-o:#cf222e;--h-p:#6e7781}
 html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h-n:#ffa657;--h-c:#7d8590;--h-f:#79c0ff;--h-b:#79c0ff;--h-o:#ff7b72;--h-p:#8b949e}
@@ -629,7 +652,7 @@ body.asking #fast-hud{display:none}
       <button class="btn" id="btn-share" title="لینک اشتراک — فلوچارت را با یک لینک برای دیگران بفرست"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">لینک</span></button>
       <button id="btn-backup" style="display:none" aria-hidden="true" tabindex="-1"></button>
       <button class="btn" id="btn-code" title="مشاهده و کپی کد برنامه (بدون نیاز به خروجی گرفتن)"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">کد</span></button>
-      <button id="btn-rename" hidden></button><button id="btn-tabs" hidden></button>
+      <button id="btn-rename" hidden></button><button id="btn-ai" hidden></button><button id="btn-codegen" hidden></button><button id="btn-tabs" hidden></button>
     </div>
     <div class="tb-sep"></div>
     <div class="tb-group">
@@ -651,6 +674,7 @@ body.asking #fast-hud{display:none}
     <div class="tb-sep"></div>
     <div class="tb-group">
       <button class="btn" id="btn-export" title="خروجی گرفتن (PNG/SVG/PDF/Trace)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span class="lbl">خروجی</span></button>
+      <button class="btn ghost icon-only" id="btn-settings" title="تنظیمات اجرا"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <button class="btn ghost icon-only" id="btn-theme" title="حالت روشن/تیره"><svg class="ic" viewBox="0 0 24 24" id="theme-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button class="btn ghost icon-only" id="btn-more" title="بیشتر" style="display:none"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
       <button class="btn ghost icon-only" id="btn-start" title="صفحه‌ی شروع (Ctrl+Shift+H)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
@@ -706,6 +730,7 @@ body.asking #fast-hud{display:none}
         <button data-pane="pane-out">خروجی</button>
         <button data-pane="pane-trace">ردیابی</button>
         <button data-pane="pane-err">بررسی</button>
+        <button data-pane="pane-tests">آزمون‌ها</button>
       </div>
       <div class="pane active" id="pane-vars">
         <div style="font-size:12px;color:var(--text2);margin-bottom:8px">پشته‌ی فراخوانی</div>
@@ -738,6 +763,9 @@ body.asking #fast-hud{display:none}
       <div class="pane" id="pane-err">
         <div id="problems"></div>
       </div>
+      <div class="pane" id="pane-tests">
+        <div id="tests-ui"></div>
+      </div>
     </div>
   </div>
 
@@ -746,6 +774,7 @@ body.asking #fast-hud{display:none}
     <button data-mp="out"><svg class="ic" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>خروجی</button>
     <button data-mp="trace"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>ردیابی</button>
     <button data-mp="err"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>بررسی</button>
+    <button data-mp="tests"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>آزمون</button>
   </div>
   <div id="mobile-runbar">
     <button class="btn" id="mr-run"><svg class="ic" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>اجرا</button>
@@ -833,7 +862,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۲٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۳ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -855,16 +884,20 @@ body.asking #fast-hud{display:none}
 <li><a data-go="ab-8" href="#ab-8">اجرا و اشکال‌زدایی</a></li>
 <li>جدول ردیابی (Trace)</li>
 <li><a data-go="ab-10" href="#ab-10">تب‌های پروژه</a></li>
-<li><a data-go="ab-11" href="#ab-11">تمرین‌های کتاب</a></li>
-<li><a data-go="ab-12" href="#ab-12">تمرین رسم</a></li>
-<li><a data-go="ab-13" href="#ab-13">حلقه‌ی قدیمی و جدید</a></li>
-<li><a data-go="ab-14" href="#ab-14">فرمت متنی پروژه</a></li>
-<li><a data-go="ab-15" href="#ab-15">خروجی‌گرفتن و ذخیره</a></li>
+<li><a data-go="ab-11" href="#ab-11">آزمون‌ها</a></li>
+<li><a data-go="ab-12" href="#ab-12">تنظیمات اجرا</a></li>
+<li><a data-go="ab-13" href="#ab-13">هوش مصنوعی و پرامپت‌ها</a></li>
+<li><a data-go="ab-14" href="#ab-14">خروجی به C++‏، Python و C</a></li>
+<li><a data-go="ab-15" href="#ab-15">تمرین‌های کتاب</a></li>
+<li><a data-go="ab-16" href="#ab-16">تمرین رسم</a></li>
+<li><a data-go="ab-17" href="#ab-17">حلقه‌ی قدیمی و جدید</a></li>
+<li><a data-go="ab-18" href="#ab-18">فرمت متنی پروژه</a></li>
+<li><a data-go="ab-19" href="#ab-19">خروجی‌گرفتن و ذخیره</a></li>
 <li>میان‌برها</li>
-<li><a data-go="ab-17" href="#ab-17">محدودیت‌ها و پیام‌های خطا</a></li>
-<li><a data-go="ab-18" href="#ab-18">نصب و انتشار</a></li>
-<li><a data-go="ab-19" href="#ab-19">پرسش‌های پرتکرار</a></li>
-<li><a data-go="ab-20" href="#ab-20">مجوز، سازنده و مرجع</a></li>
+<li><a data-go="ab-21" href="#ab-21">محدودیت‌ها و پیام‌های خطا</a></li>
+<li><a data-go="ab-22" href="#ab-22">نصب و انتشار</a></li>
+<li><a data-go="ab-23" href="#ab-23">پرسش‌های پرتکرار</a></li>
+<li><a data-go="ab-24" href="#ab-24">مجوز، سازنده و مرجع</a></li>
 </ol>
 <hr/>
 <h2 id="ab-1">شروع سریع</h2>
@@ -1115,7 +1148,7 @@ decl int n = 10, s = 0
 </tr>
 <tr>
 <td>بازگشت</td>
-<td><code>return</code>، <code>return s</code></td>
+<td><code>return</code> (تابع void)، <code>return(s)</code> (تابعی که مقدار برمی‌گرداند؛ مقدار حتماً در پرانتز)</td>
 </tr>
 <tr>
 <td>دستور مفهومی</td>
@@ -1234,7 +1267,7 @@ decl int n = 10, s = 0
   for (i = 1; i &lt;= n; i = i + 1) {
     r = r * i
   }
-  return r
+  return(r)
 }
 
 func void fill(int B[], int n) {
@@ -1255,7 +1288,7 @@ main {
 <ul>
 <li>بالای نوع بازگشتی: <code>int</code>، <code>real</code> یا <code>void</code>.</li>
 <li>پارامتر آرایه با <code>[]</code> نوشته می‌شود و <strong>با ارجاع</strong> منتقل می‌شود (تغییر در تابع، در آرایه‌ی اصلی دیده می‌شود)؛ پارامتر ساده <strong>با مقدار</strong> است.</li>
-<li>هر تابع <strong>یک <code>return</code> در انتها</strong> دارد (مطابق قرارداد درس).</li>
+<li>هر تابع <strong>یک <code>return</code> در انتها</strong> دارد (مطابق قرارداد درس). تابعی که مقدار برمی‌گرداند آن را <strong>در پرانتز</strong> می‌نویسد: <code>return(count)</code>؛ تابع void فقط <code>return</code> (بدون پرانتز). اگر پرانتز را نگذاری برنامه همچنان خوانده می‌شود، ولی در شکل و کد همیشه <code>return(...)</code> نوشته می‌شود.</li>
 <li>بازگشتی (Recursion) مجاز است.</li>
 <li>فراخوانی که مقدار برمی‌گرداند و فراخوانی بدون مقدار، هر دو در <strong>شکل فراخوانی</strong> (مستطیل با دو خط کناری) قرار می‌گیرند. <code>f(a)</code> داخل یک عبارت (مثل <code>output(fact(x))</code>) هم در شکل‌های ورودی/خروجی/پردازش مجاز است.</li>
 </ul>
@@ -1371,7 +1404,46 @@ do "میانگین را حساب کن"
 <li>فهرست تب‌ها بعد از بستن و باز کردن دوباره‌ی برنامه برمی‌گردد (تاریخچه‌ی undo نه).</li>
 <li><strong>موبایل:</strong> نوار تب فقط وقتی بیش از یک تب باز باشد دیده می‌شود. فهرست و بستن تب‌ها هم از منوی ⋯ ← «تب‌های باز» است.</li>
 </ul>
-<h2 id="ab-11">تمرین‌های کتاب</h2>
+<h2 id="ab-11">آزمون‌ها</h2>
+<p>تب «آزمون‌ها» کنار «متغیرها / خروجی / ردیابی / بررسی» است. هر پروژه فهرست آزمون‌های خودش را دارد. هر آزمون یک <strong>ورودی</strong> و یک <strong>خروجی مورد انتظار</strong> است و برنامه روی همه‌ی آن‌ها اجرا و قبول یا رد می‌شود.</p>
+<ul>
+<li><strong>ساختن آزمون:</strong> «＋ آزمون» (خالی) یا «＋ از ورودی‌های فعلی» (ورودی‌های تب «خروجی» را برمی‌دارد و خروجی را از برنامه‌ی فعلی می‌سازد). با «خروجی را از برنامه‌ی من بساز» خروجی هر آزمون دوباره از برنامه ساخته می‌شود؛ بعدش می‌توانی دستی اصلاحش کنی.</li>
+<li><strong>ورودی‌ها</strong> را با فاصله بنویس، به ترتیبی که <code>input</code> مصرف می‌کند.</li>
+<li><strong>نتیجه‌ی هر آزمون:</strong> قبول، پاسخ نادرست (خروجی مورد انتظار و خروجی برنامه کنار هم)، خطای اجرا، سقف گام، یا ورودی کافی نیست. اگر برنامه یا آزمون عوض شود، نتیجه‌ی قبلی «قدیمی» علامت می‌خورد.</li>
+<li><strong>حالت مقایسه:</strong> «دقیق» (فاصله‌ها و خط‌های خالی انتهایی نادیده گرفته می‌شود)، «اعشاری» (عددها با تلورانس مقایسه می‌شوند، مثلاً <code>0.6667</code> و <code>0.666667</code>) یا «بدون ترتیب خطوط». گزینه‌ی «بزرگ/کوچکیِ حروف مهم نباشد» هم هست.</li>
+<li><strong>سقف گام:</strong> اگر برنامه بیش از این تعداد گام (اجرای شکل) بردارد، آزمون رد می‌شود. این برای تشخیص الگوریتم کند یا حلقه‌ی بی‌پایان است. خالی یعنی ۵۰۰٬۰۰۰ گام. گام در اجرای عادی و سریع یکسان شمرده می‌شود و به سرعت دستگاه بستگی ندارد.</li>
+<li><strong>پنهان:</strong> آزمونِ پنهان در شکست فقط نوع نتیجه را نشان می‌دهد، نه ورودی و خروجی را. این یک راه آموزشی است، نه امنیتی (هر کسی که فایل را باز کند می‌تواند خروجی‌ها را ببیند).</li>
+<li>آزمون‌ها با پروژه ذخیره می‌شوند: در تب، پروژه‌های اخیر، فایل <code>.json</code> و (اگر کوچک باشند) لینک اشتراک.</li>
+</ul>
+<h2 id="ab-12">تنظیمات اجرا</h2>
+<p>دکمه‌ی چرخ‌دنده (در نوار بالا، یا «تنظیمات اجرا» در منوی ⋯ موبایل). سه عدد را می‌شود عوض کرد و روی همین دستگاه ذخیره می‌شود:</p>
+<ul>
+<li><strong>سقف گام در اجرای معمولی</strong> (پیش‌فرض ۲۰۰٬۰۰۰): بعد از این تعداد گام اجرا متوقف می‌شود (محافظ حلقه‌ی بی‌پایان).</li>
+<li><strong>سقف زمان در اجرای سریع</strong> (پیش‌فرض ۸ ثانیه).</li>
+<li><strong>حداکثر رقم اعشار در چاپ real</strong> (پیش‌فرض ۶، بین ۰ تا ۱۰): صفرهای انتها حذف می‌شوند. آزمون‌هایی که با قالب دیگری نوشته شده‌اند ممکن است با عوض‌کردن این عدد رد شوند؛ تمرین‌های کتاب همیشه با ۶ رقم سنجیده می‌شوند.</li>
+</ul>
+<p>«بازگشت به پیش‌فرض» همه را به حالت اول برمی‌گرداند. این تنظیمات در فایل پروژه و لینک اشتراک نمی‌آیند؛ در «پشتیبان‌گیری» هستند.</p>
+<h2 id="ab-13">هوش مصنوعی و پرامپت‌ها</h2>
+<p>«روند» به هیچ هوش مصنوعی وصل نیست؛ فقط متن آماده کپی می‌کند تا در هر دستیاری (ChatGPT، Claude، Gemini، …) بچسبانی. دکمه‌ی «هوش مصنوعی» در پنجره‌ی «دیدن و کپی کد» (و ⋯ موبایل) و دکمه‌های کپی در «ورود متن»:</p>
+<ul>
+<li><strong>پرامپت دانشجویی:</strong> از هوش مصنوعی می‌خواهد ساده‌ترین راه‌حلِ سطح ترم یک را بنویسد (بدون تابع و میان‌بر مگر لازم باشد).</li>
+<li><strong>پرامپت حرفه‌ای:</strong> راه‌حل کوتاه‌تر و بهینه‌تر، با تابع و انتساب مرکب.</li>
+<li>هر دو قواعد کامل زبان «روند» را دارند و خروجی را در یک بلاک کد می‌خواهند. مسئله را آخر متن بنویس، جواب را در «ورود متن» بچسبان.</li>
+<li><strong>کپی خطا برای هوش مصنوعی:</strong> اگر «ورود متن» خطا داد، دو دکمه ظاهر می‌شود: کپی کد + پیام خطا (برای همان گفتگو) یا همراه با قواعد زبان (برای گفتگوی جدید).</li>
+<li><strong>کپی برای توضیح / باگ‌یابی:</strong> برنامه‌ی تب فعلی را با یک درخواست آماده کپی می‌کند. «باگ‌یابی» قواعد زبان را هم می‌آورد تا اصلاح‌ها در «روند» قابل‌استفاده باشد.</li>
+</ul>
+<p>هوش مصنوعی گاهی از قواعد تخطی می‌کند؛ آنچه برمی‌گرداند را همیشه با «بررسی» و اجرا امتحان کن.</p>
+<h2 id="ab-14">خروجی به C++‏، Python و C</h2>
+<p>از «دیدن و کپی کد ← خروجی C++ / Python / C» (یا ⋯ موبایل): برنامه‌ی فعلی (همه‌ی تابع‌ها) به کد قابل‌اجرا تبدیل می‌شود؛ می‌توانی کپی یا فایل ذخیره کنی. ورودی‌ها از ورودی استاندارد (<code>cin</code> / <code>scanf</code> / <code>stdin</code>) با فاصله یا خط جدید جدا خوانده می‌شوند.</p>
+<ul>
+<li><strong>نگاشت:</strong> <code>int</code> → <code>long long</code>، <code>real</code> → <code>double</code>؛ <code>input</code> → <code>cin &gt;&gt;</code>؛ <code>output</code> → <code>cout</code>؛ <code>newline</code> → <code>endl</code>؛ <code>^</code> → تابع توان صحیح (یا <code>pow</code> برای real)؛ <code>[x]</code> → کف؛ تقسیم صحیح و <code>%</code> مثل «روند»؛ <code>do "متن"</code> → کامنت. شرط‌های توصیفی (<code>while ("...")</code>) به کد تبدیل نمی‌شوند و پیام خطا می‌دهند.</li>
+<li><strong>C++ دو حالت چاپ دارد:</strong> «دقیق» (کمک‌تابع کوچکی دارد که اعداد real را دقیقاً مثل «روند» چاپ می‌کند و فاصله‌ی بین خروجی‌ها را هم یکسان نگه می‌دارد) و «ساده» (cout معمولی؛ عددهای اعشاری با قالب پیش‌فرض cout، مثلاً <code>2.33333</code> به‌جای <code>2.333333</code>). Python و C همیشه «دقیق» هستند.</li>
+<li><strong>نوع عدد صحیح:</strong> <code>long long</code> (بازه‌ی بزرگ مثل «روند»؛ پیش‌فرض) یا <code>int</code> (آشناتر برای دانشجو؛ بازه‌ی کوچک‌تر). کد با رنگ‌آمیزی مثل ویرایشگرها نمایش داده می‌شود.</li>
+<li><strong>تفاوت‌ها:</strong> «روند» خطاهای اجرایی را می‌گیرد (تقسیم بر صفر، خواندن خانه‌ی مقداردهی‌نشده، خروج از آرایه، سرریز بالای ۹ کوادریلیون)؛ کدِ خروجی این بررسی‌ها را ندارد و مقدار اولیه‌ی همه‌چیز صفر است. توان صحیح با نمای منفی (<code>2 ^ -1</code>) در C++/C پشتیبانی نمی‌شود.</li>
+<li>نام‌هایی که در زبان مقصد رزرو هستند (مثل <code>new</code>، <code>class</code>، <code>max</code>) خودکار با <code>_</code> در انتها عوض می‌شوند.</li>
+<li><strong>راست‌آزمایی:</strong> خروجی هر سه زبان با g++، gcc و python روی همه‌ی نمونه‌های درس و چند برنامه‌ی دشوار اجرا و با خروجی «روند» مقایسه شد؛ در حالت «دقیق» همه یکسان بود.</li>
+</ul>
+<h2 id="ab-15">تمرین‌های کتاب</h2>
 <p>از «تمرین‌ها» یکی از <strong>۶۰ تمرین</strong> جزوه (با شماره‌ی صفحه) را انتخاب کن.</p>
 <ul>
 <li><strong>حل در ویرایشگر:</strong> صورت کامل سؤال بالای بوم می‌آید (روی موبایل با دکمه‌ی «جمع کردن» فضای بیشتری برای بوم داری). فلوچارت را بساز و اجرا کن، سپس «بررسی جواب» خروجی‌ات را با خروجی درست هر آزمون مقایسه می‌کند (شکل چندخطی خروجی مثل مثلث ستاره‌ها حفظ می‌شود).</li>
@@ -1381,10 +1453,10 @@ do "میانگین را حساب کن"
 <li>راه‌حلت برای هر تمرین ذخیره می‌شود و بعداً ادامه می‌دهی.</li>
 </ul>
 <hr/>
-<h2 id="ab-12">تمرین رسم</h2>
+<h2 id="ab-16">تمرین رسم</h2>
 <p>برای یادگرفتن قراردادها <strong>بدون کمک خودکار</strong>: شکل‌ها را از نوار پایین انتخاب و روی بوم می‌گذاری، با کشیدن/لمس دایره‌ی خروجی هر شکل به شکل بعدی وصل می‌کنی؛ دکمه‌ی «بررسی» فقط می‌سنجد (قوانین اتصال، شکل درست و رفتار برنامه با آزمون‌ها) و چیزی را خودکار درست نمی‌کند.</p>
 <hr/>
-<h2 id="ab-13">حلقه‌ی قدیمی و جدید</h2>
+<h2 id="ab-17">حلقه‌ی قدیمی و جدید</h2>
 <p>دکمه‌ی «حلقه: قدیمی/جدید» کنار زوم سبک را عوض می‌کند (در اوایل ترم استاد حلقه را قدیمی درس می‌دهد):</p>
 <table>
 <thead>
@@ -1414,7 +1486,7 @@ do "میانگین را حساب کن"
 </table>
 <p>نمایش فلوچارت، تمرین رسم و بررسی همه با همین سبک هماهنگ می‌شوند. انتخاب شما یادش می‌ماند.</p>
 <hr/>
-<h2 id="ab-14">فرمت متنی پروژه</h2>
+<h2 id="ab-18">فرمت متنی پروژه</h2>
 <p>هر فلوچارت را می‌شود به <strong>متن</strong> تبدیل یا از متن ساخت («ورود متن» برای ساختن از متن، و دکمهٔ <code>&lt;/&gt;</code> برای دیدن، کپی یا ذخیرهٔ <code>.txt</code>):</p>
 <pre><code>main {
   decl int N, i
@@ -1431,7 +1503,7 @@ do "میانگین را حساب کن"
 <li>هر فایل <code>JSON</code> ذخیره‌شده، متن برنامه را به‌همراه نام، ورودی‌ها و تابع فعال دارد.</li>
 </ul>
 <hr/>
-<h2 id="ab-15">خروجی‌گرفتن و ذخیره</h2>
+<h2 id="ab-19">خروجی‌گرفتن و ذخیره</h2>
 <p>از دکمه‌ی «خروجی»:</p>
 <table>
 <thead>
@@ -1474,7 +1546,7 @@ do "میانگین را حساب کن"
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
 <hr/>
-<h2 id="ab-16">میانبرها</h2>
+<h2 id="ab-20">میانبرها</h2>
 <table>
 <thead>
 <tr>
@@ -1546,7 +1618,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-17">محدودیت‌ها و پیام‌های خطا</h2>
+<h2 id="ab-21">محدودیت‌ها و پیام‌های خطا</h2>
 <table>
 <thead>
 <tr>
@@ -1633,7 +1705,8 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-18">نصب و انتشار</h2>
+<h2 id="ab-22">نصب و انتشار</h2>
+<p><strong>به‌روزرسانی:</strong> برنامه برای آفلاین‌بودن در مرورگر ذخیره می‌شود، برای همین نسخه‌ی تازه گاهی با تأخیر می‌آید. در پایین «صفحه‌ی شروع» (و در «تنظیمات اجرا») دکمه‌ی <strong>بررسی به‌روزرسانی</strong> هست؛ اگر نسخه‌ی تازه‌ای باشد با یک کلیک جایگزین می‌شود، <strong>بدون پاک شدن پروژه‌ها و پیشرفت</strong>. (فقط روی نسخه‌ی آنلاین کار می‌کند.)</p>
 <p>پوشه‌ی برنامه این فایل‌ها را دارد: <code>index.html</code> (خود برنامه)، <code>manifest.webmanifest</code> و <code>sw.js</code> (برای نصب و آفلاین‌شدن)، و پوشه‌ی <code>icons/</code>. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
 <p><strong>استفاده‌ی شخصی:</strong> <code>index.html</code> را دانلود کن و با مرورگر باز کن.</p>
 <p><strong>انتشار با لینک ثابت (GitHub Pages):</strong>
@@ -1647,7 +1720,7 @@ do "میانگین را حساب کن"
 - <strong>iPhone/iPad (Safari):</strong> دکمه‌ی Share ← «Add to Home Screen».
 - بعد از اولین بارگذاری روی لینک https، برنامه <strong>بدون اینترنت</strong> هم باز می‌شود.</p>
 <hr/>
-<h2 id="ab-19">پرسش‌های پرتکرار</h2>
+<h2 id="ab-23">پرسش‌های پرتکرار</h2>
 <p><strong>پروژه‌ام کجا ذخیره می‌شود؟</strong> خودکار در مرورگر همین دستگاه. برای انتقال به دستگاه دیگر، «ذخیره (JSON)» بگیر.</p>
 <p><strong>می‌شود فایل را برای دوستم بفرستم؟</strong> بله؛ همان JSON را بفرست و او با «بازکردن» یا از صفحه‌ی شروع آن را باز کند.</p>
 <p><strong>چرا خروجی <code>-7 / 2</code> برابر <code>-3</code> است؟</strong> تقسیم صحیح مثل C به سمت صفر برش می‌دهد. (با <code>[-7 / 2.0]</code> جزء صحیح اعشاری به سمت پایین می‌رود و <code>-4</code> می‌شود.)</p>
@@ -1658,7 +1731,7 @@ do "میانگین را حساب کن"
 <p><strong>نصب نمی‌شود / آفلاین کار نمی‌کند.</strong> نصب و آفلاین‌شدن فقط روی لینک https کار می‌کند، نه وقتی فایل را مستقیم باز کرده‌ای.</p>
 <p><strong>باگی دیدم.</strong> نسخه‌ی مرورگر، برنامه‌ی کوچکی که خطا می‌دهد (متن یا JSON) و پیام خطا را برای سازنده بفرست.</p>
 <hr/>
-<h2 id="ab-20">مجوز، سازنده و مرجع</h2>
+<h2 id="ab-24">مجوز، سازنده و مرجع</h2>
 <p><strong>مجوز: MIT</strong> — یکی از آزادترین مجوزهای متن‌باز. یعنی می‌توانی برنامه را <strong>رایگان استفاده، کپی، تغییر، منتشر و حتی بفروشی</strong>. تنها شرط این است که متن مجوز (و نام دارنده‌ی حق نشر) در کپی‌های کامل <strong>سورس</strong> برنامه بماند. نیازی نیست نامی داخل خود برنامه یا خروجی‌ها نمایش داده شود. برنامه «همان‌طور که هست» عرضه می‌شود و سازنده مسئول خطا یا خسارت نیست.</p>
 <blockquote>
 <p>In short (English): you may use, copy, modify, merge, publish, distribute, sublicense and sell copies of this software. The only condition is that the copyright notice and this permission notice are included in copies or substantial portions of the <em>source code</em>. The software is provided “as is”, without warranty of any kind.</p>
@@ -2122,8 +2195,8 @@ function parseStatement(raw, li, ctx) {
     return { stmt: { k: "for", init, cond: condE.e, step, body: r.body }, next: r.next };
   }
   if (t === "return") return { stmt: { k: "return", value: null }, next: li + 1 };
-  if (t.startsWith("return ")) {
-    const e = parseExpr(t.slice(7).trim());
+  if (/^return(?:\s|\()/.test(t)) { // return(مقدار) — نوشتن بدون پرانتز هم پذیرفته می‌شود و در خروجی به return(...) برمی‌گردد
+    const e = parseExpr(unwrapRet(t.slice(6)));
     return { stmt: { k: "return", value: e }, next: li + 1 };
   }
   if (t.startsWith("call ")) {
@@ -2224,7 +2297,7 @@ function serStmt0(s, ind) {
     case "newline": return pad + "newline";
     case "assign": return pad + serExpr(s.expr);
     case "callstmt": return pad + "call " + serExpr(s.call);
-    case "return": return pad + (s.value ? "return " + serExpr(s.value) : "return");
+    case "return": return pad + (s.value ? "return(" + serExpr(s.value) + ")" : "return");
     case "conceptual": return pad + `do "${s.text}"`;
     case "multi": return pad + s.body.map(r => serStmt(r, 0)).join("; "); // سطرهای یک شکل با ؛
     case "if": {
@@ -2256,6 +2329,11 @@ function serializeProgram(p) {
 
 
 // ---------------- compiler (tree → graph) + graph validator ----------------
+function unwrapRet(x) {
+  x = x.trim();
+  if (x[0] === "(" && matchParen(x, 0) === x.length - 1 && x.slice(1, -1).trim()) return x.slice(1, -1).trim();
+  return x;
+}
 function stmtText(s) {
   switch (s.k) {
     case "decl": return s.text;
@@ -2264,7 +2342,7 @@ function stmtText(s) {
     case "newline": return "newline";
     case "assign": return s.expr.text;
     case "callstmt": return s.call.text;
-    case "return": return s.value ? "return " + s.value.text : "return";
+    case "return": return s.value ? "return(" + s.value.text + ")" : "return";
     case "conceptual": return '"' + s.text + '"';
     case "multi": return s.body.map(r => stmtText(r)).join("\n");
   }
@@ -2683,7 +2761,12 @@ function fmtVal(v) {
   if (v.t === "arr") return "آرایه";
   if (typeof v.v !== "number") return "?";
   if (Math.abs(v.v) >= 1e21) return BigInt(v.v).toString(); // بدون نمادگذاری علمی (مثل printf در C)
-  const s = v.v.toFixed(6).replace(/\.?0+$/, "");
+  return fmtReal(v.v);
+}
+let PRINT_DEC = 6; // تعداد رقم اعشارِ چاپِ real (از «تنظیمات اجرا»)
+function fmtReal(x) {
+  let s = x.toFixed(PRINT_DEC);
+  if (s.includes(".")) s = s.replace(/\.?0+$/, "");
   return s === "-0" ? "0" : s;
 }
 /* Generator. Events: node(before a shape runs) input ask assign output newline cond call ret warn */
@@ -2947,6 +3030,7 @@ function* runProgram(prog, opt) {
   yield* exec(main, prog.main.body);
 }
 function runToEnd(prog, opt, stats) {
+  if (opt.dec != null && opt.dec !== PRINT_DEC) { const sv = PRINT_DEC; PRINT_DEC = opt.dec; try { return runToEnd(prog, { ...opt, dec: null }, stats); } finally { PRINT_DEC = sv; } }
   const inputs = (opt.inputs || []).slice(), answers = (opt.answers || []).slice();
   const gen = runProgram(prog, opt), lines = [[]];
   let send, steps = 0;
@@ -3372,7 +3456,7 @@ const FIXTURES = [
   "id": "E40",
   "page": "ص۹۷ و ۱۰۷",
   "title": "تعداد ارقام هر یک از N عدد (با زیرفلوچارت countDigit)",
-  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return c\n}\nmain {\n  decl int N, i, x, c\n  input(N)\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    output(c)\n  }\n}",
+  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return(c)\n}\nmain {\n  decl int N, i, x, c\n  input(N)\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    output(c)\n  }\n}",
   "tests": [
    "3 5 120 48 => \"1 3 2\""
   ]
@@ -3381,7 +3465,7 @@ const FIXTURES = [
   "id": "E41",
   "page": "ص۹۸ و ۱۰۹",
   "title": "بیشترین تعداد ارقام",
-  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return c\n}\nmain {\n  decl int N, i, x, c, max\n  input(N)\n  max = 0\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    if (c > max) {\n      max = c\n    }\n  }\n  output(max)\n}",
+  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return(c)\n}\nmain {\n  decl int N, i, x, c, max\n  input(N)\n  max = 0\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    if (c > max) {\n      max = c\n    }\n  }\n  output(max)\n}",
   "tests": [
    "5 78 6 775 569 99 => \"3\""
   ]
@@ -3390,7 +3474,7 @@ const FIXTURES = [
   "id": "E42",
   "page": "ص۱۳۱",
   "title": "عددی که بیشترین تعداد رقم را دارد",
-  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return c\n}\nmain {\n  decl int N, i, x, c, max, best\n  input(N)\n  max = 0\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    if (c > max) {\n      max = c\n      best = x\n    }\n  }\n  output(best)\n}",
+  "code": "func int countDigit(int x) {\n  decl int c\n  c = 1\n  while (x >= 10) {\n    x = x / 10\n    c = c + 1\n  }\n  return(c)\n}\nmain {\n  decl int N, i, x, c, max, best\n  input(N)\n  max = 0\n  for (i = 1; i <= N; i = i + 1) {\n    input(x)\n    c = countDigit(x)\n    if (c > max) {\n      max = c\n      best = x\n    }\n  }\n  output(best)\n}",
   "tests": [
    "5 78 6 775 569 99 => \"775\""
   ]
@@ -3410,7 +3494,7 @@ const FIXTURES = [
   "id": "E44",
   "page": "ص۱۰۰ و ۱۱۱",
   "title": "اول بودن هر یک از N عدد",
-  "code": "func int isPrime(int n) {\n  decl int i, flag\n  flag = 1\n  if (n < 2) {\n    flag = 0\n  }\n  i = 2\n  while (i * i <= n && flag == 1) {\n    if (n % i == 0) {\n      flag = 0\n    }\n    i = i + 1\n  }\n  return flag\n}\nmain {\n  decl int N, k, x, p\n  input(N)\n  for (k = 1; k <= N; k = k + 1) {\n    input(x)\n    p = isPrime(x)\n    if (p == 1) {\n      output(\"Yes, it is prime\")\n    } else {\n      output(\"No, it is not prime\")\n    }\n    newline\n  }\n}",
+  "code": "func int isPrime(int n) {\n  decl int i, flag\n  flag = 1\n  if (n < 2) {\n    flag = 0\n  }\n  i = 2\n  while (i * i <= n && flag == 1) {\n    if (n % i == 0) {\n      flag = 0\n    }\n    i = i + 1\n  }\n  return(flag)\n}\nmain {\n  decl int N, k, x, p\n  input(N)\n  for (k = 1; k <= N; k = k + 1) {\n    input(x)\n    p = isPrime(x)\n    if (p == 1) {\n      output(\"Yes, it is prime\")\n    } else {\n      output(\"No, it is not prime\")\n    }\n    newline\n  }\n}",
   "tests": [
    "3 7 8 11 => \"Yes, it is prime\\nNo, it is not prime\\nYes, it is prime\""
   ]
@@ -3419,7 +3503,7 @@ const FIXTURES = [
   "id": "E45",
   "page": "ص۱۱۰",
   "title": "زیرفلوچارت MyPower و محاسبه عبارت",
-  "code": "func int MyPower(int a, int b) {\n  decl int i, r\n  r = 1\n  for (i = 1; i <= b; i = i + 1) {\n    r = r * a\n  }\n  return r\n}\nmain {\n  decl int a, b, c\n  decl real y\n  input(a, b, c)\n  y = (MyPower(a, 5) + MyPower(2, c + 1) + MyPower(b - 2, 4) + 24) / 5.0\n  output(y)\n}",
+  "code": "func int MyPower(int a, int b) {\n  decl int i, r\n  r = 1\n  for (i = 1; i <= b; i = i + 1) {\n    r = r * a\n  }\n  return(r)\n}\nmain {\n  decl int a, b, c\n  decl real y\n  input(a, b, c)\n  y = (MyPower(a, 5) + MyPower(2, c + 1) + MyPower(b - 2, 4) + 24) / 5.0\n  output(y)\n}",
   "tests": [
    "2 4 2 => \"16\"",
    "1 2 0 => \"5.4\""
@@ -3429,7 +3513,7 @@ const FIXTURES = [
   "id": "E46",
   "page": "ص۱۱۲",
   "title": "مجموع اعداد اول دو رقمی",
-  "code": "func int isPrime(int n) {\n  decl int i, flag\n  flag = 1\n  if (n < 2) {\n    flag = 0\n  }\n  i = 2\n  while (i * i <= n && flag == 1) {\n    if (n % i == 0) {\n      flag = 0\n    }\n    i = i + 1\n  }\n  return flag\n}\nmain {\n  decl int n, s, p\n  s = 0\n  for (n = 10; n <= 99; n = n + 1) {\n    p = isPrime(n)\n    if (p == 1) {\n      s = s + n\n    }\n  }\n  output(s)\n}",
+  "code": "func int isPrime(int n) {\n  decl int i, flag\n  flag = 1\n  if (n < 2) {\n    flag = 0\n  }\n  i = 2\n  while (i * i <= n && flag == 1) {\n    if (n % i == 0) {\n      flag = 0\n    }\n    i = i + 1\n  }\n  return(flag)\n}\nmain {\n  decl int n, s, p\n  s = 0\n  for (n = 10; n <= 99; n = n + 1) {\n    p = isPrime(n)\n    if (p == 1) {\n      s = s + n\n    }\n  }\n  output(s)\n}",
   "tests": [
    "=> \"1043\""
   ]
@@ -3438,7 +3522,7 @@ const FIXTURES = [
   "id": "E47",
   "page": "ص۱۲۶",
   "title": "عدد کامل با زیرفلوچارت sumDivisor",
-  "code": "func int sumDivisor(int n) {\n  decl int i, s\n  s = 0\n  for (i = 1; i <= n; i = i + 1) {\n    if (n % i == 0) {\n      s = s + i\n    }\n  }\n  return s\n}\nmain {\n  decl int n, s\n  input(n)\n  s = sumDivisor(n)\n  if (s - n == n) {\n    output(\"YES\")\n  } else {\n    output(\"No\")\n  }\n}",
+  "code": "func int sumDivisor(int n) {\n  decl int i, s\n  s = 0\n  for (i = 1; i <= n; i = i + 1) {\n    if (n % i == 0) {\n      s = s + i\n    }\n  }\n  return(s)\n}\nmain {\n  decl int n, s\n  input(n)\n  s = sumDivisor(n)\n  if (s - n == n) {\n    output(\"YES\")\n  } else {\n    output(\"No\")\n  }\n}",
   "tests": [
    "6 => \"YES\"",
    "28 => \"YES\"",
@@ -3450,7 +3534,7 @@ const FIXTURES = [
   "id": "E48",
   "page": "ص۱۳۰",
   "title": "مجموع تعداد مقسوم‌علیه‌های N عدد",
-  "code": "func int CountDivisor(int n) {\n  decl int i, c\n  c = 0\n  for (i = 1; i <= n; i = i + 1) {\n    if (n % i == 0) {\n      c = c + 1\n    }\n  }\n  return c\n}\nmain {\n  decl int N, k, x, s, c\n  input(N)\n  s = 0\n  for (k = 1; k <= N; k = k + 1) {\n    input(x)\n    c = CountDivisor(x)\n    s = s + c\n  }\n  output(s)\n}",
+  "code": "func int CountDivisor(int n) {\n  decl int i, c\n  c = 0\n  for (i = 1; i <= n; i = i + 1) {\n    if (n % i == 0) {\n      c = c + 1\n    }\n  }\n  return(c)\n}\nmain {\n  decl int N, k, x, s, c\n  input(N)\n  s = 0\n  for (k = 1; k <= N; k = k + 1) {\n    input(x)\n    c = CountDivisor(x)\n    s = s + c\n  }\n  output(s)\n}",
   "tests": [
    "3 6 16 2 => \"11\""
   ]
@@ -3508,7 +3592,7 @@ const FIXTURES = [
   "id": "E54",
   "page": "ص۱۳۳",
   "title": "کمینه آرایه (تابع)",
-  "code": "func real minimum(real Nums[], int N) {\n  decl real m\n  decl int i\n  m = Nums[0]\n  for (i = 1; i < N; i = i + 1) {\n    if (Nums[i] < m) {\n      m = Nums[i]\n    }\n  }\n  return m\n}\nmain {\n  decl real Nums[100]\n  decl real m\n  decl int N, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(Nums[i])\n  }\n  m = minimum(Nums, N)\n  output(m)\n}",
+  "code": "func real minimum(real Nums[], int N) {\n  decl real m\n  decl int i\n  m = Nums[0]\n  for (i = 1; i < N; i = i + 1) {\n    if (Nums[i] < m) {\n      m = Nums[i]\n    }\n  }\n  return(m)\n}\nmain {\n  decl real Nums[100]\n  decl real m\n  decl int N, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(Nums[i])\n  }\n  m = minimum(Nums, N)\n  output(m)\n}",
   "tests": [
    "4 5 -2.5 9 0 => \"-2.5\""
   ]
@@ -3517,7 +3601,7 @@ const FIXTURES = [
   "id": "E55",
   "page": "ص۱۳۴",
   "title": "تابع linearSearch و برنامه main",
-  "code": "func int linearSearch(int A[], int N, int x) {\n  decl int i, pos\n  pos = -1\n  i = 0\n  while (i < N && pos == -1) {\n    if (A[i] == x) {\n      pos = i\n    }\n    i = i + 1\n  }\n  return pos\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int targets[4] = {92, 4, 26, 105}\n  decl int k, p\n  for (k = 0; k < 4; k = k + 1) {\n    p = linearSearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
+  "code": "func int linearSearch(int A[], int N, int x) {\n  decl int i, pos\n  pos = -1\n  i = 0\n  while (i < N && pos == -1) {\n    if (A[i] == x) {\n      pos = i\n    }\n    i = i + 1\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int targets[4] = {92, 4, 26, 105}\n  decl int k, p\n  for (k = 0; k < 4; k = k + 1) {\n    p = linearSearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
   "tests": [
    "=> \"1 2 9 -1\""
   ]
@@ -3526,7 +3610,7 @@ const FIXTURES = [
   "id": "E56",
   "page": "ص۱۳۵",
   "title": "تابع binarySearch (اولین وقوع) و برنامه main",
-  "code": "func int binarySearch(int A[], int N, int x) {\n  decl int lo, hi, mid, pos\n  lo = 0\n  hi = N - 1\n  pos = -1\n  while (lo <= hi) {\n    mid = (lo + hi) / 2\n    if (A[mid] == x) {\n      pos = mid\n      hi = mid - 1\n    } else {\n      if (A[mid] < x) {\n        lo = mid + 1\n      } else {\n        hi = mid - 1\n      }\n    }\n  }\n  return pos\n}\nmain {\n  decl int Ary[12] = {4, 7, 9, 18, 39, 54, 65, 70, 150, 240, 269, 402}\n  decl int targets[6] = {4, 54, 18, 269, 8, 210}\n  decl int k, p\n  for (k = 0; k < 6; k = k + 1) {\n    p = binarySearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
+  "code": "func int binarySearch(int A[], int N, int x) {\n  decl int lo, hi, mid, pos\n  lo = 0\n  hi = N - 1\n  pos = -1\n  while (lo <= hi) {\n    mid = (lo + hi) / 2\n    if (A[mid] == x) {\n      pos = mid\n      hi = mid - 1\n    } else {\n      if (A[mid] < x) {\n        lo = mid + 1\n      } else {\n        hi = mid - 1\n      }\n    }\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {4, 7, 9, 18, 39, 54, 65, 70, 150, 240, 269, 402}\n  decl int targets[6] = {4, 54, 18, 269, 8, 210}\n  decl int k, p\n  for (k = 0; k < 6; k = k + 1) {\n    p = binarySearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
   "tests": [
    "=> \"0 5 3 10 -1 -1\""
   ]
@@ -3631,12 +3715,12 @@ const EXERCISES = [
 ].map(([id, text, extra]) => ({ id, text, extra, fx: FIXTURES.find(f => f.id === id) }));
 
 const S = { name: "", prog: null, flow: "main", sel: null, clip: null, undo: [], redo: [], zoom: 1, panX: 0, panY: 0,
-  inputs: [], speed: 2, follow: true, breakpoints: new Set(), folded: new WeakSet(), errStmts: new Set(), layout: null, practice: null, ex: null };
+  inputs: [], tests: newTests(), testRes: null, speed: 2, follow: true, breakpoints: new Set(), folded: new WeakSet(), errStmts: new Set(), layout: null, practice: null, ex: null };
 const newRun = () => ({ status: "idle", gen: null, send: undefined, timer: 0, inputIdx: 0, frame: null, active: null, cond: null, lines: [[]], rows: [], changed: null, error: null, omitted: 0 });
 let R = newRun();
 const faNum = n => Number(n).toLocaleString("fa-IR");
 const attr = s => esc(s);
-const ICO = {"play": "<path d=\"M6 4l14 8-14 8z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "folder": "<path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/>", "pencil": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "flow": "<rect x=\"8\" y=\"3\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M12 12H6.5v3M12 12h5.5v3\"/><rect x=\"3\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4M12 17.5v.01\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "tabs": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M8 4v5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "save": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M7 10l5 5 5-5M12 15V3\"/>", "code": "<path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/>", "import": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "backup": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "timer": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/>", "loop": "<path d=\"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3\"/>", "theme": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/>", "home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10M10 20v-6h4v6\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z\"/>", "comment": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "paste": "<path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 2h6v4H9z\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "error": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/>", "doc": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>"};
+const ICO = {"play": "<path d=\"M6 4l14 8-14 8z\"/>", "eye": "<path d=\"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "folder": "<path d=\"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z\"/>", "pencil": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "flow": "<rect x=\"8\" y=\"3\" width=\"8\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M12 12H6.5v3M12 12h5.5v3\"/><rect x=\"3\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/><rect x=\"14\" y=\"15\" width=\"7\" height=\"6\" rx=\"1\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4M12 17.5v.01\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/><path d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>", "grid": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "tabs": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M8 4v5\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "save": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"M7 10l5 5 5-5M12 15V3\"/>", "code": "<path d=\"M16 18l6-6-6-6M8 6l-6 6 6 6\"/>", "import": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "backup": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/>", "timer": "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l2.5 2M9 2h6\"/>", "loop": "<path d=\"M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3\"/>", "theme": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/>", "home": "<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10M10 20v-6h4v6\"/>", "bulb": "<path d=\"M9 18h6M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z\"/>", "comment": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "paste": "<path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M9 2h6v4H9z\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "error": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15 9l-6 6M9 9l6 6\"/>", "doc": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};
 const ic = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICO[n] || ""}</svg>`;
 function hydrateIcons(root) { (root || document).querySelectorAll("i[data-ic]").forEach(i => { i.outerHTML = ic(i.dataset.ic); }); }
 
@@ -3651,7 +3735,7 @@ const tabId = () => "t" + Date.now().toString(36) + Math.random().toString(36).s
 const activeTab = () => TABS.list.find(t => t.id === TABS.active);
 function captureTab(t) { // وضعیت زنده‌ی S را در رکورد تب می‌ریزد
   if (!t || !S.prog) return;
-  t.name = S.name; t.text = serializeProgram(S.prog); t.inputs = S.inputs.slice(); t.flow = S.flow;
+  t.name = S.name; t.text = serializeProgram(S.prog); t.inputs = S.inputs.slice(); t.tests = S.tests; t.flow = S.flow;
   t.ex = S.ex ? S.ex.id : null; t.undo = S.undo; t.redo = S.redo; t.view = { zoom: S.zoom, panX: S.panX, panY: S.panY };
 }
 function ensureTab() { // اولین بار: تب فعال را بر پایه‌ی S می‌سازد
@@ -3660,7 +3744,7 @@ function ensureTab() { // اولین بار: تب فعال را بر پایه‌
 }
 function tabIsBlank() { return !!S.prog && !progHasWork(S.prog) && !S.ex && !S.undo.length; }
 /* باز کردن پروژه در تب جدید؛ اگر تب فعلی دست‌نخورده و خالی است همان را استفاده می‌کند */
-function openInTab(name, prog, inputs) {
+function openInTab(name, prog, inputs, tests) {
   ensureTab();
   if (!tabIsBlank()) {
     if (TABS.list.length >= MAX_TABS) { toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err"); return false; }
@@ -3668,14 +3752,14 @@ function openInTab(name, prog, inputs) {
     const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id;
     S.ex && solveSave(S.ex); S.ex = null; // setProject هم همین‌کار را می‌کند؛ اینجا فقط مطمئن می‌شویم تمرین تب قبلی نمی‌ماند
   }
-  setProject(name, prog, inputs);
+  setProject(name, prog, inputs, tests);
   renderTabbar(); saveLocal();
   return true;
 }
 function loadTabRec(t) {
   const keep = { undo: t.undo, redo: t.redo, view: t.view, flow: t.flow, ex: t.ex }; // setProject → saveLocal رکورد تب را با حالت خالی بازنویسی می‌کند
   let prog; try { prog = parseProgram(t.text || ""); } catch (e) { prog = emptyProg(); }
-  setProject(t.name || "پروژه", prog, t.inputs);
+  setProject(t.name || "پروژه", prog, t.inputs, t.tests);
   S.undo = keep.undo || []; S.redo = keep.redo || [];
   if (keep.flow && flowDef(keep.flow)) S.flow = keep.flow;
   if (keep.ex) { const ex = EXERCISES.find(e => e.id === keep.ex); if (ex) S.ex = ex; }
@@ -3786,14 +3870,111 @@ document.addEventListener("click", ev => {
   if (b && !b.disabled) firstHint(b.id);
 }, true);
 
+/* ---------- تب «آزمون‌ها» ---------- */
+let testsBusy = 0;
+const TEST_ST = { ok: "قبول", wrong: "پاسخ نادرست", error: "خطای اجرا", limit: "سقف گام", noinput: "ورودی کافی نیست" };
+const tokensOf = str => String(str).split(/\s+/).filter(Boolean).slice(0, TEST_MAX.tokens).map(x => x.slice(0, TEST_MAX.tokLen));
+function testsSig() { try { const T = S.tests; return serializeProgram(S.prog) + "|" + JSON.stringify([T.cmp, T.tol, T.ci, T.limit, T.cases.map(c => [c.id, c.inputs, c.expected])]); } catch (e) { return ""; } }
+function testsSave() { clearTimeout(testsSave.t); testsSave.t = setTimeout(() => saveLocal(), 300); }
+function freshProg() { return parseProgram(serializeProgram(S.prog)); }
+function caseResultHtml(c, r, stale) {
+  if (!r) return "";
+  const ok = r.status === "ok", lim = S.tests.limit || TEST_MAX.defLimit;
+  let h = `<span class="st ${ok ? "ok" : "no"}">${ok ? "✓ " : "✗ "}${TEST_ST[r.status]}</span>`;
+  if (ok) h += ` <span style="color:var(--muted)">(${faNum(r.steps)} گام)</span>`;
+  if (r.status === "limit") h += ` <span style="color:var(--muted)">(بیش از ${faNum(lim)} گام)</span>`;
+  if (!ok && c.hidden) h += `<div style="color:var(--muted);margin-top:3px">این آزمون پنهان است؛ ورودی و خروجی‌اش نشان داده نمی‌شود.</div>`;
+  else if (!ok) {
+    const pre = x => `<pre>${esc(x.length > 400 ? x.slice(0, 400) + " …" : x) || "(هیچ)"}</pre>`;
+    if (r.status === "wrong") h += `<div>خروجی مورد انتظار:</div>${pre(c.expected)}<div>خروجی برنامه:</div>${pre(r.got)}`;
+    else if (r.status === "error" || r.status === "noinput") h += `<div>${esc(r.msg)}</div>`;
+  }
+  return (stale ? `<div style="color:var(--muted);margin-bottom:3px">نتیجهٔ قدیمی (برنامه یا آزمون عوض شده)</div>` : "") + h;
+}
+function renderTests() {
+  const host = $("#tests-ui"); if (!host || !S.tests) return;
+  const T = S.tests, res = S.testRes, stale = !!res && res.sig !== testsSig();
+  const cnt = T.cases.length, done = res ? T.cases.filter(c => res.items[c.id]).length : 0, pass = res ? T.cases.filter(c => res.items[c.id] && res.items[c.id].status === "ok").length : 0;
+  let h = `<div class="t-bar"><button class="btn sm primary" data-a="runall">اجرای همه</button><button class="btn sm" data-a="add">＋ آزمون</button><button class="btn sm" data-a="addcur">＋ از ورودی‌های فعلی</button></div>`;
+  if (res && cnt) h += `<div class="t-sum ${stale ? "" : pass === cnt ? "good" : "bad"}">${stale ? "نتیجهٔ قدیمی: " : ""}${faNum(pass)} از ${faNum(cnt)} آزمون قبول شد${done < cnt ? " (" + faNum(cnt - done) + " اجرا نشده)" : ""}</div>`;
+  h += `<div class="t-opts"><span>مقایسه:</span><div class="seg" id="t-cmp"><button data-v="exact" class="${T.cmp === "exact" ? "active" : ""}">دقیق</button><button data-v="float" class="${T.cmp === "float" ? "active" : ""}">اعشاری</button><button data-v="unordered" class="${T.cmp === "unordered" ? "active" : ""}">بدون ترتیب خطوط</button></div>`
+    + (T.cmp === "float" ? `<label>تلورانس <input type="text" id="t-tol" value="${T.tol}" inputmode="decimal"></label>` : "")
+    + `<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="t-ci" ${T.ci ? "checked" : ""}> بزرگ/کوچکیِ حروف مهم نباشد</label>`
+    + `<label>سقف گام <input type="number" id="t-lim" min="100" max="${TEST_MAX.limit}" placeholder="${faNum(TEST_MAX.defLimit)}" value="${T.limit || ""}"></label></div>`;
+  if (!cnt) h += `<div class="t-empty">هنوز آزمونی نداری. هر آزمون یک ورودی و خروجیِ مورد انتظار است؛ برنامه را روی همهٔ آن‌ها اجرا می‌کنم و قبول یا رد را نشان می‌دهم.<br>سریع‌ترین راه: ورودی‌ها را در تب «خروجی» بنویس و «＋ از ورودی‌های فعلی» را بزن؛ خروجی از برنامهٔ فعلی ساخته می‌شود و می‌توانی اصلاحش کنی.</div>`;
+  T.cases.forEach((c, i) => {
+    const r = res && res.items[c.id];
+    h += `<div class="tcase ${r && !stale ? (r.status === "ok" ? "ok" : "bad") : ""}" data-i="${i}">
+      <div class="tc-head"><input class="tc-name fa" placeholder="آزمون ${faNum(i + 1)}" value="${attr(c.name)}" aria-label="نام آزمون"><label style="font-size:11px;display:flex;align-items:center;gap:3px"><input type="checkbox" class="tc-hid" ${c.hidden ? "checked" : ""}> پنهان</label><button class="btn sm ghost" data-a="del" aria-label="حذف آزمون">حذف</button></div>
+      <div class="tc-row"><label>ورودی‌ها (با فاصله، به‌ترتیب مصرف)</label><input class="tc-in" value="${attr(c.inputs.join(" "))}" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+      <div class="tc-row"><label>خروجی مورد انتظار</label><textarea class="tc-exp" spellcheck="false">${esc(c.expected)}</textarea></div>
+      <div class="tc-acts"><button class="btn sm" data-a="fill">خروجی را از برنامهٔ من بساز</button><button class="btn sm" data-a="run">اجرا</button></div>
+      <div class="tc-res">${caseResultHtml(c, r, stale)}</div></div>`;
+  });
+  host.innerHTML = h;
+  const tab = $("[data-pane=pane-tests]"); if (tab) tab.textContent = cnt ? "آزمون‌ها (" + faNum(cnt) + ")" : "آزمون‌ها";
+  const mt = $("[data-mp=tests]"); if (mt) mt.classList.toggle("has-err", !!res && !stale && pass < cnt);
+}
+function addCase(c) { S.tests.cases.push(Object.assign({ id: "c" + Math.random().toString(36).slice(2, 8), name: "", inputs: [], expected: "", hidden: false }, c)); }
+function fillCase(c) { // خروجیِ برنامهٔ فعلی را برای ورودی‌های آزمون می‌سازد
+  const r = judgeCase(freshProg(), Object.assign({}, c, { expected: "\u0000" }), Object.assign({}, S.tests, { cmp: "exact" }));
+  if (r.status === "wrong") { c.expected = r.got; return true; }
+  toast(r.status === "limit" ? "برنامه از سقف گام گذشت." : r.status === "noinput" ? "ورودی‌های این آزمون کافی نیست." : "برنامه با این ورودی خطا داد: " + r.msg, "err");
+  return false;
+}
+async function runTests(only) {
+  if (testsBusy) return; const T = S.tests;
+  if (!T.cases.length) return toast("اول یک آزمون اضافه کن.", "err");
+  if (validateAll().some(e => e.level === "error")) return toast("اول خطاهای برنامه را برطرف کن (تب «بررسی»).", "err");
+  const id = ++testsBusy, mine = T, prog = freshProg(), list = only ? [only] : T.cases;
+  if (!S.testRes || S.testRes.sig !== testsSig() || !only) S.testRes = { sig: testsSig(), items: {} };
+  for (const c of list) {
+    if (S.tests !== mine) break; // وسط کار پروژه یا تب عوض شد
+    S.testRes.items[c.id] = judgeCase(prog, c, T);
+    S.testRes.sig = testsSig();
+    renderTests();
+    await new Promise(r => setTimeout(r, 0));
+  }
+  testsBusy = 0;
+}
+(() => {
+  const root = () => $("#tests-ui");
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("#tests-ui [data-a], #tests-ui #t-cmp button"); if (!b || !root().contains(b)) return;
+    const T = S.tests, card = b.closest(".tcase"), c = card ? T.cases[+card.dataset.i] : null;
+    if (b.parentElement.id === "t-cmp") { T.cmp = b.dataset.v; renderTests(); testsSave(); return; }
+    const a = b.dataset.a;
+    if (a === "runall") runTests();
+    else if (a === "add") { if (T.cases.length >= TEST_MAX.cases) return toast("حداکثر " + faNum(TEST_MAX.cases) + " آزمون.", "err"); addCase({}); renderTests(); testsSave(); const ins = $$("#tests-ui .tc-in"); ins[ins.length - 1].focus(); }
+    else if (a === "addcur") { if (T.cases.length >= TEST_MAX.cases) return toast("حداکثر " + faNum(TEST_MAX.cases) + " آزمون.", "err"); const n = { inputs: S.inputs.map(String).filter(x => x.trim()).flatMap(tokensOf) }; if (fillCase(n)) { addCase(n); renderTests(); testsSave(); } }
+    else if (a === "del") { T.cases.splice(+card.dataset.i, 1); if (S.testRes) delete S.testRes.items[c.id]; renderTests(); testsSave(); }
+    else if (a === "fill") { if (fillCase(c)) { if (S.testRes) delete S.testRes.items[c.id]; renderTests(); testsSave(); } }
+    else if (a === "run") runTests(c);
+  });
+  document.addEventListener("input", ev => {
+    const el = ev.target; if (!el.closest || !el.closest("#tests-ui")) return;
+    const T = S.tests, card = el.closest(".tcase"), c = card ? T.cases[+card.dataset.i] : null;
+    if (c) {
+      if (el.classList.contains("tc-name")) c.name = el.value.slice(0, 80);
+      else if (el.classList.contains("tc-in")) c.inputs = tokensOf(el.value);
+      else if (el.classList.contains("tc-exp")) c.expected = el.value.slice(0, TEST_MAX.text);
+      else if (el.classList.contains("tc-hid")) { c.hidden = el.checked; if (S.testRes) renderTests(); }
+      if (!el.classList.contains("tc-name") && !el.classList.contains("tc-hid")) { if (S.testRes) delete S.testRes.items[c.id]; card.classList.remove("ok", "bad"); card.querySelector(".tc-res").innerHTML = ""; }
+    } else if (el.id === "t-tol") { const v = Number(el.value); if (Number.isFinite(v) && v >= 0 && v <= 1) T.tol = v; }
+    else if (el.id === "t-ci") { T.ci = el.checked; }
+    else if (el.id === "t-lim") { const v = Math.floor(Number(el.value)); T.limit = Number.isFinite(v) && v > 0 ? Math.min(Math.max(v, 100), TEST_MAX.limit) : 0; }
+    testsSave();
+  });
+})();
+
 /* ---------- storage / project ---------- */
 function saveLocal() {
   try {
     const text = serializeProgram(S.prog);
-    localStorage.setItem("fc.current", JSON.stringify({ name: S.name, text, inputs: S.inputs, flow: S.flow, ex: S.ex ? S.ex.id : null }));
-    pushRecent(S.name, text, S.inputs);
-    const at = activeTab(); if (at) { at.name = S.name; at.text = text; at.inputs = S.inputs.slice(); at.flow = S.flow; at.ex = S.ex ? S.ex.id : null; at.undo = S.undo; at.redo = S.redo; at.view = { zoom: S.zoom, panX: S.panX, panY: S.panY }; }
-    if (TABS.list.length) localStorage.setItem("fc.tabs", JSON.stringify({ active: TABS.active, list: TABS.list.map(t => ({ id: t.id, name: t.name, text: t.text, inputs: t.inputs, flow: t.flow, ex: t.ex })) }));
+    localStorage.setItem("fc.current", JSON.stringify({ name: S.name, text, inputs: S.inputs, tests: S.tests, flow: S.flow, ex: S.ex ? S.ex.id : null }));
+    pushRecent(S.name, text, S.inputs, S.tests);
+    const at = activeTab(); if (at) { at.name = S.name; at.text = text; at.inputs = S.inputs.slice(); at.tests = S.tests; at.flow = S.flow; at.ex = S.ex ? S.ex.id : null; at.undo = S.undo; at.redo = S.redo; at.view = { zoom: S.zoom, panX: S.panX, panY: S.panY }; }
+    if (TABS.list.length) localStorage.setItem("fc.tabs", JSON.stringify({ active: TABS.active, list: TABS.list.map(t => ({ id: t.id, name: t.name, text: t.text, inputs: t.inputs, tests: t.tests, flow: t.flow, ex: t.ex })) }));
     if (saveLocal.last !== undefined && saveLocal.last !== text + "|" + S.name) {
       const i = $("#save-ind"); if (i) { i.classList.add("on"); clearTimeout(i._t); i._t = setTimeout(() => i.classList.remove("on"), 1800); }
     }
@@ -3801,7 +3982,7 @@ function saveLocal() {
   } catch (e) {}
 }
 /* پروژه‌های اخیر (برای صفحه‌ی شروع): تا ۸ مورد، بر اساس نام؛ پروژه‌ی خالی و تمرین‌های در حال حل ثبت نمی‌شوند */
-function pushRecent(name, text, inputs) {
+function pushRecent(name, text, inputs, tests) {
   try {
     if (S.ex || !S.prog || !((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length))) return;
     let list = JSON.parse(localStorage.getItem("fc.recent") || "[]");
@@ -3809,7 +3990,7 @@ function pushRecent(name, text, inputs) {
     const cur = list[0];
     if (cur && cur.name === name && cur.text === text && JSON.stringify(cur.inputs || []) === JSON.stringify(inputs || [])) return;
     list = list.filter(r => r && r.name !== name);
-    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), t: Date.now() });
+    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), tests: tests && tests.cases && tests.cases.length ? tests : undefined, t: Date.now() });
     localStorage.setItem("fc.recent", JSON.stringify(list.slice(0, 20)));
   } catch (e) {}
 }
@@ -3821,7 +4002,7 @@ function showStart() {
   box.innerHTML = list.length ? list.map((r, i) => `<button class="st-link" data-ri="${i}"><span class="st-ic">${ic("doc")}</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
   $$("#st-recent [data-ri]").forEach(b => b.onclick = () => {
     const r = list[+b.dataset.ri]; if (!r) return;
-    try { openInTab(r.name, parseProgram(r.text), r.inputs || []); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
+    try { openInTab(r.name, parseProgram(r.text), r.inputs || [], r.tests); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
   });
   const hasWork = S.prog && ((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length));
   $("#wc-start-t").textContent = hasWork ? "ادامه‌ی «" + (S.name || "پروژه") + "»" : "شروع طراحی";
@@ -3847,19 +4028,20 @@ function loadLocal() {
   try {
     const d = JSON.parse(localStorage.getItem("fc.current"));
     if (!d) return false;
-    setProject(d.name || "پروژه", programFrom(d), d.inputs);
+    setProject(d.name || "پروژه", programFrom(d), d.inputs, d.tests);
     if (d.flow && flowDef(d.flow)) { S.flow = d.flow; refresh(); fitToScreen(); }
     if (d.ex) { const ex = EXERCISES.find(e => e.id === d.ex); if (ex) { S.ex = ex; renderTaskbar(); } }
     return true;
   } catch (e) { return false; }
 }
-function setProject(name, prog, inputs) {
+function setProject(name, prog, inputs, tests) {
   stopRun(); R = newRun();
   if (S.ex) solveSave(S.ex); // راه‌حلِ تمرینِ در جریان، پیش از تعویض پروژه ذخیره می‌شود
   S.name = name; S.prog = prog; S.flow = "main"; S.sel = null; S.undo = []; S.redo = []; S.practice = null; S.ex = null;
   S.inputs = Array.isArray(inputs) ? inputs.map(String) : [];
+  S.tests = normTests(tests); S.testRes = null;
   S.breakpoints.clear();
-  renderInputRows(); refresh(); fitToScreen(); renderTaskbar(); renderProjectName();
+  renderInputRows(); renderTests(); refresh(); fitToScreen(); renderTaskbar(); renderProjectName();
 }
 /* نام پروژه: در نوار بالا نمایش داده می‌شود و در نام همه‌ی خروجی‌ها (PNG/SVG/PDF/CSV/TXT/JSON) می‌آید */
 function renderProjectName() {
@@ -4392,7 +4574,7 @@ function editStmt(st, onSave) {
   if (kind === "output") html = trow("f-a", 'خروجی — هر سطر یک دستور و هر سطر خط خودش را چاپ می‌کند (متغیر، عبارت یا "پیام")', initVal !== null ? initVal : st.args.join(", "));
   if (kind === "assign" && !callLike) html = trow("f-a", "انتساب / محاسبه — هر سطر یک دستور (توان: a^b؛ جزء صحیح: [x] یا ⌊x⌋)", initVal !== null ? initVal : st.expr.text);
   if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.</div>`;
-  if (st.k === "return") html = row("f-a", "عبارت بازگشتی (برای void خالی بگذار)", st.value ? st.value.text : "");
+  if (st.k === "return") html = row("f-a", "مقدار بازگشتی — در شکل به‌صورت return(مقدار) نوشته می‌شود (برای void خالی بگذار)", st.value ? st.value.text : "");
   if (st.k === "conceptual") html = row("f-a", "متن دستور", st.text, true);
   if (st.k === "if" || st.k === "while") html = row("f-a", 'شرط (برای حالت مفهومی داخل " " بنویس)', st.cond.k === "concept" ? '"' + st.cond.text + '"' : st.cond.e.text);
   if (st.k === "for") html = row("f-a", "مقداردهی اولیه", st.init.text) + row("f-b", "شرط", st.cond.text) + row("f-c", "بروزرسانی", st.step.text);
@@ -4619,7 +4801,7 @@ function run() {
   R.status = "running"; R.fast = false; loop();
 }
 /* run without animation: the screen is only updated when execution stops */
-const FAST_LIMIT = 4000000000, FAST_TIME = 8; // اجرای سریع: سقفِ واقعی زمان است (۸ ثانیه)، نه تعداد گام
+let FAST_TIME = 8; const FAST_LIMIT = 4000000000; // FAST_TIME از «تنظیمات اجرا» عوض می‌شود؛ اجرای سریع: سقفِ واقعی زمان است (۸ ثانیه)، نه تعداد گام
 const TIME_MSG = (steps, sec) => "اجرای سریع بعد از " + faNum(sec) + " ثانیه (حدود " + steps.toLocaleString("fa-IR") + " گام) متوقف شد. اگر حلقه یا بازگشتِ بی‌پایان داری، همان است؛ اگر برنامه‌ات واقعاً سنگین است، مقدار ورودی را کمتر کن.";
 function runFast() {
   if (R.status === "waiting") return;
@@ -4741,7 +4923,7 @@ const CH = {
   imod(a, b) { if (b === 0) CH.err("باقیمانده بر صفر."); return a % b; },
   ipow(a, b, isInt) { const r = Math.pow(a, b); if (!Number.isFinite(r)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); if (isInt && Math.abs(r) > 9007199254740991) CH.err(INT_MSG); return r === 0 ? 0 : r; },
   ti(v) { const C = CURC; if (v % 1 !== 0 && !C.warned) { C.warned = true; toast("بخش اعشاری هنگام انتساب به متغیر صحیح حذف شد."); } const r = Math.trunc(v); if (Math.abs(r) > 9007199254740991) CH.err(INT_MSG); return r === 0 ? 0 : r; },
-  f6(v) { if (Math.abs(v) >= 1e21) return BigInt(v).toString(); const s = v.toFixed(6).replace(/\.?0+$/, ""); return s === "-0" ? "0" : s; },
+  f6(v) { if (Math.abs(v) >= 1e21) return BigInt(v).toString(); return fmtReal(v); },
   fi(v) { return String(v); },
   /* عبارت‌های «توانِ صحیح با توانِ متغیر» نوعشان فقط در زمان اجرا معلوم می‌شود؛ همانند
      مفسر با جعبه‌ی {t, v} کار می‌کنند (بقیه‌ی عبارت‌ها عدد خالص‌اند و سریع می‌مانند) */
@@ -5628,12 +5810,12 @@ function openExport() {
 
 /* ---------- files, samples, dialogs ---------- */
 function saveProjectFile() {
-  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs }, null, 2)], { type: "application/json" }), fileBase() + ".json");
+  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: S.tests.cases.length ? S.tests : undefined }, null, 2)], { type: "application/json" }), fileBase() + ".json");
 }
 function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
   const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
   if (d && d.app === "flowchart-backup") throw new Error("این فایل پشتیبان است؛ از «پشتیبان‌گیری» بازیابی کن.");
-  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs };
+  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs, tests: d.tests };
 }
 function openFilesInTabs(files) { // هر فایل json/txt در یک تب
   files = [...files]; if (!files.length) return;
@@ -5642,7 +5824,7 @@ function openFilesInTabs(files) { // هر فایل json/txt در یک تب
     if (!/\.(json|txt)$/i.test(f.name) && !/^text\//.test(f.type)) { bad.push(f.name + " (فقط json و txt)"); return res(); }
     if (f.size > 3e6) { bad.push(f.name + " (بزرگ‌تر از ۳ مگابایت)"); return res(); }
     const r = new FileReader();
-    r.onload = () => { try { const p = readProjectText(f.name, String(r.result)); if (openInTab(p.name, p.prog, p.inputs)) ok++; else bad.push(f.name + " (تب‌ها پر است)"); } catch (e) { bad.push(f.name + " (" + e.message + ")"); } res(); };
+    r.onload = () => { try { const p = readProjectText(f.name, String(r.result)); if (openInTab(p.name, p.prog, p.inputs, p.tests)) ok++; else bad.push(f.name + " (تب‌ها پر است)"); } catch (e) { bad.push(f.name + " (" + e.message + ")"); } res(); };
     r.onerror = () => { bad.push(f.name); res(); };
     r.readAsText(f);
   });
@@ -5677,7 +5859,7 @@ async function streamBytes(bytes, Ctor, fmt, limit) {
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 async function makeShareToken() {
-  const raw = new TextEncoder().encode(JSON.stringify({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50) }));
+  const raw = new TextEncoder().encode(JSON.stringify({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: S.tests.cases.length && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined }));
   if (typeof CompressionStream === "function") { try { return "z." + b64u.enc(await streamBytes(raw, CompressionStream, "deflate-raw")); } catch (e) {} }
   return "u." + b64u.enc(raw);
 }
@@ -5687,7 +5869,7 @@ async function readShareToken(tok) {
   else if (!tok.startsWith("u.")) throw new Error("لینک نامعتبر است.");
   const d = JSON.parse(new TextDecoder().decode(bytes));
   if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
-  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || "فلوچارت اشتراکی", text: d.t.slice(0, 200000), inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || "فلوچارت اشتراکی", text: d.t.slice(0, 200000), tests: d.q, inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
 }
 async function openShare() {
   if (!progHasWork(S.prog)) return toast("فلوچارت خالی است؛ اول چیزی بساز.");
@@ -5710,7 +5892,7 @@ async function handleShareHash() {
   try { d = await readShareToken(m[1]); prog = parseProgram(d.text); } catch (e) { clearShareHash(); toast("لینک اشتراک باز نشد" + (e && /[\u0600-\u06FF]/.test(e.message) ? ": " + e.message : "؛ لینک ناقص یا خراب است (شاید هنگام فرستادن بریده شده)."), "err"); return true; }
   let name = d.name; if (name === S.name || recentList().some(r => r && r.name === name && r.text !== d.text)) name += " (اشتراکی)";
   openModal("فلوچارت اشتراکی", `<p>برایتان فلوچارت «<b>${esc(d.name)}</b>» فرستاده شده. بازش کنم؟</p><p style="font-size:12px;opacity:.8">پروژهٔ فعلی شما از بین نمی‌رود؛ در «پروژه‌های اخیر» صفحهٔ شروع می‌ماند.</p>`,
-    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
+    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
      { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
   return true;
 }
@@ -5752,9 +5934,9 @@ function openBackup() {
      { label: "بازیابی از فایل", fn: () => { closeModal(); const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json"; inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const b = JSON.parse(r.result); if (!b || b.app !== "flowchart-backup" || typeof b.keys !== "object") throw new Error("این فایل پشتیبان این برنامه نیست."); restoreBackup(b); } catch (e) { toast("بازیابی ممکن نشد: " + e.message, "err"); } }; r.readAsText(f); }; inp.click(); } },
      { label: "بستن", fn: closeModal }]);
 }
-function copyText(txt) {
-  const fb = () => { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); toast(ok ? "کد کپی شد." : "کپی در این مرورگر ممکن نشد؛ متن را انتخاب و کپی کنید.", ok ? "ok" : "err"); };
-  try { navigator.clipboard.writeText(txt).then(() => toast("کد کپی شد.", "ok"), fb); } catch (e) { fb(); }
+function copyText(txt, msg) {
+  const fb = () => { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); toast(ok ? (msg || "کد کپی شد.") : "کپی در این مرورگر ممکن نشد؛ متن را انتخاب و کپی کنید.", ok ? "ok" : "err"); };
+  try { navigator.clipboard.writeText(txt).then(() => toast(msg || "کد کپی شد.", "ok"), fb); } catch (e) { fb(); }
 }
 /* رنگ‌آمیزی کد، شبیه ویرایشگرها (فقط برای نمایش) */
 const HL_KW = new Set(["if", "else", "while", "for", "return", "func", "main", "decl", "call", "do", "input", "output", "newline"]);
@@ -5777,17 +5959,469 @@ function highlightLine(line) {
   }
   return out + esc(line.slice(last));
 }
+/* ───────── خروجی کد: C++ / C / Python ─────────
+   از روی همان درختِ تحلیل‌شده‌ی برنامه ساخته می‌شود؛ همه‌جا تایپِ ایستا (int / real) محاسبه می‌شود تا
+   تقسیم صحیح، تبدیل نوع و قالب چاپ مثل مفسر رفتار کند. */
+const CG_CPP_RES = new Set("alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq NULL EOF stdin stdout stderr cin cout cerr endl string main".split(" "));
+const CG_LIB = new Set("abs labs llabs fabs max min swap count sort find distance left right next prev pow sqrt floor ceil round log log2 log10 exp sin cos tan asin acos atan atan2 sinh cosh tanh y0 y1 j0 j1 yn jn time rand srand div ldiv index rindex remove rename size data end begin list map set vector pair array move copy fill error signal exit abort system printf scanf puts gets getchar putchar malloc free calloc realloc atoi atof strlen strcmp strcpy memcpy memset clock gamma lgamma tgamma erf trunc rint nearbyint fmod fmin fmax hypot cbrt remainder accumulate iota reverse unique merge partition lower_bound upper_bound binary_search equal mismatch search replace transform generate for_each any_of all_of none_of".split(" "));
+const CG_PY_RES = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield math sys Decimal ROUND_HALF_UP main".split(" "));
+function genCode(prog, lang, opt) {
+  const t = genCode0(prog, lang, opt);
+  return lang !== "py" && opt && opt.int32 ? t.replace(/long long/g, "int").replace(/%lld/g, "%d") : t; // نوعِ صحیحِ ۳۲بیتی (آشناتر برای دانشجو؛ بازه‌اش کوچک‌تر است)
+}
+function genCode0(prog, lang, opt) {
+  opt = opt || {};
+  const exact = lang !== "cpp" || opt.mode !== "simple";
+  const DEC = Math.max(0, Math.min(10, opt.decimals == null ? 6 : opt.decimals));
+  const PY = lang === "py", C = lang === "c", CPP = lang === "cpp";
+  const userFns = new Map(prog.funcs.map(f => [f.name, f]));
+  const uses = new Set();
+  const ID = (n, isFn) => {
+    let bad = n[0] === "_" || n === "main" || (PY ? CG_PY_RES.has(n) : CG_CPP_RES.has(n)) || (isFn && !PY && CG_LIB.has(n));
+    if (PY && isFn && /^(abs|max|min|int|float|str|len|range|list|sum|print|input|type|round|pow|set|map)$/.test(n)) bad = true;
+    return bad ? n + "_" : n;
+  };
+  const isBuiltin = n => n in BUILTIN && !userFns.has(n);
+  const INT = PY ? "int" : "long long", REAL = PY ? "float" : "double";
+  const PREC = { "||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, "<=": 4, ">": 4, ">=": 4, "+": 5, "-": 5, "*": 6, "/": 6, "%": 6 };
+  const isCmp = op => op === "==" || op === "!=" || op === "<" || op === "<=" || op === ">" || op === ">=";
+  const isBoolK = e => (e.k === "bin" && (isCmp(e.op) || e.op === "&&" || e.op === "||")) || (e.k === "un" && e.op === "!");
+  const err = m => { throw new Error(m); };
+  let sc = new Map();
+  const slot = n => sc.get(n) || { type: "int", arr: false };
+  function ty(e) {
+    switch (e.k) {
+      case "num": return e.text.includes(".") ? "real" : "int";
+      case "var": case "index": return slot(e.name).type;
+      case "un": return e.op === "floor" || e.op === "!" ? "int" : ty(e.a);
+      case "bin": {
+        if (isCmp(e.op) || e.op === "&&" || e.op === "||") return "int";
+        return ty(e.a) === "int" && ty(e.b) === "int" ? "int" : "real";
+      }
+      case "call": {
+        if (isBuiltin(e.name)) {
+          const ts = e.args.map(ty), anyR = ts.includes("real");
+          if (e.name === "sqrt") return "real";
+          if (e.name === "abs") return ts[0];
+          if (e.name === "ceil" || e.name === "round") return "int";
+          return anyR ? "real" : "int";
+        }
+        const f = userFns.get(e.name); return f ? (f.ret === "void" ? "int" : f.ret) : "int";
+      }
+    }
+    return "int";
+  }
+  const cv = (code, from, to) => {
+    if (to === from) return code;
+    if (PY) return to === "int" ? `int(${code})` : `float(${code})`;
+    return to === "int" ? `(long long)(${code})` : code;
+  };
+  function ex(e, min) {
+    min = min || 0;
+    let s, p = 9;
+    switch (e.k) {
+      case "num": {
+        const isR = e.text.includes(".");
+        if (PY) s = isR ? e.text : String(e.v);
+        else s = isR ? e.text : (Math.abs(e.v) > 2147483647 ? e.text + "LL" : e.text);
+        break;
+      }
+      case "var": s = ID(e.name); break;
+      case "index": s = ID(e.name) + "[" + V(e.idx) + "]"; break;
+      case "un":
+        if (e.op === "floor") {
+          if (ty(e.a) === "int") { s = ex(e.a, min); p = 9; break; }
+          if (PY) { uses.add("math"); s = `math.floor(${V(e.a)})`; } else s = `(long long)floor(${ex(e.a)})`;
+        } else if (e.op === "-") { s = "-" + ex(e.a, 8); p = 8; }
+        else { s = PY ? `(not ${ex(e.a, 8)})` : "!" + ex(e.a, 8); p = PY ? 9 : 8; }
+        break;
+      case "call": s = callCode(e); break;
+      case "bin": {
+        const op = e.op;
+        if (op === "^") {
+          const ints = ty(e.a) === "int" && ty(e.b) === "int";
+          if (PY) { uses.add("math"); s = ints ? `(${ex(e.a, 7)} ** ${ex(e.b, 7)})` : `math.pow(${V(e.a)}, ${V(e.b)})`; }
+          else { if (ints) { uses.add("ipow"); s = `_ipow(${ex(e.a)}, ${ex(e.b)})`; } else s = `pow(${ex(e.a)}, ${ex(e.b)})`; }
+          break;
+        }
+        const ints = ty(e.a) === "int" && ty(e.b) === "int";
+        p = PREC[op];
+        const arith = !(op === "&&" || op === "||");
+        const side = (x, right) => {
+          let t = PY && arith && isBoolK(x) ? V(x) : ex(x, right ? p + 1 : p);
+          if (PY && isCmp(op) && x.k === "bin" && isCmp(x.op)) t = `(${t})`;
+          return t;
+        };
+        if (PY && op === "/" && ints) { uses.add("idiv"); s = `_idiv(${V(e.a)}, ${V(e.b)})`; p = 9; }
+        else if (PY && op === "%") { uses.add("idiv"); s = `_imod(${V(e.a)}, ${V(e.b)})`; p = 9; }
+        else {
+          const sym = PY ? (op === "&&" ? "and" : op === "||" ? "or" : op) : op;
+          s = side(e.a, false) + " " + sym + " " + side(e.b, true);
+        }
+        break;
+      }
+      default: err("عبارت پشتیبانی نمی‌شود.");
+    }
+    return p < min ? "(" + s + ")" : s;
+  }
+  // عبارت به‌عنوان «مقدار» (در پایتون، نتیجه‌ی مقایسه/منطقی باید ۰ یا ۱ باشد نه True/False)
+  function V(e) {
+    const s = ex(e);
+    if (!PY || !isBoolK(e)) return s;
+    return e.k === "bin" && isCmp(e.op) ? `int(${s})` : `int(bool(${s}))`;
+  }
+  function callCode(e) {
+    if (isBuiltin(e.name)) {
+      const a = e.args, ts = a.map(ty), anyR = ts.includes("real");
+      switch (e.name) {
+        case "sqrt": if (PY) { uses.add("math"); return `math.sqrt(${V(a[0])})`; } return `sqrt(${ex(a[0])})`;
+        case "abs": if (PY) return `_abs(${V(a[0])})`; return ts[0] === "int" ? (C ? `llabs(${ex(a[0])})` : `abs(${ex(a[0])})`) : `fabs(${ex(a[0])})`;
+        case "ceil": if (PY) { uses.add("math"); return `math.ceil(${V(a[0])})`; } return `(long long)ceil(${ex(a[0])})`;
+        case "round": if (PY) { uses.add("rnd"); return `_rnd(${V(a[0])})`; } uses.add("rnd"); return `_rnd(${ex(a[0])})`;
+        case "min": case "max": {
+          if (PY) return `_${e.name}(${V(a[0])}, ${V(a[1])})`;
+          if (C) { uses.add(e.name + (anyR ? "d" : "i")); return `_${e.name}${anyR ? "d" : "i"}(${ex(a[0])}, ${ex(a[1])})`; }
+          const T = anyR ? "double" : "long long";
+          return `${e.name}<${T}>(${ex(a[0])}, ${ex(a[1])})`;
+        }
+      }
+    }
+    const f = userFns.get(e.name);
+    const args = e.args.map((x, i) => {
+      const p = f && f.params[i];
+      if (!p) return V(x);
+      if (p.isArr) return V(x);
+      return cv(V(x), ty(x), p.type);
+    });
+    return ID(e.name, true) + "(" + args.join(", ") + ")";
+  }
+  /* ───── دستورها ───── */
+  const lines = [];
+  const ind = n => "    ".repeat(n);
+  const put = (n, t) => lines.push(ind(n) + t);
+  const strLit = t => PY ? JSON.stringify(t) : '"' + t.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+  function outItems(args) {
+    return args.map(a => {
+      if (/^"[^"]*"$/.test(a)) return { lit: strLit(a.slice(1, -1)) };
+      const e = parseExpr(a); return { e, t: ty(e) };
+    });
+  }
+  function emitOutput(args, n) {
+    const it = outItems(args);
+    if (PY) {
+      uses.add("io");
+      put(n, "_out(" + it.map(x => x.lit ? x.lit : x.t === "real" ? (uses.add("fmt"), `_fmt(${V(x.e)})`) : `str(${V(x.e)})`).join(", ") + ")");
+    } else if (CPP) {
+      if (exact) {
+        uses.add("io");
+        put(n, "_sp(); cout << " + it.map(x => x.lit ? x.lit : x.t === "real" ? (uses.add("fmt"), `_R(${ex(x.e)})`) : ex(x.e, 5)).join(' << " " << ') + ";");
+      } else put(n, "cout << " + it.map(x => x.lit ? x.lit : ex(x.e, 5)).join(' << " " << ') + ' << " ";');
+    } else {
+      uses.add("io");
+      const fm = [], av = [];
+      it.forEach(x => { if (x.lit) { fm.push("%s"); av.push(x.lit); } else if (x.t === "real") { uses.add("fmt"); fm.push("%s"); av.push(`_R(${ex(x.e)})`); } else { fm.push("%lld"); av.push(`(long long)(${ex(x.e)})`); } });
+      put(n, `_sp(); printf("${fm.join(" ")}", ${av.join(", ")});`);
+    }
+  }
+  function lval(t) { return t.k === "index" ? ID(t.name) + "[" + V(t.idx) + "]" : ID(t.name); }
+  function assignCode(a) {
+    const tgt = a.target, tt = slot(tgt.name).type;
+    if (a.op === "=") return lval(tgt) + " = " + cv(V(a.value), ty(a.value), tt);
+    const op = a.op[0];
+    if (!PY) return lval(tgt) + " " + op + "= " + ex(a.value, 5);
+    const synth = { k: "bin", op, a: tgt, b: a.value };
+    return lval(tgt) + " = " + cv(V(synth), ty(synth), tt);
+  }
+  function emitInput(args, n) {
+    const ts = args.map(a => inputTarget(a));
+    if (PY) {
+      uses.add("in");
+      ts.forEach(t => put(n, lval(t) + " = " + (slot(t.name).type === "int" ? "_ri()" : "_rr()")));
+    } else if (CPP) put(n, "cin >> " + ts.map(lval).join(" >> ") + ";");
+    else ts.forEach(t => put(n, `scanf("${slot(t.name).type === "int" ? "%lld" : "%lf"}", &${lval(t)});`));
+  }
+  function cond(c) { if (c.k === "concept") err(`شرطِ توصیفی «${c.text}» به کد تبدیل نمی‌شود؛ اول آن را به یک شرط واقعی (مثل n > 0) تبدیل کن.`); return ex(c.e); }
+  function emitDecl(s, n) {
+    for (const d of s.vars) {
+      const t = d.type, nm = ID(d.name);
+      if (d.arrLen == null) {
+        const init = d.init != null && d.init !== "" ? parseExpr(d.init) : null;
+        const v = init ? cv(V(init), ty(init), t) : (t === "int" ? "0" : "0.0");
+        put(n, PY ? `${nm} = ${v}` : `${t === "int" ? INT : REAL} ${nm} = ${v};`);
+      } else {
+        const parts = d.init != null && d.init !== "" ? splitTopLevel(d.init, ",").map(x => x.trim()).filter(Boolean).map(parseExpr) : [];
+        const vals = parts.map(x => cv(V(x), ty(x), t));
+        if (PY) put(n, `${nm} = [${vals.join(", ")}]` + (d.arrLen > vals.length ? ` + [${t === "int" ? "0" : "0.0"}] * ${d.arrLen - vals.length}` : ""));
+        else put(n, `${t === "int" ? INT : REAL} ${nm}[${d.arrLen}] = {${vals.join(", ")}};`);
+      }
+    }
+  }
+  function expand(list) { // «چندسطری» → دستورهای جدا
+    const out = [];
+    for (const s of list) {
+      if (s.k === "multi") s.body.forEach((r, i) => { if (i && s.sub === "output") out.push({ k: "newline" }); out.push(r); });
+      else out.push(s);
+    }
+    return out;
+  }
+  function block(list, n) {
+    const L = expand(list); const before = lines.length;
+    for (const s of L) stmt(s, n);
+    if (PY && lines.length === before) put(n, "pass");
+  }
+  function stmt(s, n) {
+    switch (s.k) {
+      case "decl": emitDecl(s, n); break;
+      case "input": emitInput(s.args, n); break;
+      case "output": emitOutput(s.args, n); break;
+      case "newline":
+        if (PY) { uses.add("io"); put(n, "_nl()"); } else if (CPP) put(n, exact ? "_nl();" : "cout << endl;"); else { uses.add("io"); put(n, "_nl();"); }
+        break;
+      case "assign": put(n, assignCode(s.expr) + (PY ? "" : ";")); break;
+      case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
+      case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
+      case "return": {
+        const rt = cur.ret;
+        put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), rt) : "") + (PY ? "" : ";"));
+        break;
+      }
+      case "if":
+        put(n, PY ? `if ${cond(s.cond)}:` : `if (${cond(s.cond)}) {`);
+        block(s.then, n + 1);
+        if (s.else && s.else.length) { put(n, PY ? "else:" : "} else {"); block(s.else, n + 1); }
+        if (!PY) put(n, "}");
+        break;
+      case "while":
+        put(n, PY ? `while ${cond(s.cond)}:` : `while (${cond(s.cond)}) {`);
+        block(s.body, n + 1);
+        if (!PY) put(n, "}");
+        break;
+      case "for":
+        if (PY) {
+          put(n, assignCode(s.init));
+          put(n, `while ${ex(s.cond)}:`);
+          block(s.body, n + 1); put(n + 1, assignCode(s.step));
+        } else {
+          put(n, `for (${assignCode(s.init)}; ${ex(s.cond)}; ${assignCode(s.step)}) {`);
+          block(s.body, n + 1); put(n, "}");
+        }
+        break;
+      default: err("دستور پشتیبانی‌نشده: " + s.k);
+    }
+  }
+  function collect(f) {
+    sc = new Map();
+    (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr }));
+    for (const s of expand(f.body)) if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null }));
+  }
+  let cur = { ret: "int" };
+  const protos = [], fnLines = [];
+  const paramList = f => f.params.map(p => p.isArr ? `${p.type === "int" ? INT : REAL} ${ID(p.name)}[]` : `${p.type === "int" ? INT : REAL} ${ID(p.name)}`).join(", ");
+  for (const f of prog.funcs) {
+    collect(f); cur = f; lines.length = 0;
+    const rt = f.ret === "void" ? "void" : (f.ret === "int" ? INT : REAL);
+    if (PY) put(0, `def ${ID(f.name, true)}(${f.params.map(p => ID(p.name)).join(", ")}):`);
+    else { protos.push(`${rt} ${ID(f.name, true)}(${paramList(f)});`); put(0, `${rt} ${ID(f.name, true)}(${paramList(f)}) {`); }
+    block(f.body, 1);
+    if (!PY) put(0, "}");
+    fnLines.push(lines.slice().join("\n"));
+  }
+  collect(prog.main); cur = { ret: "int" }; lines.length = 0;
+  if (PY) put(0, "def main():"); else put(0, "int main() {");
+  block(prog.main.body, 1);
+  if (!PY) put(1, "return 0;");
+  if (!PY) put(0, "}");
+  const mainText = lines.join("\n");
+  /* ───── سرِ فایل و کمکی‌ها ───── */
+  const H = [];
+  const NS = String(DEC);
+  if (PY) {
+    H.push("import sys");
+    if (uses.has("math") || uses.has("fmt")) H.push("import math");
+    if (uses.has("fmt")) H.push("from decimal import Decimal, ROUND_HALF_UP");
+    H.push("");
+    if (uses.has("min") || true) H.push("_min, _max, _abs = min, max, abs");
+    if (uses.has("in")) H.push("", "_tok = sys.stdin.read().split()", "_pos = 0", "def _next():", "    global _pos", "    t = _tok[_pos]", "    _pos += 1", "    return t", "def _ri():", "    t = _next()", "    try:", "        return int(t)", "    except ValueError:", "        return int(float(t))", "def _rr():", "    return float(_next())");
+    if (uses.has("io")) H.push("", "_first = True", "def _out(*a):", "    global _first", "    if not _first:", "        sys.stdout.write(' ')", "    _first = False", "    sys.stdout.write(' '.join(a))", "def _nl():", "    global _first", "    sys.stdout.write('\\n')", "    _first = True");
+    if (uses.has("fmt")) H.push("", "def _fmt(v):", "    if abs(v) >= 1e21:", "        return str(int(v))", `    s = format(Decimal(v).quantize(Decimal(1).scaleb(-${NS}), rounding=ROUND_HALF_UP), 'f')`, ...(DEC > 0 ? ["    if '.' in s:", "        s = s.rstrip('0').rstrip('.')"] : []), "    return '0' if s == '-0' else s");
+    if (uses.has("idiv")) H.push("", "def _idiv(a, b):", "    q = abs(a) // abs(b)", "    return q if (a < 0) == (b < 0) else -q", "def _imod(a, b):", "    return a - b * _idiv(a, b)");
+    if (uses.has("rnd")) H.push("", "def _rnd(x):", "    r = math.floor(abs(x) + 0.5)", "    return -r if x < 0 else r");
+    H.push("");
+    return [H.join("\n"), ...fnLines, mainText, "", 'if __name__ == "__main__":', "    main()", ""].join("\n\n").replace(/\n\n\n+/g, "\n\n") ;
+  }
+  if (CPP) {
+    H.push("#include <iostream>");
+    if (exact) H.push("#include <string>", "#include <cstdio>");
+    H.push("#include <cmath>", "#include <cstdlib>", "#include <algorithm>", "using namespace std;", "");
+    if (uses.has("ipow")) H.push("static long long _ipow(long long a, long long b) {", "    long long r = 1;", "    while (b > 0) {", "        if (b & 1) r *= a;", "        b >>= 1;", "        if (b) a *= a;", "    }", "    return r;", "}", "");
+    if (uses.has("rnd")) H.push("static long long _rnd(double x) {", "    return (long long)(x < 0 ? -floor(-x + 0.5) : floor(x + 0.5));", "}", "");
+    if (exact) {
+      H.push("static bool _first = true;", "static void _sp() { if (!_first) cout << ' '; _first = false; }", "static void _nl() { cout << endl; _first = true; }", "");
+      if (uses.has("fmt")) H.push(`// چاپِ real با حداکثر ${NS} رقم اعشار و حذف صفرهای انتها (مثل خروجیِ «روند»)`, "static string _R(double v) {", "    double a = fabs(v);", "    char b[512];", '    if (a >= 1e21) { snprintf(b, sizeof b, "%.0f", v); return b; }', '    snprintf(b, sizeof b, "%.80f", a);', "    string t = b;", "    size_t p = t.find('.');", `    if (t[p + ${DEC + 1}] == '5' && t.find_first_not_of('0', p + ${DEC + 2}) == string::npos) a = nextafter(a, 1e300);`, `    snprintf(b, sizeof b, "%.${NS}f", a);`, "    string s = b;", ...(DEC > 0 ? ["    s.erase(s.find_last_not_of('0') + 1);", "    if (s.back() == '.') s.pop_back();"] : []), '    if (v < 0 && s != "0") s = "-" + s;', "    return s;", "}", "");
+    }
+    return [H.join("\n"), protos.join("\n"), "", ...fnLines.map(x => x + "\n"), mainText, ""].join("\n").replace(/\n\n\n+/g, "\n\n");
+  }
+  // C
+  H.push("#include <stdio.h>", "#include <stdlib.h>", "#include <math.h>", "#include <string.h>", "");
+  if (uses.has("ipow")) H.push("static long long _ipow(long long a, long long b) {", "    long long r = 1;", "    while (b > 0) {", "        if (b & 1) r *= a;", "        b >>= 1;", "        if (b) a *= a;", "    }", "    return r;", "}", "");
+  if (uses.has("rnd")) H.push("static long long _rnd(double x) {", "    return (long long)(x < 0 ? -floor(-x + 0.5) : floor(x + 0.5));", "}", "");
+  for (const m of ["min", "max"]) {
+    if (uses.has(m + "i")) H.push(`static long long _${m}i(long long a, long long b) { return a ${m === "min" ? "<" : ">"} b ? a : b; }`);
+    if (uses.has(m + "d")) H.push(`static double _${m}d(double a, double b) { return a ${m === "min" ? "<" : ">"} b ? a : b; }`);
+  }
+  H.push("static int _first = 1;", "static void _sp(void) { if (!_first) putchar(' '); _first = 0; }", "static void _nl(void) { putchar('\\n'); _first = 1; }", "");
+  if (uses.has("fmt")) H.push(`/* چاپِ real با حداکثر ${NS} رقم اعشار و حذف صفرهای انتها (مثل خروجیِ «روند») */`, "static const char *_R(double v) {", "    static char ring[8][600];", "    static int k = 0;", "    char *s = ring[k++ & 7];", "    double a = fabs(v);", '    if (a >= 1e21) { snprintf(s, 600, "%.0f", v); return s; }', '    snprintf(s, 600, "%.80f", a);', "    char *p = strchr(s, '.');", `    if (p[${DEC + 1}] == '5' && strspn(p + ${DEC + 2}, "0") == strlen(p + ${DEC + 2})) a = nextafter(a, 1e300);`, `    snprintf(s, 600, "%.${NS}f", a);`, ...(DEC > 0 ? ["    size_t n = strlen(s);", "    while (n > 0 && s[n - 1] == '0') s[--n] = 0;", "    if (n > 0 && s[n - 1] == '.') s[--n] = 0;"] : []), '    if (v < 0 && strcmp(s, "0") != 0) { memmove(s + 1, s, strlen(s) + 1); s[0] = \'-\'; }', "    return s;", "}", "");
+  return [H.join("\n"), protos.join("\n"), "", ...fnLines.map(x => x + "\n"), mainText, ""].join("\n").replace(/\n\n\n+/g, "\n\n");
+}
+
+/* ───────── تنظیمات اجرا ───────── */
+const SET_DEF = { maxSteps: 200000, fastTime: 8, decimals: 6 };
+let SETTINGS = { ...SET_DEF };
+function normSettings(o) {
+  o = o || {};
+  const n = (v, lo, hi, d) => { v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  return { maxSteps: n(o.maxSteps, 1000, 5000000, SET_DEF.maxSteps), fastTime: n(o.fastTime, 1, 60, SET_DEF.fastTime), decimals: n(o.decimals, 0, 10, SET_DEF.decimals) };
+}
+function loadSettings() { try { return normSettings(JSON.parse(localStorage.getItem("fc.settings") || "{}")); } catch (e) { return { ...SET_DEF }; } }
+function applySettings(o) {
+  SETTINGS = normSettings(o);
+  CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
+}
+const APP_BUILD = "2026-12-22b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+async function checkUpdate() {
+  if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
+  toast("در حال بررسی…");
+  let txt;
+  try { const r = await fetch(new URL("index.html", location.href).href + "?_=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw 0; txt = await r.text(); }
+  catch (e) { return toast("اتصال به اینترنت لازم است.", "err"); }
+  const m = /const APP_BUILD = "([^"]+)"/.exec(txt);
+  if (!m) return toast("بررسی انجام نشد.", "err");
+  if (m[1] === APP_BUILD) return toast("نسخه‌ی شما به‌روز است.", "ok");
+  openModal("نسخه‌ی جدید", `<p style="line-height:2">نسخه‌ی تازه‌تری از «روند» روی سایت هست. با «به‌روزرسانی» صفحه دوباره بارگذاری می‌شود؛ <b>پروژه‌ها، تنظیمات و پیشرفت‌ات پاک نمی‌شوند</b>.</p>`,
+    [{ label: "به‌روزرسانی", primary: true, fn: refreshApp }, { label: "بعداً", fn: closeModal }]);
+}
+async function refreshApp() {
+  try { saveLocal(); } catch (e) {}
+  try {
+    if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+    const base = new URL("./", location.href).href;
+    for (const f of ["index.html", "sw.js", "manifest.webmanifest"]) await fetch(base + f, { cache: "reload" }).catch(() => {});
+  } catch (e) {}
+  location.reload();
+}
+function openSettings() {
+  const q = SETTINGS;
+  openModal("تنظیمات اجرا", `<div class="set-form">
+    <div class="form-row"><label>سقف گام در اجرای معمولی</label><input id="set-steps" type="number" min="1000" max="5000000" step="1000" value="${q.maxSteps}" dir="ltr"><small>پیش‌فرض ${SET_DEF.maxSteps.toLocaleString("fa-IR")}. حلقه‌ی بی‌پایان بعد از این تعداد گام متوقف می‌شود.</small></div>
+    <div class="form-row"><label>سقف زمان در اجرای سریع (ثانیه)</label><input id="set-time" type="number" min="1" max="60" step="1" value="${q.fastTime}" dir="ltr"><small>پیش‌فرض ${faNum(SET_DEF.fastTime)} ثانیه.</small></div>
+    <div class="form-row"><label>حداکثر رقم اعشار در چاپِ عدد real</label><input id="set-dec" type="number" min="0" max="10" step="1" value="${q.decimals}" dir="ltr"><small>پیش‌فرض ${faNum(SET_DEF.decimals)}؛ صفرهای انتها حذف می‌شوند. آزمون‌های ذخیره‌شده با همین قالب سنجیده می‌شوند (تمرین‌های کتاب همیشه با ${faNum(6)} رقم).</small></div>
+  </div>`, [{ label: "ذخیره", primary: true, fn: () => {
+    const o = normSettings({ maxSteps: $("#set-steps").value, fastTime: $("#set-time").value, decimals: $("#set-dec").value });
+    applySettings(o); try { localStorage.setItem("fc.settings", JSON.stringify(o)); } catch (e) {}
+    closeModal(); if (typeof renderTests === "function") try { renderTests(); } catch (e) {}
+    toast("تنظیمات ذخیره شد.", "ok");
+  } }, { label: "بررسی به‌روزرسانی", fn: () => { closeModal(); checkUpdate(); } }, { label: "بازگشت به پیش‌فرض", fn: () => { applySettings({ ...SET_DEF }); try { localStorage.removeItem("fc.settings"); } catch (e) {} closeModal(); toast("تنظیمات به حالت پیش‌فرض برگشت.", "ok"); } }, { label: "بستن", fn: closeModal }]);
+}
+/* ───────── هوش مصنوعی: پرامپت‌ها، کپی خطا، توضیح و باگ‌یابی ───────── */
+const AI_PROMPTS = {"student": "نقش تو:\nتو دستیار درس «مبانی کامپیوتر و برنامه‌سازی» هستی. باید مسئله‌ای را که در انتها می‌نویسم به یک برنامهٔ متنی تبدیل کنی که در برنامهٔ فلوچارت‌ساز «روند» وارد می‌شود و خودکار به فلوچارت درسی تبدیل می‌شود.\nسطح خروجی: «دانشجوی ترم یک». یعنی ساده‌ترین راه‌حلی که یک دانشجوی تازه‌کار می‌توانست خودش بنویسد و در کلاس توضیح بدهد، نه کوتاه‌ترین یا سریع‌ترین راه‌حل.\n\nقوانین سبک «دانشجویی» (اولویت با خوانایی و سادگی):\n۱. راه‌حل مستقیم و مرحله‌به‌مرحله: همان کاری را که صورت مسئله می‌گوید به ترتیب انجام بده. الگوریتم هوشمندانه یا میان‌بر (مثل فرمول بسته، ریشه‌ی دوم برای اعداد اول، بیت‌ها) نیاور مگر خود مسئله بخواهد.\n۲. تا جایی که مسئله لازم ندارد، از تابع (func) استفاده نکن؛ همه‌چیز را در main بنویس. فقط اگر مسئله صریحاً «تابع» خواست از تابع استفاده کن.\n۳. آرایه فقط وقتی که مسئله داده‌های زیاد و پشت‌سرهم دارد یا صراحتاً آرایه خواسته.\n۴. توابع آماده (max, min, abs, round, ceil, [x]) و انتساب مرکب (+=, -=, ...) استفاده نکن؛ با دستورهای ساده بنویس: s = s + x، و برای بیشینه/کمینه از if استفاده کن.\n۵. برای تکرار با تعداد مشخص از for و برای تکرار با شرط از while استفاده کن (همان‌طور که در کلاس تدریس می‌شود).\n۶. نام متغیرها کوتاه و آشنا و گویا: n, i, j, sum, count, max_val, found. (از نام‌های خیلی کوتاه و مبهم یا خیلی طولانی پرهیز کن.)\n۷. هر شکل (هر خط) یک کار ساده: در هر خط فقط یک دستور بنویس و عبارت‌های پیچیده و تودرتو را به چند مرحله بشکن. شرط‌های ساده بنویس؛ شرط ترکیبی (&&, ||) فقط وقتی لازم است.\n۸. ابتدا ورودی‌ها را بگیر (با یک input برای هر داده یا یک input برای چند داده)، سپس محاسبه، سپس خروجی. خروجی را با یک متن فارسی کوتاه توضیح بده: output(\"مجموع =\", s).\n۹. حداکثر دو سطح تودرتویی (حلقه داخل حلقه یا if داخل حلقه). بیشتر از آن را ساده‌تر کن.\n۱۰. حدود هر ۳ تا ۵ خط یک کامنت کوتاه فارسی بگذار (// ...) که بگوید این بخش چه می‌کند.\n۱۱. برای متغیرهایی که شمارنده یا مجموع هستند مقدار اولیه را صریح بنویس (s = 0 ، count = 0 ، f = 1).\n۱۲. اگر مسئله مبهم است، ساده‌ترین تعبیر ممکن را فرض کن و یک خط در توضیح بیرون از کد بنویس (فرضت را بگو).\n۱۳. اگر ورودی نامعتبر ممکن است (مثلاً n منفی) و مسئله دربارهٔ آن حرفی نزده، بررسی اضافه نکن.\n\n=== قالب خروجی (بسیار مهم) ===\n- خروجی تو فقط «یک بلاک کد» است که کاربر آن را در برنامهٔ «روند» (ورود متن) بچسباند. بیرون از بلاک کد حداکثر دو خط توضیح بنویس: ورودی‌های نمونه برای آزمایش (به ترتیب، با فاصله) و خروجی مورد انتظار.\n- نام متغیرها و توابع فقط انگلیسی (ASCII) باشد. متن‌های داخل output و کامنت‌ها می‌توانند فارسی باشند.\n- هیچ توضیح اضافه، هیچ نسخهٔ جایگزین و هیچ کد دوم ننویس.\n\n=== ساختار برنامه ===\nfunc نوع نام(پارامترها) {      ← توابع (اختیاری، قبل یا بعد از main)\n  ...\n  return(مقدار)                ← فقط یک return و فقط در انتهای تابع؛ مقدار حتماً داخل پرانتز\n}\nmain {                          ← برنامهٔ اصلی، دقیقاً یکی\n  ...\n}\n- بیرون از main/func هیچ چیزی ننویس (متغیر سراسری وجود ندارد).\n- main هرگز return ندارد.\n- کامنت: // تا آخر خط.\n- سمی‌کالن اختیاری است؛ ننویس.\n\n=== تعریف متغیر ===\n- همهٔ متغیرها با decl، همان ابتدای main یا تابع (بلافاصله بعد از شروع، قبل از هر دستور دیگر) تعریف می‌شوند. داخل if/for/while هرگز decl ننویس. وسط برنامه هم decl ننویس.\n- نوع‌ها فقط: int, real و آرایه (int A[10] / real G[5] با اندازهٔ ثابت عددی، اندیس از صفر). نوع bool/string/char وجود ندارد؛ درست/نادرست را با int (۱ و ۰) بساز.\n- مثال‌ها: decl int a, b, i   |   decl real avg, x = 1.5   |   decl int A[5]   |   decl int B[3] = {1, 2, 3}   |   decl int n = 10, s = 0\n- متغیر بدون مقدار اولیه قبل از مقداردهی خوانده نشود (خطای اجرا). همه‌چیز را قبل از استفاده مقداردهی کن.\n\n=== دستورهای مجاز (فهرست کامل؛ چیز دیگری وجود ندارد) ===\nانتساب:        a = b + 1        A[i] = A[i - 1] * 2\nانتساب مرکب:   s += x   n -= 1   p *= 2   q /= 2   r %= 3\nورودی:         input(n)   input(a, b)   input(A[i])\nخروجی:         output(x)   output(\"جمع =\", s)      (چند مقدار با فاصله چاپ می‌شوند)\nخط جدید:       newline                              (output به‌خودی‌خود به خط بعد نمی‌رود)\nشرط:           if (شرط) { ... } else { ... }        (else اختیاری است)\nحلقه while:    while (شرط) { ... }\nحلقه for:      for (i = 1; i <= n; i = i + 1) { ... }   (هر سه بخش لازم است؛ گام یک انتساب است، مثل i = i + 1 یا i = i - 2)\nفراخوانی:      f(a, b)   یا   c = f(a, b)           (در داخل عبارت هم مجاز است: output(f(x)))\nبازگشت:        return   یا   return(مقدار)         (فقط در تابع؛ پرانتز برای مقدار الزامی است، مثلاً return(count))\nدستور توصیفی:  do \"یک کار را به فارسی توضیح بده\"    (فقط اگر کاربر صراحتاً فلوچارت مفهومی خواست)\n\n=== چیزهایی که وجود ندارند (هرگز ننویس) ===\nbreak، continue، else if (به جایش داخل else یک if تودرتو بنویس)، do-while، switch، ++ و --، متغیر سراسری، bool، string، printf/print/scanf/cin/cout، آرایهٔ دوبعدی، اشاره‌گر، کلاس.\n- برای خروج زودهنگام از حلقه از یک متغیر پرچم (flag) استفاده کن و آن را در شرط حلقه بگذار: while (i <= n && found == 0).\n- چند return در یک تابع مجاز نیست: نتیجه را در یک متغیر بریز و در انتها فقط یک بار return(...) کن.\n\n=== عبارت‌ها ===\nعملگرها: + - * / % ^ (یا **) مقایسه‌ها < > <= >= == != و منطقی && || !\n- نتیجهٔ مقایسه ۱ یا ۰ است. توان راست‌به‌چپ است.\n- int / int یعنی تقسیم صحیح (به سمت صفر): 7 / 2 = 3. اگر اعشاری لازم است یکی را real کن: 7 / 2.0.\n- % فقط برای عددهای صحیح است. تقسیم بر صفر خطای اجراست.\n- جزء صحیح (گرد به پایین): [x]\n- توابع آماده: sqrt(x) abs(x) ceil(x) round(x) min(a, b) max(a, b)\n- رشته فقط داخل output و به‌صورت \"...\" مجاز است.\n\n=== نام‌ها ===\n- با حرف انگلیسی یا _ شروع شوند، نه با عدد (x2 درست، 2x غلط). حساس به حروف بزرگ/کوچک.\n- این کلمه‌ها رزرو هستند و برای نام متغیر/تابع مجاز نیستند: if else while for return input output newline int real void func main decl call do sqrt\n- نام تابع‌ها تکراری نباشد. نام‌های max/min/abs/ceil/round/sqrt را برای تابع خودت انتخاب نکن.\n\n=== توابع ===\nfunc int fact(int n) { ... return(r) }\nfunc void fill(int B[], int n) { ... return }       ← پارامتر آرایه با [] و با ارجاع\n- نوع بازگشتی: int، real یا void. بازگشتی (recursion) مجاز است.\n- متغیرهای هر تابع در ابتدای همان تابع decl می‌شوند.\n\n=== مثال برای آشنایی با قالب (فقط الگو؛ از آن کپی نکن) ===\nfunc int fact(int n) {\n  decl int r, i\n  r = 1\n  for (i = 1; i <= n; i = i + 1) {\n    r = r * i\n  }\n  return(r)\n}\n\nmain {\n  decl int x\n  input(x)\n  output(\"فاکتوریل =\", fact(x))\n  newline\n}\n\n=== مسئلهٔ من (از اینجا به بعد را من پر می‌کنم) ===\n", "pro": "نقش تو:\nتو یک مهندس نرم‌افزار و مربی الگوریتم هستی. باید مسئله‌ای را که در انتها می‌نویسم به یک برنامهٔ متنی تبدیل کنی که در برنامهٔ فلوچارت‌ساز «روند» وارد می‌شود و خودکار به فلوچارت درسی تبدیل می‌شود.\nسطح خروجی: «بهینه و حرفه‌ای». یعنی تمیز، سریع، ساختارمند و قابل‌استفادهٔ مجدد، با بهترین الگوریتم مناسب و در عین حال کاملاً سازگار با محدودیت‌های زبان «روند» (پایین‌تر آمده است).\n\nقوانین سبک «حرفه‌ای»:\n۱. الگوریتم مناسب را انتخاب کن (مثلاً برای اول‌بودن فقط تا ریشهٔ دوم عدد؛ فرمول بسته به‌جای حلقهٔ بی‌دلیل؛ جلوگیری از محاسبات تکراری؛ الگوریتم اقلیدس برای ب.م.م؛ جستجوی دودویی روی دادهٔ مرتب). پیچیدگی زمانی را تا حد ممکن کم کن.\n۲. منطق قابل‌استفادهٔ مجدد را در تابع بنویس (func) و main را کوتاه و خواندنی نگه دار. هر تابع یک کار مشخص انجام دهد، پارامترها و نوع بازگشتی دقیق باشد (void وقتی مقدار برنمی‌گرداند). برای آرایه‌ها پارامتر int A[] و اندازه n را جدا بده.\n۳. از ابزارهای زبان استفاده کن: انتساب مرکب (+=, -=, *=...)، توابع آماده (sqrt, abs, min, max, ceil, round)، جزء صحیح [x]، شرط ترکیبی (&&, ||, !) و آرایه‌ها.\n۴. نام‌ها معنادار و خودتوضیح‌گر و به انگلیسی: isPrime, countDigits, maxValue, left, right (camelCase یا snake_case، یک‌دست). از نام‌های تک‌حرفی فقط برای اندیس حلقه (i, j) و n برای اندازه استفاده کن.\n۵. تودرتویی را کم کن: برای شروع زودهنگام یا کنار گذاشتن حالت‌های خاص از پرچم (flag) و شرط حلقه استفاده کن، نه break. (در این زبان break وجود ندارد.)\n۶. تکرار کد را حذف کن: اگر یک بلوک دو بار تکرار شد، تابع کن.\n۷. حالت‌های مرزی را درست مدیریت کن (n=0، n=1، آرایهٔ یک‌عضوی، عدد منفی) هرجا مسئله به آن مربوط می‌شود. اگر مسئله ورودی نامعتبر را تعریف نکرده، فقط مواردی را بررسی کن که اجرای درست را تهدید می‌کند (مثل تقسیم بر صفر).\n۸. به محدودیت‌های عددی توجه کن: int دقیق تا حدود ۹ کوادریلیون (۲^۵۳) است؛ بیشتر از آن خطای «سرریز» می‌دهد. اگر ممکن است عددها بزرگ شوند، با ترتیب محاسبات یا باقیمانده جلوی سرریز را بگیر.\n۹. کامنت‌ها کوتاه و فقط برای «چرا» و ایده‌ی الگوریتم باشند، نه تکرار خود کد. بالای هر تابع یک کامنت یک‌خطی بگذار که قرارداد آن را بگوید (// ورودی: ... خروجی: ...).\n۱۰. اگر چند راه‌حل مناسب هست، همان که کم‌خطرتر و خواناتر است را بنویس و در توضیحِ بیرون از کد در یک خط بگو چرا (پیچیدگی زمانی با نماد O).\n۱۱. خروجی با متن فارسی گویا چاپ شود: output(\"ب.م.م =\", g). اگر چند مقدار خروجی دارد از newline بین‌شان استفاده کن.\n۱۲. چون هر شکل در فلوچارت یک کار است، عبارت‌های خیلی طولانی را با یک متغیر میانی بشکن؛ حرفه‌ای بودن یعنی «تمیز»، نه «فشرده‌ترین».\n\n=== قالب خروجی (بسیار مهم) ===\n- خروجی تو فقط «یک بلاک کد» است که کاربر آن را در برنامهٔ «روند» (ورود متن) بچسباند. بیرون از بلاک کد حداکثر دو خط توضیح بنویس: ورودی‌های نمونه برای آزمایش (به ترتیب، با فاصله) و خروجی مورد انتظار.\n- نام متغیرها و توابع فقط انگلیسی (ASCII) باشد. متن‌های داخل output و کامنت‌ها می‌توانند فارسی باشند.\n- هیچ توضیح اضافه، هیچ نسخهٔ جایگزین و هیچ کد دوم ننویس.\n\n=== ساختار برنامه ===\nfunc نوع نام(پارامترها) {      ← توابع (اختیاری، قبل یا بعد از main)\n  ...\n  return(مقدار)                ← فقط یک return و فقط در انتهای تابع؛ مقدار حتماً داخل پرانتز\n}\nmain {                          ← برنامهٔ اصلی، دقیقاً یکی\n  ...\n}\n- بیرون از main/func هیچ چیزی ننویس (متغیر سراسری وجود ندارد).\n- main هرگز return ندارد.\n- کامنت: // تا آخر خط.\n- سمی‌کالن اختیاری است؛ ننویس.\n\n=== تعریف متغیر ===\n- همهٔ متغیرها با decl، همان ابتدای main یا تابع (بلافاصله بعد از شروع، قبل از هر دستور دیگر) تعریف می‌شوند. داخل if/for/while هرگز decl ننویس. وسط برنامه هم decl ننویس.\n- نوع‌ها فقط: int, real و آرایه (int A[10] / real G[5] با اندازهٔ ثابت عددی، اندیس از صفر). نوع bool/string/char وجود ندارد؛ درست/نادرست را با int (۱ و ۰) بساز.\n- مثال‌ها: decl int a, b, i   |   decl real avg, x = 1.5   |   decl int A[5]   |   decl int B[3] = {1, 2, 3}   |   decl int n = 10, s = 0\n- متغیر بدون مقدار اولیه قبل از مقداردهی خوانده نشود (خطای اجرا). همه‌چیز را قبل از استفاده مقداردهی کن.\n\n=== دستورهای مجاز (فهرست کامل؛ چیز دیگری وجود ندارد) ===\nانتساب:        a = b + 1        A[i] = A[i - 1] * 2\nانتساب مرکب:   s += x   n -= 1   p *= 2   q /= 2   r %= 3\nورودی:         input(n)   input(a, b)   input(A[i])\nخروجی:         output(x)   output(\"جمع =\", s)      (چند مقدار با فاصله چاپ می‌شوند)\nخط جدید:       newline                              (output به‌خودی‌خود به خط بعد نمی‌رود)\nشرط:           if (شرط) { ... } else { ... }        (else اختیاری است)\nحلقه while:    while (شرط) { ... }\nحلقه for:      for (i = 1; i <= n; i = i + 1) { ... }   (هر سه بخش لازم است؛ گام یک انتساب است، مثل i = i + 1 یا i = i - 2)\nفراخوانی:      f(a, b)   یا   c = f(a, b)           (در داخل عبارت هم مجاز است: output(f(x)))\nبازگشت:        return   یا   return(مقدار)         (فقط در تابع؛ پرانتز برای مقدار الزامی است، مثلاً return(count))\nدستور توصیفی:  do \"یک کار را به فارسی توضیح بده\"    (فقط اگر کاربر صراحتاً فلوچارت مفهومی خواست)\n\n=== چیزهایی که وجود ندارند (هرگز ننویس) ===\nbreak، continue، else if (به جایش داخل else یک if تودرتو بنویس)، do-while، switch، ++ و --، متغیر سراسری، bool، string، printf/print/scanf/cin/cout، آرایهٔ دوبعدی، اشاره‌گر، کلاس.\n- برای خروج زودهنگام از حلقه از یک متغیر پرچم (flag) استفاده کن و آن را در شرط حلقه بگذار: while (i <= n && found == 0).\n- چند return در یک تابع مجاز نیست: نتیجه را در یک متغیر بریز و در انتها فقط یک بار return(...) کن.\n\n=== عبارت‌ها ===\nعملگرها: + - * / % ^ (یا **) مقایسه‌ها < > <= >= == != و منطقی && || !\n- نتیجهٔ مقایسه ۱ یا ۰ است. توان راست‌به‌چپ است.\n- int / int یعنی تقسیم صحیح (به سمت صفر): 7 / 2 = 3. اگر اعشاری لازم است یکی را real کن: 7 / 2.0.\n- % فقط برای عددهای صحیح است. تقسیم بر صفر خطای اجراست.\n- جزء صحیح (گرد به پایین): [x]\n- توابع آماده: sqrt(x) abs(x) ceil(x) round(x) min(a, b) max(a, b)\n- رشته فقط داخل output و به‌صورت \"...\" مجاز است.\n\n=== نام‌ها ===\n- با حرف انگلیسی یا _ شروع شوند، نه با عدد (x2 درست، 2x غلط). حساس به حروف بزرگ/کوچک.\n- این کلمه‌ها رزرو هستند و برای نام متغیر/تابع مجاز نیستند: if else while for return input output newline int real void func main decl call do sqrt\n- نام تابع‌ها تکراری نباشد. نام‌های max/min/abs/ceil/round/sqrt را برای تابع خودت انتخاب نکن.\n\n=== توابع ===\nfunc int fact(int n) { ... return(r) }\nfunc void fill(int B[], int n) { ... return }       ← پارامتر آرایه با [] و با ارجاع\n- نوع بازگشتی: int، real یا void. بازگشتی (recursion) مجاز است.\n- متغیرهای هر تابع در ابتدای همان تابع decl می‌شوند.\n\n=== مثال برای آشنایی با قالب (فقط الگو؛ از آن کپی نکن) ===\nfunc int fact(int n) {\n  decl int r, i\n  r = 1\n  for (i = 1; i <= n; i = i + 1) {\n    r = r * i\n  }\n  return(r)\n}\n\nmain {\n  decl int x\n  input(x)\n  output(\"فاکتوریل =\", fact(x))\n  newline\n}\n\n=== مسئلهٔ من (از اینجا به بعد را من پر می‌کنم) ===\n"};
+const aiSpec = k => { const t = AI_PROMPTS[k], a = t.indexOf("=== ساختار برنامه"), b = t.indexOf("=== مسئلهٔ من"); return t.slice(a, b < 0 ? undefined : b).trim(); };
+function copyPrompt(kind) { copyText(AI_PROMPTS[kind], kind === "student" ? "پرامپت دانشجویی کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس." : "پرامپت حرفه‌ای کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس."); }
+function aiErrorText(code, msg, withSpec) {
+  return (withSpec ? "من برنامه‌ی فلوچارت‌ساز «روند» را دارم که کدی با قواعد زیر را می‌پذیرد:\n\n" + aiSpec("student") + "\n\n=====\n\n" : "") +
+    "کد زیر در «روند» وارد نشد.\nخطا: " + msg + "\n\nلطفاً فقط همین خطا را (طبق قواعد زبان «روند») اصلاح کن و کدِ کامل را در یک بلاک کد بده؛ منطق برنامه را عوض نکن.\n\n```\n" + code + "\n```\n";
+}
+function aiExplainText(code, bug) {
+  return (bug ? "این برنامه به زبان فلوچارت‌ساز «روند» نوشته شده است. قواعد زبان:\n\n" + aiSpec("student") + "\n\n=====\n\n" : "این برنامه به زبان ساده‌ی فلوچارت‌ساز «روند» نوشته شده است (شبیه C، فقط int و real و آرایه).\n\n") +
+    (bug ? "لطفاً این برنامه را بررسی کن: ۱) خطاهای منطقی و حالت‌های مرزی (مثلاً ورودی صفر یا منفی، حلقه‌ی بی‌پایان) را پیدا کن؛ ۲) برای هر مورد یک ورودی نمونه که خطا را نشان بدهد بنویس؛ ۳) در پایان نسخه‌ی اصلاح‌شده را فقط در یک بلاک کد و طبق همان قواعد بده.\n" : "لطفاً قدم‌به‌قدم و ساده توضیح بده این برنامه چه می‌کند: هدف کلی، ورودی‌ها، یک مثال با اعداد، و نقش هر حلقه یا شرط. در پایان بگو برای چه ورودی‌هایی ممکن است نتیجه‌ی اشتباه بدهد.\n") +
+    "\n```\n" + code + "\n```\n";
+}
+function openAI() {
+  const code = serializeProgram(S.prog).replace(/\n+$/, "");
+  const has = progHasWork(S.prog);
+  openModal("هوش مصنوعی", `<div class="ai-help">
+    <p>«روند» به هیچ هوش مصنوعی وصل نیست؛ این دکمه‌ها فقط متن آماده را کپی می‌کنند تا در ChatGPT، Claude، Gemini یا هر دستیار دیگری بچسبانی.</p>
+    <div class="ai-sec">ساختن فلوچارت از روی مسئله</div>
+    <p class="hint">پرامپت را کپی کن، در هوش مصنوعی بچسبان، مسئله را در انتهایش بنویس، و کدِ جواب را با «ورود متن» به «روند» بده.</p>
+    <div class="ai-btns"><button class="btn" id="ai-p1">کپی پرامپت دانشجویی</button><button class="btn" id="ai-p2">کپی پرامپت حرفه‌ای</button></div>
+    <div class="ai-sec">برنامه‌ی همین تب</div>
+    <div class="ai-btns"><button class="btn" id="ai-ex" ${has ? "" : "disabled"}>کپی برای توضیح</button><button class="btn" id="ai-bug" ${has ? "" : "disabled"}>کپی برای باگ‌یابی</button></div>
+    <p class="hint">«باگ‌یابی» قواعد زبان را هم همراهش کپی می‌کند تا پیشنهادها قابل‌استفاده در «روند» باشد.</p>
+  </div>`, [{ label: "بستن", primary: true, fn: closeModal }]);
+  $("#ai-p1").onclick = () => copyPrompt("student"); $("#ai-p2").onclick = () => copyPrompt("pro");
+  $("#ai-ex").onclick = () => copyText(aiExplainText(code, false), "کد برای توضیح کپی شد.");
+  $("#ai-bug").onclick = () => copyText(aiExplainText(code, true), "کد و قواعد برای باگ‌یابی کپی شد.");
+}
+/* رنگ‌آمیزی کدِ خروجی (C / C++ / Python) */
+const HX_KW = { cpp: "if else while for return using namespace static const struct true false break continue do", c: "if else while for return static const struct break continue do", py: "if else elif while for return def import from as pass global in not and or is True False None" };
+const HX_TY = "int long double float char bool void string size_t auto unsigned short";
+function highlightCodeLine(line, lang) {
+  const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const kw = new Set((HX_KW[lang] || "").split(" ")), ty = new Set(lang === "py" ? ["int", "float", "str", "bool"] : HX_TY.split(" "));
+  const pp = lang !== "py" && /^\s*#\s*include\b/.test(line);
+  if (pp) { const m = /^(\s*#\s*include)(\s*)(.*)$/.exec(line); return `<span class="h-k">${esc(m[1])}</span>${esc(m[2])}<span class="h-s">${esc(m[3])}</span>`; }
+  const cm = lang === "py" ? "#.*$" : "\\/\\/.*$|\\/\\*.*?\\*\\/";
+  const re = new RegExp("(" + cm + ")|(\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*')|(\\b\\d+(?:\\.\\d+)?(?:[eE][-+]?\\d+)?(?:LL)?\\b)|([A-Za-z_]\\w*)|(==|!=|<=|>=|&&|\\|\\||<<|>>|\\*\\*|[-+*\\/%^=<>!&|])|([{}()\\[\\];,:.])", "g");
+  let out = "", last = 0, m;
+  while ((m = re.exec(line))) {
+    out += esc(line.slice(last, m.index)); last = re.lastIndex;
+    const t = m[0]; let cls = "";
+    if (m[1]) cls = "c"; else if (m[2]) cls = "s"; else if (m[3]) cls = "n";
+    else if (m[4]) { if (kw.has(t)) cls = "k"; else if (ty.has(t)) cls = "t"; else if (/^\s*\(/.test(line.slice(last))) cls = "f"; }
+    else if (m[5]) cls = "o"; else cls = "p";
+    out += cls ? `<span class="h-${cls}">${esc(t)}</span>` : esc(t);
+  }
+  return out + esc(line.slice(last));
+}
+/* ───────── پنجره‌ی خروجی کد ───────── */
+const CG_LANGS = { cpp: ["C++", ".cpp"], py: ["Python", ".py"], c: ["C", ".c"] };
+let CG_STATE = { lang: "cpp", mode: "exact", int32: false };
+function openCodegen(lang) {
+  if (lang) CG_STATE.lang = lang;
+  openModal("خروجی کد", `<div class="cg-bar">
+    <div class="seg" id="cg-lang">${Object.entries(CG_LANGS).map(([k, v]) => `<button class="btn${CG_STATE.lang === k ? " primary" : ""}" data-l="${k}">${v[0]}</button>`).join("")}</div>
+    <label class="cg-mode" ${CG_STATE.lang === "cpp" ? "" : "hidden"}>چاپ: <select id="cg-mode"><option value="exact"${CG_STATE.mode === "exact" ? " selected" : ""}>دقیق (مثل خروجی روند)</option><option value="simple"${CG_STATE.mode === "simple" ? " selected" : ""}>ساده (cout معمولی)</option></select></label>
+    <label class="cg-mode" ${CG_STATE.lang === "py" ? "hidden" : ""}>عدد صحیح: <select id="cg-int"><option value="ll"${CG_STATE.int32 ? "" : " selected"}>long long (بازه‌ی بزرگ، مثل «روند»)</option><option value="i32"${CG_STATE.int32 ? " selected" : ""}>int (ساده‌تر)</option></select></label>
+  </div><div id="cg-note" class="hint"></div><div class="code-view cg-code" dir="ltr" id="cg-out"></div>`,
+    [{ label: "کپی", primary: true, fn: () => { if (cgText) copyText(cgText, "کد " + CG_LANGS[CG_STATE.lang][0] + " کپی شد."); } }, { label: "ذخیره فایل", fn: () => { if (cgText) download(new Blob([cgText], { type: "text/plain;charset=utf-8" }), fileBase() + CG_LANGS[CG_STATE.lang][1]); } }, { label: "بستن", fn: closeModal }]);
+  $$("#cg-lang [data-l]").forEach(b => b.onclick = () => { CG_STATE.lang = b.dataset.l; openCodegen(); });
+  const md = $("#cg-mode"); if (md) md.onchange = () => { CG_STATE.mode = md.value; cgRender(); };
+  const mi = $("#cg-int"); if (mi) mi.onchange = () => { CG_STATE.int32 = mi.value === "i32"; cgRender(); };
+  cgRender();
+}
+let cgText = "";
+function cgRender() {
+  const out = $("#cg-out"), note = $("#cg-note"); cgText = "";
+  const errs = validateAll().filter(e => e.level === "error");
+  if (errs.length) { out.textContent = ""; note.textContent = "اول خطاهای برنامه را برطرف کن: " + errs[0].msg; return; }
+  if (!progHasWork(S.prog)) { out.textContent = ""; note.textContent = "برنامه خالی است."; return; }
+  try {
+    cgText = genCode(parseProgram(serializeProgram(S.prog)), CG_STATE.lang, { mode: CG_STATE.mode, decimals: SETTINGS.decimals, int32: CG_STATE.int32 });
+  } catch (e) { out.textContent = ""; note.textContent = e.message; return; }
+  const l = cgText.replace(/\n+$/, "").split("\n");
+  out.innerHTML = l.map((x, i) => `<div class="cl"><i>${i + 1}</i><span>${highlightCodeLine(x, CG_STATE.lang) || " "}</span></div>`).join("");
+  note.textContent = CG_STATE.lang === "cpp" && CG_STATE.mode === "simple" ? "حالت ساده: عددهای اعشاری با قالب پیش‌فرض cout چاپ می‌شوند و بعد از هر خروجی یک فاصله می‌آید؛ ممکن است با خروجی «روند» اندکی فرق کند." : "ورودی‌ها از ورودی استاندارد خوانده می‌شوند، با فاصله یا خط جدید جدا شده. خطاهای اجرایی (تقسیم بر صفر، خانه‌ی مقداردهی‌نشده، سرریز) در کدِ خروجی بررسی نمی‌شوند.";
+}
 function openCode() {
   const txt = serializeProgram(S.prog), lines = txt.replace(/\n+$/, "").split("\n");
   const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   openModal("کد برنامه", `<div class="code-view" dir="ltr">${lines.map((l, i) => `<div class="cl"><i>${i + 1}</i><span>${highlightLine(l) || " "}</span></div>`).join("")}</div>`,
-    [{ label: "کپی کد", primary: true, fn: () => copyText(txt) }, { label: "ذخیره .txt", fn: exportText }, { label: "بستن", fn: closeModal }]);
+    [{ label: "کپی کد", primary: true, fn: () => copyText(txt) }, { label: "ذخیره .txt", fn: exportText }, { label: "خروجی C++ / Python / C", fn: () => openCodegen() }, { label: "هوش مصنوعی", fn: openAI }, { label: "بستن", fn: closeModal }]);
 }
 function exportText() { download(new Blob([serializeProgram(S.prog)], { type: "text/plain;charset=utf-8" }), fileBase() + ".txt"); }
 function importText() {
-  openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:220px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div>`,
-    [{ label: "بارگذاری", primary: true, fn: () => { try { const p = parseProgram($("#txt-in").value.replace(/^\s*```[A-Za-z]*[ \t]*\r?\n/, "").replace(/\r?\n[ \t]*```\s*$/, "")); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); } } }, { label: "انصراف", fn: closeModal }]);
+  openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:200px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div><div id="txt-err" class="ai-err" hidden></div><div class="ai-row"><span>کد را از هوش مصنوعی می‌گیری؟</span><button class="btn" id="txt-p1">کپی پرامپت دانشجویی</button><button class="btn" id="txt-p2">کپی پرامپت حرفه‌ای</button></div>`,
+    [{ label: "بارگذاری", primary: true, fn: () => { const code = importClean($("#txt-in").value); try { const p = parseProgram(code); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); showImportErr(code, e.message); } } }, { label: "انصراف", fn: closeModal }]);
+  $("#txt-p1").onclick = () => copyPrompt("student"); $("#txt-p2").onclick = () => copyPrompt("pro");
   $("#txt-in").focus();
+}
+const importClean = t => t.replace(/^\s*```[A-Za-z+]*[ \t]*\r?\n/, "").replace(/\r?\n[ \t]*```\s*$/, "");
+function showImportErr(code, msg) {
+  const b = $("#txt-err"); if (!b) return;
+  b.hidden = false; b.innerHTML = `<div class="ai-msg"></div><div class="ai-btns"><button class="btn" id="ie-short">کپی خطا برای هوش مصنوعی</button><button class="btn" id="ie-full">کپی خطا + قواعد زبان (گفتگوی جدید)</button></div>`;
+  b.querySelector(".ai-msg").textContent = "خطا: " + msg;
+  $("#ie-short").onclick = () => copyText(aiErrorText(code, msg, false), "خطا و کد کپی شد؛ در همان گفتگوی هوش مصنوعی بچسبان.");
+  $("#ie-full").onclick = () => copyText(aiErrorText(code, msg, true), "خطا، کد و قواعد زبان کپی شد.");
 }
 function loadFixture(fx) {
   const test = (fx.tests[0] || "").split("=>")[0].replace(/^@test/, "").trim();
@@ -6016,13 +6650,14 @@ function applyTheme(t) {
 }
 
 /* ---------- layout of panels ---------- */
-const PANES = ["pane-vars", "pane-out", "pane-trace", "pane-err"];
+const PANES = ["pane-vars", "pane-out", "pane-trace", "pane-err", "pane-tests"];
 const isMobile = () => window.innerWidth < 1024;
 function showPane(id) {
   $$("#side .tabs button").forEach(b => b.classList.toggle("active", b.dataset.pane === id));
   $$("#mobile-tabs button").forEach(b => b.classList.toggle("active", "pane-" + b.dataset.mp === id));
   PANES.forEach(p => $("#" + p).classList.toggle("active", p === id));
-  if (isMobile()) { $("#app").classList.add("expanded-panel"); $("#mp-title").textContent = { "pane-vars": "متغیرها", "pane-out": "خروجی و ورودی‌ها", "pane-trace": "ردیابی", "pane-err": "بررسی" }[id]; }
+  if (id === "pane-tests") renderTests();
+  if (isMobile()) { $("#app").classList.add("expanded-panel"); $("#mp-title").textContent = { "pane-vars": "متغیرها", "pane-out": "خروجی و ورودی‌ها", "pane-trace": "ردیابی", "pane-err": "بررسی", "pane-tests": "آزمون‌ها" }[id]; }
 }
 function closePanel() { $("#app").classList.remove("expanded-panel"); $$("#mobile-tabs button").forEach(b => b.classList.remove("active")); }
 /* the same pane elements live in the side bar (desktop) or the bottom panel (phone) */
@@ -6069,6 +6704,7 @@ function init() {
   try { const m = localStorage.getItem("fc.cmmode") || (localStorage.getItem("fc.showcm") === "0" ? "off" : "full"); S.showCm = m !== "off"; S.cmIcons = m === "icons"; } catch (e) { S.showCm = true; }
   S.cmFold = new Set();
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  applySettings(loadSettings());
   applyTheme(get("fc.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
   placePanes();
   const on = (id, fn) => { $(id).onclick = fn; };
@@ -6078,7 +6714,7 @@ function init() {
     [{ label: "پروژه‌ی جدید", primary: true, fn: () => { const v = ($("#np-name").value || "").trim() || "پروژه‌ی جدید"; closeModal(); openInTab(v, emptyProg()); } }, { label: "انصراف", fn: closeModal }]));
   on("#btn-samples", openSamples); on("#btn-open", openProjectFile); on("#btn-tabs", openTabsSheet); on("#btn-save-json", saveProjectFile);
   on("#btn-rename", renameProject); on("#proj-name", renameProject);
-  on("#btn-code", openCode); on("#btn-import-text", importText);
+  on("#btn-code", openCode); on("#btn-import-text", importText); on("#btn-settings", openSettings); on("#btn-ai", openAI); on("#btn-codegen", () => openCodegen());
   on("#btn-undo", undo); on("#btn-redo", redo); on("#btn-copy", copySel); on("#btn-paste", pasteClip); on("#btn-delete", delSel);
   for (const p of ["#btn-", "#mr-"]) { on(p + "run", run); on(p + "step", step); on(p + "stop", stopRun); on(p + "reset", resetRun); on(p + "fast", runFast); }
   initTour();
@@ -6118,15 +6754,16 @@ function init() {
     const sec = (title, rows) => `<div class="more-sec">${title}</div><div class="more-grid">${rows.map(([icn, t, id, hint]) => `<button class="more-row" data-go="${id}"><span class="mi">${ic(icn)}</span><span class="mt">${t}${hint ? `<small>${hint}</small>` : ""}</span></button>`).join("")}</div>`;
     openSheet("عملیات", sec("پروژه", [["tabs", "تب‌های باز", "#btn-tabs", faNum(TABS.list.length || 1) + " پروژه"], ["plus", "جدید", "#btn-new"], ["pencil", "نام پروژه", "#btn-rename"], ["folder", "بازکردن", "#btn-open", "فایل پروژه"], ["save", "ذخیره", "#btn-save-json", "فایل پروژه"]]) +
       sec("تمرین و یادگیری", [["pencil", "تمرین رسم", "#btn-draw"], ["book", "تمرین‌های کتاب", "#btn-exercises"], ["grid", "نمونه‌ها", "#btn-samples"]]) +
-      sec("کد و اشتراک", [["code", "دیدن و کپی کد", "#btn-code", "یا ذخیره .txt"], ["import", "ورود متن", "#btn-import-text", "بچسبان و بساز"], ["link", "لینک اشتراک", "#btn-share"], ["backup", "پشتیبان‌گیری", "#btn-backup", "همه‌ی پروژه‌ها"]]) +
+      sec("کد و اشتراک", [["code", "دیدن و کپی کد", "#btn-code", "یا ذخیره .txt"], ["code", "خروجی C++ / Python / C", "#btn-codegen"], ["bulb", "هوش مصنوعی", "#btn-ai", "پرامپت و کپی خطا"], ["import", "ورود متن", "#btn-import-text", "بچسبان و بساز"], ["link", "لینک اشتراک", "#btn-share"], ["backup", "پشتیبان‌گیری", "#btn-backup", "همه‌ی پروژه‌ها"]]) +
       sec("نمایش و اجرا", [["timer", "سرعت اجرا", "#btn-speed"], ["loop", "سبک حلقه", "#btn-loopstyle", "قدیمی / جدید"], ["theme", "روشن / تیره", "#btn-theme"]]) +
-      sec("برنامه", [["home", "صفحه‌ی شروع", "#btn-start"], ["help", "راهنما", "#btn-help"]]));
+      sec("برنامه", [["gear", "تنظیمات اجرا", "#btn-settings"], ["home", "صفحه‌ی شروع", "#btn-start"], ["help", "راهنما", "#btn-help"]]));
     $$("#sheet [data-go]").forEach(b => b.onclick = () => { closeSheet(); $(b.dataset.go).click(); });
   });
   const seenWelcome = hideStart;
   on("#btn-start", showStart);
   $("#wc-about").onclick = ev => { ev.preventDefault(); openAbout(); };
   $("#wc-backup").onclick = ev => { ev.preventDefault(); openBackup(); };
+  $("#wc-update").onclick = ev => { ev.preventDefault(); checkUpdate(); };
   $("#wc-install").onclick = async ev => { ev.preventDefault(); if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; syncInstall(); };
   on("#btn-share", openShare); on("#btn-backup", openBackup);
   addEventListener("hashchange", () => handleShareHash());
@@ -6203,7 +6840,7 @@ function nodeText(n, f) {
   if (n.type === "end") return "end";
   if (n.type === "connector") return "";
   if (n.type === "for") { const p = (n.text || "").split(";"); return [0, 1, 2].map(i => (p[i] || "").trim() || "؟").join("; "); }
-  if (n.type === "return") return n.text ? "return " + n.text : "return";
+  if (n.type === "return") return n.text ? "return(" + unwrapRet(n.text.replace(/^return\b/, "")) + ")" : "return";
   return n.text || "؟";
 }
 function geom(n, f) {
@@ -6480,7 +7117,7 @@ function contentStmt(n, names, asRow) {
     if (text === "newline") return one("newline");
     const s = one(`output(${strip("output")})`); s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) parseExpr(a); }); return s;
   }
-  if (n.type === "return") return { k: "return", value: text.replace(/^return\b/, "").trim() ? parseExpr(text.replace(/^return\b/, "").trim()) : null };
+  if (n.type === "return") { const rv = unwrapRet(text.replace(/^return\b/, "")); return { k: "return", value: rv ? parseExpr(rv) : null }; }
   if (n.type === "decision" || n.type === "while") return { cond: parseCondOrConcept(text, 0) };
   if (n.type === "for") {
     const p = text.split(";").map(x => x.trim());
@@ -6604,6 +7241,57 @@ function buildDrawing() {
   return prog;
 }
 const normOut = s => s.split("\n").map(l => l.trim().replace(/\s+/g, " ")).join("\n").replace(/\n+$/, "").toLowerCase();
+
+/* ---------- آزمون‌های پروژه (تب «آزمون‌ها») ---------- */
+const TEST_MAX = { cases: 200, text: 4000, tokens: 300, tokLen: 40, limit: 5000000, defLimit: 500000 };
+function newTests() { return { cmp: "exact", tol: 1e-6, ci: false, limit: 0, cases: [] }; }
+function normTests(t) { // ورودیِ ناشناس (فایل/لینک/ذخیره‌ی قدیمی) را پاک و محدود می‌کند
+  const o = newTests();
+  if (!t || typeof t !== "object") return o;
+  if (["exact", "float", "unordered"].includes(t.cmp)) o.cmp = t.cmp;
+  const tol = Number(t.tol); if (Number.isFinite(tol) && tol >= 0 && tol <= 1) o.tol = tol;
+  o.ci = t.ci === true;
+  const lim = Math.floor(Number(t.limit)); if (Number.isFinite(lim) && lim > 0) o.limit = Math.min(Math.max(lim, 100), TEST_MAX.limit);
+  if (Array.isArray(t.cases)) for (const c of t.cases.slice(0, TEST_MAX.cases)) {
+    if (!c || typeof c !== "object") continue;
+    o.cases.push({
+      id: String(c.id || "").slice(0, 20) || ("c" + Math.random().toString(36).slice(2, 8)),
+      name: String(c.name || "").slice(0, 80),
+      inputs: (Array.isArray(c.inputs) ? c.inputs : []).slice(0, TEST_MAX.tokens).map(x => String(x).slice(0, TEST_MAX.tokLen)),
+      expected: String(c.expected == null ? "" : c.expected).slice(0, TEST_MAX.text),
+      hidden: c.hidden === true
+    });
+  }
+  return o;
+}
+const NUM_RE = /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i;
+function sameOut(got, exp, T) {
+  const nl = x => String(x).split("\n").map(l => l.trim().replace(/\s+/g, " ")).join("\n").replace(/^\n+|\n+$/g, "");
+  let a = nl(got), b = nl(exp);
+  if (T.ci) { a = a.toLowerCase(); b = b.toLowerCase(); }
+  if (T.cmp === "unordered") return a.split("\n").sort().join("\n") === b.split("\n").sort().join("\n");
+  if (T.cmp !== "float") return a === b;
+  const la = a.split("\n"), lb = b.split("\n");
+  if (la.length !== lb.length) return false;
+  for (let i = 0; i < la.length; i++) {
+    const ta = la[i].split(" "), tb = lb[i].split(" ");
+    if (ta.length !== tb.length) return false;
+    for (let k = 0; k < ta.length; k++) {
+      if (NUM_RE.test(ta[k]) && NUM_RE.test(tb[k])) { const x = Number(ta[k]), y = Number(tb[k]); if (Math.abs(x - y) > T.tol * Math.max(1, Math.abs(y))) return false; }
+      else if (ta[k] !== tb[k]) return false;
+    }
+  }
+  return true;
+}
+/* یک آزمون را اجرا می‌کند: ok | wrong | error | limit | noinput */
+function judgeCase(prog, c, T) {
+  const lim = T.limit || TEST_MAX.defLimit, st = {};
+  let got = "", status, msg = "";
+  try { got = runToEnd(prog, { inputs: c.inputs.slice(), maxSteps: lim }, st); status = sameOut(got, c.expected, T) ? "ok" : "wrong"; }
+  catch (e) { msg = (e && e.message) || String(e); status = /^بیش از/.test(msg) ? "limit" : /ورودی کافی نیست/.test(msg) ? "noinput" : "error"; }
+  return { status, got, msg, steps: st.steps || 0 };
+}
+
 const _tests = {};
 /* expected outputs always come from running the reference solution */
 function fixedTests(ex) {
@@ -6618,7 +7306,7 @@ function fixedTests(ex) {
     _tests[ex.id] = cases.filter(c => { const k = c.input + "|" + c.answers.join(","); if (seen.has(k)) return false; seen.add(k); return true; })
       .map(c => {
         const inputs = c.input.split(/\s+/).filter(Boolean);
-        return { inputs, answers: c.answers, expected: runToEnd(parseProgram(ex.fx.code), { inputs, answers: c.answers, maxSteps: 500000 }) };
+        return { inputs, answers: c.answers, expected: runToEnd(parseProgram(ex.fx.code), { inputs, answers: c.answers, maxSteps: 500000, dec: 6 }) };
       });
   }
   return _tests[ex.id];
@@ -6626,7 +7314,7 @@ function fixedTests(ex) {
 /* آزمون تازه: خروجی درست از اجرای پاسخ کتاب؛ اگر ورودیِ تازه با مسئله جفت نشد (مثلاً ورودی اول تعداد خواندن‌ها را تعیین می‌کند و کم/زیاد می‌شود) کنار گذاشته می‌شود */
 function freshCase(ref, inputs, answers) {
   try {
-    const expected = runToEnd(ref, { inputs, answers, maxSteps: 100000 });
+    const expected = runToEnd(ref, { inputs, answers, maxSteps: 100000, dec: 6 });
     return expected != null && expected.length <= 2000 ? { inputs, answers, expected, rnd: true } : null;
   } catch (e) { return null; }
 }
@@ -6690,7 +7378,7 @@ function checkDrawing() {
   for (let i = 0; i < tests.length; i++) {
     const t = tests[i];
     let got, error;
-    try { got = runToEnd(parseProgram(serializeProgram(prog)), { inputs: t.inputs, answers: t.answers, maxSteps: 500000 }); } catch (e) { error = e.message; }
+    try { got = runToEnd(parseProgram(serializeProgram(prog)), { inputs: t.inputs, answers: t.answers, maxSteps: 500000, dec: 6 }); } catch (e) { error = e.message; }
     if (error || normOut(got) !== normOut(t.expected)) {
       const pre = s => `<pre dir="ltr">${esc(s.length > 300 ? s.slice(0, 300) + " …" : s) || "(هیچ)"}</pre>`;
       const inp = (t.inputs.length ? `ورودی: <code dir="ltr">${esc(t.inputs.join(" "))}</code>` : `پاسخ‌ها: <code dir="ltr">${t.answers.join(" ") || "—"}</code>`) + (t.answers.length && t.inputs.length ? `<br>پاسخ‌ها: <code dir="ltr">${esc(t.answers.join(" "))}</code>` : "");
@@ -6767,8 +7455,8 @@ function betterSolution(ex, tests) {
     let du = 0, dr = 0;
     for (const t of tests) {
       const su = {}, sr = {};
-      try { runToEnd(user, { inputs: t.inputs, answers: t.answers, maxSteps: 500000 }, su); du += su.steps || 0; } catch (e) { return false; }
-      try { runToEnd(ref, { inputs: t.inputs, answers: t.answers, maxSteps: 500000 }, sr); dr += sr.steps || 0; } catch (e) { return false; }
+      try { runToEnd(user, { inputs: t.inputs, answers: t.answers, maxSteps: 500000, dec: 6 }, su); du += su.steps || 0; } catch (e) { return false; }
+      try { runToEnd(ref, { inputs: t.inputs, answers: t.answers, maxSteps: 500000, dec: 6 }, sr); dr += sr.steps || 0; } catch (e) { return false; }
     }
     return dr > 0 && du > dr * 2 + 40;
   } catch (e) { return false; }
@@ -6884,7 +7572,7 @@ function checkSolve() {
   const rows = []; let pass = 0;
   for (const t of tests) {
     let got = "", error = null, ok = false;
-    try { got = runToEnd(parseProgram(serializeProgram(S.prog)), { inputs: t.inputs, answers: t.answers, maxSteps: 500000 }); ok = normOut(got) === normOut(t.expected); }
+    try { got = runToEnd(parseProgram(serializeProgram(S.prog)), { inputs: t.inputs, answers: t.answers, maxSteps: 500000, dec: 6 }); ok = normOut(got) === normOut(t.expected); }
     catch (e) { error = e.message; }
     if (ok) pass++;
     rows.push({ t, got, error, ok, rnd: t.rnd });

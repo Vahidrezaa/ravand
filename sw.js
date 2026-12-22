@@ -10,7 +10,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(caches.open(CACHE).then(async cache => {
     const key = req.mode === "navigate" ? "./index.html" : req;
     const hit = await cache.match(key, { ignoreSearch: true });
-    const net = fetch(req).then(async res => {
+    const net = fetch(req, { cache: "no-cache" }).then(async res => {
       if (res && res.ok) {
         const old = hit && (hit.headers.get("etag") || hit.headers.get("content-length"));
         const now = res.headers.get("etag") || res.headers.get("content-length");
