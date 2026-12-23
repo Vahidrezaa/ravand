@@ -324,6 +324,9 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:
 #save-ind.on{opacity:.95}
 @media(max-width:600px){#save-ind{font-size:0}#save-ind::before{content:"✓";font-size:12px}}
 
+
+.pr-view{border:1px solid var(--border,#dde);border-radius:var(--r-m,10px);padding:10px 12px;margin-bottom:10px;background:var(--panel,rgba(0,0,0,.02))}.pr-title{font-weight:700;margin-bottom:6px}.pr-stmt{white-space:pre-wrap;line-height:1.9;word-break:break-word}.pr-mini{max-height:120px;overflow:auto;border:1px solid var(--border,#dde);border-radius:8px;padding:8px;margin:6px 0}
+.pr-box{margin-bottom:10px}.pr-box summary{cursor:pointer;font-weight:600;padding:4px 0}.pr-box textarea{width:100%}.pr-box input.fa{width:100%}.pr-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pr-ref{max-height:50vh;overflow:auto;background:rgba(0,0,0,.04);padding:8px;border-radius:8px;white-space:pre}
 .ai-help p{line-height:1.9;margin:6px 0}.ai-sec{font-weight:700;margin:14px 0 6px}.ai-btns{display:flex;flex-wrap:wrap;gap:8px}.ai-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ai-row span{flex:1 1 100%;font-size:13px;opacity:.8}
 .ai-err{margin-top:10px;padding:10px;border-radius:var(--r-m);border:1px solid rgba(214,69,69,.5);background:rgba(214,69,69,.08)}.ai-err[hidden]{display:none}.ai-msg{line-height:1.8;margin-bottom:8px;word-break:break-word}
 .set-form .form-row{margin-bottom:14px}.set-form input{width:100%;max-width:200px}.set-form small{display:block;margin-top:4px;opacity:.75;line-height:1.7}
@@ -862,7 +865,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۳ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۳٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -885,19 +888,20 @@ body.asking #fast-hud{display:none}
 <li>جدول ردیابی (Trace)</li>
 <li><a data-go="ab-10" href="#ab-10">تب‌های پروژه</a></li>
 <li><a data-go="ab-11" href="#ab-11">آزمون‌ها</a></li>
-<li><a data-go="ab-12" href="#ab-12">تنظیمات اجرا</a></li>
-<li><a data-go="ab-13" href="#ab-13">هوش مصنوعی و پرامپت‌ها</a></li>
-<li><a data-go="ab-14" href="#ab-14">خروجی به C++‏، Python و C</a></li>
-<li><a data-go="ab-15" href="#ab-15">تمرین‌های کتاب</a></li>
-<li><a data-go="ab-16" href="#ab-16">تمرین رسم</a></li>
-<li><a data-go="ab-17" href="#ab-17">حلقه‌ی قدیمی و جدید</a></li>
-<li><a data-go="ab-18" href="#ab-18">فرمت متنی پروژه</a></li>
-<li><a data-go="ab-19" href="#ab-19">خروجی‌گرفتن و ذخیره</a></li>
+<li><a data-go="ab-12" href="#ab-12">طرح سؤال و اشتراک</a></li>
+<li><a data-go="ab-13" href="#ab-13">تنظیمات اجرا</a></li>
+<li><a data-go="ab-14" href="#ab-14">هوش مصنوعی و پرامپت‌ها</a></li>
+<li><a data-go="ab-15" href="#ab-15">خروجی به C++‏، Python و C</a></li>
+<li><a data-go="ab-16" href="#ab-16">تمرین‌های کتاب</a></li>
+<li><a data-go="ab-17" href="#ab-17">تمرین رسم</a></li>
+<li><a data-go="ab-18" href="#ab-18">حلقه‌ی قدیمی و جدید</a></li>
+<li><a data-go="ab-19" href="#ab-19">فرمت متنی پروژه</a></li>
+<li><a data-go="ab-20" href="#ab-20">خروجی‌گرفتن و ذخیره</a></li>
 <li>میان‌برها</li>
-<li><a data-go="ab-21" href="#ab-21">محدودیت‌ها و پیام‌های خطا</a></li>
-<li><a data-go="ab-22" href="#ab-22">نصب و انتشار</a></li>
-<li><a data-go="ab-23" href="#ab-23">پرسش‌های پرتکرار</a></li>
-<li><a data-go="ab-24" href="#ab-24">مجوز، سازنده و مرجع</a></li>
+<li><a data-go="ab-22" href="#ab-22">محدودیت‌ها و پیام‌های خطا</a></li>
+<li><a data-go="ab-23" href="#ab-23">نصب و انتشار</a></li>
+<li><a data-go="ab-24" href="#ab-24">پرسش‌های پرتکرار</a></li>
+<li><a data-go="ab-25" href="#ab-25">مجوز، سازنده و مرجع</a></li>
 </ol>
 <hr/>
 <h2 id="ab-1">شروع سریع</h2>
@@ -1415,7 +1419,19 @@ do "میانگین را حساب کن"
 <li><strong>پنهان:</strong> آزمونِ پنهان در شکست فقط نوع نتیجه را نشان می‌دهد، نه ورودی و خروجی را. این یک راه آموزشی است، نه امنیتی (هر کسی که فایل را باز کند می‌تواند خروجی‌ها را ببیند).</li>
 <li>آزمون‌ها با پروژه ذخیره می‌شوند: در تب، پروژه‌های اخیر، فایل <code>.json</code> و (اگر کوچک باشند) لینک اشتراک.</li>
 </ul>
-<h2 id="ab-12">تنظیمات اجرا</h2>
+<h2 id="ab-12">طرح سؤال و اشتراک</h2>
+<p>هر کس می‌تواند یک سؤال بسازد و با بقیه به اشتراک بگذارد. بخش «طرح سؤال» بالای تب «آزمون‌ها» است. <strong>سؤال = عنوان + صورت مسئله + آزمون‌های همان تب</strong> (برنامه‌ی خودت همراهش نمی‌رود).</p>
+<ol>
+<li>عنوان و صورت مسئله را بنویس (متن ساده).</li>
+<li>آزمون‌ها را اضافه کن. با «خروجی را از برنامه‌ی من بساز» خروجی مورد انتظار از حل خودت پر می‌شود.</li>
+<li><strong>ساخت آزمون تصادفی:</strong> قالب ورودی مثل <code>int 1 100; int 1 100</code> یا <code>int 1 50 x5</code> (پنج بار)، تعداد و seed را بده؛ ورودی‌ها از بازه انتخاب می‌شوند و خروجی با حل تو ساخته می‌شود. این آزمون‌ها «پنهان» ثبت می‌شوند و با همان seed همیشه یکسان‌اند.</li>
+<li><strong>اعتبارسنجی با حل من:</strong> همه‌ی آزمون‌ها را با حل تو اجرا می‌کند، قبول‌نشده‌ها را نشان می‌دهد و بر اساس بیشترین گام، سقف گام پیشنهاد می‌دهد (حدود ۳ برابر).</li>
+<li><strong>لینک سؤال</strong> (برای سؤال‌های کوچک) یا <strong>فایل سؤال</strong> (فایل <code>.json</code>). اگر بخواهی، حل خودت را هم به‌عنوان «حلِ نمونه» همراهش بفرستی (گیرنده با «نمایش حلِ نمونه» می‌بیند).</li>
+</ol>
+<p><strong>گیرنده:</strong> لینک را که باز کند، یک پنجره‌ی تأیید می‌بیند (عنوان، بخشی از صورت مسئله، تعداد آزمون)؛ با «باز کن» سؤال در یک تب جدید و خالی باز می‌شود و پروژه‌ی خودش می‌ماند. فایل سؤال را هم مثل هر فایل پروژه با «باز کردن» یا کشیدن و رها کردن می‌توان باز کرد. پیشرفت هر نفر جدا و فقط روی دستگاه خودش است.</p>
+<p><strong>امنیت:</strong> صورت مسئله فقط به‌صورت متن نشان داده می‌شود (HTML و اسکریپت اجرا نمی‌شود)، اندازه‌ها محدود است و باز شدن سؤال چیزی را خودکار اجرا نمی‌کند.</p>
+<p><strong>ساخت سؤال با هوش مصنوعی:</strong> در «هوش مصنوعی ← کپی پرامپت ساخت سؤال»؛ جواب (یک JSON با عنوان، صورت مسئله، حل و آزمون‌ها) را در «ورود متن» بچسبان تا سؤال و حلش در یک تب باز شود. آزمون‌ها را حتماً با «اجرای همه» روی حل بسنج؛ خروجی مورد انتظارِ هوش مصنوعی ممکن است غلط باشد.</p>
+<h2 id="ab-13">تنظیمات اجرا</h2>
 <p>دکمه‌ی چرخ‌دنده (در نوار بالا، یا «تنظیمات اجرا» در منوی ⋯ موبایل). سه عدد را می‌شود عوض کرد و روی همین دستگاه ذخیره می‌شود:</p>
 <ul>
 <li><strong>سقف گام در اجرای معمولی</strong> (پیش‌فرض ۲۰۰٬۰۰۰): بعد از این تعداد گام اجرا متوقف می‌شود (محافظ حلقه‌ی بی‌پایان).</li>
@@ -1423,7 +1439,7 @@ do "میانگین را حساب کن"
 <li><strong>حداکثر رقم اعشار در چاپ real</strong> (پیش‌فرض ۶، بین ۰ تا ۱۰): صفرهای انتها حذف می‌شوند. آزمون‌هایی که با قالب دیگری نوشته شده‌اند ممکن است با عوض‌کردن این عدد رد شوند؛ تمرین‌های کتاب همیشه با ۶ رقم سنجیده می‌شوند.</li>
 </ul>
 <p>«بازگشت به پیش‌فرض» همه را به حالت اول برمی‌گرداند. این تنظیمات در فایل پروژه و لینک اشتراک نمی‌آیند؛ در «پشتیبان‌گیری» هستند.</p>
-<h2 id="ab-13">هوش مصنوعی و پرامپت‌ها</h2>
+<h2 id="ab-14">هوش مصنوعی و پرامپت‌ها</h2>
 <p>«روند» به هیچ هوش مصنوعی وصل نیست؛ فقط متن آماده کپی می‌کند تا در هر دستیاری (ChatGPT، Claude، Gemini، …) بچسبانی. دکمه‌ی «هوش مصنوعی» در پنجره‌ی «دیدن و کپی کد» (و ⋯ موبایل) و دکمه‌های کپی در «ورود متن»:</p>
 <ul>
 <li><strong>پرامپت دانشجویی:</strong> از هوش مصنوعی می‌خواهد ساده‌ترین راه‌حلِ سطح ترم یک را بنویسد (بدون تابع و میان‌بر مگر لازم باشد).</li>
@@ -1433,7 +1449,7 @@ do "میانگین را حساب کن"
 <li><strong>کپی برای توضیح / باگ‌یابی:</strong> برنامه‌ی تب فعلی را با یک درخواست آماده کپی می‌کند. «باگ‌یابی» قواعد زبان را هم می‌آورد تا اصلاح‌ها در «روند» قابل‌استفاده باشد.</li>
 </ul>
 <p>هوش مصنوعی گاهی از قواعد تخطی می‌کند؛ آنچه برمی‌گرداند را همیشه با «بررسی» و اجرا امتحان کن.</p>
-<h2 id="ab-14">خروجی به C++‏، Python و C</h2>
+<h2 id="ab-15">خروجی به C++‏، Python و C</h2>
 <p>از «دیدن و کپی کد ← خروجی C++ / Python / C» (یا ⋯ موبایل): برنامه‌ی فعلی (همه‌ی تابع‌ها) به کد قابل‌اجرا تبدیل می‌شود؛ می‌توانی کپی یا فایل ذخیره کنی. ورودی‌ها از ورودی استاندارد (<code>cin</code> / <code>scanf</code> / <code>stdin</code>) با فاصله یا خط جدید جدا خوانده می‌شوند.</p>
 <ul>
 <li><strong>نگاشت:</strong> <code>int</code> → <code>long long</code>، <code>real</code> → <code>double</code>؛ <code>input</code> → <code>cin &gt;&gt;</code>؛ <code>output</code> → <code>cout</code>؛ <code>newline</code> → <code>endl</code>؛ <code>^</code> → تابع توان صحیح (یا <code>pow</code> برای real)؛ <code>[x]</code> → کف؛ تقسیم صحیح و <code>%</code> مثل «روند»؛ <code>do "متن"</code> → کامنت. شرط‌های توصیفی (<code>while ("...")</code>) به کد تبدیل نمی‌شوند و پیام خطا می‌دهند.</li>
@@ -1443,7 +1459,7 @@ do "میانگین را حساب کن"
 <li>نام‌هایی که در زبان مقصد رزرو هستند (مثل <code>new</code>، <code>class</code>، <code>max</code>) خودکار با <code>_</code> در انتها عوض می‌شوند.</li>
 <li><strong>راست‌آزمایی:</strong> خروجی هر سه زبان با g++، gcc و python روی همه‌ی نمونه‌های درس و چند برنامه‌ی دشوار اجرا و با خروجی «روند» مقایسه شد؛ در حالت «دقیق» همه یکسان بود.</li>
 </ul>
-<h2 id="ab-15">تمرین‌های کتاب</h2>
+<h2 id="ab-16">تمرین‌های کتاب</h2>
 <p>از «تمرین‌ها» یکی از <strong>۶۰ تمرین</strong> جزوه (با شماره‌ی صفحه) را انتخاب کن.</p>
 <ul>
 <li><strong>حل در ویرایشگر:</strong> صورت کامل سؤال بالای بوم می‌آید (روی موبایل با دکمه‌ی «جمع کردن» فضای بیشتری برای بوم داری). فلوچارت را بساز و اجرا کن، سپس «بررسی جواب» خروجی‌ات را با خروجی درست هر آزمون مقایسه می‌کند (شکل چندخطی خروجی مثل مثلث ستاره‌ها حفظ می‌شود).</li>
@@ -1453,10 +1469,10 @@ do "میانگین را حساب کن"
 <li>راه‌حلت برای هر تمرین ذخیره می‌شود و بعداً ادامه می‌دهی.</li>
 </ul>
 <hr/>
-<h2 id="ab-16">تمرین رسم</h2>
+<h2 id="ab-17">تمرین رسم</h2>
 <p>برای یادگرفتن قراردادها <strong>بدون کمک خودکار</strong>: شکل‌ها را از نوار پایین انتخاب و روی بوم می‌گذاری، با کشیدن/لمس دایره‌ی خروجی هر شکل به شکل بعدی وصل می‌کنی؛ دکمه‌ی «بررسی» فقط می‌سنجد (قوانین اتصال، شکل درست و رفتار برنامه با آزمون‌ها) و چیزی را خودکار درست نمی‌کند.</p>
 <hr/>
-<h2 id="ab-17">حلقه‌ی قدیمی و جدید</h2>
+<h2 id="ab-18">حلقه‌ی قدیمی و جدید</h2>
 <p>دکمه‌ی «حلقه: قدیمی/جدید» کنار زوم سبک را عوض می‌کند (در اوایل ترم استاد حلقه را قدیمی درس می‌دهد):</p>
 <table>
 <thead>
@@ -1486,7 +1502,7 @@ do "میانگین را حساب کن"
 </table>
 <p>نمایش فلوچارت، تمرین رسم و بررسی همه با همین سبک هماهنگ می‌شوند. انتخاب شما یادش می‌ماند.</p>
 <hr/>
-<h2 id="ab-18">فرمت متنی پروژه</h2>
+<h2 id="ab-19">فرمت متنی پروژه</h2>
 <p>هر فلوچارت را می‌شود به <strong>متن</strong> تبدیل یا از متن ساخت («ورود متن» برای ساختن از متن، و دکمهٔ <code>&lt;/&gt;</code> برای دیدن، کپی یا ذخیرهٔ <code>.txt</code>):</p>
 <pre><code>main {
   decl int N, i
@@ -1503,7 +1519,7 @@ do "میانگین را حساب کن"
 <li>هر فایل <code>JSON</code> ذخیره‌شده، متن برنامه را به‌همراه نام، ورودی‌ها و تابع فعال دارد.</li>
 </ul>
 <hr/>
-<h2 id="ab-19">خروجی‌گرفتن و ذخیره</h2>
+<h2 id="ab-20">خروجی‌گرفتن و ذخیره</h2>
 <p>از دکمه‌ی «خروجی»:</p>
 <table>
 <thead>
@@ -1546,7 +1562,7 @@ do "میانگین را حساب کن"
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
 <hr/>
-<h2 id="ab-20">میانبرها</h2>
+<h2 id="ab-21">میانبرها</h2>
 <table>
 <thead>
 <tr>
@@ -1618,7 +1634,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-21">محدودیت‌ها و پیام‌های خطا</h2>
+<h2 id="ab-22">محدودیت‌ها و پیام‌های خطا</h2>
 <table>
 <thead>
 <tr>
@@ -1705,7 +1721,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-22">نصب و انتشار</h2>
+<h2 id="ab-23">نصب و انتشار</h2>
 <p><strong>به‌روزرسانی:</strong> برنامه برای آفلاین‌بودن در مرورگر ذخیره می‌شود، برای همین نسخه‌ی تازه گاهی با تأخیر می‌آید. در پایین «صفحه‌ی شروع» (و در «تنظیمات اجرا») دکمه‌ی <strong>بررسی به‌روزرسانی</strong> هست؛ اگر نسخه‌ی تازه‌ای باشد با یک کلیک جایگزین می‌شود، <strong>بدون پاک شدن پروژه‌ها و پیشرفت</strong>. (فقط روی نسخه‌ی آنلاین کار می‌کند.)</p>
 <p>پوشه‌ی برنامه این فایل‌ها را دارد: <code>index.html</code> (خود برنامه)، <code>manifest.webmanifest</code> و <code>sw.js</code> (برای نصب و آفلاین‌شدن)، و پوشه‌ی <code>icons/</code>. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
 <p><strong>استفاده‌ی شخصی:</strong> <code>index.html</code> را دانلود کن و با مرورگر باز کن.</p>
@@ -1720,7 +1736,7 @@ do "میانگین را حساب کن"
 - <strong>iPhone/iPad (Safari):</strong> دکمه‌ی Share ← «Add to Home Screen».
 - بعد از اولین بارگذاری روی لینک https، برنامه <strong>بدون اینترنت</strong> هم باز می‌شود.</p>
 <hr/>
-<h2 id="ab-23">پرسش‌های پرتکرار</h2>
+<h2 id="ab-24">پرسش‌های پرتکرار</h2>
 <p><strong>پروژه‌ام کجا ذخیره می‌شود؟</strong> خودکار در مرورگر همین دستگاه. برای انتقال به دستگاه دیگر، «ذخیره (JSON)» بگیر.</p>
 <p><strong>می‌شود فایل را برای دوستم بفرستم؟</strong> بله؛ همان JSON را بفرست و او با «بازکردن» یا از صفحه‌ی شروع آن را باز کند.</p>
 <p><strong>چرا خروجی <code>-7 / 2</code> برابر <code>-3</code> است؟</strong> تقسیم صحیح مثل C به سمت صفر برش می‌دهد. (با <code>[-7 / 2.0]</code> جزء صحیح اعشاری به سمت پایین می‌رود و <code>-4</code> می‌شود.)</p>
@@ -1731,7 +1747,7 @@ do "میانگین را حساب کن"
 <p><strong>نصب نمی‌شود / آفلاین کار نمی‌کند.</strong> نصب و آفلاین‌شدن فقط روی لینک https کار می‌کند، نه وقتی فایل را مستقیم باز کرده‌ای.</p>
 <p><strong>باگی دیدم.</strong> نسخه‌ی مرورگر، برنامه‌ی کوچکی که خطا می‌دهد (متن یا JSON) و پیام خطا را برای سازنده بفرست.</p>
 <hr/>
-<h2 id="ab-24">مجوز، سازنده و مرجع</h2>
+<h2 id="ab-25">مجوز، سازنده و مرجع</h2>
 <p><strong>مجوز: MIT</strong> — یکی از آزادترین مجوزهای متن‌باز. یعنی می‌توانی برنامه را <strong>رایگان استفاده، کپی، تغییر، منتشر و حتی بفروشی</strong>. تنها شرط این است که متن مجوز (و نام دارنده‌ی حق نشر) در کپی‌های کامل <strong>سورس</strong> برنامه بماند. نیازی نیست نامی داخل خود برنامه یا خروجی‌ها نمایش داده شود. برنامه «همان‌طور که هست» عرضه می‌شود و سازنده مسئول خطا یا خسارت نیست.</p>
 <blockquote>
 <p>In short (English): you may use, copy, modify, merge, publish, distribute, sublicense and sell copies of this software. The only condition is that the copyright notice and this permission notice are included in copies or substantial portions of the <em>source code</em>. The software is provided “as is”, without warranty of any kind.</p>
@@ -3895,7 +3911,7 @@ function renderTests() {
   const host = $("#tests-ui"); if (!host || !S.tests) return;
   const T = S.tests, res = S.testRes, stale = !!res && res.sig !== testsSig();
   const cnt = T.cases.length, done = res ? T.cases.filter(c => res.items[c.id]).length : 0, pass = res ? T.cases.filter(c => res.items[c.id] && res.items[c.id].status === "ok").length : 0;
-  let h = `<div class="t-bar"><button class="btn sm primary" data-a="runall">اجرای همه</button><button class="btn sm" data-a="add">＋ آزمون</button><button class="btn sm" data-a="addcur">＋ از ورودی‌های فعلی</button></div>`;
+  let h = problemSectionHtml(T) + `<div class="t-bar"><button class="btn sm primary" data-a="runall">اجرای همه</button><button class="btn sm" data-a="add">＋ آزمون</button><button class="btn sm" data-a="addcur">＋ از ورودی‌های فعلی</button></div>`;
   if (res && cnt) h += `<div class="t-sum ${stale ? "" : pass === cnt ? "good" : "bad"}">${stale ? "نتیجهٔ قدیمی: " : ""}${faNum(pass)} از ${faNum(cnt)} آزمون قبول شد${done < cnt ? " (" + faNum(cnt - done) + " اجرا نشده)" : ""}</div>`;
   h += `<div class="t-opts"><span>مقایسه:</span><div class="seg" id="t-cmp"><button data-v="exact" class="${T.cmp === "exact" ? "active" : ""}">دقیق</button><button data-v="float" class="${T.cmp === "float" ? "active" : ""}">اعشاری</button><button data-v="unordered" class="${T.cmp === "unordered" ? "active" : ""}">بدون ترتیب خطوط</button></div>`
     + (T.cmp === "float" ? `<label>تلورانس <input type="text" id="t-tol" value="${T.tol}" inputmode="decimal"></label>` : "")
@@ -3914,6 +3930,19 @@ function renderTests() {
   host.innerHTML = h;
   const tab = $("[data-pane=pane-tests]"); if (tab) tab.textContent = cnt ? "آزمون‌ها (" + faNum(cnt) + ")" : "آزمون‌ها";
   const mt = $("[data-mp=tests]"); if (mt) mt.classList.toggle("has-err", !!res && !stale && pass < cnt);
+}
+let prOpen = null; // باز یا بسته‌ماندنِ بخش «طرح سؤال» بعد از هر بازسازی
+document.addEventListener("toggle", e => { if (e.target && e.target.id === "pr-box") prOpen = e.target.open; }, true);
+function problemSectionHtml(T) {
+  const has = !!(T.statement || T.title);
+  if (prOpen === null && !has) prOpen = true;
+  return `${T.statement ? `<div class="pr-view">${T.title ? `<div class="pr-title">${esc(T.title)}</div>` : ""}<div class="pr-stmt">${esc(T.statement)}</div>${T.ref ? `<button class="btn sm" data-a="pr-ref">نمایش حلِ نمونه</button>` : ""}</div>` : ""}
+  <details class="pr-box" id="pr-box" ${(prOpen === null ? !has : prOpen) ? "open" : ""}><summary>${has ? "ویرایش سؤال و اشتراک" : "طرح سؤال (برای اشتراک با دیگران)"}</summary>
+    <div class="form-row"><label>عنوان سؤال</label><input id="pr-title" class="fa" maxlength="${TEST_MAX.title}" value="${attr(T.title)}" placeholder="مثلاً: مجموع ارقام" autocomplete="off"></div>
+    <div class="form-row"><label>صورت مسئله (متن ساده؛ فقط به‌صورت متن نشان داده می‌شود)</label><textarea id="pr-stmt" class="fa" rows="5" maxlength="${TEST_MAX.statement}" placeholder="عددی را بخوان و ... چاپ کن.">${esc(T.statement)}</textarea></div>
+    <div class="pr-acts"><button class="btn sm" data-a="pr-link">لینک سؤال</button><button class="btn sm" data-a="pr-file">فایل سؤال</button><button class="btn sm" data-a="pr-rand">ساخت آزمون تصادفی</button><button class="btn sm" data-a="pr-valid">اعتبارسنجی با حل من</button></div>
+    <p class="hint" style="margin:6px 0 0">سؤال = عنوان + صورت مسئله + آزمون‌های همین تب. برنامه‌ی فعلی‌ات همراهش نمی‌رود (مگر موقع اشتراک خودت بخواهی). خروجیِ مورد انتظار را با «خروجی را از برنامه‌ی من بساز» از حل خودت پر کن.</p>
+  </details>`;
 }
 function addCase(c) { S.tests.cases.push(Object.assign({ id: "c" + Math.random().toString(36).slice(2, 8), name: "", inputs: [], expected: "", hidden: false }, c)); }
 function fillCase(c) { // خروجیِ برنامهٔ فعلی را برای ورودی‌های آزمون می‌سازد
@@ -3950,6 +3979,11 @@ async function runTests(only) {
     else if (a === "del") { T.cases.splice(+card.dataset.i, 1); if (S.testRes) delete S.testRes.items[c.id]; renderTests(); testsSave(); }
     else if (a === "fill") { if (fillCase(c)) { if (S.testRes) delete S.testRes.items[c.id]; renderTests(); testsSave(); } }
     else if (a === "run") runTests(c);
+    else if (a === "pr-link") shareProblem("link");
+    else if (a === "pr-file") shareProblem("file");
+    else if (a === "pr-rand") openRandomTests();
+    else if (a === "pr-valid") validateProblem();
+    else if (a === "pr-ref") showProblemRef();
   });
   document.addEventListener("input", ev => {
     const el = ev.target; if (!el.closest || !el.closest("#tests-ui")) return;
@@ -3960,12 +3994,110 @@ async function runTests(only) {
       else if (el.classList.contains("tc-exp")) c.expected = el.value.slice(0, TEST_MAX.text);
       else if (el.classList.contains("tc-hid")) { c.hidden = el.checked; if (S.testRes) renderTests(); }
       if (!el.classList.contains("tc-name") && !el.classList.contains("tc-hid")) { if (S.testRes) delete S.testRes.items[c.id]; card.classList.remove("ok", "bad"); card.querySelector(".tc-res").innerHTML = ""; }
-    } else if (el.id === "t-tol") { const v = Number(el.value); if (Number.isFinite(v) && v >= 0 && v <= 1) T.tol = v; }
+    } else if (el.id === "pr-title") { T.title = el.value.replace(/[\r\n]+/g, " ").slice(0, TEST_MAX.title); }
+    else if (el.id === "pr-stmt") { T.statement = el.value.slice(0, TEST_MAX.statement); }
+    else if (el.id === "t-tol") { const v = Number(el.value); if (Number.isFinite(v) && v >= 0 && v <= 1) T.tol = v; }
     else if (el.id === "t-ci") { T.ci = el.checked; }
     else if (el.id === "t-lim") { const v = Math.floor(Number(el.value)); T.limit = Number.isFinite(v) && v > 0 ? Math.min(Math.max(v, 100), TEST_MAX.limit) : 0; }
     testsSave();
   });
 })();
+
+
+/* ───────── طرح سؤال و اشتراک ───────── */
+function problemTests(withRef) {
+  const T = normTests(S.tests);
+  T.ref = withRef ? serializeProgram(S.prog) : "";
+  T.cases = T.cases.map(c => ({ ...c })); return T;
+}
+function problemWarn() {
+  const T = S.tests, w = [];
+  if (!T.statement.trim()) w.push("صورت مسئله خالی است.");
+  if (!T.cases.length) w.push("هیچ آزمونی نداری.");
+  else if (T.cases.some(c => !c.expected.trim())) w.push("بعضی آزمون‌ها خروجی مورد انتظار ندارند.");
+  return w;
+}
+async function shareProblem(kind) {
+  const T0 = S.tests, w = problemWarn(), canRef = progHasWork(S.prog);
+  const state = { ref: false };
+  const build = async () => {
+    const T = problemTests(state.ref), title = T.title || S.name || "سؤال";
+    if (kind === "file") return { T, title };
+    const tok = await packToken({ n: title, t: serializeProgram(emptyProg()), i: [], q: T, p: 1 });
+    return { T, title, url: location.href.split("#")[0] + "#s=" + tok };
+  };
+  openModal(kind === "link" ? "لینک سؤال" : "فایل سؤال", `${w.length ? `<p class="f-warn">${ic("warn")} ${w.map(esc).join(" ")}</p>` : ""}
+    <p style="line-height:1.9">«${esc(T0.title || S.name || "سؤال")}» با ${faNum(T0.cases.length)} آزمون. هر کس این را باز کند، یک تبِ خالی با صورت مسئله و آزمون‌ها می‌گیرد و خودش حل می‌کند.</p>
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pr-withref" ${canRef ? "" : "disabled"}> حلِ فعلی‌ام را هم به‌عنوان نمونه همراه سؤال بفرست (گیرنده می‌تواند ببیند)</label>
+    ${kind === "link" ? `<textarea id="pr-url" readonly style="width:100%;height:90px;margin-top:10px;direction:ltr" spellcheck="false"></textarea><div id="pr-len" class="hint"></div>` : ""}`,
+    [{ label: kind === "link" ? "کپی لینک" : "ذخیره فایل", primary: true, fn: async () => {
+      const r = await build();
+      if (kind === "file") { download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: r.title, text: serializeProgram(emptyProg()), inputs: [], tests: r.T, problem: 1 }, null, 2)], { type: "application/json" }), (r.title.replace(/[^\w\u0600-\u06FF -]+/g, "").trim() || "question") + ".json"); toast("فایل سؤال ذخیره شد.", "ok"); }
+      else copyText(r.url, "لینک سؤال کپی شد.");
+    } }, { label: "بستن", fn: closeModal }]);
+  const upd = async () => {
+    state.ref = !!$("#pr-withref").checked;
+    if (kind !== "link") return;
+    try { const r = await build(); $("#pr-url").value = r.url; const n = r.url.length; $("#pr-len").textContent = n > 8000 ? "لینک بلند است (" + faNum(n) + " نویسه)؛ بعضی پیام‌رسان‌ها آن را می‌برند، بهتر است فایل بفرستی." : "طول لینک: " + faNum(n) + " نویسه"; } catch (e) { $("#pr-url").value = ""; $("#pr-len").textContent = "ساختن لینک ممکن نشد."; }
+  };
+  $("#pr-withref").onchange = upd; upd();
+}
+function showProblemRef() {
+  const code = S.tests.ref; if (!code) return;
+  openModal("حلِ نمونه", `<p class="hint">این حل را سازنده‌ی سؤال فرستاده؛ اول خودت امتحان کن.</p><pre class="pr-ref" dir="ltr">${esc(code)}</pre>`,
+    [{ label: "باز کردن در تب جدید", primary: true, fn: () => { try { const p = parseProgram(code); closeModal(); openInTab((S.tests.title || "سؤال") + " — حل نمونه", p, [], { ...S.tests, ref: "" }); fitToScreen(); } catch (e) { toast("حل نمونه خوانده نشد: " + e.message, "err"); } } }, { label: "کپی", fn: () => copyText(code) }, { label: "بستن", fn: closeModal }]);
+}
+function rng32(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function parseRandSpec(spec) { // «int 1 100; real 0 1 x3» → [{t,lo,hi,rep}]
+  const out = [];
+  for (const part of spec.split(/[;\n]+/).map(x => x.trim()).filter(Boolean)) {
+    const m = /^(int|real)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)(?:\s*[x×]\s*(\d+))?$/i.exec(part);
+    if (!m) throw new Error("قالب «" + part + "» درست نیست. نمونه: int 1 100");
+    const lo = +m[2], hi = +m[3]; if (hi < lo) throw new Error("در «" + part + "» حد بالا از حد پایین کوچک‌تر است.");
+    if (Math.abs(lo) > 1e9 || Math.abs(hi) > 1e9) throw new Error("بازه‌ها باید داخل ±۱۰^۹ باشند.");
+    const rep = m[4] ? Math.min(+m[4], 100) : 1;
+    for (let i = 0; i < rep; i++) out.push({ t: m[1].toLowerCase(), lo, hi });
+  }
+  if (!out.length) throw new Error("قالب ورودی خالی است.");
+  if (out.length > 150) throw new Error("حداکثر ۱۵۰ ورودی در هر آزمون.");
+  return out;
+}
+function genRandomInputs(items, rnd) {
+  return items.map(it => it.t === "int" ? String(Math.floor(it.lo) + Math.floor(rnd() * (Math.floor(it.hi) - Math.ceil(it.lo) + 1))) : String(Math.round((it.lo + rnd() * (it.hi - it.lo)) * 100) / 100));
+}
+function openRandomTests() {
+  openModal("ساخت آزمون تصادفی", `<p class="hint" style="line-height:1.9">برای هر آزمون، ورودی‌ها از بازه‌های زیر انتخاب می‌شوند و خروجی مورد انتظار با <b>برنامه‌ی فعلی‌ات</b> ساخته می‌شود؛ پس اول مطمئن شو حلت درست است. آزمون‌ها «پنهان» ثبت می‌شوند (برای تمرین دیگران، ورودی‌شان نمایش داده نمی‌شود). با همان «seed» همیشه همان آزمون‌ها ساخته می‌شود.</p>
+    <div class="form-row"><label>قالب ورودی‌ها (جداشده با ؛ ) — مثل <span dir="ltr">int 1 100; int 1 100</span> یا <span dir="ltr">int 1 50 x5</span> (پنج بار)</label><input id="rn-spec" dir="ltr" class="fa" value="int 1 100" autocomplete="off" spellcheck="false"></div>
+    <div class="form-row"><label>تعداد آزمون</label><input id="rn-n" type="number" min="1" max="50" value="5" dir="ltr" style="max-width:120px"></div>
+    <div class="form-row"><label>seed</label><input id="rn-seed" type="number" value="${(Date.now() % 100000) | 0}" dir="ltr" style="max-width:160px"></div>
+    <p class="hint">ورودی‌هایی که تعدادشان به عددِ اول بستگی دارد (مثل «n و بعد n عدد») را دستی بساز.</p>`,
+    [{ label: "بساز", primary: true, fn: () => {
+      if (validateAll().some(e => e.level === "error")) return toast("اول خطاهای برنامه را برطرف کن.", "err");
+      let items; try { items = parseRandSpec($("#rn-spec").value); } catch (e) { return toast(e.message, "err"); }
+      const n = Math.min(50, Math.max(1, Math.floor(+$("#rn-n").value) || 1)), rnd = rng32(Math.floor(+$("#rn-seed").value) || 1), T = S.tests;
+      let ok = 0, bad = 0;
+      for (let i = 0; i < n && T.cases.length < TEST_MAX.cases; i++) {
+        const c = { name: "تصادفی " + faNum(T.cases.length + 1), inputs: genRandomInputs(items, rnd), hidden: true };
+        if (fillCase(c)) { addCase(c); ok++; } else bad++;
+        if (bad) break;
+      }
+      closeModal(); renderTests(); testsSave();
+      toast(ok + " آزمون ساخته شد" + (bad ? "؛ ساخت متوقف شد چون برنامه روی یکی از ورودی‌ها خطا داد" : "") + ".", bad ? "err" : "ok");
+    } }, { label: "بستن", fn: closeModal }]);
+}
+function niceCeil(x) { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 1)); return Math.ceil(x / p) * p; }
+function validateProblem() {
+  const T = S.tests;
+  if (!T.cases.length) return toast("اول چند آزمون اضافه کن.", "err");
+  if (validateAll().some(e => e.level === "error")) return toast("اول خطاهای برنامه را برطرف کن.", "err");
+  const prog = freshProg(), TT = { ...T, limit: TEST_MAX.limit };
+  let pass = 0, maxS = 0; const bad = [];
+  T.cases.forEach((c, i) => { const r = judgeCase(prog, c, TT); if (r.status === "ok") { pass++; maxS = Math.max(maxS, r.steps || 0); } else bad.push((c.name || "آزمون " + faNum(i + 1)) + " (" + TEST_ST[r.status] + ")"); });
+  const sug = Math.max(1000, niceCeil(maxS * 3));
+  openModal("اعتبارسنجی سؤال", `<p style="line-height:2">${faNum(pass)} از ${faNum(T.cases.length)} آزمون با حل تو قبول شد.${bad.length ? `<br><span style="color:var(--bad,#c33)">قبول‌نشده: ${esc(bad.slice(0, 6).join("، "))}${bad.length > 6 ? " …" : ""}</span><br>تا حل خودت همه‌ی آزمون‌ها را رد نکند، سؤال آماده‌ی اشتراک نیست.` : ""}</p>
+    <p style="line-height:2">بیشترین گامِ مصرف‌شده: <b>${faNum(maxS)}</b>. سقف گام پیشنهادی (حدود ۳ برابر): <b>${faNum(sug)}</b>${T.limit ? ` — سقف فعلی: ${faNum(T.limit)}` : ""}.</p>`,
+    [{ label: "اعمال سقف پیشنهادی", primary: true, fn: () => { T.limit = sug; closeModal(); renderTests(); testsSave(); toast("سقف گام روی " + faNum(sug) + " گذاشته شد.", "ok"); } }, { label: "بستن", fn: closeModal }]);
+}
 
 /* ---------- storage / project ---------- */
 function saveLocal() {
@@ -3990,7 +4122,7 @@ function pushRecent(name, text, inputs, tests) {
     const cur = list[0];
     if (cur && cur.name === name && cur.text === text && JSON.stringify(cur.inputs || []) === JSON.stringify(inputs || [])) return;
     list = list.filter(r => r && r.name !== name);
-    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), tests: tests && tests.cases && tests.cases.length ? tests : undefined, t: Date.now() });
+    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), tests: hasTestData(tests) ? tests : undefined, t: Date.now() });
     localStorage.setItem("fc.recent", JSON.stringify(list.slice(0, 20)));
   } catch (e) {}
 }
@@ -5810,7 +5942,7 @@ function openExport() {
 
 /* ---------- files, samples, dialogs ---------- */
 function saveProjectFile() {
-  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: S.tests.cases.length ? S.tests : undefined }, null, 2)], { type: "application/json" }), fileBase() + ".json");
+  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined }, null, 2)], { type: "application/json" }), fileBase() + ".json");
 }
 function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
   const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
@@ -5859,17 +5991,23 @@ async function streamBytes(bytes, Ctor, fmt, limit) {
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 async function makeShareToken() {
-  const raw = new TextEncoder().encode(JSON.stringify({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: S.tests.cases.length && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined }));
+  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined });
+}
+async function packToken(obj) {
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
   if (typeof CompressionStream === "function") { try { return "z." + b64u.enc(await streamBytes(raw, CompressionStream, "deflate-raw")); } catch (e) {} }
   return "u." + b64u.enc(raw);
 }
 async function readShareToken(tok) {
+  const d = await unpackToken(tok);
+  if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
+  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+}
+async function unpackToken(tok) {
   let bytes = b64u.dec(tok.slice(2));
   if (tok.startsWith("z.")) { if (typeof DecompressionStream !== "function") throw new Error("این مرورگر از لینک فشرده پشتیبانی نمی‌کند؛ مرورگر را به‌روز کن."); bytes = await streamBytes(bytes, DecompressionStream, "deflate-raw", 400000); }
   else if (!tok.startsWith("u.")) throw new Error("لینک نامعتبر است.");
-  const d = JSON.parse(new TextDecoder().decode(bytes));
-  if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
-  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || "فلوچارت اشتراکی", text: d.t.slice(0, 200000), tests: d.q, inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 async function openShare() {
   if (!progHasWork(S.prog)) return toast("فلوچارت خالی است؛ اول چیزی بساز.");
@@ -5891,6 +6029,13 @@ async function handleShareHash() {
   let d, prog;
   try { d = await readShareToken(m[1]); prog = parseProgram(d.text); } catch (e) { clearShareHash(); toast("لینک اشتراک باز نشد" + (e && /[\u0600-\u06FF]/.test(e.message) ? ": " + e.message : "؛ لینک ناقص یا خراب است (شاید هنگام فرستادن بریده شده)."), "err"); return true; }
   let name = d.name; if (name === S.name || recentList().some(r => r && r.name === name && r.text !== d.text)) name += " (اشتراکی)";
+  if (d.problem) {
+    const q = normTests(d.tests), pname = q.title || d.name;
+    openModal("سؤال اشتراکی", `<p>برایتان یک سؤال فرستاده شده: «<b>${esc(pname)}</b>»</p>${q.statement ? `<div class="pr-stmt pr-mini">${esc(q.statement.length > 400 ? q.statement.slice(0, 400) + " …" : q.statement)}</div>` : ""}<p style="font-size:12px;opacity:.8">${faNum(q.cases.length)} آزمون${q.ref ? " و یک حلِ نمونه" : ""}. سؤال فقط متن و آزمون است و هیچ کدی خودکار اجرا نمی‌شود. در یک تب جدید باز می‌شود و پروژه‌ی فعلی‌ات می‌ماند.</p>`,
+      [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(pname, prog, [], q); fitToScreen(); clearShareHash(); showPane("pane-tests"); toast("سؤال باز شد.", "ok"); } },
+       { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
+    return true;
+  }
   openModal("فلوچارت اشتراکی", `<p>برایتان فلوچارت «<b>${esc(d.name)}</b>» فرستاده شده. بازش کنم؟</p><p style="font-size:12px;opacity:.8">پروژهٔ فعلی شما از بین نمی‌رود؛ در «پروژه‌های اخیر» صفحهٔ شروع می‌ماند.</p>`,
     [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
      { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
@@ -6287,7 +6432,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-22b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-22c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -6325,6 +6470,9 @@ function openSettings() {
 }
 /* ───────── هوش مصنوعی: پرامپت‌ها، کپی خطا، توضیح و باگ‌یابی ───────── */
 const AI_PROMPTS = {"student": "نقش تو:\nتو دستیار درس «مبانی کامپیوتر و برنامه‌سازی» هستی. باید مسئله‌ای را که در انتها می‌نویسم به یک برنامهٔ متنی تبدیل کنی که در برنامهٔ فلوچارت‌ساز «روند» وارد می‌شود و خودکار به فلوچارت درسی تبدیل می‌شود.\nسطح خروجی: «دانشجوی ترم یک». یعنی ساده‌ترین راه‌حلی که یک دانشجوی تازه‌کار می‌توانست خودش بنویسد و در کلاس توضیح بدهد، نه کوتاه‌ترین یا سریع‌ترین راه‌حل.\n\nقوانین سبک «دانشجویی» (اولویت با خوانایی و سادگی):\n۱. راه‌حل مستقیم و مرحله‌به‌مرحله: همان کاری را که صورت مسئله می‌گوید به ترتیب انجام بده. الگوریتم هوشمندانه یا میان‌بر (مثل فرمول بسته، ریشه‌ی دوم برای اعداد اول، بیت‌ها) نیاور مگر خود مسئله بخواهد.\n۲. تا جایی که مسئله لازم ندارد، از تابع (func) استفاده نکن؛ همه‌چیز را در main بنویس. فقط اگر مسئله صریحاً «تابع» خواست از تابع استفاده کن.\n۳. آرایه فقط وقتی که مسئله داده‌های زیاد و پشت‌سرهم دارد یا صراحتاً آرایه خواسته.\n۴. توابع آماده (max, min, abs, round, ceil, [x]) و انتساب مرکب (+=, -=, ...) استفاده نکن؛ با دستورهای ساده بنویس: s = s + x، و برای بیشینه/کمینه از if استفاده کن.\n۵. برای تکرار با تعداد مشخص از for و برای تکرار با شرط از while استفاده کن (همان‌طور که در کلاس تدریس می‌شود).\n۶. نام متغیرها کوتاه و آشنا و گویا: n, i, j, sum, count, max_val, found. (از نام‌های خیلی کوتاه و مبهم یا خیلی طولانی پرهیز کن.)\n۷. هر شکل (هر خط) یک کار ساده: در هر خط فقط یک دستور بنویس و عبارت‌های پیچیده و تودرتو را به چند مرحله بشکن. شرط‌های ساده بنویس؛ شرط ترکیبی (&&, ||) فقط وقتی لازم است.\n۸. ابتدا ورودی‌ها را بگیر (با یک input برای هر داده یا یک input برای چند داده)، سپس محاسبه، سپس خروجی. خروجی را با یک متن فارسی کوتاه توضیح بده: output(\"مجموع =\", s).\n۹. حداکثر دو سطح تودرتویی (حلقه داخل حلقه یا if داخل حلقه). بیشتر از آن را ساده‌تر کن.\n۱۰. حدود هر ۳ تا ۵ خط یک کامنت کوتاه فارسی بگذار (// ...) که بگوید این بخش چه می‌کند.\n۱۱. برای متغیرهایی که شمارنده یا مجموع هستند مقدار اولیه را صریح بنویس (s = 0 ، count = 0 ، f = 1).\n۱۲. اگر مسئله مبهم است، ساده‌ترین تعبیر ممکن را فرض کن و یک خط در توضیح بیرون از کد بنویس (فرضت را بگو).\n۱۳. اگر ورودی نامعتبر ممکن است (مثلاً n منفی) و مسئله دربارهٔ آن حرفی نزده، بررسی اضافه نکن.\n\n=== قالب خروجی (بسیار مهم) ===\n- خروجی تو فقط «یک بلاک کد» است که کاربر آن را در برنامهٔ «روند» (ورود متن) بچسباند. بیرون از بلاک کد حداکثر دو خط توضیح بنویس: ورودی‌های نمونه برای آزمایش (به ترتیب، با فاصله) و خروجی مورد انتظار.\n- نام متغیرها و توابع فقط انگلیسی (ASCII) باشد. متن‌های داخل output و کامنت‌ها می‌توانند فارسی باشند.\n- هیچ توضیح اضافه، هیچ نسخهٔ جایگزین و هیچ کد دوم ننویس.\n\n=== ساختار برنامه ===\nfunc نوع نام(پارامترها) {      ← توابع (اختیاری، قبل یا بعد از main)\n  ...\n  return(مقدار)                ← فقط یک return و فقط در انتهای تابع؛ مقدار حتماً داخل پرانتز\n}\nmain {                          ← برنامهٔ اصلی، دقیقاً یکی\n  ...\n}\n- بیرون از main/func هیچ چیزی ننویس (متغیر سراسری وجود ندارد).\n- main هرگز return ندارد.\n- کامنت: // تا آخر خط.\n- سمی‌کالن اختیاری است؛ ننویس.\n\n=== تعریف متغیر ===\n- همهٔ متغیرها با decl، همان ابتدای main یا تابع (بلافاصله بعد از شروع، قبل از هر دستور دیگر) تعریف می‌شوند. داخل if/for/while هرگز decl ننویس. وسط برنامه هم decl ننویس.\n- نوع‌ها فقط: int, real و آرایه (int A[10] / real G[5] با اندازهٔ ثابت عددی، اندیس از صفر). نوع bool/string/char وجود ندارد؛ درست/نادرست را با int (۱ و ۰) بساز.\n- مثال‌ها: decl int a, b, i   |   decl real avg, x = 1.5   |   decl int A[5]   |   decl int B[3] = {1, 2, 3}   |   decl int n = 10, s = 0\n- متغیر بدون مقدار اولیه قبل از مقداردهی خوانده نشود (خطای اجرا). همه‌چیز را قبل از استفاده مقداردهی کن.\n\n=== دستورهای مجاز (فهرست کامل؛ چیز دیگری وجود ندارد) ===\nانتساب:        a = b + 1        A[i] = A[i - 1] * 2\nانتساب مرکب:   s += x   n -= 1   p *= 2   q /= 2   r %= 3\nورودی:         input(n)   input(a, b)   input(A[i])\nخروجی:         output(x)   output(\"جمع =\", s)      (چند مقدار با فاصله چاپ می‌شوند)\nخط جدید:       newline                              (output به‌خودی‌خود به خط بعد نمی‌رود)\nشرط:           if (شرط) { ... } else { ... }        (else اختیاری است)\nحلقه while:    while (شرط) { ... }\nحلقه for:      for (i = 1; i <= n; i = i + 1) { ... }   (هر سه بخش لازم است؛ گام یک انتساب است، مثل i = i + 1 یا i = i - 2)\nفراخوانی:      f(a, b)   یا   c = f(a, b)           (در داخل عبارت هم مجاز است: output(f(x)))\nبازگشت:        return   یا   return(مقدار)         (فقط در تابع؛ پرانتز برای مقدار الزامی است، مثلاً return(count))\nدستور توصیفی:  do \"یک کار را به فارسی توضیح بده\"    (فقط اگر کاربر صراحتاً فلوچارت مفهومی خواست)\n\n=== چیزهایی که وجود ندارند (هرگز ننویس) ===\nbreak، continue، else if (به جایش داخل else یک if تودرتو بنویس)، do-while، switch، ++ و --، متغیر سراسری، bool، string، printf/print/scanf/cin/cout، آرایهٔ دوبعدی، اشاره‌گر، کلاس.\n- برای خروج زودهنگام از حلقه از یک متغیر پرچم (flag) استفاده کن و آن را در شرط حلقه بگذار: while (i <= n && found == 0).\n- چند return در یک تابع مجاز نیست: نتیجه را در یک متغیر بریز و در انتها فقط یک بار return(...) کن.\n\n=== عبارت‌ها ===\nعملگرها: + - * / % ^ (یا **) مقایسه‌ها < > <= >= == != و منطقی && || !\n- نتیجهٔ مقایسه ۱ یا ۰ است. توان راست‌به‌چپ است.\n- int / int یعنی تقسیم صحیح (به سمت صفر): 7 / 2 = 3. اگر اعشاری لازم است یکی را real کن: 7 / 2.0.\n- % فقط برای عددهای صحیح است. تقسیم بر صفر خطای اجراست.\n- جزء صحیح (گرد به پایین): [x]\n- توابع آماده: sqrt(x) abs(x) ceil(x) round(x) min(a, b) max(a, b)\n- رشته فقط داخل output و به‌صورت \"...\" مجاز است.\n\n=== نام‌ها ===\n- با حرف انگلیسی یا _ شروع شوند، نه با عدد (x2 درست، 2x غلط). حساس به حروف بزرگ/کوچک.\n- این کلمه‌ها رزرو هستند و برای نام متغیر/تابع مجاز نیستند: if else while for return input output newline int real void func main decl call do sqrt\n- نام تابع‌ها تکراری نباشد. نام‌های max/min/abs/ceil/round/sqrt را برای تابع خودت انتخاب نکن.\n\n=== توابع ===\nfunc int fact(int n) { ... return(r) }\nfunc void fill(int B[], int n) { ... return }       ← پارامتر آرایه با [] و با ارجاع\n- نوع بازگشتی: int، real یا void. بازگشتی (recursion) مجاز است.\n- متغیرهای هر تابع در ابتدای همان تابع decl می‌شوند.\n\n=== مثال برای آشنایی با قالب (فقط الگو؛ از آن کپی نکن) ===\nfunc int fact(int n) {\n  decl int r, i\n  r = 1\n  for (i = 1; i <= n; i = i + 1) {\n    r = r * i\n  }\n  return(r)\n}\n\nmain {\n  decl int x\n  input(x)\n  output(\"فاکتوریل =\", fact(x))\n  newline\n}\n\n=== مسئلهٔ من (از اینجا به بعد را من پر می‌کنم) ===\n", "pro": "نقش تو:\nتو یک مهندس نرم‌افزار و مربی الگوریتم هستی. باید مسئله‌ای را که در انتها می‌نویسم به یک برنامهٔ متنی تبدیل کنی که در برنامهٔ فلوچارت‌ساز «روند» وارد می‌شود و خودکار به فلوچارت درسی تبدیل می‌شود.\nسطح خروجی: «بهینه و حرفه‌ای». یعنی تمیز، سریع، ساختارمند و قابل‌استفادهٔ مجدد، با بهترین الگوریتم مناسب و در عین حال کاملاً سازگار با محدودیت‌های زبان «روند» (پایین‌تر آمده است).\n\nقوانین سبک «حرفه‌ای»:\n۱. الگوریتم مناسب را انتخاب کن (مثلاً برای اول‌بودن فقط تا ریشهٔ دوم عدد؛ فرمول بسته به‌جای حلقهٔ بی‌دلیل؛ جلوگیری از محاسبات تکراری؛ الگوریتم اقلیدس برای ب.م.م؛ جستجوی دودویی روی دادهٔ مرتب). پیچیدگی زمانی را تا حد ممکن کم کن.\n۲. منطق قابل‌استفادهٔ مجدد را در تابع بنویس (func) و main را کوتاه و خواندنی نگه دار. هر تابع یک کار مشخص انجام دهد، پارامترها و نوع بازگشتی دقیق باشد (void وقتی مقدار برنمی‌گرداند). برای آرایه‌ها پارامتر int A[] و اندازه n را جدا بده.\n۳. از ابزارهای زبان استفاده کن: انتساب مرکب (+=, -=, *=...)، توابع آماده (sqrt, abs, min, max, ceil, round)، جزء صحیح [x]، شرط ترکیبی (&&, ||, !) و آرایه‌ها.\n۴. نام‌ها معنادار و خودتوضیح‌گر و به انگلیسی: isPrime, countDigits, maxValue, left, right (camelCase یا snake_case، یک‌دست). از نام‌های تک‌حرفی فقط برای اندیس حلقه (i, j) و n برای اندازه استفاده کن.\n۵. تودرتویی را کم کن: برای شروع زودهنگام یا کنار گذاشتن حالت‌های خاص از پرچم (flag) و شرط حلقه استفاده کن، نه break. (در این زبان break وجود ندارد.)\n۶. تکرار کد را حذف کن: اگر یک بلوک دو بار تکرار شد، تابع کن.\n۷. حالت‌های مرزی را درست مدیریت کن (n=0، n=1، آرایهٔ یک‌عضوی، عدد منفی) هرجا مسئله به آن مربوط می‌شود. اگر مسئله ورودی نامعتبر را تعریف نکرده، فقط مواردی را بررسی کن که اجرای درست را تهدید می‌کند (مثل تقسیم بر صفر).\n۸. به محدودیت‌های عددی توجه کن: int دقیق تا حدود ۹ کوادریلیون (۲^۵۳) است؛ بیشتر از آن خطای «سرریز» می‌دهد. اگر ممکن است عددها بزرگ شوند، با ترتیب محاسبات یا باقیمانده جلوی سرریز را بگیر.\n۹. کامنت‌ها کوتاه و فقط برای «چرا» و ایده‌ی الگوریتم باشند، نه تکرار خود کد. بالای هر تابع یک کامنت یک‌خطی بگذار که قرارداد آن را بگوید (// ورودی: ... خروجی: ...).\n۱۰. اگر چند راه‌حل مناسب هست، همان که کم‌خطرتر و خواناتر است را بنویس و در توضیحِ بیرون از کد در یک خط بگو چرا (پیچیدگی زمانی با نماد O).\n۱۱. خروجی با متن فارسی گویا چاپ شود: output(\"ب.م.م =\", g). اگر چند مقدار خروجی دارد از newline بین‌شان استفاده کن.\n۱۲. چون هر شکل در فلوچارت یک کار است، عبارت‌های خیلی طولانی را با یک متغیر میانی بشکن؛ حرفه‌ای بودن یعنی «تمیز»، نه «فشرده‌ترین».\n\n=== قالب خروجی (بسیار مهم) ===\n- خروجی تو فقط «یک بلاک کد» است که کاربر آن را در برنامهٔ «روند» (ورود متن) بچسباند. بیرون از بلاک کد حداکثر دو خط توضیح بنویس: ورودی‌های نمونه برای آزمایش (به ترتیب، با فاصله) و خروجی مورد انتظار.\n- نام متغیرها و توابع فقط انگلیسی (ASCII) باشد. متن‌های داخل output و کامنت‌ها می‌توانند فارسی باشند.\n- هیچ توضیح اضافه، هیچ نسخهٔ جایگزین و هیچ کد دوم ننویس.\n\n=== ساختار برنامه ===\nfunc نوع نام(پارامترها) {      ← توابع (اختیاری، قبل یا بعد از main)\n  ...\n  return(مقدار)                ← فقط یک return و فقط در انتهای تابع؛ مقدار حتماً داخل پرانتز\n}\nmain {                          ← برنامهٔ اصلی، دقیقاً یکی\n  ...\n}\n- بیرون از main/func هیچ چیزی ننویس (متغیر سراسری وجود ندارد).\n- main هرگز return ندارد.\n- کامنت: // تا آخر خط.\n- سمی‌کالن اختیاری است؛ ننویس.\n\n=== تعریف متغیر ===\n- همهٔ متغیرها با decl، همان ابتدای main یا تابع (بلافاصله بعد از شروع، قبل از هر دستور دیگر) تعریف می‌شوند. داخل if/for/while هرگز decl ننویس. وسط برنامه هم decl ننویس.\n- نوع‌ها فقط: int, real و آرایه (int A[10] / real G[5] با اندازهٔ ثابت عددی، اندیس از صفر). نوع bool/string/char وجود ندارد؛ درست/نادرست را با int (۱ و ۰) بساز.\n- مثال‌ها: decl int a, b, i   |   decl real avg, x = 1.5   |   decl int A[5]   |   decl int B[3] = {1, 2, 3}   |   decl int n = 10, s = 0\n- متغیر بدون مقدار اولیه قبل از مقداردهی خوانده نشود (خطای اجرا). همه‌چیز را قبل از استفاده مقداردهی کن.\n\n=== دستورهای مجاز (فهرست کامل؛ چیز دیگری وجود ندارد) ===\nانتساب:        a = b + 1        A[i] = A[i - 1] * 2\nانتساب مرکب:   s += x   n -= 1   p *= 2   q /= 2   r %= 3\nورودی:         input(n)   input(a, b)   input(A[i])\nخروجی:         output(x)   output(\"جمع =\", s)      (چند مقدار با فاصله چاپ می‌شوند)\nخط جدید:       newline                              (output به‌خودی‌خود به خط بعد نمی‌رود)\nشرط:           if (شرط) { ... } else { ... }        (else اختیاری است)\nحلقه while:    while (شرط) { ... }\nحلقه for:      for (i = 1; i <= n; i = i + 1) { ... }   (هر سه بخش لازم است؛ گام یک انتساب است، مثل i = i + 1 یا i = i - 2)\nفراخوانی:      f(a, b)   یا   c = f(a, b)           (در داخل عبارت هم مجاز است: output(f(x)))\nبازگشت:        return   یا   return(مقدار)         (فقط در تابع؛ پرانتز برای مقدار الزامی است، مثلاً return(count))\nدستور توصیفی:  do \"یک کار را به فارسی توضیح بده\"    (فقط اگر کاربر صراحتاً فلوچارت مفهومی خواست)\n\n=== چیزهایی که وجود ندارند (هرگز ننویس) ===\nbreak، continue، else if (به جایش داخل else یک if تودرتو بنویس)، do-while، switch، ++ و --، متغیر سراسری، bool، string، printf/print/scanf/cin/cout، آرایهٔ دوبعدی، اشاره‌گر، کلاس.\n- برای خروج زودهنگام از حلقه از یک متغیر پرچم (flag) استفاده کن و آن را در شرط حلقه بگذار: while (i <= n && found == 0).\n- چند return در یک تابع مجاز نیست: نتیجه را در یک متغیر بریز و در انتها فقط یک بار return(...) کن.\n\n=== عبارت‌ها ===\nعملگرها: + - * / % ^ (یا **) مقایسه‌ها < > <= >= == != و منطقی && || !\n- نتیجهٔ مقایسه ۱ یا ۰ است. توان راست‌به‌چپ است.\n- int / int یعنی تقسیم صحیح (به سمت صفر): 7 / 2 = 3. اگر اعشاری لازم است یکی را real کن: 7 / 2.0.\n- % فقط برای عددهای صحیح است. تقسیم بر صفر خطای اجراست.\n- جزء صحیح (گرد به پایین): [x]\n- توابع آماده: sqrt(x) abs(x) ceil(x) round(x) min(a, b) max(a, b)\n- رشته فقط داخل output و به‌صورت \"...\" مجاز است.\n\n=== نام‌ها ===\n- با حرف انگلیسی یا _ شروع شوند، نه با عدد (x2 درست، 2x غلط). حساس به حروف بزرگ/کوچک.\n- این کلمه‌ها رزرو هستند و برای نام متغیر/تابع مجاز نیستند: if else while for return input output newline int real void func main decl call do sqrt\n- نام تابع‌ها تکراری نباشد. نام‌های max/min/abs/ceil/round/sqrt را برای تابع خودت انتخاب نکن.\n\n=== توابع ===\nfunc int fact(int n) { ... return(r) }\nfunc void fill(int B[], int n) { ... return }       ← پارامتر آرایه با [] و با ارجاع\n- نوع بازگشتی: int، real یا void. بازگشتی (recursion) مجاز است.\n- متغیرهای هر تابع در ابتدای همان تابع decl می‌شوند.\n\n=== مثال برای آشنایی با قالب (فقط الگو؛ از آن کپی نکن) ===\nfunc int fact(int n) {\n  decl int r, i\n  r = 1\n  for (i = 1; i <= n; i = i + 1) {\n    r = r * i\n  }\n  return(r)\n}\n\nmain {\n  decl int x\n  input(x)\n  output(\"فاکتوریل =\", fact(x))\n  newline\n}\n\n=== مسئلهٔ من (از اینجا به بعد را من پر می‌کنم) ===\n"};
+function aiProblemPrompt() {
+  return "من می‌خواهم یک سؤال برنامه‌نویسی (سطح مبانی برنامه‌سازی) برای تمرین با فلوچارت بسازم و با برنامه‌ی «روند» به دیگران بدهم.\n\nموضوع/ایده‌ی سؤال: (اینجا بنویس)\n\nخروجی را فقط در «یک بلاک کد JSON» بده، با این کلیدها:\n{\n  \"title\": \"عنوان کوتاه\",\n  \"statement\": \"صورت مسئله‌ی فارسی، متن ساده (بدون markdown و HTML)، با توضیح قالب ورودی و خروجی\",\n  \"solution\": \"حل نمونه به زبان «روند» طبق قواعد زیر (یک رشته؛ خط‌ها با \\\\n)\",\n  \"cases\": [ { \"name\": \"نام\", \"inputs\": [\"ورودی ۱\", \"ورودی ۲\"], \"expected\": \"خروجیِ دقیق؛ چند خط با \\\\n\" } ]\n}\n\nقواعد: ۴ تا ۸ آزمون بساز، شامل حالت‌های مرزی (مثل صفر یا کوچک‌ترین مقدار). خروجی هر آزمون را با حل خودت قدم‌به‌قدم در ذهن اجرا کن و مطمئن شو درست است. هر عدد را در inputs رشته بنویس. در expected اعداد با ۶ رقم اعشارِ حداکثر و بدون صفرهای اضافه (۲٫۵ → 2.5)، اعداد با فاصله در یک خط، و هر newline یک خط جدید.\n\n" + aiSpec("student") + "\n";
+}
 const aiSpec = k => { const t = AI_PROMPTS[k], a = t.indexOf("=== ساختار برنامه"), b = t.indexOf("=== مسئلهٔ من"); return t.slice(a, b < 0 ? undefined : b).trim(); };
 function copyPrompt(kind) { copyText(AI_PROMPTS[kind], kind === "student" ? "پرامپت دانشجویی کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس." : "پرامپت حرفه‌ای کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس."); }
 function aiErrorText(code, msg, withSpec) {
@@ -6344,11 +6492,15 @@ function openAI() {
     <div class="ai-sec">ساختن فلوچارت از روی مسئله</div>
     <p class="hint">پرامپت را کپی کن، در هوش مصنوعی بچسبان، مسئله را در انتهایش بنویس، و کدِ جواب را با «ورود متن» به «روند» بده.</p>
     <div class="ai-btns"><button class="btn" id="ai-p1">کپی پرامپت دانشجویی</button><button class="btn" id="ai-p2">کپی پرامپت حرفه‌ای</button></div>
+    <div class="ai-sec">ساختن سؤال برای دیگران</div>
+    <div class="ai-btns"><button class="btn" id="ai-prob">کپی پرامپت ساخت سؤال</button></div>
+    <p class="hint">جوابِ هوش مصنوعی (JSON) را در «ورود متن» بچسبان؛ سؤال با حل و آزمون‌ها در یک تب باز می‌شود.</p>
     <div class="ai-sec">برنامه‌ی همین تب</div>
     <div class="ai-btns"><button class="btn" id="ai-ex" ${has ? "" : "disabled"}>کپی برای توضیح</button><button class="btn" id="ai-bug" ${has ? "" : "disabled"}>کپی برای باگ‌یابی</button></div>
     <p class="hint">«باگ‌یابی» قواعد زبان را هم همراهش کپی می‌کند تا پیشنهادها قابل‌استفاده در «روند» باشد.</p>
   </div>`, [{ label: "بستن", primary: true, fn: closeModal }]);
   $("#ai-p1").onclick = () => copyPrompt("student"); $("#ai-p2").onclick = () => copyPrompt("pro");
+  $("#ai-prob").onclick = () => copyText(aiProblemPrompt(), "پرامپت ساخت سؤال کپی شد.");
   $("#ai-ex").onclick = () => copyText(aiExplainText(code, false), "کد برای توضیح کپی شد.");
   $("#ai-bug").onclick = () => copyText(aiExplainText(code, true), "کد و قواعد برای باگ‌یابی کپی شد.");
 }
@@ -6411,9 +6563,19 @@ function openCode() {
 function exportText() { download(new Blob([serializeProgram(S.prog)], { type: "text/plain;charset=utf-8" }), fileBase() + ".txt"); }
 function importText() {
   openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:200px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div><div id="txt-err" class="ai-err" hidden></div><div class="ai-row"><span>کد را از هوش مصنوعی می‌گیری؟</span><button class="btn" id="txt-p1">کپی پرامپت دانشجویی</button><button class="btn" id="txt-p2">کپی پرامپت حرفه‌ای</button></div>`,
-    [{ label: "بارگذاری", primary: true, fn: () => { const code = importClean($("#txt-in").value); try { const p = parseProgram(code); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); showImportErr(code, e.message); } } }, { label: "انصراف", fn: closeModal }]);
+    [{ label: "بارگذاری", primary: true, fn: () => { const code = importClean($("#txt-in").value); if (/^\s*\{/.test(code) && importProblemJson(code)) return; try { const p = parseProgram(code); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); showImportErr(code, e.message); } } }, { label: "انصراف", fn: closeModal }]);
   $("#txt-p1").onclick = () => copyPrompt("student"); $("#txt-p2").onclick = () => copyPrompt("pro");
   $("#txt-in").focus();
+}
+function importProblemJson(code) { // خروجیِ «پرامپت ساخت سؤال» (JSON) → یک تبِ سؤال
+  let d; try { d = JSON.parse(code); } catch (e) { toast("JSON خوانده نشد: " + e.message, "err"); showImportErr(code, "JSON نامعتبر: " + e.message); return true; }
+  if (!d || typeof d !== "object" || !Array.isArray(d.cases)) return false;
+  let prog = emptyProg(), warn = "";
+  if (typeof d.solution === "string" && d.solution.trim()) { try { prog = parseProgram(importClean(d.solution)); } catch (e) { warn = " (حلِ پیشنهادی خوانده نشد: " + e.message + ")"; } }
+  const T = normTests({ title: d.title, statement: d.statement, cmp: d.cmp, cases: d.cases.map(c => ({ name: c && c.name, inputs: (c && Array.isArray(c.inputs) ? c.inputs : String(c && c.inputs || "").split(/\s+/)).filter(x => String(x).trim() !== ""), expected: c && c.expected })) });
+  closeModal(); openInTab(T.title || "سؤال", prog, [], T); showPane("pane-tests");
+  toast("سؤال ساخته شد؛ آزمون‌ها را با «اجرای همه» روی حلِ خودت بسنج" + warn, warn ? "err" : "ok");
+  return true;
 }
 const importClean = t => t.replace(/^\s*```[A-Za-z+]*[ \t]*\r?\n/, "").replace(/\r?\n[ \t]*```\s*$/, "");
 function showImportErr(code, msg) {
@@ -7243,14 +7405,17 @@ function buildDrawing() {
 const normOut = s => s.split("\n").map(l => l.trim().replace(/\s+/g, " ")).join("\n").replace(/\n+$/, "").toLowerCase();
 
 /* ---------- آزمون‌های پروژه (تب «آزمون‌ها») ---------- */
-const TEST_MAX = { cases: 200, text: 4000, tokens: 300, tokLen: 40, limit: 5000000, defLimit: 500000 };
-function newTests() { return { cmp: "exact", tol: 1e-6, ci: false, limit: 0, cases: [] }; }
+const TEST_MAX = { cases: 200, text: 4000, tokens: 300, tokLen: 40, limit: 5000000, defLimit: 500000, title: 100, statement: 6000, ref: 20000 };
+const hasTestData = t => !!t && (!!(t.cases && t.cases.length) || !!t.title || !!t.statement);
+function newTests() { return { cmp: "exact", tol: 1e-6, ci: false, limit: 0, cases: [], title: "", statement: "", ref: "" }; }
 function normTests(t) { // ورودیِ ناشناس (فایل/لینک/ذخیره‌ی قدیمی) را پاک و محدود می‌کند
   const o = newTests();
   if (!t || typeof t !== "object") return o;
   if (["exact", "float", "unordered"].includes(t.cmp)) o.cmp = t.cmp;
   const tol = Number(t.tol); if (Number.isFinite(tol) && tol >= 0 && tol <= 1) o.tol = tol;
   o.ci = t.ci === true;
+  const tx = (v, n) => String(v == null ? "" : v).replace(/\u0000/g, "").slice(0, n);
+  o.title = tx(t.title, TEST_MAX.title).replace(/[\r\n]+/g, " ").trim(); o.statement = tx(t.statement, TEST_MAX.statement); o.ref = tx(t.ref, TEST_MAX.ref);
   const lim = Math.floor(Number(t.limit)); if (Number.isFinite(lim) && lim > 0) o.limit = Math.min(Math.max(lim, 100), TEST_MAX.limit);
   if (Array.isArray(t.cases)) for (const c of t.cases.slice(0, TEST_MAX.cases)) {
     if (!c || typeof c !== "object") continue;
