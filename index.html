@@ -466,8 +466,9 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 .seg button{min-height:36px;padding:0 12px;font-size:var(--fs-xs);color:var(--text2)}
 .seg button.active{background:var(--primary);color:#fff;font-weight:700}
 #export-preview{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-m);
-  min-height:220px;max-height:340px;overflow:auto;display:flex;align-items:center;justify-content:center;padding:var(--sp2)}
+  min-height:120px;max-height:320px;overflow:auto;padding:var(--sp2);margin:8px 0 12px}
 #export-preview svg,#export-preview img{max-width:100%;height:auto}
+.pv-pages{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pv-pages figure{margin:0;flex:0 0 calc(50% - 10px);max-width:260px}.pv-pages svg{width:100%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);display:block}.pv-info{text-align:center;font-size:12px;opacity:.8;margin:4px 0}
 .checkline{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:var(--fs-s)}
 .checkline input[type="checkbox"]{width:18px;height:18px;min-height:0;accent-color:var(--primary)}
 
@@ -865,7 +866,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۳٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۳٫۳ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1558,6 +1559,11 @@ do "میانگین را حساب کن"
 <p>گزینه‌ها: <strong>رنگی / سیاه‌وسفید</strong>، زمینه‌ی روشن/شفاف، افزودن <strong>نام و شماره‌ی دانشجویی و تاریخ</strong>، انتخاب محتوا با سه تیک مستقل: <strong>فلوچارت اصلی</strong>، <strong>زیرفلوچارت‌ها (توابع)</strong> و <strong>جدول ردیابی</strong> (همراه جدول هر تابع). هر ترکیبی ممکن است، مثلاً فقط ردیابی یا هر سه با هم.</p>
 <p><strong>چند پروژه در یک فایل:</strong> وقتی بیش از یک تب باز است، در پنجرهٔ خروجی پروژه‌ها را تیک بزن؛ همه با همان تنظیمات در یک PDF (یا PNG/SVG) می‌آیند و هر پروژه از صفحهٔ جدید شروع می‌شود. جدول ردیابی پروژه‌های غیرفعال با ورودی‌هایی که برایشان ذخیره شده ساخته می‌شود.</p>
 <p><strong>PDF:</strong> دکمهٔ PDF پنجرهٔ چاپ مرورگر را باز می‌کند؛ مقصد را «ذخیره به‌صورت PDF» بگذار. (برای حذف سربرگ و پانویس مرورگر لازم نیست کاری کنی.)</p>
+<p><strong>چیدمان PDF:</strong> با «همه‌ی شکل‌ها در یک صفحه»، سربرگ و همه‌ی فلوچارت‌های هر پروژه (اصلی و زیرفلوچارت‌ها، کنار هم و فلوچارت اصلی سمت راست) در <strong>یک صفحه</strong> می‌آیند و اگر جا نشوند کوچک می‌شوند؛ جدول ردیابی در صفحه‌های بعدی می‌آید. «چندصفحه‌ای (خوانا)» شکل‌ها را در اندازه‌ی خوانا و در چند صفحه می‌چیند. «PDF تصویری» همان چیدمان را دارد و فقط هر صفحه تصویر است.</p>
+<p><strong>علامت‌های مقایسه:</strong> در پنجره‌ی خروجی می‌توانی انتخاب کنی شکل‌ها <code>!= == &lt;= &gt;=</code> را همان‌طور که نوشته شده نشان بدهند (پیش‌فرض)، یا ریاضی (<code>≠ = ≤ ≥</code>)، یا لیگاتورِ خودِ فونت.</p>
+<p><strong>پیش‌نمایش:</strong> بالای پنجره‌ی خروجی، صفحه‌های PDF دقیقاً با همان چیدمانِ فایل نهایی نشان داده می‌شوند (می‌توانی به «تصویر یکپارچه» برای PNG/SVG عوض کنی).</p>
+<p><strong>قواعد صفحه‌بندی (ثابت و قابل پیش‌بینی):</strong> هر پروژه از صفحه‌ی جدید شروع می‌شود؛ سربرگ همیشه با اولین شکل هم‌صفحه است؛ در حالت «چندصفحه‌ای» شکل‌های بلند فقط بین شکل‌ها بریده می‌شوند و جدول‌های بلند با سطر عنوانِ تکراری ادامه پیدا می‌کنند؛ تعداد صفحه‌های PDF همیشه با پیش‌نمایش برابر است.</p>
+<p><strong>امضای خروجی (اختیاری):</strong> با تیک «ساخته‌شده با روند» این عبارت زیر PNG/SVG و پانویس PDF می‌آید؛ می‌توانی آدرس سایت و/یا آدرس مخزن گیت‌هاب را هم اضافه کنی.</p>
 <blockquote>
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
@@ -5531,7 +5537,15 @@ function courseTraceTables() {
       if (r.kind === "cond" && r.stmt && (r.stmt.k === "while" || r.stmt.k === "for")) {
         const seeded = cur.row && cur.row.kind === "assign" && cur.row.stmt && cur.row.stmt.k === "for"; // ردیفی که همین حالا با شمارنده شروع شده
         if (r.result) { if (!seeded) { flush(); cur = fresh(); } }
-        else { if (cur.counterOnly) cur = fresh(); else flush(); continue; } // اگر بعد از آخرین دور فقط شمارنده مانده، ردیف زائد نسازد
+        else { // شرطِ نادرست = خروج از حلقه: «F» به ردیفِ آخرین دور اضافه می‌شود (پیش‌تر ثبت نمی‌شد و ستون شرط همه‌جا T بود)
+          const ft = `${r.cond} → F`;
+          if (cur.counterOnly) {
+            cur = fresh();
+            const lastRow = [...out].reverse().find(x => x.cells);
+            if (showCond && lastRow) { const cc = lastRow.cells[cols.length]; if (cc) { cc.v = cc.v ? cc.v + "\n" + ft : ft; cc.fresh = true; } }
+          } else { cur.conds.push(ft); flush(); }
+          continue;
+        }
       } else if (r.kind === "assign" && r.stmt && r.stmt.k === "for") {
         /* شمارنده‌ی for: مقدارِ تازه در ردیفِ دورِ بعد می‌نشیند تا هر ردیف شمارنده‌ی خودِ دورش را نشان دهد (مثل جدول کتاب) */
         flush(); cur = fresh(); cur.row = r; cur.cells[r.name] = r.val; cur.counterOnly = true; continue;
@@ -5669,7 +5683,7 @@ function togglePractice() {
 }
 
 /* ---------- export ---------- */
-const EXP = { comments: true, parts: { main: true, funcs: true, trace: false }, scale: 2, bg: "white", style: "color", layout: "portrait", fit: "one", header: false, title: "", student: "", sid: "", date: "", svgfont: "embed" };
+const EXP = { comments: true, parts: { main: true, funcs: true, trace: false }, scale: 2, bg: "white", style: "color", layout: "portrait", fit: "one", header: false, title: "", student: "", sid: "", date: "", svgfont: "embed", ops: "ascii", credit: false, creditSite: true, creditRepo: false, pv: "pages" };
 function fontCss() {
   let out = "";
   for (const sheet of document.styleSheets) try { for (const r of sheet.cssRules) if (r instanceof CSSFontFaceRule) out += r.cssText; } catch (e) {}
@@ -5682,7 +5696,8 @@ function flatTraces(t, list) {
   for (const r of t.rows) if (r.call) flatTraces(r.child, list);
   return list;
 }
-function traceItem(t, c, from, to) {
+function traceItem(t, c, from, to) { const it = traceItem0(t, c, from, to); it.inner = fixOps(it.inner); return it; }
+function traceItem0(t, c, from, to) {
   const allRows = t.rows.filter(r => !r.call && !r.gap && r.cells).map(r => [String(r.n), ...r.cells.map(x => String(x.v).replace(/\n/g, " ↵ "))]);
   const widths = t.head.map((h, i) => Math.max(48, textWidth(h) + 20, ...allRows.map(r => textWidth(r[i]) + 20)));
   if (t.groups) { let gi = 1; for (const g of t.groups) { const end = gi + g.span - 1; let sum = 0; for (let k = gi; k <= end; k++) sum += widths[k]; const need = textWidth(g.label) + 24; if (need > sum) widths[end] += need - sum; gi = end + 1; } }
@@ -5735,6 +5750,16 @@ function silentTraceTables(prog, inputs) {
     return { tables, note };
   } finally { S.prog = sv.prog; S.inputs = sv.inputs; S.flow = sv.flow; S.practice = sv.practice; R = sv.R; toast = sv.toast; askInput = sv.askInput; }
 }
+function cutsOf(l) { // جاهای امنِ برش بین دو صفحه: فاصله‌هایی که هیچ شکلی را نمی‌برند
+  const iv = l.nodes.map(n => [n.y, n.y + n.h]).sort((a, b) => a[0] - b[0]), m = [];
+  for (const v of iv) { if (m.length && v[0] <= m[m.length - 1][1]) m[m.length - 1][1] = Math.max(m[m.length - 1][1], v[1]); else m.push([v[0], v[1]]); }
+  return m.slice(1).map((v, i) => Math.round((m[i][1] + v[0]) / 2));
+}
+function fixOps(svg) { // «علامت‌ها» در خروجی: ascii = همان نوشته، math = ≠ ≤ ≥ =، liga = لیگاتورِ خودِ فونت
+  if (EXP.ops !== "math") return svg;
+  return svg.replace(/>([^<>]+)</g, (m, t) => ">" + t.replace(/&lt;=/g, "≤").replace(/&gt;=/g, "≥").replace(/!=/g, "≠").replace(/==/g, "=") + "<");
+}
+const ligCss = () => EXP.ops === "liga" ? "" : "svg text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}";
 function textItem(lines, c, size) {
   const w = Math.max(200, ...lines.map(x => textWidth(x) + 60)), h = lines.length * 24 + 4;
   return { inner: lines.map((x, i) => svgText(w / 2, 14 + i * 24, x, c.text, i ? 12 : size || 16)).join(""), w, h };
@@ -5745,7 +5770,7 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
     const items = [];
     const names = [...(parts.main ? ["main"] : []), ...(parts.funcs ? p.prog.funcs.map(f => f.name) : [])];
     if (!names.length && !parts.trace) throw new Error("حداقل یکی از موردها (فلوچارت اصلی، زیرفلوچارت‌ها، جدول ردیابی) را تیک بزن.");
-    for (const n of names) { const l = layoutFlow(p.prog, n, { comments: EXP.comments !== false }); items.push({ inner: l.render(c), w: l.width, h: l.height }); }
+    for (const n of names) { const l = layoutFlow(p.prog, n, { comments: EXP.comments !== false }); items.push({ inner: fixOps(l.render(c)), w: l.width, h: l.height, kind: "chart", cuts: cutsOf(l) }); }
     if (parts.trace) {
       let tables, note = "";
       if (p.live && R.rows.length) tables = flatTraces(traceTables());
@@ -5754,12 +5779,12 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
       if (!tables.length) items.push(textItem(["جدول ردیابی: " + (note || "برنامه چیزی اجرا نکرد.")], c, 12));
       else { tables.forEach(t => items.push(traceItem(t, c))); if (note) items.push(textItem([note], c, 11)); }
     }
-    if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; items.unshift(ti); }
+    if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; ti.kind = "head"; items.unshift(ti); }
     doc.push({ name: p.name, items });
   }
   if (EXP.header && doc.length && doc[0].items.length) {
     const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
-    if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; doc[0].items.unshift(hi); }
+    if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; doc[0].items.unshift(hi); }
   }
   return doc;
 }
@@ -5767,12 +5792,13 @@ const flowDefOf = (prog, name) => name === "main" ? prog.main : prog.funcs.find(
 function exportItems() { return exportDoc().flatMap(d => d.items); }
 function wrapSvg(inner, w, h, transparent, light) {
   // حالت «سبک»: فونت جاسازی نمی‌شود (حجم کم)؛ متن‌ها با فونت سیستمِ خانواده‌ی Vazirmatn/Tahoma رندر می‌شوند
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${light ? "svg text{font-family:Vazirmatn,Tahoma,sans-serif}" : fontCss()}</style>${transparent ? "" : `<rect width="100%" height="100%" fill="#ffffff"/>`}${inner}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${ligCss()}${light ? "svg text{font-family:Vazirmatn,Tahoma,sans-serif}" : fontCss()}</style>${transparent ? "" : `<rect width="100%" height="100%" fill="#ffffff"/>`}${inner}</svg>`;
 }
 function combinedSvg(transparent, light) {
   const items = exportItems(), W = Math.ceil(Math.max(...items.map(i => i.w)));
   let y = 0, inner = "";
   for (const it of items) { inner += `<g transform="translate(${(W - it.w) / 2},${y})">${it.inner}</g>`; y += it.h + 20; }
+  if (EXP.credit) { inner += `<text x="${W - 8}" y="${y + 6}" text-anchor="end" direction="rtl" font-size="11" fill="#888" style="font-family:Vazirmatn,Tahoma,sans-serif">${esc(creditText())}</text>`; y += 26; }
   return { svg: wrapSvg(inner, W, Math.ceil(y - 20), transparent, light), W, H: Math.ceil(y - 20) };
 }
 function svgImage(svg) {
@@ -5791,24 +5817,19 @@ async function pngBlob() {
   cv.getContext("2d").drawImage(await svgImage(svg), 0, 0, cv.width, cv.height);
   return canvasBlob(cv, "image/png");
 }
-async function pdfBlob() {
-  const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842], M = 28, aw = pw - 2 * M, ah = ph - 2 * M, pages = [];
-  for (const it of exportItems()) {
-    const w = Math.ceil(it.w), h = Math.ceil(it.h), img = await svgImage(wrapSvg(it.inner, w, h, false));
-    const sc = EXP.fit === "one" ? Math.min(aw / w, ah / h, 1) : Math.min(aw / w, 0.75);
-    const sliceH = EXP.fit === "one" ? h : Math.floor(ah / sc);
-    for (let top = 0; top < h; top += sliceH) {
-      const part = Math.min(sliceH, h - top), k = Math.min(2.5, 8000 / w, 8000 / part);
-      const cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(part * k);
-      const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, -top * k, w * k, h * k);
-      const jpeg = new Uint8Array(await (await canvasBlob(cv, "image/jpeg", 0.93)).arrayBuffer());
-      pages.push({ jpeg, pxW: cv.width, pxH: cv.height, w: w * sc, h: part * sc, x: (pw - w * sc) / 2, y: ph - M - part * sc });
-    }
+async function pdfBlob() { // PDF تصویری: همان چیدمانِ PDF برداری، هر صفحه یک تصویر
+  const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842], k = 2.5, pages = buildPages(exportDoc(), pw, ph), out = [];
+  for (let i = 0; i < pages.length; i++) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${pw * k}" height="${ph * k}" viewBox="0 0 ${pw} ${ph}"><style>${ligCss()}${fontCss()}</style><rect width="${pw}" height="${ph}" fill="#ffffff"/>${pageSvgBody(pages[i], i, pages.length, pw, ph)}</svg>`;
+    const img = await svgImage(svg), cv = document.createElement("canvas"); cv.width = Math.round(pw * k); cv.height = Math.round(ph * k);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    out.push({ jpeg: new Uint8Array(await (await canvasBlob(cv, "image/jpeg", 0.93)).arrayBuffer()), pxW: cv.width, pxH: cv.height, w: pw, h: ph, x: 0, y: 0 });
   }
-  return buildPdf(pages, pw, ph);
+  return buildPdf(out, pw, ph);
 }
 /* PDF برداری: صفحه‌ها (SVG واقعی + متن واقعی) ساخته و با موتور چاپِ مرورگر به PDF تبدیل می‌شوند */
-function splitForPage(it, aw, ah) {
+function splitForPage(it, aw, ah, fullH) {
+  fullH = fullH || ah;
   if (it.tbl) { // جدول ردیابی بلند: ردیف‌ها بین صفحه‌ها تقسیم می‌شود و سرستون هر صفحه تکرار می‌شود
     const { t, c, n, off } = it.tbl, sc = Math.min(aw / it.w, 1), per = Math.max(1, Math.floor((ah / sc - 30 - off - 30 - 20) / 30));
     if (n <= per) return [{ inner: it.inner, w: it.w, h: it.h, sc, top: 0, part: it.h }];
@@ -5818,27 +5839,61 @@ function splitForPage(it, aw, ah) {
   }
   const w = Math.ceil(it.w), h = Math.ceil(it.h);
   if (EXP.fit === "one") return [{ inner: it.inner, w, h, sc: Math.min(aw / w, ah / h, 1), top: 0, part: h }];
-  const sc = Math.min(aw / w, 0.75), sliceH = Math.floor(ah / sc), out = [];
-  for (let top = 0; top < h; top += sliceH) out.push({ inner: it.inner, w, h, sc, top, part: Math.min(sliceH, h - top) });
+  const sc = Math.min(aw / w, 0.75), cuts = it.cuts || [], out = [];
+  let top = 0, first = true;
+  while (top < h) { // برش فقط بین شکل‌ها (اگر جای امنی باشد)، نه وسط یک شکل
+    const room = Math.max(40, Math.floor((first ? ah : fullH) / sc)); first = false;
+    let end = Math.min(h, top + room);
+    if (end < h) { const c = cuts.filter(v => v > top + room * 0.4 && v <= end); if (c.length) end = c[c.length - 1]; }
+    out.push({ inner: it.inner, w, h, sc, top, part: end - top }); top = end;
+  }
   return out;
 }
-function printPagesHtml(doc, pw, ph) {
+function buildPages(doc, pw, ph) { // چیدمانِ مشترکِ PDF برداری و تصویری: هر صفحه = فهرستی از قطعه‌های SVG با مختصات
   const M = 28, aw = pw - 2 * M, ah = ph - 2 * M - 14, pages = [];
+  const newPage = () => { const p = { els: [], y: 0 }; pages.push(p); return p; };
   for (const proj of doc) {
-    let cur = null;
-    let glued = false; // سربرگ/عنوان پروژه به شکل بعدی می‌چسبد: شکل بعدی در فضای باقی‌مانده‌ی همان صفحه جا می‌شود
-    for (const it of proj.items) {
-      const avail = glued && cur ? ah - cur.y : ah;
-      for (const pc of splitForPage(it, aw, avail)) {
-      const hh = pc.part * pc.sc;
-      if (!cur || (cur.y + hh > ah && cur.els.length)) { cur = { els: [], y: 0 }; pages.push(cur); }
-      cur.els.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${(pc.w * pc.sc).toFixed(2)}pt" height="${hh.toFixed(2)}pt" viewBox="0 ${pc.top} ${pc.w} ${pc.part}" style="display:block;margin:0 auto ${pc.sc < 1 ? 8 : 10}pt">${pc.inner}</svg>`);
-      cur.y += hh + 10;
+    let items = proj.items, cur = null;
+    const charts = items.filter(i => i.kind === "chart");
+    if (EXP.fit === "one" && charts.length) { // سربرگ + همه‌ی فلوچارت‌های پروژه کنار هم در «یک» صفحه
+      const pg = newPage(); let y = 0;
+      for (const h of items.filter(i => i.kind === "head")) { const w = Math.ceil(h.w), hh = Math.ceil(h.h), sc = Math.min(1, aw / w); pg.els.push({ inner: h.inner, w, top: 0, part: hh, sc, x: M + (aw - w * sc) / 2, y: M + y }); y += hh * sc + 8; }
+      const GAP = 28, ws = charts.map(c => Math.ceil(c.w)), hs = charts.map(c => Math.ceil(c.h));
+      const rowW = ws.reduce((a, b) => a + b, 0) + GAP * (charts.length - 1), rowH = Math.max(...hs);
+      const sc = Math.min(1, aw / rowW, (ah - y) / rowH);
+      let x = M + (aw + rowW * sc) / 2; // راست‌به‌چپ: فلوچارت اصلی سمت راست
+      charts.forEach((c, i) => { x -= ws[i] * sc; pg.els.push({ inner: c.inner, w: ws[i], top: 0, part: hs[i], sc, x, y: M + y }); x -= GAP * sc; });
+      items = items.filter(i => i.kind !== "head" && i.kind !== "chart");
+    }
+    let glued = false; // سربرگ/عنوان پروژه به شکل بعدی می‌چسبد
+    for (const it of items) {
+      const avail = glued && cur && ah - cur.y > 150 ? ah - cur.y : ah;
+      for (const pc of splitForPage(it, aw, avail, ah)) {
+        const hh = pc.part * pc.sc;
+        if (!cur || (cur.y + hh > ah && cur.els.length)) cur = newPage();
+        cur.els.push({ inner: pc.inner, w: pc.w, top: pc.top, part: pc.part, sc: pc.sc, x: M + (aw - pc.w * pc.sc) / 2, y: M + cur.y });
+        cur.y += hh + 10;
       }
       glued = !!it.glue;
     }
+    cur = null;
   }
-  return pages.map((pg, i) => `<section class="pp" style="width:${pw}pt;height:${ph}pt;padding:${M}pt">${pg.els.join("")}<div class="pn">${faNum(i + 1)} / ${faNum(pages.length)}</div></section>`).join("");
+  return pages;
+}
+function creditText() {
+  const p = ["ساخته‌شده با «روند»"];
+  if (EXP.creditSite !== false && /^https?:$/.test(location.protocol)) p.push(location.host + location.pathname.replace(/index\.html$/, ""));
+  if (EXP.creditRepo) p.push("github.com/vahidrezaa/ravand");
+  return p.join(" — ");
+}
+function pageSvgBody(pg, i, n, pw, ph) {
+  return pg.els.map(e => `<svg x="${e.x.toFixed(2)}" y="${e.y.toFixed(2)}" width="${(e.w * e.sc).toFixed(2)}" height="${(e.part * e.sc).toFixed(2)}" viewBox="0 ${e.top} ${e.w} ${e.part}">${e.inner}</svg>`).join("")
+    + `<text x="${pw / 2}" y="${ph - 14}" text-anchor="middle" font-size="9" fill="#666" style="font-family:Vazirmatn,Tahoma,sans-serif">${faNum(i + 1)} / ${faNum(n)}</text>`
+    + (EXP.credit ? `<text x="${pw - 28}" y="${ph - 14}" text-anchor="end" direction="rtl" font-size="8" fill="#888" style="font-family:Vazirmatn,Tahoma,sans-serif">${esc(creditText())}</text>` : "");
+}
+function printPagesHtml(doc, pw, ph) {
+  const pages = buildPages(doc, pw, ph);
+  return pages.map((pg, i) => `<section class="pp" style="width:${pw}pt;height:${ph}pt"><svg xmlns="http://www.w3.org/2000/svg" width="${pw}pt" height="${ph}pt" viewBox="0 0 ${pw} ${ph}" style="display:block">${pageSvgBody(pg, i, pages.length, pw, ph)}</svg></section>`).join("");
 }
 function pdfPrint() {
   const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842];
@@ -5850,6 +5905,7 @@ function pdfPrint() {
 @media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}
 body>*:not(#print-root){display:none!important}
 #print-root{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print-root svg text{${EXP.ops === "liga" ? "font-variant-ligatures:normal!important" : "font-variant-ligatures:none!important;font-feature-settings:'liga' 0,'calt' 0"}}
 #print-root .pp{box-sizing:border-box;position:relative;overflow:hidden;background:#fff;break-after:page;page-break-after:always}
 #print-root .pp:last-child{break-after:auto;page-break-after:auto}
 #print-root .pn{position:absolute;bottom:12pt;left:0;right:0;text-align:center;font:9pt Vazirmatn,sans-serif;color:#666}}`;
@@ -5912,28 +5968,37 @@ function openExport() {
     `<div class="opt-row"><label>چه چیزی در خروجی باشد؟</label><div id="exp-parts">
       <label class="checkline"><input type="checkbox" data-part="main" ${EXP.parts.main ? "checked" : ""}> فلوچارت اصلی</label>
       <label class="checkline"><input type="checkbox" data-part="funcs" ${EXP.parts.funcs ? "checked" : ""}> زیرفلوچارت‌ها (توابع)</label>
-      <label class="checkline"><input type="checkbox" data-part="trace" ${EXP.parts.trace ? "checked" : ""}> جدول ردیابی (با جدول توابع)</label></div></div>` +
+      <label class="checkline"><input type="checkbox" data-part="trace" ${EXP.parts.trace ? "checked" : ""}> جدول ردیابی (با جدول توابع)</label></div></div><div id="export-preview"></div>` +
     (TABS.list.length > 1 ? `<div class="opt-row"><label>پروژه‌ها (چندتا = یک فایل) <button class="link-btn" id="exp-all" type="button">همه</button></label><div id="exp-projs">${TABS.list.map(t => `<label class="checkline"><input type="checkbox" data-p="${t.id}" ${(EXP.projects && EXP.projects.length ? EXP.projects.includes(t.id) : t.id === TABS.active) ? "checked" : ""}> ${esc((t.id === TABS.active ? S.name : t.name) || "بدون‌نام")}</label>`).join("")}</div></div>` : "") +
-    seg("style", "سبک", [["color", "رنگی"], ["bw", "سیاه‌وسفید"]]) + seg("bg", "پس‌زمینه (PNG/SVG)", [["white", "سفید"], ["transparent", "شفاف"]]) +
+    seg("style", "سبک", [["color", "رنگی"], ["bw", "سیاه‌وسفید"]]) + `<label class="checkline"><input type="checkbox" id="exp-credit" ${EXP.credit ? "checked" : ""}> زیر خروجی بنویس «ساخته‌شده با روند»</label><div id="exp-credit-sub" style="${EXP.credit ? "" : "display:none;"}margin:0 22px 8px"><label class="checkline"><input type="checkbox" id="exp-csite" ${EXP.creditSite !== false ? "checked" : ""}> آدرس سایت (فقط روی نسخه‌ی آنلاین)</label><label class="checkline"><input type="checkbox" id="exp-crepo" ${EXP.creditRepo ? "checked" : ""}> آدرس مخزن گیت‌هاب</label></div>` + seg("ops", "علامت‌های مقایسه در شکل‌ها", [["ascii", "همان‌طور که نوشته شده (!= == <= >=)"], ["math", "ریاضی (≠ = ≤ ≥)"], ["liga", "لیگاتور فونت"]]) + seg("bg", "پس‌زمینه (PNG/SVG)", [["white", "سفید"], ["transparent", "شفاف"]]) +
     seg("svgfont", "فونت در فایل SVG", [["embed", "جاسازی‌شده (همه‌جا درست)"], ["light", "سبک (حجم کم)"]]) +
     seg("scale", "مقیاس PNG", [["1", "۱×"], ["2", "۲×"], ["4", "۴×"]]) + seg("layout", "صفحه‌ی PDF", [["portrait", "A4 عمودی"], ["landscape", "A4 افقی"]]) +
-    seg("fit", "PDF", [["one", "جا دادن در صفحه"], ["multi", "چندصفحه‌ای"]]) +
+    seg("pv", "پیش‌نمایش", [["pages", "صفحه‌های PDF"], ["image", "تصویر یکپارچه (PNG/SVG)"]]) + seg("fit", "PDF", [["one", "همه‌ی شکل‌ها در یک صفحه"], ["multi", "چندصفحه‌ای (خوانا)"]]) +
     (hasComments(S.prog) ? `<label class="checkline"><input type="checkbox" id="exp-cm" ${EXP.comments !== false ? "checked" : ""}> کامنت‌ها را در خروجی بیاور</label>` : "") +
     `<label class="checkline"><input type="checkbox" id="exp-header" ${EXP.header ? "checked" : ""}> سربرگ</label>
-    <div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div><div id="export-preview"></div>`,
+    <div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div>`,
     [{ label: "PNG", primary: true, fn: save("png") }, { label: "SVG", fn: save("svg") }, { label: "PDF", fn: save("pdf") }, { label: "PDF تصویری (دانلود مستقیم)", fn: save("pdfimg") }, { label: "CSV ردیابی", fn: save("csv") },
      { label: "کپی", fn: () => { try { navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob() })]).then(() => toast("کپی شد.", "ok"), () => toast("کپی در این مرورگر ممکن نیست.", "err")); } catch (e) { toast("کپی در این مرورگر ممکن نیست.", "err"); } } },
      { label: "اشتراک‌گذاری", fn: async () => { try { const file = new File([await pngBlob()], fileBase() + ".png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else download(file, file.name); } catch (e) { if (e.name !== "AbortError") toast(e.message, "err"); } } }]);
-  const preview = () => {
+  const preview = () => { // پیش‌نمایش با همان چیدمانِ PDF (صفحه‌به‌صفحه)؛ بدون data-URI سنگین
+    const host = $("#export-preview");
     try {
-      const { svg } = combinedSvg(false);
-      $("#export-preview").innerHTML = `<img alt="پیش‌نمایش" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
-    } catch (e) { $("#export-preview").innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
+      if (EXP.pv === "image") { host.innerHTML = combinedSvg(false, true).svg.replace(/<style>.*?<\/style>/s, ""); return; }
+      const [pw, ph] = EXP.layout === "landscape" ? [842, 595] : [595, 842], pages = buildPages(exportDoc(), pw, ph), MAXP = 12;
+      host.innerHTML = `<div class="pv-info">${faNum(pages.length)} صفحه (دقیقاً همین چیدمان در PDF می‌آید)</div><div class="pv-pages">` +
+        pages.slice(0, MAXP).map((pg, i) => `<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${pw} ${ph}">${pageSvgBody(pg, i, pages.length, pw, ph)}</svg></figure>`).join("") +
+        `</div>` + (pages.length > MAXP ? `<div class="pv-info">… و ${faNum(pages.length - MAXP)} صفحه‌ی دیگر</div>` : "");
+    } catch (e) { host.innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
   };
   $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; preview(); });
   $$("#exp-parts input").forEach(i => i.onchange = () => { EXP.parts = { ...EXP.parts, [i.dataset.part]: i.checked }; preview(); });
   if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); preview(); };
   $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); preview(); });
+  if ($("#exp-credit")) {
+    $("#exp-credit").onchange = e => { EXP.credit = e.target.checked; $("#exp-credit-sub").style.display = EXP.credit ? "" : "none"; preview(); };
+    $("#exp-csite").onchange = e => { EXP.creditSite = e.target.checked; preview(); };
+    $("#exp-crepo").onchange = e => { EXP.creditRepo = e.target.checked; preview(); };
+  }
   if ($("#exp-cm")) $("#exp-cm").onchange = e => { EXP.comments = e.target.checked; preview(); };
   $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = EXP.header ? "" : "none"; preview(); };
   $$("#exp-fields input").forEach(i => i.oninput = () => { EXP[i.dataset.f] = i.value; preview(); });
@@ -6432,7 +6497,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-22c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-23b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
