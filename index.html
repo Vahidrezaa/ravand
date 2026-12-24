@@ -217,7 +217,8 @@ html[data-theme="dark"]{color-scheme:dark}
 @media(min-width:1024px) and (max-width:1499px){#toolbar .lbl,#toolbar .brand .t{display:none}#toolbar .btn{min-width:0;padding:0 9px}#toolbar{gap:2px}#toolbar .tb-sep{margin:0}}
 #stage-float{position:absolute;left:var(--sp3);top:var(--sp3);display:flex;flex-direction:column;gap:var(--sp1);z-index:20}
 #stage-float .btn{background:var(--surface);box-shadow:var(--shadow)}
-#stage-float #btn-loopstyle{font-size:11px;padding:0 8px;color:var(--text)}
+#stage-float #btn-loopstyle,#stage-float #btn-conv{font-size:11px;padding:0 8px;color:var(--text)}
+#stage-float #btn-conv.primary{background:var(--primary);color:#fff}
 #stage-float #btn-loopstyle.primary{background:var(--primary);color:#fff}
 #zoom-hud{position:absolute;left:var(--sp3);bottom:var(--sp3);background:var(--surface);border:1px solid var(--border);
   border-radius:999px;padding:4px 12px;font-size:var(--fs-xs);color:var(--text2);z-index:20;box-shadow:var(--shadow)}
@@ -714,6 +715,7 @@ body.asking #fast-hud{display:none}
         <button class="btn icon-only" id="btn-zoom-out" title="کوچک‌نمایی"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
         <button class="btn icon-only" id="btn-cm" title="نمایش / پنهان‌کردن کامنت‌ها" style="display:none"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg></button>
         <button class="btn icon-only" id="btn-fit" title="جا دادن در صفحه"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+        <button class="btn sm" id="btn-conv" title="قرارداد رسم فلوچارت"></button>
         <button class="btn sm" id="btn-loopstyle" title="سبک رسم حلقه‌ها: قدیمی (لوزی) یا جدید (شکل for/while)"></button>
         <button class="btn icon-only" id="btn-follow" title="دنبال‌کردن خودکار شکل فعال" style="display:none"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg></button>
       </div>
@@ -796,6 +798,7 @@ body.asking #fast-hud{display:none}
     <button class="btn sm" id="d-pick">تمرین‌ها ▾</button>
     <b id="d-title"></b>
     <span class="spacer"></span>
+    <button class="btn sm" id="d-conv" title="قرارداد رسم"></button>
     <button class="btn sm" id="d-loopstyle" title="سبک حلقه‌ها"></button>
     <button class="btn sm ghost task-toggle" id="d-toggle"></button>
     <button class="btn sm" id="d-hint">راهنمایی</button>
@@ -866,7 +869,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۰ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -892,17 +895,17 @@ body.asking #fast-hud{display:none}
 <li><a data-go="ab-12" href="#ab-12">طرح سؤال و اشتراک</a></li>
 <li><a data-go="ab-13" href="#ab-13">تنظیمات اجرا</a></li>
 <li><a data-go="ab-14" href="#ab-14">هوش مصنوعی و پرامپت‌ها</a></li>
-<li><a data-go="ab-15" href="#ab-15">خروجی به C++‏، Python و C</a></li>
-<li><a data-go="ab-16" href="#ab-16">تمرین‌های کتاب</a></li>
-<li><a data-go="ab-17" href="#ab-17">تمرین رسم</a></li>
-<li><a data-go="ab-18" href="#ab-18">حلقه‌ی قدیمی و جدید</a></li>
-<li><a data-go="ab-19" href="#ab-19">فرمت متنی پروژه</a></li>
-<li><a data-go="ab-20" href="#ab-20">خروجی‌گرفتن و ذخیره</a></li>
+<li><a data-go="ab-16" href="#ab-16">خروجی به C++‏، Python و C</a></li>
+<li><a data-go="ab-17" href="#ab-17">تمرین‌های کتاب</a></li>
+<li><a data-go="ab-18" href="#ab-18">تمرین رسم</a></li>
+<li><a data-go="ab-19" href="#ab-19">حلقه‌ی قدیمی و جدید</a></li>
+<li><a data-go="ab-20" href="#ab-20">فرمت متنی پروژه</a></li>
+<li><a data-go="ab-21" href="#ab-21">خروجی‌گرفتن و ذخیره</a></li>
 <li>میان‌برها</li>
-<li><a data-go="ab-22" href="#ab-22">محدودیت‌ها و پیام‌های خطا</a></li>
-<li><a data-go="ab-23" href="#ab-23">نصب و انتشار</a></li>
-<li><a data-go="ab-24" href="#ab-24">پرسش‌های پرتکرار</a></li>
-<li><a data-go="ab-25" href="#ab-25">مجوز، سازنده و مرجع</a></li>
+<li><a data-go="ab-23" href="#ab-23">محدودیت‌ها و پیام‌های خطا</a></li>
+<li><a data-go="ab-24" href="#ab-24">نصب و انتشار</a></li>
+<li><a data-go="ab-25" href="#ab-25">پرسش‌های پرتکرار</a></li>
+<li><a data-go="ab-26" href="#ab-26">مجوز، سازنده و مرجع</a></li>
 </ol>
 <hr/>
 <h2 id="ab-1">شروع سریع</h2>
@@ -1450,7 +1453,52 @@ do "میانگین را حساب کن"
 <li><strong>کپی برای توضیح / باگ‌یابی:</strong> برنامه‌ی تب فعلی را با یک درخواست آماده کپی می‌کند. «باگ‌یابی» قواعد زبان را هم می‌آورد تا اصلاح‌ها در «روند» قابل‌استفاده باشد.</li>
 </ul>
 <p>هوش مصنوعی گاهی از قواعد تخطی می‌کند؛ آنچه برمی‌گرداند را همیشه با «بررسی» و اجرا امتحان کن.</p>
-<h2 id="ab-15">خروجی به C++‏، Python و C</h2>
+<h2 id="ab-15">قراردادهای رسم</h2>
+<p>با دکمه‌ی <strong>قرارداد</strong> روی بوم (یا ⋯ موبایل) شکلِ فلوچارت را انتخاب کن. برنامه همان است و فقط رسم عوض می‌شود.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>درس (پیش‌فرض)</th>
+<th>استاندارد (ISO 5807)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>شروع و پایان</td>
+<td>دایره / بیضی</td>
+<td>بیضیِ کشیده</td>
+</tr>
+<tr>
+<td>ورودی و خروجی</td>
+<td>دو شکل جدا</td>
+<td>متوازی‌الاضلاع</td>
+</tr>
+<tr>
+<td>حلقه‌ی while</td>
+<td>پنج‌ضلعی (یا سبک قدیمی)</td>
+<td>لوزی</td>
+</tr>
+<tr>
+<td>حلقه‌ی for</td>
+<td>مستطیل و مثلث</td>
+<td>شش‌ضلعی</td>
+</tr>
+<tr>
+<td>برچسب شرط</td>
+<td>True / False</td>
+<td>بله / خیر</td>
+</tr>
+<tr>
+<td>دایره‌ی ادغام بعد از if</td>
+<td>دارد</td>
+<td>ندارد</td>
+</tr>
+</tbody>
+</table>
+<p>قرارداد همراه پروژه و لینک اشتراک می‌ماند. حل تمرین روی بوم با قرارداد درس باز می‌شود. در قرارداد استاندارد، خط برگشتِ حلقه به خطِ بالای شکل می‌پیوندد (لوزی و شش‌ضلعی یک ورودی دارند) و دو شاخه‌ی if در دو نقطه‌ی جدا به هم می‌رسند.</p>
+<p>تعریف نمادها با پیش‌نمایش رسمی ISO 5807:1985 و قواعد خط‌ها با GOST 19.701-90 (استاندارد ملی روسیه بر پایه‌ی ISO 5807) تطبیق داده شده است؛ متن کاملِ بخشِ قواعدِ خود ISO خوانده نشده. نکته: نمادِ اختصاصی استاندارد برای حلقه «حد حلقه» (Loop limit، دو تکه در ابتدا و انتهای بدنه) است؛ این‌جا for با «آماده‌سازی» و while با «تصمیم» رسم می‌شود. کادر کامنت‌ها هم شکلِ استانداردِ حاشیه‌نویسی نیست.</p>
+<h2 id="ab-16">خروجی به C++‏، Python و C</h2>
 <p>از «دیدن و کپی کد ← خروجی C++ / Python / C» (یا ⋯ موبایل): برنامه‌ی فعلی (همه‌ی تابع‌ها) به کد قابل‌اجرا تبدیل می‌شود؛ می‌توانی کپی یا فایل ذخیره کنی. کد با رنگ‌آمیزی مثل ویرایشگرها نمایش داده می‌شود.</p>
 <p><strong>دو سبک:</strong>
 - <strong>ساده و خوانا (آموزشی، پیش‌فرض):</strong> کدی شبیه آنچه خودت یا استاد می‌نویسی، بدون هیچ تابع کمکی: <code>int</code> و <code>double</code>، تعریف فشرده‌ی متغیرها (<code>int A, B, t;</code>)، <code>i++</code> و <code>x += 2</code>، <code>else if</code>، <code>cout &lt;&lt; "جمع = " &lt;&lt; s;</code>، <code>printf("%d %d\n", a, b)</code> و در پایتون <code>for i in range(1, N + 1)</code> به‌جای <code>while</code>، <code>A, B = map(int, input().split())</code> و <code>print(...)</code>. فقط <code>#include</code>های لازم می‌آید. خروجی این سبک با g++، gcc و python روی همه‌ی نمونه‌های درس و چند برنامه‌ی دشوار اجرا و با «روند» مقایسه شده است (با صرف‌نظر از فرق‌های زیر). تنها اختلاف دیگر در یک آزمونِ تقسیم منفی در پایتون بود.
@@ -1464,7 +1512,7 @@ do "میانگین را حساب کن"
 - «روند» خطاهای اجرایی را می‌گیرد (تقسیم بر صفر، خواندن خانه‌ی مقداردهی‌نشده، خروج از آرایه، سرریز)؛ کدِ خروجی این بررسی‌ها را ندارد. شرط‌های توصیفی (<code>while ("...")</code>) به کد تبدیل نمی‌شوند و پیام خطا می‌دهند.</p>
 <p><strong>نوع عدد صحیح:</strong> <code>int</code> (پیش‌فرض، آشناتر) یا <code>long long</code> (بازه‌ی بزرگ مثل «روند»). اگر برنامه‌ات عدد بزرگ‌تر از حدود ۲ میلیارد دارد، <code>long long</code> را انتخاب کن.</p>
 <p>نام‌هایی که در زبان مقصد رزرو هستند (مثل <code>new</code>، <code>class</code>) یا با تابعِ به‌کاررفته یکی‌اند (مثل متغیر <code>max</code> وقتی <code>max(a, b)</code> هم داری) خودکار با <code>_</code> در انتها عوض می‌شوند.</p>
-<h2 id="ab-16">تمرین‌های کتاب</h2>
+<h2 id="ab-17">تمرین‌های کتاب</h2>
 <p>از «تمرین‌ها» یکی از <strong>۶۰ تمرین</strong> جزوه (با شماره‌ی صفحه) را انتخاب کن.</p>
 <ul>
 <li><strong>حل در ویرایشگر:</strong> صورت کامل سؤال بالای بوم می‌آید (روی موبایل با دکمه‌ی «جمع کردن» فضای بیشتری برای بوم داری). فلوچارت را بساز و اجرا کن، سپس «بررسی جواب» خروجی‌ات را با خروجی درست هر آزمون مقایسه می‌کند (شکل چندخطی خروجی مثل مثلث ستاره‌ها حفظ می‌شود).</li>
@@ -1474,10 +1522,10 @@ do "میانگین را حساب کن"
 <li>راه‌حلت برای هر تمرین ذخیره می‌شود و بعداً ادامه می‌دهی.</li>
 </ul>
 <hr/>
-<h2 id="ab-17">تمرین رسم</h2>
+<h2 id="ab-18">تمرین رسم</h2>
 <p>برای یادگرفتن قراردادها <strong>بدون کمک خودکار</strong>: شکل‌ها را از نوار پایین انتخاب و روی بوم می‌گذاری، با کشیدن/لمس دایره‌ی خروجی هر شکل به شکل بعدی وصل می‌کنی؛ دکمه‌ی «بررسی» فقط می‌سنجد (قوانین اتصال، شکل درست و رفتار برنامه با آزمون‌ها) و چیزی را خودکار درست نمی‌کند.</p>
 <hr/>
-<h2 id="ab-18">حلقه‌ی قدیمی و جدید</h2>
+<h2 id="ab-19">حلقه‌ی قدیمی و جدید</h2>
 <p>دکمه‌ی «حلقه: قدیمی/جدید» کنار زوم سبک را عوض می‌کند (در اوایل ترم استاد حلقه را قدیمی درس می‌دهد):</p>
 <table>
 <thead>
@@ -1507,7 +1555,7 @@ do "میانگین را حساب کن"
 </table>
 <p>نمایش فلوچارت، تمرین رسم و بررسی همه با همین سبک هماهنگ می‌شوند. انتخاب شما یادش می‌ماند.</p>
 <hr/>
-<h2 id="ab-19">فرمت متنی پروژه</h2>
+<h2 id="ab-20">فرمت متنی پروژه</h2>
 <p>هر فلوچارت را می‌شود به <strong>متن</strong> تبدیل یا از متن ساخت («ورود متن» برای ساختن از متن، و دکمهٔ <code>&lt;/&gt;</code> برای دیدن، کپی یا ذخیرهٔ <code>.txt</code>):</p>
 <pre><code>main {
   decl int N, i
@@ -1524,7 +1572,7 @@ do "میانگین را حساب کن"
 <li>هر فایل <code>JSON</code> ذخیره‌شده، متن برنامه را به‌همراه نام، ورودی‌ها و تابع فعال دارد.</li>
 </ul>
 <hr/>
-<h2 id="ab-20">خروجی‌گرفتن و ذخیره</h2>
+<h2 id="ab-21">خروجی‌گرفتن و ذخیره</h2>
 <p>از دکمه‌ی «خروجی»:</p>
 <table>
 <thead>
@@ -1572,7 +1620,7 @@ do "میانگین را حساب کن"
 <p>پروژه‌ی جاری و ۸ پروژه‌ی اخیر در <strong>حافظه‌ی مرورگر</strong> ذخیره می‌شوند. اگر داده‌های سایت را پاک کنی یا مرورگر را عوض کنی، از بین می‌روند؛ پس برای نگه‌داری بلندمدت <strong>JSON</strong> بگیر.</p>
 </blockquote>
 <hr/>
-<h2 id="ab-21">میانبرها</h2>
+<h2 id="ab-22">میانبرها</h2>
 <table>
 <thead>
 <tr>
@@ -1644,7 +1692,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-22">محدودیت‌ها و پیام‌های خطا</h2>
+<h2 id="ab-23">محدودیت‌ها و پیام‌های خطا</h2>
 <table>
 <thead>
 <tr>
@@ -1731,7 +1779,7 @@ do "میانگین را حساب کن"
 </tbody>
 </table>
 <hr/>
-<h2 id="ab-23">نصب و انتشار</h2>
+<h2 id="ab-24">نصب و انتشار</h2>
 <p><strong>به‌روزرسانی:</strong> برنامه برای آفلاین‌بودن در مرورگر ذخیره می‌شود. وقتی آنلاین باشی، هنگام باز شدن اول نسخه‌ی تازه را از سرور می‌گیرد. در پایین «صفحه‌ی شروع» (و در «تنظیمات اجرا») دکمه‌ی <strong>بررسی به‌روزرسانی</strong> هست؛ اگر نسخه‌ی تازه‌ای باشد شماره‌ی هر دو را نشان می‌دهد و با یک کلیک جایگزین می‌کند، <strong>بدون پاک شدن پروژه‌ها و پیشرفت</strong>. (فقط روی نسخه‌ی آنلاین. GitHub Pages ممکن است تا حدود ده دقیقه بعد از پوش هنوز نسخه‌ی قبلی را بدهد.)</p>
 <p>پوشه‌ی برنامه این فایل‌ها را دارد: <code>index.html</code> (خود برنامه)، <code>manifest.webmanifest</code> و <code>sw.js</code> (برای نصب و آفلاین‌شدن)، و پوشه‌ی <code>icons/</code>. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
 <p><strong>استفاده‌ی شخصی:</strong> <code>index.html</code> را دانلود کن و با مرورگر باز کن.</p>
@@ -1746,7 +1794,7 @@ do "میانگین را حساب کن"
 - <strong>iPhone/iPad (Safari):</strong> دکمه‌ی Share ← «Add to Home Screen».
 - بعد از اولین بارگذاری روی لینک https، برنامه <strong>بدون اینترنت</strong> هم باز می‌شود.</p>
 <hr/>
-<h2 id="ab-24">پرسش‌های پرتکرار</h2>
+<h2 id="ab-25">پرسش‌های پرتکرار</h2>
 <p><strong>پروژه‌ام کجا ذخیره می‌شود؟</strong> خودکار در مرورگر همین دستگاه. برای انتقال به دستگاه دیگر، «ذخیره (JSON)» بگیر.</p>
 <p><strong>می‌شود فایل را برای دوستم بفرستم؟</strong> بله؛ همان JSON را بفرست و او با «بازکردن» یا از صفحه‌ی شروع آن را باز کند.</p>
 <p><strong>چرا خروجی <code>-7 / 2</code> برابر <code>-3</code> است؟</strong> تقسیم صحیح مثل C به سمت صفر برش می‌دهد. (با <code>[-7 / 2.0]</code> جزء صحیح اعشاری به سمت پایین می‌رود و <code>-4</code> می‌شود.)</p>
@@ -1757,7 +1805,7 @@ do "میانگین را حساب کن"
 <p><strong>نصب نمی‌شود / آفلاین کار نمی‌کند.</strong> نصب و آفلاین‌شدن فقط روی لینک https کار می‌کند، نه وقتی فایل را مستقیم باز کرده‌ای.</p>
 <p><strong>باگی دیدم.</strong> نسخه‌ی مرورگر، برنامه‌ی کوچکی که خطا می‌دهد (متن یا JSON) و پیام خطا را برای سازنده بفرست.</p>
 <hr/>
-<h2 id="ab-25">مجوز، سازنده و مرجع</h2>
+<h2 id="ab-26">مجوز، سازنده و مرجع</h2>
 <p><strong>مجوز: MIT</strong> — یکی از آزادترین مجوزهای متن‌باز. یعنی می‌توانی برنامه را <strong>رایگان استفاده، کپی، تغییر، منتشر و حتی بفروشی</strong>. تنها شرط این است که متن مجوز (و نام دارنده‌ی حق نشر) در کپی‌های کامل <strong>سورس</strong> برنامه بماند. نیازی نیست نامی داخل خود برنامه یا خروجی‌ها نمایش داده شود. برنامه «همان‌طور که هست» عرضه می‌شود و سازنده مسئول خطا یا خسارت نیست.</p>
 <blockquote>
 <p>In short (English): you may use, copy, modify, merge, publish, distribute, sublicense and sell copies of this software. The only condition is that the copyright notice and this permission notice are included in copies or substantial portions of the <em>source code</em>. The software is provided “as is”, without warranty of any kind.</p>
@@ -2465,7 +2513,8 @@ const GAP = 40;
 /* ───────── قرارداد (نسخه‌ی ۱٫۴): هر چیزی که «شکلِ» فلوچارت را تعیین می‌کند این‌جاست ─────────
    shapes: هر نقش با کدام شکلِ کتابخانه (SHAPE_LIB) کشیده شود · labels: برچسب خروجی‌های شرط · colors: رنگ‌ها */
 const CONV_COURSE = {
-  id: "course", name: "درس (پیش‌فرض)",
+  id: "course", name: "درس (پیش‌فرض)", short: "درس",
+  about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -2473,13 +2522,52 @@ const CONV_COURSE = {
     bw: { stroke: "#000000", fill: "#ffffff", text: "#000000", init: "#000000", step: "#000000", cond: "#000000", t: "#000000", f: "#000000" },
   },
 };
-const CONV_LIST = [CONV_COURSE];
+const CONV_ISO = {
+  id: "iso", name: "استاندارد (ISO 5807)", short: "استاندارد",
+  about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
+  shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
+  labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
+  colors: CONV_COURSE.colors,
+  icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
+    end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
+    return: `<rect x="1" y="4" width="32" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">return</text>`,
+    decl: `<rect x="4" y="3" width="26" height="14"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">int</text>`, input: `<polygon points="9,3 32,3 25,17 2,17"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">in</text>`, output: `<polygon points="9,3 32,3 25,17 2,17"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">out</text>`,
+    for: `<polygon points="2,10 8,3 26,3 32,10 26,17 8,17"/>`, while: `<polygon points="17,3 31,10 17,17 3,10"/><path d="M17 17v2H1V1h16"/>` },
+};
+const CONV_LIST = [CONV_COURSE, CONV_ISO];
 let CONV = CONV_COURSE;
 const LIGHT = { ...CONV.colors.light };
 const BW = { ...CONV.colors.bw };
 function setConvention(id) {
   CONV = CONV_LIST.find(c => c.id === id) || CONV_COURSE;
   Object.assign(LIGHT, CONV.colors.light); Object.assign(BW, CONV.colors.bw);
+  let loops = "new"; try { if (CONV.oldLoops && localStorage.getItem("fc.loops") === "old") loops = "old"; } catch (e) {}
+  LOOP_STYLE = loops;
+  syncLoopStyle(); syncConvention();
+}
+function syncConvention() {
+  for (const id of ["#btn-conv", "#d-conv"]) { const b = $(id); if (b) { b.textContent = id === "#d-conv" ? CONV.short : "قرارداد: " + CONV.short; b.classList.toggle("primary", CONV.id !== "course"); } }
+  for (const id of ["#btn-loopstyle", "#d-loopstyle"]) { const b = $(id); if (b) b.style.display = CONV.oldLoops ? "" : "none"; }
+}
+function chooseConvention(id) {
+  if (id === CONV.id) return;
+  setConvention(id);
+  try { localStorage.setItem("fc.conv", CONV.id); } catch (e) {}
+  if (S.prog) { renderCanvas(); fitToScreen(); saveLocal(); }
+  if (typeof drawOpen === "function" && drawOpen()) { D.bad = null; showResult(""); drawAll(); }
+  toast("قرارداد «" + CONV.name + "» فعال شد. برنامه همان است؛ فقط شکلِ رسم عوض شده.", "ok");
+}
+function openConventions() {
+  closeSheet();
+  const sample = parseProgram("main {\n  decl int i, n\n  input(n)\n  for (i = 0; i < n; i = i + 1) {\n    if (i % 2 == 0) {\n      output(i)\n    }\n  }\n}"), was = CONV.id;
+  const cards = CONV_LIST.map(c => {
+    setConvention(c.id);
+    const l = layoutFlow(sample, "main", {}), svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${l.width} ${l.height}" style="height:230px;max-width:100%;background:#fff;border-radius:8px">${l.render(LIGHT)}</svg>`;
+    return `<button type="button" data-conv="${c.id}" style="flex:1 1 220px;border:2px solid ${c.id === was ? "var(--primary)" : "var(--border)"};border-radius:12px;background:transparent;color:inherit;font:inherit;padding:10px;cursor:pointer;text-align:center"><b>${esc(c.name)}${c.id === was ? " ✓" : ""}</b><div style="margin:8px 0">${svg}</div><small style="display:block;line-height:1.9">${esc(c.about)}</small></button>`;
+  });
+  setConvention(was);
+  openModal("قرارداد رسم", `<div style="display:flex;flex-wrap:wrap;gap:10px">${cards.join("")}</div><p class="hint">قرارداد همراه پروژه و لینک اشتراک می‌ماند. حلِ تمرین روی بوم با قرارداد درس باز می‌شود.</p>`, [{ label: "بستن", fn: closeModal }]);
+  $$("[data-conv]").forEach(b => b.onclick = () => { closeModal(); chooseConvention(b.dataset.conv); });
 }
 const condLabel = v => v ? CONV.labels.t : CONV.labels.f;
 const FA_RE = /[\u0600-\u06FF]/;
@@ -2536,6 +2624,23 @@ const SHAPE_LIB = {
     }
     return boxShape(t, () => [Math.max(52, textWidth(clean) + 20), 52], (g, c) => svgEllipse(g.x, g.m, g.w, g.h, c));
   },
+  stadium(t, role) {
+    const clean = t.replace(/^"(.*)"$/, "$1"), two = role === "start" && t !== "start";
+    const w = Math.max(textWidth(clean) + (two ? 60 : 36), 96), h = two ? 60 : 42;
+    return { l: w / 2, r: w / 2, h, draw(x, y, c) {
+      const m = y + h / 2, box = `<rect class="n-outline" x="${r1(x - w / 2)}" y="${r1(y)}" width="${r1(w)}" height="${h}" rx="${two ? 24 : h / 2}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+      return two ? box + svgLine([[x - w / 2, m], [x + w / 2, m]], c) + svgText(x, y + h * .28, clean, c.text) + svgText(x, y + h * .73, "start", c.text) : box + svgText(x, m, clean, c.text);
+    } };
+  },
+  hexagon(text) {
+    const parts = text.split("; "), w = Math.max(...parts.map(textWidth)) + 62, h = parts.length === 3 ? 70 : 48;
+    return { l: w / 2, r: w / 2, h, draw(x, y, c) {
+      const l = x - w / 2, r = x + w / 2, m = y + h / 2, k = 22;
+      const box = svgPoly([[l, m], [l + k, y], [r - k, y], [r, m], [r - k, y + h], [l + k, y + h]], c);
+      if (parts.length !== 3) return box + svgText(x, m, text, c.text);
+      return box + svgText(x, m - 20, parts[0], c.init) + svgText(x, m, parts[1], c.cond) + svgText(x, m + 20, parts[2], c.step);
+    } };
+  },
   forTri(text) {
     const [init, cond, step] = text.split("; ");
     const rw = Math.max(textWidth(init), textWidth(step)) + 26, tri = textWidth(cond) * 1.45 + 24, h = 60;
@@ -2583,7 +2688,7 @@ function layoutFlow(prog, flowName, hooks) {
         out.e += svgLine([[x, y], [x, y + GAP]], c);
         slot(list, i, x, y + GAP / 2);
         y += GAP;
-        if (i < bs.length) { out.e += svgArrow(x, y, "down", c); bs[i].draw(x, y, c, out); y += bs[i].h; }
+        if (i < bs.length) { if (!bs[i].noArrow) out.e += svgArrow(x, y, "down", c); bs[i].draw(x, y, c, out); y += bs[i].h; }
       }
     } };
   }
@@ -2592,14 +2697,15 @@ function layoutFlow(prog, flowName, hooks) {
     const ei = hooks.deferEdges ? ` data-ei="${edgeInfo.push({ stmt, label }) - 1}"` : "";
     out.e += `<g class="g-edge${a ? " active-run" : ""}"${ei}>${svgLine(pts, c)}${arrow ? svgArrow(pts[pts.length - 1][0], pts[pts.length - 1][1], arrow, c) : ""}</g>`;
   }
-  const lbl = (x, y, t, c) => svgText(x, y, condLabel(t), t ? c.t : c.f, 12);
+  const lbl = (x, y, t, c) => svgText(x, y, condLabel(t), t ? c.t : c.f, CONV.id === "course" ? 12 : 14);
   function block(s) {
     if ((s.k === "if" || s.k === "while" || s.k === "for") && hooks.folded && hooks.folded.has(s))
       return leaf(s.k === "if" || LOOP_STYLE === "old" ? "decision" : s.k, s.k === "for" && LOOP_STYLE !== "old" ? [s.init.text, s.cond.text, s.step.text].join("; ") : s.k === "for" ? s.cond.text : condText(s.cond), s, "⊕");
     if (s.k === "if") {
       const d = shapeBox("decision", condText(s.cond)), A = seq(s.then), B = seq(s.else || (s.else = []));
       const oa = Math.max(d.l + 30, A.r + 20), ob = Math.max(d.r + 30, B.l + 20), H = Math.max(A.h, B.h);
-      return { l: Math.max(oa + A.l, d.l), r: Math.max(ob + B.r, d.r), h: d.h + H + 14, draw(x, y, c, out) {
+      const split = CONV.mergeDot ? 0 : 10; // استاندارد: دو خط در یک نقطه به هم نمی‌رسند
+      return { l: Math.max(oa + A.l, d.l), r: Math.max(ob + B.r, d.r), h: d.h + H + 14 + split, draw(x, y, c, out) {
         const i = nodes.push({ type: "decision", stmt: s, x: x - d.l, y, w: d.l + d.r, h: d.h }) - 1;
         out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, "decision") : ""}" data-i="${i}">${d.draw(x, y, c)}</g>`;
         const top = y + d.h, cy = y + d.h + H + 8;
@@ -2607,11 +2713,12 @@ function layoutFlow(prog, flowName, hooks) {
           const bx = x + sign * off;
           edge(s, label, [[x + sign * side, y + d.h / 2], [bx, y + d.h / 2], [bx, top]], c, out);
           br.draw(bx, top, c, out);
-          edge(s, label, [[bx, top + br.h], [bx, cy], [x + sign * 6, cy]], c, out, sign < 0 ? "right" : "left");
+          const ey = sign > 0 ? cy + split : cy; // خطِ رو به راست بدون فلش، خطِ رو به چپ با فلش
+          edge(s, label, [[bx, top + br.h], [bx, ey], [x + sign * (CONV.mergeDot ? 6 : 0), ey]], c, out, CONV.mergeDot ? (sign < 0 ? "right" : "left") : sign > 0 ? "left" : null);
           out.n += lbl(x + sign * (side + 18), y + d.h / 2 - 10, sign < 0, c);
         }
-        out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(cy)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
-        out.e += svgLine([[x, cy + 6], [x, y + d.h + H + 14]], c);
+        if (CONV.mergeDot) out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(cy)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+        out.e += svgLine([[x, cy + (CONV.mergeDot ? 6 : 0)], [x, y + d.h + H + 14 + split]], c);
       } };
     }
     if ((s.k === "while" || s.k === "for") && LOOP_STYLE === "old") {
@@ -2642,18 +2749,23 @@ function layoutFlow(prog, flowName, hooks) {
     }
     if (s.k === "while" || s.k === "for") {
       const head = shapeBox(s.k, s.k === "for" ? [s.init.text, s.cond.text, s.step.text].join("; ") : condText(s.cond)), B = seq(s.body);
-      const L = Math.max(B.l, head.l) + 28, R = Math.max(B.r, head.r) + 28, lead = s.k === "for" ? 14 : 0, hh = head.h;
-      return { l: L + 4, r: R + 8, h: hh + lead + B.h + 40, draw(x, y, c, out) {
+      const tri = head.tri != null; // شکلِ for درسی: خروجی True از پایینِ مثلث و برگشت به ردیفِ update
+      const L = Math.max(B.l, head.l) + 28, R = Math.max(B.r, head.r) + 28, lead = tri ? 14 : 0, hh = head.h;
+      const pre = CONV.loopJoin ? 18 : 0; // جای پیوستنِ خطِ برگشت بالای شکل
+      return { l: L + 4, r: R + 8, h: pre + hh + lead + B.h + 40, noArrow: !!pre, draw(x, y, c, out) {
+        const joinY = y + pre / 2;
+        if (pre) { out.e += svgLine([[x, y], [x, y + pre]], c) + svgArrow(x, y + pre, "down", c); y += pre; }
         const i = nodes.push({ type: s.k, stmt: s, x: x - head.l, y, w: head.l + head.r, h: hh }) - 1;
         out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, s.k) : ""}" data-i="${i}">${head.draw(x, y, c)}</g>`;
-        const top = y + hh + lead, bb = top + B.h, m = y + hh / 2, back = s.k === "for" ? y + hh * .75 : m;
-        if (s.k === "for") {
+        const top = y + hh + lead, bb = top + B.h, m = y + hh / 2, back = tri ? y + hh * .75 : m;
+        if (tri) {
           const tx = x + head.l + head.tri * .25, ty = y + hh - hh / 8;
           edge(s, "true", [[tx, ty], [tx, y + hh + 8], [x, y + hh + 8], [x, top]], c, out);
           out.n += lbl(tx + 22, y + hh + 2, true, c);
         } else { edge(s, "true", [[x, y + hh], [x, top]], c, out); out.n += lbl(x + 22, y + hh + 11, true, c); }
         B.draw(x, top, c, out);
-        out.e += svgLine([[x, bb], [x, bb + 12], [x - L, bb + 12], [x - L, back], [x - head.l, back]], c) + svgArrow(x - head.l, back, "right", c);
+        const bx = pre ? x : x - head.l, by = pre ? joinY : back;
+        out.e += svgLine([[x, bb], [x, bb + 12], [x - L, bb + 12], [x - L, by], [bx, by]], c) + svgArrow(bx, by, "right", c);
         edge(s, "false", [[x + head.r, m], [x + R, m], [x + R, bb + 28], [x, bb + 28], [x, bb + 40]], c, out);
         out.n += lbl(x + head.r + 20, m - 10, false, c);
       } };
@@ -3787,7 +3899,7 @@ const tabId = () => "t" + Date.now().toString(36) + Math.random().toString(36).s
 const activeTab = () => TABS.list.find(t => t.id === TABS.active);
 function captureTab(t) { // وضعیت زنده‌ی S را در رکورد تب می‌ریزد
   if (!t || !S.prog) return;
-  t.name = S.name; t.text = serializeProgram(S.prog); t.inputs = S.inputs.slice(); t.tests = S.tests; t.flow = S.flow;
+  t.name = S.name; t.conv = CONV.id; t.text = serializeProgram(S.prog); t.inputs = S.inputs.slice(); t.tests = S.tests; t.flow = S.flow;
   t.ex = S.ex ? S.ex.id : null; t.undo = S.undo; t.redo = S.redo; t.view = { zoom: S.zoom, panX: S.panX, panY: S.panY };
 }
 function ensureTab() { // اولین بار: تب فعال را بر پایه‌ی S می‌سازد
@@ -3796,7 +3908,7 @@ function ensureTab() { // اولین بار: تب فعال را بر پایه‌
 }
 function tabIsBlank() { return !!S.prog && !progHasWork(S.prog) && !S.ex && !S.undo.length; }
 /* باز کردن پروژه در تب جدید؛ اگر تب فعلی دست‌نخورده و خالی است همان را استفاده می‌کند */
-function openInTab(name, prog, inputs, tests) {
+function openInTab(name, prog, inputs, tests, conv) {
   ensureTab();
   if (!tabIsBlank()) {
     if (TABS.list.length >= MAX_TABS) { toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err"); return false; }
@@ -3804,14 +3916,14 @@ function openInTab(name, prog, inputs, tests) {
     const t = { id: tabId() }; TABS.list.push(t); TABS.active = t.id;
     S.ex && solveSave(S.ex); S.ex = null; // setProject هم همین‌کار را می‌کند؛ اینجا فقط مطمئن می‌شویم تمرین تب قبلی نمی‌ماند
   }
-  setProject(name, prog, inputs, tests);
+  setProject(name, prog, inputs, tests, conv);
   renderTabbar(); saveLocal();
   return true;
 }
 function loadTabRec(t) {
   const keep = { undo: t.undo, redo: t.redo, view: t.view, flow: t.flow, ex: t.ex }; // setProject → saveLocal رکورد تب را با حالت خالی بازنویسی می‌کند
   let prog; try { prog = parseProgram(t.text || ""); } catch (e) { prog = emptyProg(); }
-  setProject(t.name || "پروژه", prog, t.inputs, t.tests);
+  setProject(t.name || "پروژه", prog, t.inputs, t.tests, t.conv || "course");
   S.undo = keep.undo || []; S.redo = keep.redo || [];
   if (keep.flow && flowDef(keep.flow)) S.flow = keep.flow;
   if (keep.ex) { const ex = EXERCISES.find(e => e.id === keep.ex); if (ex) S.ex = ex; }
@@ -3901,7 +4013,7 @@ const FIRST_HINTS = {
   "btn-speed":"<b>سرعت</b> — سرعت اجرای انیمیشنی را عوض می‌کند.", "btn-export":"<b>خروجی</b> — شکل یا جدول را به‌صورت PNG، SVG یا PDF می‌گیرد.", "btn-theme":"<b>پوسته</b> — بین حالت روشن و تیره عوض می‌کند.",
   "btn-more":"<b>بیشتر</b> — بقیهٔ گزینه‌ها اینجاست.", "btn-start":"<b>صفحهٔ شروع</b> — برمی‌گردد به صفحهٔ خوش‌آمد.", "btn-help":"<b>راهنما</b> — تور آموزشی، قوانین و دربارهٔ برنامه.",
   "btn-zoom-in":"<b>بزرگ‌نمایی</b> فلوچارت.", "btn-zoom-out":"<b>کوچک‌نمایی</b> فلوچارت.", "btn-cm":"<b>کامنت‌ها</b> — هر بار که می‌زنید: باز ← جمع‌شده (فقط نماد کامنت) ← پنهان. روی هر کامنت هم می‌توانید جداگانه − بزنید.", "btn-fit":"<b>جا دادن</b> — کل شکل را در صفحه جا می‌دهد.",
-  "btn-loopstyle":"<b>سبک حلقه</b> — حلقه‌ها را با شکل‌های قدیمی یا جدید نشان می‌دهد.", "btn-follow":"<b>دنبال کردن</b> — هنگام اجرا نما خودکار روی شکل جاری می‌رود.",
+  "btn-conv":"<b>قرارداد رسم</b> — شکل‌ها و برچسب‌های فلوچارت را انتخاب می‌کند.", "btn-loopstyle":"<b>سبک حلقه</b> — حلقه‌ها را با شکل‌های قدیمی یا جدید نشان می‌دهد.", "btn-follow":"<b>دنبال کردن</b> — هنگام اجرا نما خودکار روی شکل جاری می‌رود.",
   "btn-add-input":"<b>مقدار ورودی</b> — ورودی‌های برنامه را از قبل وارد کنید تا هر بار نپرسد.", "btn-trace-csv":"<b>CSV</b> — جدول ردگیری را برای اکسل ذخیره می‌کند.", "btn-trace-png":"<b>تصویر</b> — جدول ردگیری را به‌صورت عکس ذخیره می‌کند.",
   "btn-trace-practice":"<b>تمرین جدول</b> — خودتان جدول را پر کنید و درستی‌اش را بسنجید.", "btn-trace-check":"<b>بررسی</b> — جدولی را که پر کرده‌اید با جدول واقعی می‌سنجد.",
   "mr-run":"<b>اجرا</b> — فلوچارت را اجرا می‌کند.", "mr-step":"<b>گام</b> — فقط یک شکل را اجرا می‌کند.", "mr-fast":"<b>سریع</b> — بدون انیمیشن تا آخر.", "mr-stop":"<b>توقف</b> اجرا.", "mr-reset":"<b>از نو</b> — اجرا را پاک می‌کند.", "mr-insert":"<b>درج</b> — شکل تازه به فلوچارت اضافه می‌کند.",
@@ -4059,7 +4171,7 @@ async function shareProblem(kind) {
   const build = async () => {
     const T = problemTests(state.ref), title = T.title || S.name || "سؤال";
     if (kind === "file") return { T, title };
-    const tok = await packToken({ n: title, t: serializeProgram(emptyProg()), i: [], q: T, p: 1 });
+    const tok = await packToken({ n: title, t: serializeProgram(emptyProg()), i: [], q: T, p: 1, c: CONV.id === "course" ? undefined : CONV.id });
     return { T, title, url: location.href.split("#")[0] + "#s=" + tok };
   };
   openModal(kind === "link" ? "لینک سؤال" : "فایل سؤال", `${w.length ? `<p class="f-warn">${ic("warn")} ${w.map(esc).join(" ")}</p>` : ""}
@@ -4139,10 +4251,10 @@ function validateProblem() {
 function saveLocal() {
   try {
     const text = serializeProgram(S.prog);
-    localStorage.setItem("fc.current", JSON.stringify({ name: S.name, text, inputs: S.inputs, tests: S.tests, flow: S.flow, ex: S.ex ? S.ex.id : null }));
+    localStorage.setItem("fc.current", JSON.stringify({ name: S.name, text, inputs: S.inputs, tests: S.tests, flow: S.flow, ex: S.ex ? S.ex.id : null, conv: CONV.id }));
     pushRecent(S.name, text, S.inputs, S.tests);
-    const at = activeTab(); if (at) { at.name = S.name; at.text = text; at.inputs = S.inputs.slice(); at.tests = S.tests; at.flow = S.flow; at.ex = S.ex ? S.ex.id : null; at.undo = S.undo; at.redo = S.redo; at.view = { zoom: S.zoom, panX: S.panX, panY: S.panY }; }
-    if (TABS.list.length) localStorage.setItem("fc.tabs", JSON.stringify({ active: TABS.active, list: TABS.list.map(t => ({ id: t.id, name: t.name, text: t.text, inputs: t.inputs, tests: t.tests, flow: t.flow, ex: t.ex })) }));
+    const at = activeTab(); if (at) { at.conv = CONV.id; at.name = S.name; at.text = text; at.inputs = S.inputs.slice(); at.tests = S.tests; at.flow = S.flow; at.ex = S.ex ? S.ex.id : null; at.undo = S.undo; at.redo = S.redo; at.view = { zoom: S.zoom, panX: S.panX, panY: S.panY }; }
+    if (TABS.list.length) localStorage.setItem("fc.tabs", JSON.stringify({ active: TABS.active, list: TABS.list.map(t => ({ id: t.id, name: t.name, text: t.text, inputs: t.inputs, tests: t.tests, flow: t.flow, ex: t.ex, conv: t.conv })) }));
     if (saveLocal.last !== undefined && saveLocal.last !== text + "|" + S.name) {
       const i = $("#save-ind"); if (i) { i.classList.add("on"); clearTimeout(i._t); i._t = setTimeout(() => i.classList.remove("on"), 1800); }
     }
@@ -4156,9 +4268,9 @@ function pushRecent(name, text, inputs, tests) {
     let list = JSON.parse(localStorage.getItem("fc.recent") || "[]");
     if (!Array.isArray(list)) list = [];
     const cur = list[0];
-    if (cur && cur.name === name && cur.text === text && JSON.stringify(cur.inputs || []) === JSON.stringify(inputs || [])) return;
+    if (cur && cur.name === name && cur.text === text && (cur.conv || "course") === CONV.id && JSON.stringify(cur.inputs || []) === JSON.stringify(inputs || [])) return;
     list = list.filter(r => r && r.name !== name);
-    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), tests: hasTestData(tests) ? tests : undefined, t: Date.now() });
+    list.unshift({ name, text, inputs: (inputs || []).slice(0, 50), tests: hasTestData(tests) ? tests : undefined, conv: CONV.id, t: Date.now() });
     localStorage.setItem("fc.recent", JSON.stringify(list.slice(0, 20)));
   } catch (e) {}
 }
@@ -4170,7 +4282,7 @@ function showStart() {
   box.innerHTML = list.length ? list.map((r, i) => `<button class="st-link" data-ri="${i}"><span class="st-ic">${ic("doc")}</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
   $$("#st-recent [data-ri]").forEach(b => b.onclick = () => {
     const r = list[+b.dataset.ri]; if (!r) return;
-    try { openInTab(r.name, parseProgram(r.text), r.inputs || [], r.tests); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
+    try { openInTab(r.name, parseProgram(r.text), r.inputs || [], r.tests, r.conv || "course"); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
   });
   const hasWork = S.prog && ((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length));
   $("#wc-start-t").textContent = hasWork ? "ادامه‌ی «" + (S.name || "پروژه") + "»" : "شروع طراحی";
@@ -4196,14 +4308,15 @@ function loadLocal() {
   try {
     const d = JSON.parse(localStorage.getItem("fc.current"));
     if (!d) return false;
-    setProject(d.name || "پروژه", programFrom(d), d.inputs, d.tests);
+    setProject(d.name || "پروژه", programFrom(d), d.inputs, d.tests, d.conv || "course");
     if (d.flow && flowDef(d.flow)) { S.flow = d.flow; refresh(); fitToScreen(); }
     if (d.ex) { const ex = EXERCISES.find(e => e.id === d.ex); if (ex) { S.ex = ex; renderTaskbar(); } }
     return true;
   } catch (e) { return false; }
 }
-function setProject(name, prog, inputs, tests) {
+function setProject(name, prog, inputs, tests, conv) {
   stopRun(); R = newRun();
+  if (conv !== undefined && conv !== CONV.id) setConvention(conv); // بدون conv: قرارداد فعلی می‌ماند
   if (S.ex) solveSave(S.ex); // راه‌حلِ تمرینِ در جریان، پیش از تعویض پروژه ذخیره می‌شود
   S.name = name; S.prog = prog; S.flow = "main"; S.sel = null; S.undo = []; S.redo = []; S.practice = null; S.ex = null;
   S.inputs = Array.isArray(inputs) ? inputs.map(String) : [];
@@ -4461,7 +4574,7 @@ const ICONS = {
 const ICONS_OLD = { // نمایش قدیمی حلقه: دایره‌ی ورودی + لوزی شرط (for: مقداردهی هم دارد)
   while: `<circle cx="17" cy="3.5" r="2.5"/><path d="M17 6v1"/><polygon points="17,7 31,13 17,19 3,13"/>`,
   for: `<rect x="1" y="1" width="12" height="6"/><path d="M13 4h4.5"/><circle cx="20" cy="4" r="2.5"/><path d="M20 6.5v.5"/><polygon points="20,7 32,13 20,19 8,13"/>` };
-const insIcon = k => (LOOP_STYLE === "old" && ICONS_OLD[k]) || ICONS[k];
+const insIcon = k => (CONV.icons && CONV.icons[k]) || (LOOP_STYLE === "old" && ICONS_OLD[k]) || ICONS[k];
 function openInsertMenu(slot) {
   openSheet("درج دستور", `<div class="insert-grid">${INSERT_ITEMS.map(([k, n, h]) => `<button class="insert-card" data-ins="${k}"><svg class="mini-shape" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${insIcon(k)}</svg><span>${n}</span><small>${h}</small></button>`).join("")}</div>`);
   if (S.clip && S.clip.length) {
@@ -5760,9 +5873,9 @@ function exportProjects() { // پروژه‌های انتخاب‌شده برا�
   const ids = EXP.projects && EXP.projects.length ? TABS.list.map(x => x.id).filter(id => EXP.projects.includes(id)) : [];
   if (!ids.length) ids.push(TABS.active);
   return ids.map(id => {
-    if (id === TABS.active) return { name: S.name, prog: S.prog, inputs: S.inputs, flow: S.flow, live: true };
+    if (id === TABS.active) return { name: S.name, prog: S.prog, inputs: S.inputs, flow: S.flow, live: true, conv: CONV.id };
     const rec = TABS.list.find(x => x.id === id);
-    try { return { name: rec.name || "بدون‌نام", prog: parseProgram(rec.text), inputs: rec.inputs || [], flow: "main", live: false }; } catch (e) { return null; }
+    try { return { name: rec.name || "بدون‌نام", prog: parseProgram(rec.text), inputs: rec.inputs || [], flow: "main", live: false, conv: rec.conv || "course" }; } catch (e) { return null; }
   }).filter(Boolean);
 }
 /* اجرای بی‌صدا (بدون دست‌زدن به صفحه) برای ساختن جدول ردیابیِ پروژه‌های غیرفعال */
@@ -5796,7 +5909,10 @@ function textItem(lines, c, size) {
 }
 function exportDoc() { // [{name, items}] — هر پروژه یک بخش
   const c = EXP.style === "bw" ? BW : LIGHT, projs = exportProjects(), multi = projs.length > 1, parts = contentParts(), doc = [];
+  const convWas = CONV.id;
+  try {
   for (const p of projs) {
+    setConvention(p.conv || "course");
     const items = [];
     const names = [...(parts.main ? ["main"] : []), ...(parts.funcs ? p.prog.funcs.map(f => f.name) : [])];
     if (!names.length && !parts.trace) throw new Error("حداقل یکی از موردها (فلوچارت اصلی، زیرفلوچارت‌ها، جدول ردیابی) را تیک بزن.");
@@ -5816,6 +5932,7 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
     const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
     if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; doc[0].items.unshift(hi); }
   }
+  } finally { setConvention(convWas); }
   return doc;
 }
 const flowDefOf = (prog, name) => name === "main" ? prog.main : prog.funcs.find(f => f.name === name);
@@ -6046,12 +6163,12 @@ function openExport() {
 
 /* ---------- files, samples, dialogs ---------- */
 function saveProjectFile() {
-  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined }, null, 2)], { type: "application/json" }), fileBase() + ".json");
+  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined, conv: CONV.id }, null, 2)], { type: "application/json" }), fileBase() + ".json");
 }
 function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
   const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
   if (d && d.app === "flowchart-backup") throw new Error("این فایل پشتیبان است؛ از «پشتیبان‌گیری» بازیابی کن.");
-  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs, tests: d.tests };
+  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs, tests: d.tests, conv: isJson ? d.conv || "course" : undefined };
 }
 function openFilesInTabs(files) { // هر فایل json/txt در یک تب
   files = [...files]; if (!files.length) return;
@@ -6060,7 +6177,7 @@ function openFilesInTabs(files) { // هر فایل json/txt در یک تب
     if (!/\.(json|txt)$/i.test(f.name) && !/^text\//.test(f.type)) { bad.push(f.name + " (فقط json و txt)"); return res(); }
     if (f.size > 3e6) { bad.push(f.name + " (بزرگ‌تر از ۳ مگابایت)"); return res(); }
     const r = new FileReader();
-    r.onload = () => { try { const p = readProjectText(f.name, String(r.result)); if (openInTab(p.name, p.prog, p.inputs, p.tests)) ok++; else bad.push(f.name + " (تب‌ها پر است)"); } catch (e) { bad.push(f.name + " (" + e.message + ")"); } res(); };
+    r.onload = () => { try { const p = readProjectText(f.name, String(r.result)); if (openInTab(p.name, p.prog, p.inputs, p.tests, p.conv)) ok++; else bad.push(f.name + " (تب‌ها پر است)"); } catch (e) { bad.push(f.name + " (" + e.message + ")"); } res(); };
     r.onerror = () => { bad.push(f.name); res(); };
     r.readAsText(f);
   });
@@ -6095,7 +6212,7 @@ async function streamBytes(bytes, Ctor, fmt, limit) {
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 async function makeShareToken() {
-  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined });
+  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined, c: CONV.id === "course" ? undefined : CONV.id });
 }
 async function packToken(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
@@ -6105,7 +6222,7 @@ async function packToken(obj) {
 async function readShareToken(tok) {
   const d = await unpackToken(tok);
   if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
-  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, conv: d.c === "iso" ? "iso" : "course", inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
 }
 async function unpackToken(tok) {
   let bytes = b64u.dec(tok.slice(2));
@@ -6136,12 +6253,12 @@ async function handleShareHash() {
   if (d.problem) {
     const q = normTests(d.tests), pname = q.title || d.name;
     openModal("سؤال اشتراکی", `<p>برایتان یک سؤال فرستاده شده: «<b>${esc(pname)}</b>»</p>${q.statement ? `<div class="pr-stmt pr-mini">${esc(q.statement.length > 400 ? q.statement.slice(0, 400) + " …" : q.statement)}</div>` : ""}<p style="font-size:12px;opacity:.8">${faNum(q.cases.length)} آزمون${q.ref ? " و یک حلِ نمونه" : ""}. سؤال فقط متن و آزمون است و هیچ کدی خودکار اجرا نمی‌شود. در یک تب جدید باز می‌شود و پروژه‌ی فعلی‌ات می‌ماند.</p>`,
-      [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(pname, prog, [], q); fitToScreen(); clearShareHash(); showPane("pane-tests"); toast("سؤال باز شد.", "ok"); } },
+      [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(pname, prog, [], q, d.conv); fitToScreen(); clearShareHash(); showPane("pane-tests"); toast("سؤال باز شد.", "ok"); } },
        { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
     return true;
   }
   openModal("فلوچارت اشتراکی", `<p>برایتان فلوچارت «<b>${esc(d.name)}</b>» فرستاده شده. بازش کنم؟</p><p style="font-size:12px;opacity:.8">پروژهٔ فعلی شما از بین نمی‌رود؛ در «پروژه‌های اخیر» صفحهٔ شروع می‌ماند.</p>`,
-    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
+    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests, d.conv); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
      { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
   return true;
 }
@@ -6960,7 +7077,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-24c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-24e"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -7411,6 +7528,7 @@ function init() {
   for (const p of ["#btn-", "#mr-"]) { on(p + "run", run); on(p + "step", step); on(p + "stop", stopRun); on(p + "reset", resetRun); on(p + "fast", runFast); }
   initTour();
   on("#btn-loopstyle", toggleLoopStyle); on("#d-loopstyle", toggleLoopStyle); syncLoopStyle();
+  on("#btn-conv", openConventions); on("#d-conv", openConventions); syncConvention();
   on("#btn-draw", () => openDraw()); on("#wc-draw", () => { seenWelcome(); openDraw(); });
   on("#btn-exercises", exercisePicker); on("#wc-exercises", () => { seenWelcome(); exercisePicker(); });
   on("#tb-check", checkSolve); on("#tb-hint", hintExercise); on("#tb-exit", exitExercise); on("#tb-fresh", freshSolve);
@@ -7447,7 +7565,7 @@ function init() {
     openSheet("عملیات", sec("پروژه", [["tabs", "تب‌های باز", "#btn-tabs", faNum(TABS.list.length || 1) + " پروژه"], ["plus", "جدید", "#btn-new"], ["pencil", "نام پروژه", "#btn-rename"], ["folder", "بازکردن", "#btn-open", "فایل پروژه"], ["save", "ذخیره", "#btn-save-json", "فایل پروژه"]]) +
       sec("تمرین و یادگیری", [["pencil", "تمرین رسم", "#btn-draw"], ["book", "تمرین‌های کتاب", "#btn-exercises"], ["grid", "نمونه‌ها", "#btn-samples"]]) +
       sec("کد و اشتراک", [["code", "دیدن و کپی کد", "#btn-code", "یا ذخیره .txt"], ["code", "خروجی C++ / Python / C", "#btn-codegen"], ["bulb", "هوش مصنوعی", "#btn-ai", "پرامپت و کپی خطا"], ["import", "ورود متن", "#btn-import-text", "بچسبان و بساز"], ["link", "لینک اشتراک", "#btn-share"], ["backup", "پشتیبان‌گیری", "#btn-backup", "همه‌ی پروژه‌ها"]]) +
-      sec("نمایش و اجرا", [["timer", "سرعت اجرا", "#btn-speed"], ["loop", "سبک حلقه", "#btn-loopstyle", "قدیمی / جدید"], ["theme", "روشن / تیره", "#btn-theme"]]) +
+      sec("نمایش و اجرا", [["timer", "سرعت اجرا", "#btn-speed"], ["doc", "قرارداد رسم", "#btn-conv", "درس / استاندارد"], ["loop", "سبک حلقه", "#btn-loopstyle", "قدیمی / جدید"], ["theme", "روشن / تیره", "#btn-theme"]]) +
       sec("برنامه", [["gear", "تنظیمات اجرا", "#btn-settings"], ["home", "صفحه‌ی شروع", "#btn-start"], ["help", "راهنما", "#btn-help"]]));
     $$("#sheet [data-go]").forEach(b => b.onclick = () => { closeSheet(); $(b.dataset.go).click(); });
   });
@@ -7469,7 +7587,7 @@ function init() {
   on("#wc-samples2", () => { seenWelcome(); openSamples(); });
   $("#hero-art").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="112" height="112"><rect width="512" height="512" rx="100" fill="#4c78b8"/><path d="M256 112 L388 244 L256 376 L124 244 Z" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 48 V110" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 378 V448 M214 408 L256 452 L298 408" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/></svg>`;
   initCanvasEvents(); initKeys(); initDraw();
-  if (!loadLocal()) setProject("پروژه‌ی من", emptyProg());
+  if (!loadLocal()) { let c = "course"; try { c = localStorage.getItem("fc.conv") || "course"; } catch (e) {} setProject("پروژه‌ی من", emptyProg(), [], undefined, c); }
   hydrateIcons(); ensureTab(); renderTabbar();
   const sharing = /^#s=/.test(location.hash);
   if (sharing || get("fc.nostart") === "1") $("#welcome").classList.add("hidden"); else showStart();
@@ -7495,6 +7613,7 @@ document.addEventListener("DOMContentLoaded", init);
 const DTYPES = [["start", "شروع"], ["end", "پایان"], ["declare", "تعریف متغیر"], ["input", "ورودی"], ["output", "خروجی"], ["process", "پردازش"],
   ["decision", "شرط"], ["for", "حلقه for"], ["while", "حلقه while"], ["call", "فراخوانی"], ["connector", "دایره اتصال"], ["return", "بازگشت"]];
 const DNAME = Object.fromEntries(DTYPES);
+const dIcon = t => (CONV.icons && (CONV.icons[t === "declare" ? "decl" : t === "decision" ? "if" : t])) || DICON[t];
 const DICON = { start: `<circle cx="17" cy="10" r="8"/><text x="17" y="13" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
   end: `<circle cx="17" cy="10" r="8"/><text x="17" y="13" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
   declare: ICONS.decl, input: ICONS.input, output: ICONS.output, process: ICONS.assign, decision: ICONS.if, for: ICONS.for, while: ICONS.while, call: ICONS.call,
@@ -7544,11 +7663,12 @@ function outPorts(n, g) {
   if (n.type === "end" || n.type === "return") return [];
   if (n.type === "decision") return [{ port: "true", x: n.x - g.l, y: m, dir: "left" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
   if (n.type === "while") return [{ port: "true", x: n.x, y: n.y + g.h, dir: "down" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
-  if (n.type === "for") return [{ port: "true", x: n.x - g.l + 2 * g.l + g.tri * .4, y: n.y + g.h * .8, dir: "down" }, { port: "false", x: n.x + g.r + 0, y: m, dir: "right" }];
+  if (n.type === "for" && g.tri != null) return [{ port: "true", x: n.x - g.l + 2 * g.l + g.tri * .4, y: n.y + g.h * .8, dir: "down" }, { port: "false", x: n.x + g.r + 0, y: m, dir: "right" }];
+  if (n.type === "for") return [{ port: "true", x: n.x, y: n.y + g.h, dir: "down" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
   return [{ port: "next", x: n.x, y: n.y + g.h, dir: "down" }];
 }
 const isLoop = n => n.type === "for" || n.type === "while";
-function backPort(n, g) { return { x: n.x - g.l, y: n.y + g.h * (n.type === "for" ? .75 : .5) }; }
+function backPort(n, g) { return { x: n.x - g.l, y: n.y + g.h * (g.tri != null ? .75 : .5) }; }
 function route(a, b, inKind) {
   const P = (x, y) => [x, y], start = P(a.x, a.y);
   const stub = a.dir === "down" ? P(a.x, a.y + 18) : P(a.x + (a.dir === "left" ? -30 : 30), a.y);
@@ -7666,7 +7786,7 @@ function drawAll() {
 function drawPalette() {
   $("#d-palette").classList.toggle("named", D.names);
   $("#d-palette").innerHTML = DTYPES.filter(([t]) => (D.cur ? t !== "end" : t !== "return") && !(LOOP_STYLE === "old" && (t === "for" || t === "while"))).map(([t, name]) =>
-    `<button data-t="${t}" class="${D.place === t ? "on" : ""}" title="${name}" aria-label="${name}"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${DICON[t]}</svg><span>${name}</span></button>`).join("");
+    `<button data-t="${t}" class="${D.place === t ? "on" : ""}" title="${name}" aria-label="${name}"><svg viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${dIcon(t)}</svg><span>${name}</span></button>`).join("");
   $$("#d-palette button").forEach(b => b.onclick = () => {
     D.place = D.place === b.dataset.t ? null : b.dataset.t; // فلشِ در انتظار (D.link) حفظ می‌شود تا شکل تازه به آن وصل شود
     drawPalette(); drawState();
@@ -7845,7 +7965,7 @@ function buildFlow(f, fi, names) {
       if (back.length > 1) fail("فقط یک فلشِ برگشت به حلقه وارد می‌شود؛ مسیرها را قبلش با دایره‌ی اتصال یکی کن.", n);
     }
     for (const p of outPorts(n, geom(n, f))) if (!out(n, p.port))
-      fail(p.port === "next" ? "از این شکل هیچ فلشی خارج نشده است." : `خروجی ${p.port === "true" ? "True" : "False"} وصل نشده است.`, n);
+      fail(p.port === "next" ? "از این شکل هیچ فلشی خارج نشده است." : `خروجی ${condLabel(p.port === "true")} وصل نشده است.`, n);
   }
   /* حلقه‌ی قدیمی: دایره‌ای که یکی از فلش‌های ورودی‌اش از شکلی می‌آید که خودِ آن دایره بر آن «چیره» است (برگشت) */
   const dom = new Map(), startId = starts[0].id, allIds = new Set(f.nodes.map(n => n.id));
@@ -8197,7 +8317,7 @@ function exercisePicker() {
 function solveExercise(ex) {
   stopRun(); closeSheet(); closeDraw();
   const saved = store.get(solKey(ex.id)), t = fixedTests(ex)[0];
-  if (!openInTab(ex.id + " — حل من", saved && saved.code ? parseProgram(saved.code) : emptyProg(), saved && Array.isArray(saved.inputs) ? saved.inputs : (t && t.inputs.length ? t.inputs : []))) return;
+  if (!openInTab(ex.id + " — حل من", saved && saved.code ? parseProgram(saved.code) : emptyProg(), saved && Array.isArray(saved.inputs) ? saved.inputs : (t && t.inputs.length ? t.inputs : []), undefined, "course")) return;
   S.ex = ex; ex._tries = 0;   // بعد از setProject چون آن حالت تمرین را خاتمه می‌دهد
   renderTaskbar();
   toast(saved && saved.code ? "راه‌حل قبلی‌ات برگردانده شد؛ ادامه بده و «بررسی جواب» را بزن." : "صورت تمرین بالای بوم است؛ فلوچارت را با دکمه‌های ＋ بساز، بعد «بررسی جواب» را بزن.", "ok");
