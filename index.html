@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Ravand — MIT License
-  Copyright (c) 2026 Vahidreza Zare Zardini
+  Copyright (c) 2026 Vahidrezaa
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
   documentation files (the "Software"), to deal in the Software without restriction, including without limitation
   the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
@@ -549,6 +549,7 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 #d-tools{position:absolute;bottom:8px;right:8px;left:8px;display:flex;gap:var(--sp1);justify-content:center;flex-wrap:wrap;pointer-events:none}
 #d-tools .btn{pointer-events:auto;background:var(--surface);border:1px solid var(--border);min-width:0}
 #d-tools .btn:disabled{opacity:.45}
+#d-tools .btn.primary{background:var(--primary-strong);border-color:var(--primary-strong);color:#fff}
 #d-hintline{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:var(--fs-xs);color:var(--text2);pointer-events:none;padding:0 12px}
 #d-result{display:none;position:absolute;top:8px;right:8px;left:8px;max-width:520px;margin-inline:auto;max-height:70%;overflow:auto;background:var(--surface);border:2px solid var(--danger);border-radius:var(--r-m);padding:var(--sp3);box-shadow:var(--shadow-lg);font-size:var(--fs-s);line-height:1.9;z-index:2}
 #d-result.open{display:block}
@@ -589,6 +590,30 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 #welcome .st-col .st-link:nth-of-type(2){animation-delay:.04s}#welcome .st-col .st-link:nth-of-type(3){animation-delay:.08s}#welcome .st-col .st-link:nth-of-type(4){animation-delay:.12s}
 #welcome{transition:opacity .25s}
 #draw.open{animation:mFade .2s ease}
+#draw.running #d-tools,#draw.running #d-palette,#draw.running #d-hintline,#draw.running #d-tabs .x,#draw.running #d-tabs>.btn{display:none}
+#draw.running #d-task,#draw.running #d-toggle{display:none}
+.d-tbl th{font-family:var(--sans)}
+#d-runp{display:none;position:absolute;left:0;right:0;bottom:0;max-height:58%;overflow:auto;background:var(--surface);border-top:2px solid var(--accent);padding:8px var(--sp3);padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:var(--fs-s)}
+#draw.running #d-runp{display:block}
+.d-runbar{display:flex;gap:var(--sp1);flex-wrap:wrap}
+.d-status{margin:6px 0}
+.d-bad{color:var(--danger)}
+.d-ask{display:flex;gap:var(--sp2);align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.d-ask input{width:9em;font-family:var(--mono);font-size:16px;padding:4px 8px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--bg);color:inherit}
+.d-io{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp3)}
+.d-io h4{margin:0 0 4px;font-size:var(--fs-xs);color:var(--text2)}
+.d-io pre{margin:0;background:var(--bg);border-radius:var(--r-s);padding:6px 10px;font-family:var(--mono);white-space:pre-wrap;word-break:break-word;max-height:130px;overflow:auto}
+.d-io>div{min-width:0}
+.d-io table,.d-tbl table{border-collapse:collapse;font-family:var(--mono);width:100%}
+.d-io td,.d-tbl td,.d-tbl th{border:1px solid var(--border);padding:2px 8px;word-break:break-word}
+.d-io>div:first-child{max-height:150px;overflow:auto}
+.d-tbl{max-height:200px;overflow:auto;margin-top:4px}
+.d-t{color:#2e9e5b}.d-f{color:#d64545}
+.d-issues{list-style:none;padding:0;margin:6px 0}
+.d-issues button{display:block;width:100%;text-align:start;background:transparent;border:0;border-bottom:1px solid var(--border);color:inherit;font:inherit;padding:6px 2px;cursor:pointer}
+.d-issue.err b{color:var(--danger)}
+.d-issue.warn b{color:#b7791f}
+.d-actions{display:flex;gap:var(--sp2);flex-wrap:wrap}
 #draw.open #d-palette{animation:mUp .3s cubic-bezier(.2,.8,.3,1)}
 #d-result.open{animation:mSlide .22s ease}
 #actionbar.open{animation:mRise .18s ease}
@@ -809,6 +834,7 @@ body.asking #fast-hud{display:none}
   <div id="d-stage">
     <div id="d-canvas"><svg id="d-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"></svg></div>
     <div id="d-tools">
+      <button class="btn sm primary" id="d-runbtn">▶ اجرا</button>
       <button class="btn sm" id="d-undo">↶ برگرداندن</button>
       <button class="btn sm" id="d-edit">متن</button>
       <button class="btn sm" id="d-del">حذف</button>
@@ -818,6 +844,7 @@ body.asking #fast-hud{display:none}
     </div>
     <div id="d-result"></div>
     <div id="d-hintline"></div>
+    <div id="d-runp"></div>
   </div>
   <div id="d-palette"></div>
 </div>
@@ -869,7 +896,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۱ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1454,13 +1481,14 @@ do "میانگین را حساب کن"
 </ul>
 <p>هوش مصنوعی گاهی از قواعد تخطی می‌کند؛ آنچه برمی‌گرداند را همیشه با «بررسی» و اجرا امتحان کن.</p>
 <h2 id="ab-15">قراردادهای رسم</h2>
-<p>با دکمه‌ی <strong>قرارداد</strong> روی بوم (یا ⋯ موبایل) شکلِ فلوچارت را انتخاب کن. برنامه همان است و فقط رسم عوض می‌شود.</p>
+<p>با دکمه‌ی <strong>قرارداد</strong> روی بوم (یا ⋯ موبایل) قرارداد را انتخاب کن. برنامه همان است؛ شکلِ رسم و سخت‌گیریِ «بررسی» در طراحی آزاد عوض می‌شود.</p>
 <table>
 <thead>
 <tr>
 <th></th>
 <th>درس (پیش‌فرض)</th>
 <th>استاندارد (ISO 5807)</th>
+<th>آزاد</th>
 </tr>
 </thead>
 <tbody>
@@ -1468,35 +1496,94 @@ do "میانگین را حساب کن"
 <td>شروع و پایان</td>
 <td>دایره / بیضی</td>
 <td>بیضیِ کشیده</td>
+<td>مثل درس</td>
 </tr>
 <tr>
 <td>ورودی و خروجی</td>
 <td>دو شکل جدا</td>
 <td>متوازی‌الاضلاع</td>
+<td>مثل درس</td>
 </tr>
 <tr>
 <td>حلقه‌ی while</td>
 <td>پنج‌ضلعی (یا سبک قدیمی)</td>
 <td>لوزی</td>
+<td>پنج‌ضلعی</td>
 </tr>
 <tr>
 <td>حلقه‌ی for</td>
 <td>مستطیل و مثلث</td>
 <td>شش‌ضلعی</td>
+<td>مثل درس</td>
 </tr>
 <tr>
 <td>برچسب شرط</td>
 <td>True / False</td>
 <td>بله / خیر</td>
+<td>True / False</td>
 </tr>
 <tr>
 <td>دایره‌ی ادغام بعد از if</td>
-<td>دارد</td>
-<td>ندارد</td>
+<td>لازم است</td>
+<td>لازم نیست</td>
+<td>لازم نیست</td>
 </tr>
 </tbody>
 </table>
-<p>قرارداد همراه پروژه و لینک اشتراک می‌ماند. حل تمرین روی بوم با قرارداد درس باز می‌شود. در قرارداد استاندارد، خط برگشتِ حلقه به خطِ بالای شکل می‌پیوندد (لوزی و شش‌ضلعی یک ورودی دارند) و دو شاخه‌ی if در دو نقطه‌ی جدا به هم می‌رسند.</p>
+<p><strong>قواعد «بررسی» در طراحی آزاد</strong> (حالت رسم):</p>
+<table>
+<thead>
+<tr>
+<th>قاعده</th>
+<th>درس</th>
+<th>استاندارد</th>
+<th>آزاد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>چند فلش مستقیم به یک شکل</td>
+<td>خطا</td>
+<td>آزاد</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td>بیش از یک end یا return</td>
+<td>خطا</td>
+<td>هشدار</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td>نداشتن ساختار if و حلقه</td>
+<td>خطا</td>
+<td>هشدار</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td>تعریف متغیر بعد از دستورهای دیگر</td>
+<td>خطا</td>
+<td>هشدار</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td>فراخوانی تابع در شکل نامناسب</td>
+<td>خطا</td>
+<td>هشدار</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td>شکلی که از start به آن راهی نیست</td>
+<td>خطا</td>
+<td>هشدار</td>
+<td>هشدار</td>
+</tr>
+</tbody>
+</table>
+<p>در هر قراردادی لازم است: دقیقاً یک start، از هر شکل فلش خروجی (از شرط دو تا)، و متنِ درستِ دستور.</p>
+<p>قرارداد همراه پروژه و لینک اشتراک می‌ماند. تمرین‌ها همیشه با قرارداد درس داوری می‌شوند. در قرارداد استاندارد، خط برگشتِ حلقه به خطِ بالای شکل می‌پیوندد (لوزی و شش‌ضلعی یک ورودی دارند) و دو شاخه‌ی if در دو نقطه‌ی جدا به هم می‌رسند.</p>
+<h3>اجرا روی رسم</h3>
+<p>در حالت رسم دکمه‌ی <strong>▶ اجرا</strong> فلوچارت را همان‌طور که کشیده‌ای اجرا می‌کند و فلش‌ها را دنبال می‌کند؛ لازم نیست ساختار if یا حلقه داشته باشد. شکلِ جاری رنگی می‌شود و متغیرها، خروجی و جدول گام‌ها را می‌بینی. «گام بعد»، «خودکار»، «تا آخر» و «از نو» دارد. چند ورودی را می‌توانی یک‌جا با فاصله بدهی.</p>
+<p>اگر رسم ساختار if و حلقه داشته باشد، بعد از «بررسی» می‌توانی آن را به‌صورت برنامه باز کنی و کد C++ / Python و جدول ردیابیِ کامل بگیری. رسمِ بدون ساختار فعلاً فقط در همین حالت رسم اجرا می‌شود.</p>
 <p>تعریف نمادها با پیش‌نمایش رسمی ISO 5807:1985 و قواعد خط‌ها با GOST 19.701-90 (استاندارد ملی روسیه بر پایه‌ی ISO 5807) تطبیق داده شده است؛ متن کاملِ بخشِ قواعدِ خود ISO خوانده نشده. نکته: نمادِ اختصاصی استاندارد برای حلقه «حد حلقه» (Loop limit، دو تکه در ابتدا و انتهای بدنه) است؛ این‌جا for با «آماده‌سازی» و while با «تصمیم» رسم می‌شود. کادر کامنت‌ها هم شکلِ استانداردِ حاشیه‌نویسی نیست.</p>
 <h2 id="ab-16">خروجی به C++‏، Python و C</h2>
 <p>از «دیدن و کپی کد ← خروجی C++ / Python / C» (یا ⋯ موبایل): برنامه‌ی فعلی (همه‌ی تابع‌ها) به کد قابل‌اجرا تبدیل می‌شود؛ می‌توانی کپی یا فایل ذخیره کنی. کد با رنگ‌آمیزی مثل ویرایشگرها نمایش داده می‌شود.</p>
@@ -1812,7 +1899,7 @@ do "میانگین را حساب کن"
 </blockquote>
 <pre><code>MIT License
 
-Copyright (c) 2026 Vahidreza Zare Zardini
+Copyright (c) 2026 Vahidrezaa
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -2515,6 +2602,7 @@ const GAP = 40;
 const CONV_COURSE = {
   id: "course", name: "درس (پیش‌فرض)", short: "درس",
   about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
+  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error" },
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -2527,6 +2615,7 @@ const CONV_ISO = {
   about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
   shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
   labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
+  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn" },
   colors: CONV_COURSE.colors,
   icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
     end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
@@ -2534,7 +2623,12 @@ const CONV_ISO = {
     decl: `<rect x="4" y="3" width="26" height="14"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">int</text>`, input: `<polygon points="9,3 32,3 25,17 2,17"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">in</text>`, output: `<polygon points="9,3 32,3 25,17 2,17"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">out</text>`,
     for: `<polygon points="2,10 8,3 26,3 32,10 26,17 8,17"/>`, while: `<polygon points="17,3 31,10 17,17 3,10"/><path d="M17 17v2H1V1h16"/>` },
 };
-const CONV_LIST = [CONV_COURSE, CONV_ISO];
+const CONV_FREE = { ...CONV_COURSE,
+  id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
+  about: "شکل‌های درس؛ در طراحی آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
+  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn" },
+};
+const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];
 let CONV = CONV_COURSE;
 const LIGHT = { ...CONV.colors.light };
 const BW = { ...CONV.colors.bw };
@@ -2554,7 +2648,7 @@ function chooseConvention(id) {
   setConvention(id);
   try { localStorage.setItem("fc.conv", CONV.id); } catch (e) {}
   if (S.prog) { renderCanvas(); fitToScreen(); saveLocal(); }
-  if (typeof drawOpen === "function" && drawOpen()) { D.bad = null; showResult(""); drawAll(); }
+  if (typeof drawOpen === "function" && drawOpen()) { stopDrawRun(); D.bad = null; showResult(""); drawAll(); }
   toast("قرارداد «" + CONV.name + "» فعال شد. برنامه همان است؛ فقط شکلِ رسم عوض شده.", "ok");
 }
 function openConventions() {
@@ -2846,7 +2940,8 @@ function walkStmts(list, fn, depth, parent) {
   }
 }
 function inputTarget(a) { const e = parseExpr(a); if (e.k !== "var" && e.k !== "index") throw new ParseError("ورودی «" + a + "» باید متغیر یا خانه‌ی آرایه باشد.", 0); return e; }
-function staticCheck(prog) {
+function staticCheck(prog, opt) {
+  const free = !!(opt && opt.free); // برای رسمِ آزاد: جای تعریف و return و بدنه‌ی حلقه بررسی نمی‌شود
   const errs = [], funcs = new Map(), seen = new Set();
   for (const f of prog.funcs) {
     if (seen.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `تابع «${f.name}» بیش از یک بار تعریف شده است.` });
@@ -2881,7 +2976,7 @@ function staticCheck(prog) {
     for (const s of f.body) {
       const declRows = s.k === "decl" ? [s] : s.k === "multi" && s.sub === "decl" ? s.body : []; // شکل تعریف چندسطری
       if (declRows.length) {
-        if (seenOther) add("warning", s, "تعریف متغیر باید بلافاصله بعد از start باشد.");
+        if (seenOther && !free) add("warning", s, "تعریف متغیر باید بلافاصله بعد از start باشد.");
         // متغیرها به ترتیب تعریف می‌شوند؛ مقدار اولیه فقط از متغیرهای قبلی (یا پارامترها) مجاز است — مثل خود اجرا
         for (const row of declRows) for (const v of row.vars) {
           declare(v.name, s);
@@ -2903,17 +2998,17 @@ function staticCheck(prog) {
       if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => visit(parseExpr(x), o, true)); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
-      if ((s.k === "while" || s.k === "for") && !s.body.length) add("error", o, "بدنه‌ی حلقه خالی است.");
+      if (!free && (s.k === "while" || s.k === "for") && !s.body.length) add("error", o, "بدنه‌ی حلقه خالی است.");
       if (s.k === "return") {
         if (isMain) add("error", s, "return فقط در زیرفلوچارت مجاز است.");
         else {
-          if (s !== f.body[f.body.length - 1]) add("error", s, "هر زیرفلوچارت فقط یک return در انتهای خود دارد.");
+          if (!free && s !== f.body[f.body.length - 1]) add("error", s, "هر زیرفلوچارت فقط یک return در انتهای خود دارد.");
           if (s.value) { visit(s.value, s, true); if (f.ret === "void") add("error", s, "تابع void مقدار برنمی‌گرداند."); }
         }
       }
     });
     const last = f.body[f.body.length - 1];
-    if (!isMain && f.ret !== "void" && !(last && last.k === "return" && last.value)) add("error", last && last.k === "return" ? last : null, "این تابع باید در انتها مقدار برگرداند (return).");
+    if (!free && !isMain && f.ret !== "void" && !(last && last.k === "return" && last.value)) add("error", last && last.k === "return" ? last : null, "این تابع باید در انتها مقدار برگرداند (return).");
   }
   return errs;
 }
@@ -2953,29 +3048,29 @@ function* runProgram(prog, opt) {
   function makeFrame(name, parent) {
     return { id: ++frameId, fn: name, vars: new Map(), parent, depth: parent ? parent.depth + 1 : 0 };
   }
-  function* declare(fr, body) {
-    const declOne = function* (fr, s) {
-      for (const d of s.vars) {
-        // مقداردهی هنگام تعریف: int x = 5, y = x + 1 — به ترتیب و با تبدیل نوع
-        if (d.arrLen == null) {
-          if (d.init != null && d.init !== "") {
-            const v = yield* evalE(fr, parseExpr(d.init));
-            const cv = yield* coerce(v, d.type);
-            fr.vars.set(d.name, { type: d.type, val: cv });
-            yield { ev: "decl", frame: fr, name: d.name, val: fmtVal(cv), stmt: s };
-          } else fr.vars.set(d.name, { type: d.type, val: null });
-          continue;
-        }
-        if (d.arrLen < 1 || d.arrLen > 100000) fail(`طول آرایه‌ی «${d.name}» باید بین ۱ و ۱۰۰۰۰۰ باشد.`);
-        const cells = new Array(d.arrLen).fill(null);
+  function* declOne(fr, s) {
+    for (const d of s.vars) {
+      // مقداردهی هنگام تعریف: int x = 5, y = x + 1 — به ترتیب و با تبدیل نوع
+      if (d.arrLen == null) {
         if (d.init != null && d.init !== "") {
-          const parts = splitTopLevel(d.init, ",").map(x => x.trim()).filter(Boolean);
-          if (parts.length > d.arrLen) fail(`مقدار اولیه‌ی «${d.name}» از طول آرایه بیشتر است.`);
-          for (let i = 0; i < parts.length; i++) { cells[i] = yield* coerce(yield* evalE(fr, parseExpr(parts[i])), d.type); yield { ev: "decl", frame: fr, name: d.name + "[" + i + "]", val: fmtVal(cells[i]), stmt: s }; }
-        }
-        fr.vars.set(d.name, { type: d.type, cells });
+          const v = yield* evalE(fr, parseExpr(d.init));
+          const cv = yield* coerce(v, d.type);
+          fr.vars.set(d.name, { type: d.type, val: cv });
+          yield { ev: "decl", frame: fr, name: d.name, val: fmtVal(cv), stmt: s };
+        } else fr.vars.set(d.name, { type: d.type, val: null });
+        continue;
       }
-    };
+      if (d.arrLen < 1 || d.arrLen > 100000) fail(`طول آرایه‌ی «${d.name}» باید بین ۱ و ۱۰۰۰۰۰ باشد.`);
+      const cells = new Array(d.arrLen).fill(null);
+      if (d.init != null && d.init !== "") {
+        const parts = splitTopLevel(d.init, ",").map(x => x.trim()).filter(Boolean);
+        if (parts.length > d.arrLen) fail(`مقدار اولیه‌ی «${d.name}» از طول آرایه بیشتر است.`);
+        for (let i = 0; i < parts.length; i++) { cells[i] = yield* coerce(yield* evalE(fr, parseExpr(parts[i])), d.type); yield { ev: "decl", frame: fr, name: d.name + "[" + i + "]", val: fmtVal(cells[i]), stmt: s }; }
+      }
+      fr.vars.set(d.name, { type: d.type, cells });
+    }
+  }
+  function* declare(fr, body) {
     for (const s of body) {
       if (s.k === "decl") yield* declOne(fr, s);
       else if (s.k === "multi" && s.sub === "decl") for (const row of s.body) yield* declOne(fr, row); // تعریفِ چندسطری در یک شکل
@@ -3109,6 +3204,34 @@ function* runProgram(prog, opt) {
       case "decl": break; // تعریف‌ها هنگام ساخته‌شدن فریم (declare) انجام شده‌اند
     }
   }
+  /* اجرای مستقیمِ گرافِ رسم‌شده: فلش‌ها دنبال می‌شوند، حتی اگر ساختار if/حلقه نداشته باشند.
+     ورود به for: اگر از بدنه‌ی خودش برگشته باشیم «گام»، وگرنه «مقداردهی اولیه». */
+  function* execGraph(fr, g) {
+    const active = new Set();
+    let edge = g.nodes.get(g.start).next;
+    for (;;) {
+      const n = g.nodes.get(edge.to), s = n.s;
+      if (n.type === "for") {
+        if (edge.loop || (edge.back && active.has(n.id))) { yield* node(fr, s, "step"); yield* assign(fr, s.step, s); }
+        else { yield* node(fr, s, "init"); yield* assign(fr, s.init, s); }
+        active.add(n.id);
+        yield* node(fr, s, "cond");
+        if (yield* test(fr, s)) edge = n.t; else { active.delete(n.id); edge = n.f; }
+        continue;
+      }
+      if (n.type === "decision" || n.type === "while") {
+        yield* node(fr, s);
+        edge = (yield* test(fr, s)) ? n.t : n.f;
+        continue;
+      }
+      if (n.type === "connector") { yield* node(fr, s); edge = n.next; continue; } // گام شمرده می‌شود تا دورِ بی‌پایانِ دایره‌ها هم متوقف شود
+      if (n.type === "end") { yield* node(fr, s); return null; }
+      if (n.type === "return") { yield* node(fr, s); return { value: s.value ? yield* evalE(fr, s.value) : null }; }
+      if (n.type === "declare") { yield* node(fr, s); for (const row of s.k === "multi" ? s.body : [s]) yield* declOne(fr, row); }
+      else yield* exec(fr, [s]);
+      edge = n.next;
+    }
+  }
   /* returns {value} when a return statement was executed */
   function* exec(fr, list) {
     for (const s of list) {
@@ -3178,7 +3301,7 @@ function* runProgram(prog, opt) {
     }
     yield* declare(fr, f.body);
     yield { ev: "call", frame: fr, caller, stmt: back[0] };
-    const r = yield* exec(fr, f.body);
+    const r = f.graph ? yield* execGraph(fr, f.graph) : yield* exec(fr, f.body);
     let value = null;
     if (f.ret !== "void") {
       if (!r || !r.value) fail(`تابع «${f.name}» مقداری برنگرداند.`);
@@ -3191,7 +3314,7 @@ function* runProgram(prog, opt) {
   const main = makeFrame("main", null);
   yield* declare(main, prog.main.body);
   yield { ev: "call", frame: main, caller: null };
-  yield* exec(main, prog.main.body);
+  if (prog.main.graph) yield* execGraph(main, prog.main.graph); else yield* exec(main, prog.main.body);
 }
 function runToEnd(prog, opt, stats) {
   if (opt.dec != null && opt.dec !== PRINT_DEC) { const sv = PRINT_DEC; PRINT_DEC = opt.dec; try { return runToEnd(prog, { ...opt, dec: null }, stats); } finally { PRINT_DEC = sv; } }
@@ -6222,7 +6345,7 @@ async function packToken(obj) {
 async function readShareToken(tok) {
   const d = await unpackToken(tok);
   if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
-  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, conv: d.c === "iso" ? "iso" : "course", inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, conv: CONV_LIST.some(c => c.id === d.c) ? d.c : "course", inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
 }
 async function unpackToken(tok) {
   let bytes = b64u.dec(tok.slice(2));
@@ -7077,7 +7200,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-24e"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-24f"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -7448,7 +7571,7 @@ function toggleLoopStyle() {
   try { localStorage.setItem("fc.loops", LOOP_STYLE); } catch (e) {}
   syncLoopStyle();
   if (S.prog) { renderCanvas(); fitToScreen(); }
-  if (typeof drawOpen === "function" && drawOpen()) { D.bad = null; showResult(""); drawAll(); }
+  if (typeof drawOpen === "function" && drawOpen()) { stopDrawRun(); D.bad = null; showResult(""); drawAll(); }
   toast(LOOP_STYLE === "old" ? "سبک قدیمی: حلقه = لوزی شرط + دایره‌ی ورودی بالای آن (for: مقداردهی قبل از دایره و بروزرسانی انتهای بدنه)." : "سبک جدید: شکل‌های for و while.", "ok");
 }
 function applyTheme(t) {
@@ -7631,6 +7754,7 @@ function saveDraw() { if (D) { store.set("fc.draw." + D.id, { flows: D.flows, at
 function solvedSet() { return new Set(store.get("fc.draw.solved") || []); }
 
 function loadExercise(id) {
+  stopDrawRun();
   const ex = EXERCISES.find(e => e.id === id) || null, d = store.get("fc.draw." + (ex ? ex.id : "free"));
   const ok = d && Array.isArray(d.flows) && d.flows.length && d.flows.every(f => Array.isArray(f.nodes) && Array.isArray(f.edges));
   D = { id: ex ? ex.id : "free", ex, flows: ok ? d.flows : [newFlow("main")], cur: 0, sel: null, selEdge: null, place: null, link: null, drag: null, bad: null,
@@ -7643,7 +7767,7 @@ function openDraw(id) {
   if (!D || id) loadExercise(id || store.get("fc.draw.last") || "E05");
   else { drawAll(); drawFit(); }
 }
-function closeDraw() { $("#draw").classList.remove("open"); }
+function closeDraw() { stopDrawRun(); $("#draw").classList.remove("open"); }
 
 /* ---------- geometry ---------- */
 function nodeText(n, f) {
@@ -7723,10 +7847,10 @@ function drawSvg() {
   });
   for (const n of f.nodes) {
     const g = geom(n, f);
-    const cls = `d-node g-node${D.sel === n.id ? " selected" : ""}${D.bad === n.id ? " err" : ""}`;
+    const cls = `d-node g-node${D.sel === n.id ? " selected" : ""}${D.bad === n.id ? " err" : ""}${D.hi === n.id ? " active-run" : ""}`;
     const shape = n.type === "connector" ? `<circle class="n-outline" cx="${n.x}" cy="${n.y + 9}" r="9" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/><circle cx="${n.x}" cy="${n.y + 9}" r="18" fill="transparent"/>` : g.draw(n.x, n.y, c);
     nodes += `<g class="${cls}" data-node="${n.id}">${shape}</g>`;
-    for (const p of outPorts(n, g)) {
+    for (const p of D.run ? [] : outPorts(n, g)) {
       const on = D.link && D.link.from === n.id && D.link.port === p.port;
       ports += `<g class="d-port${on ? " on" : ""}" data-from="${n.id}" data-port="${p.port}"><circle class="dot" cx="${p.x}" cy="${p.y}" r="5.5"/><circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent"/></g>`;
     }
@@ -7740,7 +7864,8 @@ function drawSvg() {
 }
 function drawView() { const w = $("#d-world"); if (w) w.setAttribute("transform", `translate(${D.panX},${D.panY}) scale(${D.zoom})`); }
 function drawFit() {
-  const r = $("#d-canvas").getBoundingClientRect(), f = dflow();
+  const box = $("#d-canvas").getBoundingClientRect(), f = dflow();
+  const r = { width: box.width, height: box.height - (D.run ? $("#d-runp").offsetHeight : 0) }; // زیر پنلِ اجرا پنهان نماند
   if (!f.nodes.length) { D.zoom = 1; D.panX = r.width / 2; D.panY = 30; return drawView(); }
   let x1 = 1e9, y1 = 1e9, x2 = -1e9, y2 = -1e9;
   const see = (x, y) => { x1 = Math.min(x1, x); y1 = Math.min(y1, y); x2 = Math.max(x2, x); y2 = Math.max(y2, y); };
@@ -7836,7 +7961,8 @@ function dconnect(link, toId, inKind, pos) {
 }
 function dplace(pos) {
   const f = dflow(), type = D.place;
-  if ((type === "start" || type === "end") && f.nodes.some(n => n.type === type)) { toast("هر فلوچارت فقط یک start و یک end دارد.", "err"); return; }
+  const oneEnd = D.ex || CONV.rules.singleEnd === "error";
+  if ((type === "start" || (type === "end" && oneEnd)) && f.nodes.some(n => n.type === type)) { toast("هر فلوچارت فقط یک start و یک end دارد.", "err"); return; }
   const id = "d" + (D.nid++), n = { id, type, text: "", x: Math.round(pos.x / 10) * 10, y: Math.round((pos.y - 20) / 10) * 10 };
   const near = f.nodes.find(o => Math.abs(o.x - n.x) < 25); if (near) n.x = near.x;
   const link = D.link; // اگر فلشی در انتظار است، شکل تازه همان‌جا به آن وصل می‌شود
@@ -7910,7 +8036,7 @@ function contentStmt(n, names, asRow) {
   // چند دستور در یک شکلِ کشیده‌شده: سطرها با ؛ جدا می‌شوند و باید با خانواده‌ی خود شکل هم‌نوع باشند
   {
     const parts = splitTopLevel(text, ";").map(x => x.trim()).filter(Boolean);
-    if (parts.length > 1) {
+    if (parts.length > 1 && n.type !== "for") { // «;» در حلقه‌ی for جداکننده‌ی سه بخش است، نه چند دستور
       // سطرها به‌صورت جداگانه چک نمی‌شوند؛ نوعِ کلِ شکل چنددستوری در انتها کنترل می‌شود
       const rows = parts.map(p => contentStmt({ ...n, text: p }, names, true));
       const fams = { declare: ["decl"], input: ["input"], output: ["output"], process: ["assign", "callstmt"], call: ["assign", "callstmt"] };
@@ -8052,6 +8178,7 @@ function buildDrawing() {
   }
   return prog;
 }
+const faDigits = s => s.replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/٫/g, ".");
 const normOut = s => s.split("\n").map(l => l.trim().replace(/\s+/g, " ")).join("\n").replace(/\n+$/, "").toLowerCase();
 
 /* ---------- آزمون‌های پروژه (تب «آزمون‌ها») ---------- */
@@ -8168,6 +8295,295 @@ function randomTests(ex, fixed) {
 }
 /* آزمون‌های هر «بررسی جواب»: ثابت (برای نمونه‌ی صورت سؤال) + چند آزمونِ تصادفیِ تازه — تا معلوم شود الگوریتم واقعاً درست است، نه حفظِ جوابِ آزمون‌های ثابت */
 function exerciseTests(ex) { const f = fixedTests(ex); return f.concat(randomTests(ex, f)); }
+/* ---------- رسمِ آزاد: کنترلِ سه‌حالته (خطا / هشدار / خاموش) و ساختِ گرافِ قابل‌اجرا ---------- */
+function reachDom(f, startId) { // شکل‌های در دسترس از start و «چیره‌ها»ی هرکدام
+  const seen = [startId], set = new Set(seen);
+  for (let i = 0; i < seen.length; i++) for (const e of f.edges) if (e.from === seen[i] && !set.has(e.to)) { set.add(e.to); seen.push(e.to); }
+  const dom = new Map(seen.map(id => [id, id === startId ? new Set([id]) : new Set(seen)]));
+  for (let ch = true; ch;) {
+    ch = false;
+    for (const id of seen) if (id !== startId) {
+      const ps = f.edges.filter(e => e.to === id && set.has(e.from)).map(e => e.from), nd = new Set();
+      if (ps.length) for (const x of dom.get(ps[0])) if (ps.every(p => dom.get(p).has(x))) nd.add(x);
+      nd.add(id);
+      if (nd.size !== dom.get(id).size) { dom.set(id, nd); ch = true; }
+    }
+  }
+  return { order: seen, set, dom };
+}
+/* برای تحلیلِ ساختاری: هر جا دو شاخه‌ی یک شرط مستقیم به یک شکل رسیده‌اند، دایره‌ی اتصالِ فرضی گذاشته می‌شود */
+function withJoins(f) {
+  const start = f.nodes.find(n => n.type === "start");
+  const nodes = f.nodes.slice(), edges = f.edges.map(e => ({ ...e }));
+  const { dom } = reachDom(f, start.id);
+  const decisions = f.nodes.filter(n => n.type === "decision" && dom.has(n.id)).sort((a, b) => dom.get(b.id).size - dom.get(a.id).size);
+  let k = 0;
+  for (const m of f.nodes) {
+    if (m.type === "connector" || m.type === "start" || !dom.has(m.id)) continue;
+    for (const isBack of [false, true]) {
+      let group = edges.filter(e => e.to === m.id && dom.has(e.from) && dom.get(e.from).has(m.id) === isBack);
+      for (const d of decisions) {
+        if (group.length < 2) break;
+        const two = group.filter(e => dom.get(e.from).has(d.id));
+        if (two.length !== 2) continue;
+        const v = { id: "~j" + (++k), type: "connector", text: "", x: 0, y: 0 };
+        nodes.push(v); dom.set(v.id, new Set([...dom.get(d.id), v.id]));
+        const next = { from: v.id, port: "next", to: m.id, in: two[0].in };
+        two.forEach(e => { e.to = v.id; e.in = "top"; });
+        edges.push(next);
+        group = group.filter(e => !two.includes(e)).concat(next);
+      }
+    }
+  }
+  return { ...f, nodes, edges };
+}
+function analyzeDrawing(rules) {
+  const issues = [], names = new Set(D.flows.slice(1).map(f => f.name));
+  const add = (level, flow, node, msg, core) => {
+    if (level === "off") return;
+    issues.push({ level, core: !!core, flow, node: node && node.id, msg: (flow ? D.flows[flow].name + ": " : "") + msg });
+  };
+  const run = [], chk = [];
+  D.flows.forEach((f, fi) => {
+    const byId = new Map(f.nodes.map(n => [n.id, n]));
+    const core = (msg, n) => add("error", fi, n, msg, true);
+    let params = [];
+    try { params = parseParamList(f.params); } catch (e) { core(e.message); }
+    const head = { ret: fi ? f.ret : null, name: fi ? f.name : "main", params };
+    const starts = f.nodes.filter(n => n.type === "start"), term = fi ? "return" : "end", terms = f.nodes.filter(n => n.type === term);
+    if (starts.length !== 1) { core("فلوچارت باید دقیقاً یک شکل start داشته باشد.", starts[1]); return; }
+    if (!terms.length) core(`فلوچارت شکل ${term} ندارد.`);
+    if (terms.length > 1) add(rules.singleEnd, fi, terms[1], `بیش از یک شکل ${term} کشیده شده است.`);
+    const { order, set, dom } = reachDom(f, starts[0].id);
+    const g = { start: starts[0].id, nodes: new Map() }, stmts = [];
+    const listed = order.map(id => byId.get(id)).concat(f.nodes.filter(n => !set.has(n.id)));
+    for (const n of listed) {
+      const live = set.has(n.id), ins = f.edges.filter(e => e.to === n.id);
+      if (!live) add(rules.unreachable, fi, n, "این شکل در هیچ مسیری از start قرار ندارد.");
+      else for (const p of outPorts(n, geom(n, f))) if (!f.edges.some(e => e.from === n.id && e.port === p.port))
+        core(p.port === "next" ? "از این شکل هیچ فلشی خارج نشده است." : `خروجی ${condLabel(p.port === "true")} وصل نشده است.`, n);
+      if (n.type !== "connector" && n.type !== "start") {
+        const back = ins.filter(e => dom.has(e.from) && dom.get(e.from).has(n.id)).length;
+        if (isLoop(n) ? ins.length - back > 1 || back > 1 : ins.length > 1)
+          add(rules.merge, fi, n, "چند فلش مستقیم به یک شکل وارد شده‌اند (بدون دایره‌ی اتصال).");
+      }
+      let s = null;
+      if (n.type === "connector") s = { k: "nop" };
+      else if (n.type === "end") s = { k: "end" };
+      else if (n.type !== "start") {
+        try { s = contentStmt(n, names); }
+        catch (e) {
+          try { s = contentStmt(n, names, true); add(rules.callShape, fi, n, e.message); }
+          catch (e2) { if (live) core(e2.message, n); else add("warning", fi, n, e2.message); }
+        }
+        if (s && n.type === "return" && f.ret && f.ret !== "void" && !s.value) core("این تابع باید مقدار برگرداند؛ مثلاً return(s).", n);
+      }
+      if (s && !s.k) s = { k: n.type === "for" ? "for" : "if", ...s };
+      if (s) s._node = n.id;
+      const node = { id: n.id, type: n.type, s };
+      for (const e of f.edges) if (e.from === n.id && set.has(e.to)) {
+        const edge = { to: e.to, back: e.in === "back", loop: !!(dom.get(n.id) && dom.get(n.id).has(e.to)) };
+        node[e.port === "next" ? "next" : e.port === "true" ? "t" : "f"] = edge;
+      }
+      g.nodes.set(n.id, node);
+      if (live && s && n.type !== "start") stmts.push({ n, s });
+    }
+    // تعریف متغیر بعد از دستورهای دیگر (روی مسیرِ فلش‌ها)
+    const after = new Set(), queue = order.filter(id => !["start", "connector", "declare"].includes(byId.get(id).type));
+    for (let i = 0; i < queue.length; i++) for (const e of f.edges) if (e.from === queue[i] && !after.has(e.to)) { after.add(e.to); queue.push(e.to); }
+    const late = order.map(id => byId.get(id)).find(n => n.type === "declare" && after.has(n.id));
+    if (late) add(rules.declFirst, fi, late, "تعریف متغیر باید بلافاصله بعد از start باشد.");
+    const decls = stmts.filter(x => x.n.type === "declare").map(x => x.s);
+    const rest = stmts.filter(x => !["declare", "connector", "end"].includes(x.n.type)).map(({ n, s }) =>
+      n.type === "decision" || n.type === "while" ? { k: "if", cond: s.cond, then: [], else: null, _node: s._node }
+        : n.type === "for" ? { k: "for", init: s.init, cond: s.cond, step: s.step, body: [], _node: s._node } : s);
+    chk.push({ ...head, body: decls.concat(rest) });
+    run.push({ ...head, body: [], graph: g });
+  });
+  const pack = list => ({ funcs: list.slice(1), main: list[0] });
+  if (!issues.some(x => x.core)) for (const err of staticCheck(pack(chk), { free: true })) {
+    const fi = Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow));
+    issues.push({ level: err.level, core: err.level === "error", flow: fi, node: err.stmt && err.stmt._node, msg: err.msg });
+  }
+  const broken = issues.some(x => x.core);
+  let structured = null;
+  if (!broken) {
+    try {
+      const bodies = D.flows.map((f, i) => buildFlow(withJoins(f), i, names));
+      const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
+      const err = staticCheck(prog).find(x => x.level === "error");
+      if (err) throw new DrawError(err.msg, Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow)), err.stmt && err.stmt._node);
+      structured = prog;
+    } catch (e) {
+      if (!(e instanceof DrawError)) throw e;
+      // اگر علتش همان «بیش از یک end» باشد که گفته شده، دوباره تکرار نمی‌شود
+      if (rules.structured !== "off" && !(D.flows.some((f, i) => f.nodes.filter(n => n.type === (i ? "return" : "end")).length > 1) && rules.singleEnd !== "off")) issues.push({ level: rules.structured, core: false, flow: e.flow || 0, node: e.node && e.node[0] === "~" ? null : e.node, msg: e.message });
+    }
+  }
+  return { issues, broken, prog: broken ? null : pack(run), structured };
+}
+function issueList(issues) {
+  const row = (x, i) => `<li class="d-issue ${x.level === "error" ? "err" : "warn"}"><button type="button" data-issue="${i}"><b>${x.level === "error" ? "خطا" : "هشدار"}:</b> ${esc(x.msg)}</button></li>`;
+  return `<ul class="d-issues">${issues.map(row).join("")}</ul>`;
+}
+function wireIssues(issues) {
+  $$("[data-issue]").forEach(b => b.onclick = () => {
+    const x = issues[+b.dataset.issue];
+    D.cur = x.flow || 0; D.bad = x.node || null; drawAll(); if (x.node) drawReveal(x.node);
+  });
+}
+function drawReveal(id) { // اگر شکل بیرون از دید است، بوم جابه‌جا می‌شود
+  const f = dflow(), n = f.nodes.find(x => x.id === id);
+  if (!n) return;
+  const r = $("#d-canvas").getBoundingClientRect(), g = geom(n, f), panel = $("#d-runp").offsetHeight;
+  const h = r.height - panel, x = D.panX + n.x * D.zoom, y = D.panY + (n.y + g.h / 2) * D.zoom;
+  if (x < 60 || x > r.width - 60) D.panX += r.width / 2 - x;
+  if (y < 40 || y > h - 40) D.panY += h / 2 - y;
+  drawView();
+}
+/* «بررسی» در طراحی آزاد با قراردادهای غیر از «درس» */
+function checkByRules() {
+  const a = analyzeDrawing(CONV.rules);
+  D.attempts++; saveDraw();
+  const errors = a.issues.filter(x => x.level === "error"), list = errors.concat(a.issues.filter(x => x.level !== "error"));
+  if (list.length) { D.cur = list[0].flow || 0; D.bad = list[0].node || null; }
+  drawAll(); if (D.bad) drawReveal(D.bad);
+  const actions = a.broken ? "" : `<div class="d-actions"><button class="btn sm primary" id="d-go">▶ اجرا روی همین رسم</button>${a.structured ? `<button class="btn sm" id="d-run">بازکردن به‌صورت برنامه (کد و ردیابی)</button>` : ""}</div>`;
+  showResult((errors.length ? "<b>ایرادها:</b>" : list.length ? "<b>قابل‌قبول است، با این هشدارها:</b>" : `<b>✓ رسم با قرارداد «${esc(CONV.name)}» سازگار است.</b>`) + (list.length ? issueList(list) : "") + actions, !errors.length);
+  wireIssues(list);
+  const go = $("#d-go"); if (go) go.onclick = startDrawRun;
+  const open = $("#d-run"); if (open) open.onclick = () => { closeDraw(); openInTab("رسم من", parseProgram(serializeProgram(a.structured)), []); };
+}
+
+/* ---------- اجرا و ردیابی مستقیم روی رسم ---------- */
+const RUN_ROWS = 500;
+function startDrawRun() {
+  stopDrawRun();
+  let a;
+  try { a = analyzeDrawing(D.ex ? CONV_COURSE.rules : CONV.rules); } catch (e) { return toast(e.message, "err"); }
+  if (a.broken) { // فقط ایرادهایی که جلوی اجرا را می‌گیرند
+    const list = a.issues.filter(x => x.core);
+    D.cur = list[0].flow || 0; D.bad = list[0].node || null; drawAll(); if (D.bad) drawReveal(D.bad);
+    showResult("<b>هنوز قابل اجرا نیست:</b>" + issueList(list)); wireIssues(list); return;
+  }
+  D.sel = D.selEdge = D.link = D.place = D.bad = null; showResult("");
+  D.run = { prog: a.prog, inputs: [] };
+  $("#draw").classList.add("running");
+  resetDrawRun(); drawFit();
+}
+function resetDrawRun() {
+  const R = D.run;
+  clearInterval(R.timer);
+  Object.assign(R, { gen: runProgram(R.prog, { maxSteps: 100000 }), send: undefined, wait: null, done: false, error: "", timer: null, inputs: [],
+    stack: [], rows: [], rowOf: new Map(), count: 0, out: [""], fresh: true, warn: "" });
+  D.hi = null; D.cur = 0;
+  drawAll(); renderDrawRun();
+}
+function stopDrawRun() {
+  if (!D || !D.run) return;
+  clearInterval(D.run.timer); D.run = null; D.hi = null;
+  $("#draw").classList.remove("running"); $("#d-runp").innerHTML = "";
+  drawAll();
+}
+/* تا شکلِ بعدی (یا ورودی / پایان) جلو می‌رود */
+function advanceDrawRun() {
+  const R = D.run;
+  if (R.done || R.wait) return false;
+  for (;;) {
+    let step;
+    try { step = R.gen.next(R.send); }
+    catch (e) {
+      R.done = true; R.error = e.message;
+      if (e.stmt && e.stmt._node) R.hi = { flow: e.flow || "main", node: e.stmt._node };
+      return false;
+    }
+    R.send = undefined;
+    if (step.done) { R.done = true; return false; }
+    const ev = step.value, row = ev.frame && R.rowOf.get(ev.frame.id);
+    if (ev.ev === "node") {
+      if (ev.stmt.k === "nop") { if (++R.count > 100000) { R.done = true; R.error = "دورِ بی‌پایان بین دایره‌های اتصال."; return false; } continue; }
+      const fr = ev.frame, id = ev.stmt._node, f = D.flows.find((x, i) => (i ? x.name : "main") === fr.fn), n = f && f.nodes.find(x => x.id === id);
+      const part = ev.part, text = n ? (part ? (n.text || "").split(";")[{ init: 0, cond: 1, step: 2 }[part]].trim() : nodeText(n, f)) : "";
+      const r = { no: ++R.count, fn: fr.fn, text, changes: [], out: [], cond: null };
+      R.rows.push(r); if (R.rows.length > RUN_ROWS) R.rows.shift();
+      R.rowOf.set(fr.id, r);
+      R.hi = { flow: fr.fn, node: id };
+      return true;
+    }
+    if (ev.ev === "call") R.stack.push(ev.frame);
+    else if (ev.ev === "ret") R.stack.pop();
+    else if (ev.ev === "assign" || ev.ev === "decl") { if (row) row.changes.push(`${ev.name} = ${ev.val}`); }
+    else if (ev.ev === "cond") { if (row) row.cond = ev.result; }
+    else if (ev.ev === "output") { R.out[R.out.length - 1] += (R.out[R.out.length - 1] ? " " : "") + ev.text; if (row) row.out.push(ev.text); }
+    else if (ev.ev === "newline") R.out.push("");
+    else if (ev.ev === "warn") R.warn = ev.msg;
+    else if (ev.ev === "input" || ev.ev === "ask") {
+      if (ev.ev === "input" && R.inputs.length) { R.send = R.inputs.shift(); continue; }
+      R.wait = ev; return false;
+    }
+  }
+}
+function showDrawRun() {
+  const R = D.run;
+  if (R.done || R.wait) { clearInterval(R.timer); R.timer = null; }
+  if (R.hi) {
+    const i = R.hi.flow === "main" ? 0 : D.flows.findIndex(f => f.name === R.hi.flow);
+    if (i >= 0) D.cur = i;
+    D.hi = R.hi.node;
+  }
+  if (R.done && !R.error) D.hi = null;
+  drawAll(); renderDrawRun(); if (D.hi) drawReveal(D.hi);
+}
+function stepDrawRun() { advanceDrawRun(); showDrawRun(); }
+function autoDrawRun() {
+  const R = D.run;
+  if (R.timer) { clearInterval(R.timer); R.timer = null; return renderDrawRun(); }
+  R.timer = setInterval(() => { if (!drawOpen() || !D.run) return clearInterval(R.timer); stepDrawRun(); }, 550);
+  stepDrawRun();
+}
+function finishDrawRun() { const R = D.run; clearInterval(R.timer); R.timer = null; while (advanceDrawRun()); showDrawRun(); }
+function answerDrawRun(value) {
+  const R = D.run;
+  if (R.wait.ev === "input") {
+    const parts = String(value).trim().split(/[\s,،]+/).map(faDigits).filter(Boolean);
+    if (!parts.length || parts.some(x => !Number.isFinite(Number(x)))) return toast("عدد وارد کن (چند عدد را با فاصله جدا کن).", "err");
+    R.send = parts.shift(); R.inputs = parts;
+  } else R.send = value;
+  R.wait = null;
+  stepDrawRun();
+}
+function renderDrawRun() {
+  const R = D.run, box = $("#d-runp");
+  const tableOpen = !!box.querySelector("details[open]");
+  const vars = R.stack.length ? R.stack[R.stack.length - 1] : null;
+  const varRows = vars ? [...vars.vars].map(([k, s]) => {
+    const val = s.cells ? "[" + s.cells.slice(0, 30).map(c => c ? fmtVal(c) : "؟").join(", ") + (s.cells.length > 30 ? ", …" : "") + "]" : s.val ? fmtVal(s.val) : "؟";
+    return `<tr><td>${esc(k)}</td><td>${esc(val)}</td></tr>`;
+  }).join("") : "";
+  const status = R.error ? `<span class="d-bad">خطا: ${esc(R.error)}</span>` : R.done ? "اجرا تمام شد." : R.wait ? "منتظر پاسخ تو…" : R.count ? `گام ${faNum(R.count)} — شکلِ رنگی اجرا می‌شود.` : "آماده‌ی اجرا.";
+  const ask = !R.wait ? "" : R.wait.ev === "input"
+    ? `<form class="d-ask" id="dr-form"><label>ورودی <code dir="ltr">${esc(R.wait.name)}</code></label><input id="dr-in" inputmode="text" autocomplete="off" dir="ltr"><button class="btn sm primary">ثبت</button></form>`
+    : `<div class="d-ask"><span>${esc(R.wait.text)}</span><button class="btn sm" data-ans="T">${esc(CONV.labels.t)}</button><button class="btn sm" data-ans="F">${esc(CONV.labels.f)}</button></div>`;
+  const rows = R.rows.map(r => `<tr><td>${faNum(r.no)}</td><td dir="ltr">${r.fn !== "main" ? `<small>${esc(r.fn)}: </small>` : ""}${esc(r.text)}${r.cond == null ? "" : ` <b class="${r.cond ? "d-t" : "d-f"}">→ ${esc(condLabel(r.cond))}</b>`}</td><td dir="ltr">${esc(r.changes.join(", "))}</td><td dir="ltr">${esc(r.out.join(" "))}</td></tr>`).join("");
+  box.innerHTML = `<div class="d-runbar">
+      <button class="btn sm primary" id="dr-step" ${R.done || R.wait ? "disabled" : ""}>گام بعد</button>
+      <button class="btn sm" id="dr-auto" ${R.done || R.wait ? "disabled" : ""}>${R.timer ? "⏸ توقف" : "▶ خودکار"}</button>
+      <button class="btn sm" id="dr-end" ${R.done || R.wait ? "disabled" : ""}>تا آخر</button>
+      <button class="btn sm" id="dr-reset">از نو</button>
+      <button class="btn sm ghost" id="dr-close">✕ بستن</button>
+    </div>
+    <div class="d-status">${status}${R.warn ? `<br><small>${esc(R.warn)}</small>` : ""}</div>${ask}
+    <div class="d-io">
+      <div><h4>متغیرها${vars && vars.fn !== "main" ? ` (${esc(vars.fn)})` : ""}</h4>${varRows ? `<table dir="ltr">${varRows}</table>` : `<div class="hint">—</div>`}</div>
+      <div><h4>خروجی</h4><pre dir="auto">${esc(R.out.join("\n")) || " "}</pre></div>
+    </div>
+    <details ${tableOpen ? "open" : ""}><summary>جدول گام‌ها (${faNum(R.count)})</summary><div class="d-tbl"><table><tr><th>#</th><th>شکل</th><th>تغییر</th><th>خروجی</th></tr>${rows}</table></div></details>`;
+  $("#dr-step").onclick = stepDrawRun; $("#dr-auto").onclick = autoDrawRun; $("#dr-end").onclick = finishDrawRun;
+  $("#dr-reset").onclick = resetDrawRun; $("#dr-close").onclick = stopDrawRun;
+  const form = $("#dr-form");
+  if (form) { form.onsubmit = e => { e.preventDefault(); answerDrawRun($("#dr-in").value); }; $("#dr-in").focus(); }
+  $$("#d-runp [data-ans]").forEach(b => b.onclick = () => answerDrawRun(b.dataset.ans));
+}
 function showResult(html, good) {
   const box = $("#d-result");
   box.className = html ? "open " + (good ? "good" : "bad") : "";
@@ -8175,7 +8591,9 @@ function showResult(html, good) {
   if (html) $("#d-result-x").onclick = () => showResult("");
 }
 function checkDrawing() {
+  stopDrawRun();
   D.bad = D.link = D.place = null;
+  if (!D.ex && CONV.id !== "course") return checkByRules(); // تمرین‌ها همیشه با قرارداد درس داوری می‌شوند
   let prog;
   try { prog = buildDrawing(); }
   catch (e) {
@@ -8423,6 +8841,7 @@ function checkSolve() {
   openModal("بررسی جواب — " + ex.id, head + `<div class="t-list">${rowHtml}</div>`, buttons);
 }
 function drawKey(ev) {
+  if (D.run) { if (ev.key === "Escape") stopDrawRun(); return; }
   if (/^(input|textarea|select)$/i.test(ev.target.tagName)) return;
   if (ev.key === "Delete" || ev.key === "Backspace") { ev.preventDefault(); ddelete(); }
   else if (ev.key === "Escape") { D.sel = D.selEdge = D.link = D.place = null; drawPalette(); drawState(); }
@@ -8452,7 +8871,8 @@ function initDraw() {
     })();
     const portHit = port ? { from: port.dataset.from, port: port.dataset.port } : nearPort;
     act = { cx: ev.clientX, cy: ev.clientY, p, moved: false, panX: D.panX, panY: D.panY };
-    if (D.place) act.kind = "place";
+    if (D.run) act.kind = "pan"; // هنگام اجرا فقط جابه‌جایی و بزرگ‌نمایی
+    else if (D.place) act.kind = "place";
     else if (portHit && D.link && D.link.from !== portHit.from) { act.kind = "node"; act.id = portHit.from; const n = dflow().nodes.find(x => x.id === act.id); act.ox = n.x; act.oy = n.y; }
     else if (portHit) { act.kind = "port"; act.link = portHit; }
     else if (inp) { act.kind = "in"; act.id = inp.dataset.node; act.in = inp.dataset.in; }
@@ -8497,7 +8917,7 @@ function initDraw() {
       return;
     }
     if (a.kind === "node" && a.moved) { saveDraw(); return drawState(); }
-    if (!ok || a.moved) return;
+    if (!ok || a.moved || D.run) return;
     if (a.kind === "place") return dplace(p);
     if (a.kind === "port") { D.link = a.link; D.sel = D.selEdge = null; drawState(); flashPalette(); return; }
     if (a.kind === "in" && D.link) return dconnect(D.link, a.id, a.in, p);
@@ -8514,7 +8934,7 @@ function initDraw() {
   canvas.addEventListener("pointercancel", ev => up(ev, false));
   canvas.addEventListener("wheel", ev => { ev.preventDefault(); const r = canvas.getBoundingClientRect(); drawZoom(Math.exp(-Math.max(-100, Math.min(100, ev.deltaY)) * .0018), ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
   const on = (id, fn) => { $(id).onclick = fn; };
-  on("#d-close", closeDraw); on("#d-pick", exerciseMenu); on("#d-check", checkDrawing); on("#d-hint", drawHint); on("#d-undo", dundo); on("#d-del", ddelete);
+  on("#d-runbtn", startDrawRun); on("#d-close", closeDraw); on("#d-pick", exerciseMenu); on("#d-check", checkDrawing); on("#d-hint", drawHint); on("#d-undo", dundo); on("#d-del", ddelete);
   on("#d-edit", () => { const n = dflow().nodes.find(x => x.id === D.sel); if (n) editDrawNode(n); });
   on("#d-fit", drawFit);
   on("#d-names", () => { D.names = !D.names; drawPalette(); drawState(); });
