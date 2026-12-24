@@ -896,7 +896,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۳ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1611,6 +1611,11 @@ do "میانگین را حساب کن"
 <hr/>
 <h2 id="ab-18">تمرین رسم</h2>
 <p>برای یادگرفتن قراردادها <strong>بدون کمک خودکار</strong>: شکل‌ها را از نوار پایین انتخاب و روی بوم می‌گذاری، با کشیدن/لمس دایره‌ی خروجی هر شکل به شکل بعدی وصل می‌کنی؛ دکمه‌ی «بررسی» فقط می‌سنجد (قوانین اتصال، شکل درست و رفتار برنامه با آزمون‌ها) و چیزی را خودکار درست نمی‌کند.</p>
+<ul>
+<li>از لوزی، خروجی <strong>True</strong> را می‌توان از گوشه‌ی چپ یا <strong>پایین</strong> کشید (برای حلقه‌ی سبک قدیمی پایین طبیعی‌تر است).</li>
+<li>اگر انتهای بدنه را روی خودِ شکل for یا while رها کنی، برگشتِ حلقه حساب می‌شود. رهاکردنِ فلش کنارِ یک شکلِ کوچک هم کافی است.</li>
+<li>در سبک قدیمی، حلقه‌ی شمارنده (<code>i = …</code>، مقایسه‌ی ساده روی <code>i</code>، و <code>i = i + c</code> در آخر بدنه) هنگام باز شدن به‌صورت برنامه <code>for</code> می‌شود؛ بقیه <code>while</code> می‌مانند.</li>
+</ul>
 <hr/>
 <h2 id="ab-19">حلقه‌ی قدیمی و جدید</h2>
 <p>دکمه‌ی «حلقه: قدیمی/جدید» کنار زوم سبک را عوض می‌کند (در اوایل ترم استاد حلقه را قدیمی درس می‌دهد):</p>
@@ -7200,7 +7205,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-24f"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-24g"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -7785,47 +7790,63 @@ function geom(n, f) {
 function outPorts(n, g) {
   const m = n.y + g.h / 2;
   if (n.type === "end" || n.type === "return") return [];
-  if (n.type === "decision") return [{ port: "true", x: n.x - g.l, y: m, dir: "left" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
+  if (n.type === "decision") return [{ port: "true", x: n.x - g.l, y: m, dir: "left" }, { port: "false", x: n.x + g.r, y: m, dir: "right" },
+    { port: "true", side: "down", x: n.x, y: n.y + g.h, dir: "down" }]; // True از چپ یا از پایین (مثل حلقه‌ی قدیمی)
   if (n.type === "while") return [{ port: "true", x: n.x, y: n.y + g.h, dir: "down" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
   if (n.type === "for" && g.tri != null) return [{ port: "true", x: n.x - g.l + 2 * g.l + g.tri * .4, y: n.y + g.h * .8, dir: "down" }, { port: "false", x: n.x + g.r + 0, y: m, dir: "right" }];
   if (n.type === "for") return [{ port: "true", x: n.x, y: n.y + g.h, dir: "down" }, { port: "false", x: n.x + g.r, y: m, dir: "right" }];
   return [{ port: "next", x: n.x, y: n.y + g.h, dir: "down" }];
 }
 const isLoop = n => n.type === "for" || n.type === "while";
+const findPort = (n, g, e) => outPorts(n, g).find(p => p.port === e.port && (p.side || "") === (e.side || ""));
 function backPort(n, g) { return { x: n.x - g.l, y: n.y + g.h * (g.tri != null ? .75 : .5) }; }
-function route(a, b, inKind) {
+/* مسیرِ عمودیِ x (بین y1 و y2) را آن‌قدر به یک طرف می‌برد که از روی هیچ شکلی رد نشود */
+function clearLane(x, y1, y2, side, boxes) {
+  const top = Math.min(y1, y2), bot = Math.max(y1, y2);
+  for (let i = 0; i <= boxes.length; i++) {
+    const hit = boxes.find(k => x > k.x1 - 10 && x < k.x2 + 10 && k.y2 > top + 1 && k.y1 < bot - 1);
+    if (!hit) break;
+    x = side > 0 ? hit.x2 + 18 : hit.x1 - 18;
+  }
+  return x;
+}
+function route(a, b, inKind, boxes = []) {
   const P = (x, y) => [x, y], start = P(a.x, a.y);
   const stub = a.dir === "down" ? P(a.x, a.y + 18) : P(a.x + (a.dir === "left" ? -30 : 30), a.y);
   if (inKind === "back") {
-    const lx = a.dir === "left" ? Math.min(a.x - 24, b.x - 30) : Math.min(a.x - 90, b.x - 30);
+    let lx = a.dir === "left" ? Math.min(a.x - 24, b.x - 30) : Math.min(a.x - 90, b.x - 30);
+    lx = clearLane(lx, a.dir === "left" ? a.y : stub[1], b.y, -1, boxes);
     return a.dir === "left" ? [start, P(lx, a.y), P(lx, b.y), P(b.x, b.y)] : [start, stub, P(lx, stub[1]), P(lx, b.y), P(b.x, b.y)];
   }
   if (inKind === "conn") {
     const cy = b.y + 9;
     if (a.dir === "down" && Math.abs(a.x - b.x) <= 10 && a.y < b.y) return [start, P(a.x, (a.y + b.y) / 2), P(b.x, (a.y + b.y) / 2), P(b.x, b.y)];
     if (a.y < cy - 9) {
-      const x = a.dir === "down" ? a.x : stub[0];
+      let x = a.dir === "down" ? a.x : stub[0];
       if (Math.abs(x - b.x) <= 12) return [start, stub, P(stub[0], b.y - 12), P(b.x, b.y - 12), P(b.x, b.y)];
+      if (a.dir !== "down") x = clearLane(x, a.y, cy, a.dir === "right" ? 1 : -1, boxes);
       const end = P(b.x + (x < b.x ? -9 : 9), cy);
-      return a.dir === "down" ? [start, P(x, cy), end] : [start, stub, P(x, cy), end];
+      return a.dir === "down" ? [start, P(x, cy), end] : [start, P(x, a.y), P(x, cy), end];
     }
-    const sx = stub[0] <= b.x ? Math.min(a.x, b.x) - 100 : Math.max(a.x, b.x) + 100;
+    const left = stub[0] <= b.x;
+    const sx = clearLane(left ? Math.min(a.x, b.x) - 100 : Math.max(a.x, b.x) + 100, stub[1], cy, left ? -1 : 1, boxes);
     return [start, stub, P(sx, stub[1]), P(sx, cy), P(b.x + (sx < b.x ? -9 : 9), cy)];
   }
-  const t = P(b.x, b.y);
+  const t = P(b.x, b.y), side = a.dir === "left" ? -1 : 1;
   if (a.dir === "down" && b.y > a.y + 2) { const my = a.y + Math.min(22, (b.y - a.y) / 2); return [start, P(a.x, my), P(b.x, my), t]; }
-  if (a.dir !== "down" && b.y > a.y + 14 && (a.dir === "left" ? b.x < a.x - 10 : b.x > a.x + 10)) return [start, P(b.x, a.y), t];
-  if (a.dir !== "down" && b.y > a.y + 40) return [start, stub, P(stub[0], b.y - 18), P(b.x, b.y - 18), t];
-  const sx = a.dir === "right" ? Math.max(a.x, b.x) + 100 : Math.min(a.x, b.x) - 100;
+  if (a.dir !== "down" && b.y > a.y + 14 && (a.dir === "left" ? b.x < a.x - 10 : b.x > a.x + 10) && clearLane(b.x, a.y, b.y, side, boxes) === b.x) return [start, P(b.x, a.y), t];
+  if (a.dir !== "down" && b.y > a.y + 40) { const x = clearLane(stub[0], a.y, b.y - 18, side, boxes); return [start, P(x, a.y), P(x, b.y - 18), P(b.x, b.y - 18), t]; }
+  const sx = clearLane(a.dir === "right" ? Math.max(a.x, b.x) + 100 : Math.min(a.x, b.x) - 100, stub[1], b.y - 18, a.dir === "right" ? 1 : -1, boxes);
   return [start, stub, P(sx, stub[1]), P(sx, b.y - 18), P(b.x, b.y - 18), t];
 }
 function edgePoints(f, e) {
   const a = f.nodes.find(n => n.id === e.from), b = f.nodes.find(n => n.id === e.to);
   if (!a || !b) return null;
-  const ga = geom(a, f), gb = geom(b, f), from = outPorts(a, ga).find(p => p.port === e.port);
+  const ga = geom(a, f), gb = geom(b, f), from = findPort(a, ga, e);
   if (!from) return null;
   const inKind = e.in === "back" ? "back" : b.type === "connector" ? "conn" : "top";
-  return route(from, inKind === "back" ? backPort(b, gb) : { x: b.x, y: b.y }, inKind);
+  const boxes = f.nodes.filter(n => n !== a && n !== b).map(n => { const g = geom(n, f); return { x1: n.x - g.l, x2: n.x + g.r, y1: n.y, y2: n.y + g.h }; });
+  return route(from, inKind === "back" ? backPort(b, gb) : { x: b.x, y: b.y }, inKind, boxes);
 }
 
 /* ---------- drawing ---------- */
@@ -7840,7 +7861,7 @@ function drawSvg() {
     const a = f.nodes.find(n => n.id === e.from);
     let label = "";
     if (e.port !== "next") {
-      const [sx, sy] = p[0], horizontal = a.type === "decision" || e.port === "false";
+      const [sx, sy] = p[0], horizontal = (a.type === "decision" && !e.side) || e.port === "false";
       label = svgText(sx + (e.port === "true" && horizontal ? -20 : 22), sy + (horizontal ? -10 : 12), condLabel(e.port === "true"), e.port === "true" ? c.t : c.f, 12);
     }
     edges += `<g class="d-edge${D.selEdge === i ? " selected" : ""}" data-edge="${i}">${svgLine(p, c)}${svgArrow(x2, y2, dir, c)}<polyline class="hit" points="${pts}"/></g>${label}`;
@@ -7850,9 +7871,11 @@ function drawSvg() {
     const cls = `d-node g-node${D.sel === n.id ? " selected" : ""}${D.bad === n.id ? " err" : ""}${D.hi === n.id ? " active-run" : ""}`;
     const shape = n.type === "connector" ? `<circle class="n-outline" cx="${n.x}" cy="${n.y + 9}" r="9" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/><circle cx="${n.x}" cy="${n.y + 9}" r="18" fill="transparent"/>` : g.draw(n.x, n.y, c);
     nodes += `<g class="${cls}" data-node="${n.id}">${shape}</g>`;
+    const used = f.edges.find(e => e.from === n.id && e.port === "true");
     for (const p of D.run ? [] : outPorts(n, g)) {
-      const on = D.link && D.link.from === n.id && D.link.port === p.port;
-      ports += `<g class="d-port${on ? " on" : ""}" data-from="${n.id}" data-port="${p.port}"><circle class="dot" cx="${p.x}" cy="${p.y}" r="5.5"/><circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent"/></g>`;
+      if (n.type === "decision" && p.port === "true" && used && (used.side || "") !== (p.side || "")) continue; // فقط دایره‌ی استفاده‌شده بماند
+      const on = D.link && D.link.from === n.id && D.link.port === p.port && (D.link.side || "") === (p.side || "");
+      ports += `<g class="d-port${on ? " on" : ""}" data-from="${n.id}" data-port="${p.port}" data-side="${p.side || ""}"><circle class="dot" cx="${p.x}" cy="${p.y}" r="5.5"/><circle cx="${p.x}" cy="${p.y}" r="16" fill="transparent"/></g>`;
     }
     if (D.link && n.type !== "start") {
       const ins = [{ kind: "top", x: n.x, y: n.y }];
@@ -7947,15 +7970,33 @@ function ddelete() {
   if (D.sel != null) dchange(() => { f.nodes = f.nodes.filter(n => n.id !== D.sel); f.edges = f.edges.filter(e => e.from !== D.sel && e.to !== D.sel); D.sel = null; });
   else if (D.selEdge != null) dchange(() => { f.edges.splice(D.selEdge, 1); D.selEdge = null; });
 }
+/* مبدأ داخلِ بدنه‌ی همین حلقه است (همه‌ی راه‌های رسیدن به آن از حلقه می‌گذرد) یا پایین‌ترِ آن قرار دارد */
+function comesBack(f, from, to) {
+  if (from.y > to.y) return true;
+  const start = f.nodes.find(n => n.type === "start");
+  const dom = start && reachDom(f, start.id).dom.get(from.id);
+  return !!(dom && dom.has(to.id));
+}
+/* نزدیک‌ترین شکل به نقطه‌ی رهاشدن (تا ۲۴ پیکسلِ صفحه)؛ دایره‌ی اتصال روی گوشی خیلی کوچک است */
+function nearestNode(p, except) {
+  const f = dflow(), tol = 24 / D.zoom;
+  let best = null, bd = tol;
+  for (const n of f.nodes) {
+    if (n.id === except) continue;
+    const g = geom(n, f), d = Math.hypot(Math.max(n.x - g.l - p.x, 0, p.x - n.x - g.r), Math.max(n.y - p.y, 0, p.y - n.y - g.h));
+    if (d <= bd) { bd = d; best = n.id; }
+  }
+  return best;
+}
 function dconnect(link, toId, inKind, pos) {
   const f = dflow(), to = f.nodes.find(n => n.id === toId), from = f.nodes.find(n => n.id === link.from);
   D.link = null;
   if (!to || !from || to === from) return drawState();
   if (to.type === "start") { toast("هیچ فلشی وارد start نمی‌شود.", "err"); return drawState(); }
-  if (!inKind) inKind = isLoop(to) && pos.x < to.x - geom(to, f).l + 30 ? "back" : "top";
+  if (!inKind) inKind = isLoop(to) && (pos.x < to.x - geom(to, f).l + 30 || comesBack(f, from, to)) ? "back" : "top";
   dchange(() => {
     f.edges = f.edges.filter(e => !(e.from === link.from && e.port === link.port));
-    f.edges.push({ from: link.from, port: link.port, to: toId, in: inKind });
+    f.edges.push({ from: link.from, port: link.port, to: toId, in: inKind, ...(link.side && { side: link.side }) });
     D.sel = D.selEdge = null;
   });
 }
@@ -7970,9 +8011,10 @@ function dplace(pos) {
   dchange(() => {
     f.nodes.push(n); D.sel = id; D.selEdge = null;
     if (link && type !== "start") {
-      const inKind = isLoop(n) && pos.x < n.x - geom(n, f).l + 30 ? "back" : "top";
+      const src = f.nodes.find(o => o.id === link.from);
+      const inKind = isLoop(n) && (pos.x < n.x - geom(n, f).l + 30 || (src && src.y > n.y)) ? "back" : "top";
       f.edges = f.edges.filter(e => !(e.from === link.from && e.port === link.port));
-      f.edges.push({ from: link.from, port: link.port, to: id, in: inKind });
+      f.edges.push({ from: link.from, port: link.port, to: id, in: inKind, ...(link.side && { side: link.side }) });
     }
   });
   drawPalette();
@@ -8072,7 +8114,40 @@ function contentStmt(n, names, asRow) {
   }
   return s;
 }
-function buildFlow(f, fi, names) {
+/* در سبک قدیمی for و while یک شکل دارند. اگر دقیقاً الگوی شمارنده باشد (i = …؛ شرط روی i؛ آخرِ بدنه i = i ± c
+   و i جای دیگری از بدنه عوض نشود)، for ساخته می‌شود. اجرای هر دو یکی است. */
+function countingFor(list, loop) {
+  const rows = s => !s ? [] : s.k === "multi" && s.sub === "assign" ? s.body : [s];
+  const simple = s => s && s.k === "assign" && s.expr.target.k === "var";
+  const before = rows(list[list.length - 1]), tail = rows(loop.body[loop.body.length - 1]);
+  const init = before[before.length - 1], step = tail[tail.length - 1];
+  if (!simple(init) || !simple(step) || init.expr.op !== "=" || loop.cond.k !== "expr") return loop;
+  const v = init.expr.target.name, e = step.expr;
+  if (e.target.name !== v) return loop;
+  let by = null;
+  if (e.op === "+=" || e.op === "-=") by = e.value;
+  else if (e.op === "=" && e.value.k === "bin" && (e.value.op === "+" || e.value.op === "-") && e.value.a.k === "var" && e.value.a.name === v) by = e.value.b;
+  if (!by || (by.k !== "num" && by.k !== "var")) return loop;
+  const uses = (x, name) => !!x && typeof x === "object" && ((x.k === "var" && x.name === name) || Object.values(x).some(y => uses(y, name)));
+  // فقط یک مقایسه‌ی ساده روی شمارنده؛ شرطِ مرکب (مثل حلقه‌ی جست‌وجو) همان while می‌ماند
+  const c = loop.cond.e, isV = x => x.k === "var" && x.name === v;
+  if (c.k !== "bin" || !["<", "<=", ">", ">=", "!="].includes(c.op) || !(isV(c.a) || isV(c.b))) return loop;
+  const body = loop.body.slice(0, -1).concat(tail.length > 1 ? [tail.length > 2 ? { ...loop.body[loop.body.length - 1], body: tail.slice(0, -1) } : { ...tail[0], _node: loop.body[loop.body.length - 1]._node }] : []);
+  if (!body.length) return loop;
+  let touched = false;
+  const watch = new Set([v, by.k === "var" ? by.name : v]);
+  walkStmts(body, s => {
+    if (s.k === "assign" && watch.has(s.expr.target.name)) touched = true;
+    if (s.k === "for" && (watch.has(s.init.target.name) || watch.has(s.step.target.name))) touched = true;
+    if (s.k === "input" && s.args.some(a => watch.has(inputTarget(a).name))) touched = true;
+  });
+  if (touched) return loop;
+  const made = parseProgram(`main {\nfor (${stmtText(init)}; ${condText(loop.cond)}; ${stmtText(step)}) {\n}\n}`).main.body[0];
+  const prev = list.pop();
+  if (before.length > 1) list.push(before.length > 2 ? { ...prev, body: before.slice(0, -1) } : { ...before[0], _node: prev._node });
+  return { k: "for", init: made.init, cond: made.cond, step: made.step, body, _node: loop._node };
+}
+function buildFlow(f, fi, names, anyLoop) {
   const byId = new Map(f.nodes.map(n => [n.id, n]));
   const fail = (msg, n) => { throw new DrawError((fi ? f.name + ": " : "") + msg, fi, n && n.id); };
   const starts = f.nodes.filter(n => n.type === "start"), terms = f.nodes.filter(n => n.type === (fi ? "return" : "end"));
@@ -8122,7 +8197,7 @@ function buildFlow(f, fi, names) {
           if (n === loop) return { list, stop: "back" };
           fail("فلشِ برگشت به دایره‌ی حلقه‌ی اشتباهی وصل شده؛ حلقه‌های تو در تو را از داخل به بیرون ببند.", n);
         }
-        if (LOOP_STYLE !== "old") fail("این الگوی «حلقه با لوزی و دایره» نمایش قدیمی است؛ طبق قرارداد جدید از شکل for یا while استفاده کن (یا نمایش قدیمی را روشن کن).", n);
+        if (!anyLoop && LOOP_STYLE !== "old") fail("این الگوی «حلقه با لوزی و دایره» نمایش قدیمی است؛ طبق قرارداد جدید از شکل for یا while استفاده کن (یا نمایش قدیمی را روشن کن).", n);
         if (visited.has(n.id)) fail("مسیرها نامنظم‌اند.", n);
         visited.add(n.id);
         const D = byId.get(out(n, "next").to);
@@ -8132,7 +8207,7 @@ function buildFlow(f, fi, names) {
         const c = parsed(D), body = seq(out(D, "true"), n);
         if (body.stop !== "back") fail("انتهای مسیر True باید به دایره‌ی بالای لوزی برگردد.", D);
         if (!body.list.length) fail("بدنه‌ی حلقه خالی است.", D);
-        list.push({ k: "while", cond: c.cond, body: body.list, _node: D.id });
+        list.push(countingFor(list, { k: "while", cond: c.cond, body: body.list, _node: D.id }));
         edge = out(D, "false");
         continue;
       }
@@ -8149,7 +8224,7 @@ function buildFlow(f, fi, names) {
         list.push({ k: "if", cond: c.cond, then: a.list, else: b.list.length ? b.list : null, _node: n.id });
         edge = out(a.stop, "next");
       } else if (isLoop(n)) {
-        if (LOOP_STYLE === "old") fail("در نمایش قدیمی حلقه را با لوزی و دایره‌ی بالای آن می‌کشند؛ شکل for/while مخصوص نمایش جدید است.", n);
+        if (!anyLoop && LOOP_STYLE === "old") fail("در نمایش قدیمی حلقه را با لوزی و دایره‌ی بالای آن می‌کشند؛ شکل for/while مخصوص نمایش جدید است.", n);
         const c = parsed(n), body = seq(out(n, "true"), n);
         if (body.stop !== "back") fail("انتهای مسیر True حلقه باید از سمت چپ به همین حلقه برگردد.", n);
         if (!body.list.length) fail("بدنه‌ی حلقه خالی است.", n);
@@ -8360,7 +8435,7 @@ function analyzeDrawing(rules) {
     for (const n of listed) {
       const live = set.has(n.id), ins = f.edges.filter(e => e.to === n.id);
       if (!live) add(rules.unreachable, fi, n, "این شکل در هیچ مسیری از start قرار ندارد.");
-      else for (const p of outPorts(n, geom(n, f))) if (!f.edges.some(e => e.from === n.id && e.port === p.port))
+      else for (const p of outPorts(n, geom(n, f))) if (!p.side && !f.edges.some(e => e.from === n.id && e.port === p.port))
         core(p.port === "next" ? "از این شکل هیچ فلشی خارج نشده است." : `خروجی ${condLabel(p.port === "true")} وصل نشده است.`, n);
       if (n.type !== "connector" && n.type !== "start") {
         const back = ins.filter(e => dom.has(e.from) && dom.get(e.from).has(n.id)).length;
@@ -8409,7 +8484,7 @@ function analyzeDrawing(rules) {
   let structured = null;
   if (!broken) {
     try {
-      const bodies = D.flows.map((f, i) => buildFlow(withJoins(f), i, names));
+      const bodies = D.flows.map((f, i) => buildFlow(withJoins(f), i, names, CONV.id === "free"));
       const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
       const err = staticCheck(prog).find(x => x.level === "error");
       if (err) throw new DrawError(err.msg, Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow)), err.stmt && err.stmt._node);
@@ -8865,11 +8940,11 @@ function initDraw() {
       const r = canvas.getBoundingClientRect(), q = { x: ev.clientX - r.left, y: ev.clientY - r.top };
       for (const g of [geom(n, dflow())]) for (const pp of outPorts(n, g)) {
         const sx = D.panX + pp.x * D.zoom, sy = D.panY + pp.y * D.zoom;
-        if (Math.hypot(sx - q.x, sy - q.y) <= 16) return { from: n.id, port: pp.port };
+        if (Math.hypot(sx - q.x, sy - q.y) <= 16) return { from: n.id, port: pp.port, side: pp.side };
       }
       return null;
     })();
-    const portHit = port ? { from: port.dataset.from, port: port.dataset.port } : nearPort;
+    const portHit = port ? { from: port.dataset.from, port: port.dataset.port, side: port.dataset.side || undefined } : nearPort;
     act = { cx: ev.clientX, cy: ev.clientY, p, moved: false, panX: D.panX, panY: D.panY };
     if (D.run) act.kind = "pan"; // هنگام اجرا فقط جابه‌جایی و بزرگ‌نمایی
     else if (D.place) act.kind = "place";
@@ -8898,7 +8973,7 @@ function initDraw() {
       const near = f.nodes.find(o => o !== n && Math.abs(o.x - n.x) < 14); if (near) n.x = near.x;
       D.sel = n.id; D.selEdge = null; drawState();
     } else if (act.kind === "port") {
-      const q = world(ev), a = dflow().nodes.find(x => x.id === act.link.from), from = outPorts(a, geom(a, dflow())).find(x => x.port === act.link.port);
+      const q = world(ev), a = dflow().nodes.find(x => x.id === act.link.from), from = findPort(a, geom(a, dflow()), act.link);
       $("#d-rubber").setAttribute("d", `M${from.x} ${from.y}L${q.x} ${q.y}`);
     } else { D.panX = act.panX + dx; D.panY = act.panY + dy; drawView(); }
   });
@@ -8912,6 +8987,8 @@ function initDraw() {
       const el = document.elementFromPoint(ev.clientX, ev.clientY), hit = el && el.closest("#d-svg .d-node, #d-svg .d-in, #d-svg .d-port");
       const target = hit && (hit.dataset.node || hit.dataset.from); // a shape's own out-port also counts as that shape
       if (target && ok) return dconnect(a.link, target, hit.dataset.in, p);
+      const close = !target && ok && nearestNode(p, a.link.from);
+      if (close) return dconnect(a.link, close, null, p);
       // رهاشدن روی جای خالی: فلش در انتظار می‌ماند تا شکل مقصد یا شکلِ تازه انتخاب شود
       D.link = a.link; drawState(); flashPalette();
       return;
