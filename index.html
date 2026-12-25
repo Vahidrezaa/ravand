@@ -911,7 +911,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۵ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۶ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1211,6 +1211,14 @@ decl int n = 10, s = 0
 <tr>
 <td>بازگشت</td>
 <td><code>return</code> (تابع void)، <code>return(s)</code> (تابعی که مقدار برمی‌گرداند؛ مقدار حتماً در پرانتز)</td>
+</tr>
+<tr>
+<td>خروج از حلقه و دور بعدی (قرارداد درس ندارد)</td>
+<td><code>break</code>، <code>continue</code> (فقط داخل حلقه)</td>
+</tr>
+<tr>
+<td>return زودهنگام (قرارداد درس ندارد)</td>
+<td><code>return</code> یا <code>return(x)</code> وسطِ تابع؛ در main نه</td>
 </tr>
 <tr>
 <td>دستور مفهومی</td>
@@ -1611,6 +1619,12 @@ do "میانگین را حساب کن"
 <td>آزاد</td>
 </tr>
 <tr>
+<td><code>break</code>، <code>continue</code> و return زودهنگام</td>
+<td>خطا</td>
+<td>آزاد</td>
+<td>آزاد</td>
+</tr>
+<tr>
 <td>شکلی که از start به آن راهی نیست</td>
 <td>خطا</td>
 <td>هشدار</td>
@@ -1630,6 +1644,7 @@ do "میانگین را حساب کن"
 </ul>
 <h3>اجرا روی رسم</h3>
 <p>در حالت رسم دکمه‌ی <strong>▶ اجرا</strong> فلوچارت را همان‌طور که کشیده‌ای اجرا می‌کند و فلش‌ها را دنبال می‌کند؛ لازم نیست ساختار if یا حلقه داشته باشد. شکلِ جاری رنگی می‌شود و متغیرها، خروجی و جدول گام‌ها را می‌بینی. «گام بعد»، «خودکار»، «تا آخر» و «از نو» دارد. چند ورودی را می‌توانی یک‌جا با فاصله بدهی.</p>
+<p>در رسم دستی برای break و continue شکلی لازم نیست؛ فلش را مستقیم به مقصدش بکش.</p>
 <p>در قراردادهایی که do-while دارند، آن را این‌طور بکش: دایره‌ی اتصال، بدنه، لوزی؛ فلش True لوزی به همان دایره برگردد و False ادامه بدهد.</p>
 <p>اگر رسم ساختار if و حلقه داشته باشد، بعد از «بررسی» می‌توانی آن را به‌صورت برنامه باز کنی و کد C++ / Python و جدول ردیابیِ کامل بگیری. رسمِ بدون ساختار فعلاً فقط در همین حالت رسم اجرا می‌شود.</p>
 <p>تعریف نمادها با پیش‌نمایش رسمی ISO 5807:1985 و قواعد خط‌ها با GOST 19.701-90 (استاندارد ملی روسیه بر پایه‌ی ISO 5807) تطبیق داده شده است؛ متن کاملِ بخشِ قواعدِ خود ISO خوانده نشده. نکته: نمادِ اختصاصی استاندارد برای حلقه «حد حلقه» (Loop limit، دو تکه در ابتدا و انتهای بدنه) است؛ این‌جا for با «آماده‌سازی» و while با «تصمیم» رسم می‌شود. کادر کامنت‌ها هم شکلِ استانداردِ حاشیه‌نویسی نیست.</p>
@@ -2351,6 +2366,7 @@ function parseStatement(raw, li, ctx) {
     return { stmt: { k: "decl", vars, text: t }, next: li + 1 };
   }
   if (t === "newline") return { stmt: { k: "newline" }, next: li + 1 };
+  if (t === "break" || t === "continue") return { stmt: { k: t }, next: li + 1 };
   if (t.startsWith("input(") && t.endsWith(")")) {
     const args = splitTopLevel(t.slice(6, -1), ",").map(s => s.trim()).filter(Boolean);
     for (const a of args) {
@@ -2527,6 +2543,7 @@ function serStmt0(s, ind) {
     case "assign": return pad + serExpr(s.expr);
     case "callstmt": return pad + "call " + serExpr(s.call);
     case "return": return pad + (s.value ? "return(" + serExpr(s.value) + ")" : "return");
+    case "break": case "continue": return pad + s.k;
     case "conceptual": return pad + `do "${s.text}"`;
     case "multi": return pad + s.body.map(r => serStmt(r, 0)).join("; "); // سطرهای یک شکل با ؛
     case "if": {
@@ -2574,6 +2591,7 @@ function stmtText(s) {
     case "assign": return s.expr.text;
     case "callstmt": return s.call.text;
     case "return": return s.value ? "return(" + s.value.text + ")" : "return";
+    case "break": case "continue": return s.k;
     case "conceptual": return '"' + s.text + '"';
     case "multi": return s.body.map(r => stmtText(r)).join("\n");
   }
@@ -2614,28 +2632,36 @@ function compileFlow(prog, flowName) {
   const names = new Set(prog.funcs.map(x => x.name));
   const nodes = [], edges = [];
   const node = (type, text, stmt) => { const id = "n" + (nodes.length + 1); nodes.push({ id, type, text, stmt }); return id; };
-  const link = (tails, to, port) => { for (const [frm, label] of tails) edges.push(port ? { frm, to, label, port } : { frm, to, label }); };
+  const link = (tails, to, port) => { for (const [frm, label, jump] of tails) { const e = port ? { frm, to, label, port } : { frm, to, label }; if (jump) e.jump = true; edges.push(e); } };
+  const J = jumpsOn(), loops = [];
+  const jumpTo = (tails, to) => link(tails.map(t => [t[0], t[1], true]), to);
   function seq(list, tails) {
     for (const s of list) {
       if (s.k === "if") {
         const d = node("decision", condText(s.cond), s); link(tails, d);
         const a = seq(s.then, [[d, "true"]]), b = seq(s.else || [], [[d, "false"]]);
-        const c = node("connector", "", s); link(a.concat(b), c);
-        tails = [[c, "next"]];
+        if (J && !(a.length && b.length)) tails = a.concat(b); // یکی از شاخه‌ها از مسیر خارج شده
+        else { const c = node("connector", "", s); link(a.concat(b), c); tails = [[c, "next"]]; }
       } else if (s.k === "while" && s.post) {
         const c = node("connector", "", s); link(tails, c);
+        const fr = { brk: [], cont: [] }; loops.push(fr);
         const body = seq(s.body, [[c, "next"]]), d = node("decision", condText(s.cond), s); link(body, d);
+        loops.pop(); jumpTo(fr.cont, d);
         edges.push({ frm: d, to: c, label: "true", port: "back" });
-        tails = [[d, "false"]];
+        tails = [[d, "false"], ...fr.brk.map(t => [t[0], t[1], true])];
       } else if (s.k === "while" || s.k === "for") {
         const h = node(s.k, s.k === "for" ? [s.init.text, s.cond.text, s.step.text].join("; ") : condText(s.cond), s);
         link(tails, h);
+        const fr = { brk: [], cont: [] }; loops.push(fr);
         if (s.body.length) link(seq(s.body, [[h, "true"]]), h, "back");
         else link([[h, "true"]], h, "back");
-        tails = [[h, "false"]];
+        loops.pop(); jumpTo(fr.cont, h);
+        tails = [[h, "false"], ...fr.brk.map(t => [t[0], t[1], true])];
       } else {
         const n = node(stmtType(s, names), stmtText(s), s); link(tails, n);
-        tails = s.k === "return" ? [] : [[n, "next"]];
+        const lp = loops[loops.length - 1];
+        if (isJump(s) && lp) (s.k === "break" ? lp.brk : lp.cont).push([n, "next"]);
+        tails = s.k === "return" || (isJump(s) && lp) ? [] : [[n, "next"]];
       }
     }
     return tails;
@@ -2652,16 +2678,19 @@ function validateGraph(g) {
   for (const e of g.edges) {
     if (!byId.has(e.frm) || !byId.has(e.to)) { err(null, "یال به گره ناموجود."); continue; }
     (out[e.frm] = out[e.frm] || []).push(e);
+    if (e.jump) continue; // فلشِ break/continue به مسیرِ خودِ حلقه می‌پیوندد
     const m = e.port === "back" ? inBack : inC; m[e.to] = (m[e.to] || 0) + 1;
   }
   if (g.nodes.filter(n => n.type === "start").length !== 1) err(null, "فلوچارت باید دقیقاً یک شروع داشته باشد.");
-  if (g.nodes.filter(n => n.type === "end" || n.type === "return").length !== 1) err(null, "فلوچارت باید دقیقاً یک پایان داشته باشد.");
+  const J = jumpsOn(), terms = g.nodes.filter(n => n.type === "end" || n.type === "return").length;
+  if (J ? !terms : terms !== 1) err(null, "فلوچارت باید دقیقاً یک پایان داشته باشد.");
   for (const n of g.nodes) {
     const i = inC[n.id] || 0, b = inBack[n.id] || 0, o = out[n.id] || [];
     const tf = o.length === 2 && o.some(e => e.label === "true") && o.some(e => e.label === "false");
     if (n.type === "start") { if (i + b || o.length !== 1) err(n, "شروع باید بدون ورودی و با یک خروجی باشد."); }
     else if (n.type === "connector") { if (i + b < 2 || o.length !== 1) err(n, "دایره‌ی اتصال باید حداقل دو ورودی و دقیقاً یک خروجی داشته باشد."); }
-    else if (n.type === "for" || n.type === "while") { if (i !== 1 || b !== 1 || !tf) err(n, "حلقه باید یک ورود، یک بازگشت و دو خروجی True/False داشته باشد."); }
+    else if (n.type === "for" || n.type === "while") { if (i !== 1 || (J ? b > 1 : b !== 1) || !tf) err(n, "حلقه باید یک ورود، یک بازگشت و دو خروجی True/False داشته باشد."); }
+    else if (J && !i) { /* بعد از پرش؛ «بررسی» خودش می‌گوید */ }
     else if (i !== 1) err(n, "دو یا چند فلش مستقیم به یک شکل وارد شده‌اند؛ باید از دایره‌ی اتصال استفاده شود.");
     else if (n.type === "decision") { if (!tf) err(n, "شرط باید دو خروجی True و False داشته باشد."); }
     else if (n.type === "end" || n.type === "return") { if (o.length) err(n, "پایان نباید خروجی داشته باشد."); }
@@ -2677,7 +2706,7 @@ const GAP = 40;
 const CONV_COURSE = {
   id: "course", name: "درس (پیش‌فرض)", short: "درس",
   about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
-  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "error", syntax: "error" },
+  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "error", syntax: "error", jumps: "error" },
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -2690,7 +2719,7 @@ const CONV_ISO = {
   about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
   shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
   labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
-  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off", syntax: "off" },
+  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off" },
   colors: CONV_COURSE.colors,
   icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
     end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
@@ -2701,7 +2730,7 @@ const CONV_ISO = {
 const CONV_FREE = { ...CONV_COURSE,
   id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
   about: "شکل‌های درس؛ در طراحی آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
-  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off" },
+  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off" },
 };
 const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];
 let CONV = CONV_COURSE;
@@ -2734,7 +2763,7 @@ const CONV_ALLOWED = {
   input: ["card", "slant", "rect"], output: ["slant", "card", "rect"], decision: ["diamond", "hexagon"], for: ["forTri", "hexagon"], while: ["pentagon", "diamond", "hexagon"],
 };
 const SHAPE_NAME = { ellipse: "بیضی / دایره", stadium: "بیضیِ کشیده", rect: "مستطیل", declare: "مستطیل با خط بالا", call: "مستطیل دوخطی", card: "کارتِ گوشه‌بریده", slant: "متوازی‌الاضلاع", diamond: "لوزی", hexagon: "شش‌ضلعی", forTri: "مستطیل و مثلث", pentagon: "پنج‌ضلعی" };
-const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while", syntax: "i++، i-- و else if" };
+const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while", syntax: "i++، i-- و else if", jumps: "break، continue و return زودهنگام" };
 const LEVEL_NAME = { error: "خطا", warn: "هشدار", off: "آزاد" };
 const SHAPE_ICON = {
   ellipse: `<ellipse cx="17" cy="10" rx="13" ry="8"/>`, stadium: `<rect x="3" y="4" width="28" height="12" rx="6"/>`, rect: `<rect x="4" y="3" width="26" height="14"/>`,
@@ -3020,6 +3049,31 @@ function layoutFlow(prog, flowName, hooks) {
     } };
   }
   const slot = (list, index, x, y) => slots.push({ list, index, x, y });
+  const frames = [];
+  function jumpBlock(s) {
+    const b = leaf(stmtType(s, names), stmtText(s), s), sh = shapeBox("process", s.k);
+    return { l: b.l, r: b.r, h: b.h, draw(x, y, c, out) {
+      b.draw(x, y, c, out);
+      const fr = frames[frames.length - 1];
+      if (fr && fr.J.map.has(s)) fr.pts.push({ s, d: fr.J.map.get(s), cx: x, l: x - sh.l, r: x + sh.r, y: y + b.h / 2, bot: y + b.h });
+    } };
+  }
+  /* بدنه‌ی حلقه را می‌کشد و پرش‌هایش را برمی‌گرداند */
+  const drawBody = (B, J, x, y, c, out) => {
+    const fr = { J, pts: [] }, n0 = nodes.length;
+    if (jumpsOn()) frames.push(fr); B.draw(x, y, c, out); if (jumpsOn()) frames.pop();
+    // فلش از سمتی بیرون می‌رود که از روی شکلی رد نشود؛ اگر هر دو سمت بسته بود، اول پایین می‌رود
+    const inBody = nodes.slice(n0);
+    for (const p of fr.pts) {
+      const hit = d => inBody.filter(n => n.y < p.y + 3 && n.y + n.h > p.y - 3 && (d < 0 ? n.x + n.w <= p.l + 1 : n.x >= p.r - 1));
+      const free = [p.d, -p.d].find(d => !hit(d).length);
+      if (free !== undefined) { p.d = free; p.from = [[free < 0 ? p.l : p.r, p.y]]; }
+      else { const yy = Math.max(p.bot, ...hit(p.d).map(n => n.y + n.h)) + 6; p.from = [[p.cx, p.bot], [p.cx, yy]]; p.y = yy; }
+    }
+    return fr.pts;
+  };
+  const wire = (pts, c, out) => { out.e += svgLine(pts, c); const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]];
+    out.e += svgArrow(b[0], b[1], b[0] > a[0] ? "right" : b[0] < a[0] ? "left" : "down", c); };
   /* a list of statements: an arrow (with a + slot) before every item and after the last one */
   function seq(list, items) {
     items = items || list;
@@ -3028,10 +3082,10 @@ function layoutFlow(prog, flowName, hooks) {
     const h = bs.reduce((a, b) => a + b.h, 0) + GAP * (bs.length + 1);
     return { l, r, h, empty: !bs.length, draw(x, y, c, out) {
       for (let i = 0; i <= bs.length; i++) {
-        out.e += svgLine([[x, y], [x, y + GAP]], c);
-        slot(list, i, x, y + GAP / 2);
+        const cut = jumpsOn() && i > 0 && ends(items[i - 1]); // بعد از پرش خطی نیست
+        if (!cut) { out.e += svgLine([[x, y], [x, y + GAP]], c); slot(list, i, x, y + GAP / 2); }
         y += GAP;
-        if (i < bs.length) { if (!bs[i].noArrow) out.e += svgArrow(x, y, "down", c); bs[i].draw(x, y, c, out); y += bs[i].h; }
+        if (i < bs.length) { if (!bs[i].noArrow && !cut) out.e += svgArrow(x, y, "down", c); bs[i].draw(x, y, c, out); y += bs[i].h; }
       }
     } };
   }
@@ -3052,29 +3106,34 @@ function layoutFlow(prog, flowName, hooks) {
         const i = nodes.push({ type: "decision", stmt: s, x: x - d.l, y, w: d.l + d.r, h: d.h }) - 1;
         out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, "decision") : ""}" data-i="${i}">${d.draw(x, y, c)}</g>`;
         const top = y + d.h, cy = y + d.h + H + 8;
+        const endA = jumpsOn() && endsList(s.then), endB = jumpsOn() && endsList(s.else), one = endA || endB;
         for (const [sign, off, br, label, side] of [[-1, oa, A, "true", d.l], [1, ob, B, "false", d.r]]) {
           const bx = x + sign * off;
           edge(s, label, [[x + sign * side, y + d.h / 2], [bx, y + d.h / 2], [bx, top]], c, out);
           br.draw(bx, top, c, out);
           const ey = sign > 0 ? cy + split : cy; // خطِ رو به راست بدون فلش، خطِ رو به چپ با فلش
-          edge(s, label, [[bx, top + br.h], [bx, ey], [x + sign * (CONV.mergeDot ? 6 : 0), ey]], c, out, CONV.mergeDot ? (sign < 0 ? "right" : "left") : sign > 0 ? "left" : null);
+          if (!(sign < 0 ? endA : endB)) edge(s, label, [[bx, top + br.h], [bx, ey], [x + sign * (CONV.mergeDot && !one ? 6 : 0), ey]], c, out, one ? null : CONV.mergeDot ? (sign < 0 ? "right" : "left") : sign > 0 ? "left" : null);
           out.n += lbl(x + sign * (side + 18), y + d.h / 2 - 10, sign < 0, c);
         }
-        if (CONV.mergeDot) out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(cy)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
-        out.e += svgLine([[x, cy + (CONV.mergeDot ? 6 : 0)], [x, y + d.h + H + 14 + split]], c);
+        if (CONV.mergeDot && !one) out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(cy)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+        if (!(endA && endB)) out.e += svgLine([[x, one ? (endA ? cy + split : cy) : cy + (CONV.mergeDot ? 6 : 0)], [x, y + d.h + H + 14 + split]], c);
       } };
     }
     if (s.k === "while" && s.post) { // do-while: اول بدنه، بعد لوزی؛ True به بالای بدنه برمی‌گردد
       const d = shapeBox("decision", condText(s.cond)), B = seq(s.body), dot = CONV.mergeDot;
-      const L = Math.max(B.l, d.l) + 30, R = Math.max(B.r, d.r) + 8;
-      return { l: L + 4, r: R, h: 24 + B.h + d.h + 28, noArrow: true, draw(x, y, c, out) {
+      const J = jumpSides(s.body);
+      const L = Math.max(B.l, d.l) + 30, R = Math.max(B.r, d.r) + (J.br || J.cr ? 26 : 8);
+      return { l: L + 4 + (J.bl ? 18 : 0), r: R, h: 24 + B.h + d.h + 28, noArrow: true, draw(x, y, c, out) {
         const joinY = y + 10, top = y + 24 + B.h, m = top + d.h / 2;
         if (dot) {
           out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(joinY)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
           out.e += svgLine([[x, y], [x, joinY - 6]], c) + svgArrow(x, joinY - 6, "down", c) + svgLine([[x, joinY + 6], [x, y + 24]], c);
         } else out.e += svgLine([[x, y], [x, y + 24]], c);
         out.e += svgArrow(x, y + 24, "down", c);
-        B.draw(x, y + 24, c, out);
+        for (const p of drawBody(B, J, x, y + 24, c, out)) {
+          const brk = p.s.k === "break", X = brk ? (p.d < 0 ? x - L - 14 : x + R - 6) : (p.d < 0 ? x - L + 12 : x + R - 14), ty = brk ? top + d.h + 18 : top - 12;
+          wire([...p.from, [X, p.y], [X, ty], [x, ty]], c, out);
+        }
         const i = nodes.push({ type: "decision", stmt: s, x: x - d.l, y: top, w: d.l + d.r, h: d.h }) - 1;
         out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, "decision") : ""}" data-i="${i}">${d.draw(x, top, c)}</g>`;
         const bx = x - (dot ? 6 : 0);
@@ -3088,8 +3147,8 @@ function layoutFlow(prog, flowName, hooks) {
       const d = shapeBox("decision", s.k === "for" ? s.cond.text : condText(s.cond)), B = seq(s.body);
       const ini = s.k === "for" ? shapeBox("process", s.init.text) : null, upd = s.k === "for" ? shapeBox("process", s.step.text) : null;
       const L = Math.max(B.l, d.l, ini ? ini.l : 0, upd ? upd.l : 0) + 30, R = Math.max(B.r, d.r, ini ? ini.r : 0, upd ? upd.r : 0) + 30;
-      const iH = ini ? ini.h + 18 : 0, uH = upd ? GAP + upd.h : 0;
-      return { l: L + 4, r: R + 8, h: iH + 12 + 22 + d.h + B.h + uH + 12 + 28, draw(x, y, c, out) {
+      const iH = ini ? ini.h + 18 : 0, uH = upd ? GAP + upd.h : 0, J = jumpSides(s.body);
+      return { l: L + 4 + (J.bl ? 18 : 0), r: R + 8, h: iH + 12 + 22 + d.h + B.h + uH + 12 + 28, draw(x, y, c, out) {
         const put = (sh, type, yy) => { const i = nodes.push({ type, stmt: s, x: x - sh.l, y: yy, w: sh.l + sh.r, h: sh.h }) - 1;
           out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, type) : ""}" data-i="${i}">${sh.draw(x, yy, c)}</g>`; };
         let cy = y;
@@ -3100,11 +3159,17 @@ function layoutFlow(prog, flowName, hooks) {
         put(d, "decision", dy);
         const top = dy + d.h, bb = top + B.h;
         out.n += lbl(x + 22, top + 11, true, c);
-        B.draw(x, top, c, out);
+        for (const p of drawBody(B, J, x, top, c, out)) {
+          const ly0 = bb + uH + 12;
+          if (p.s.k === "break") { if (p.d > 0) wire([...p.from, [x + R, p.y]], c, out); else wire([...p.from, [x - L - 14, p.y], [x - L - 14, ly0 + 22], [x, ly0 + 22]], c, out); }
+          else if (upd) { const X = x + p.d * ((p.d < 0 ? L : R) - 12); wire([...p.from, [X, p.y], [X, bb + GAP / 2], [x, bb + GAP / 2]], c, out); }
+          else if (p.d < 0) wire([...p.from, [x - L, p.y]], c, out);
+          else wire([...p.from, [x + R - 12, p.y], [x + R - 12, ly0], [x, ly0]], c, out);
+        }
         let by = bb;
         if (upd) { out.e += svgLine([[x, bb], [x, bb + GAP]], c) + svgArrow(x, bb + GAP, "down", c); put(upd, "process", bb + GAP); by = bb + GAP + upd.h; }
         const ly = by + 12;
-        out.e += svgLine([[x, by], [x, ly], [x - L, ly], [x - L, mid], [x - 6, mid]], c) + svgArrow(x - 6, mid, "right", c);
+        if (!(jumpsOn() && endsList(s.body) && !J.cont)) out.e += svgLine([[x, by], [x, ly], [x - L, ly], [x - L, mid], [x - 6, mid]], c) + svgArrow(x - 6, mid, "right", c);
         edge(s, "false", [[x + d.r, dy + d.h / 2], [x + R, dy + d.h / 2], [x + R, ly + 16], [x, ly + 16], [x, ly + 28]], c, out);
         out.n += lbl(x + d.r + 20, dy + d.h / 2 - 10, false, c);
       } };
@@ -3114,7 +3179,8 @@ function layoutFlow(prog, flowName, hooks) {
       const tri = head.tri != null; // شکلِ for درسی: خروجی True از پایینِ مثلث و برگشت به ردیفِ update
       const L = Math.max(B.l, head.l) + 28, R = Math.max(B.r, head.r) + 28, lead = tri ? 14 : 0, hh = head.h;
       const pre = CONV.loopJoin ? 18 : 0; // جای پیوستنِ خطِ برگشت بالای شکل
-      return { l: L + 4, r: R + 8, h: pre + hh + lead + B.h + 40, noArrow: !!pre, draw(x, y, c, out) {
+      const J = jumpSides(s.body);
+      return { l: L + 4 + (J.bl ? 18 : 0), r: R + 8, h: pre + hh + lead + B.h + 40, noArrow: !!pre, draw(x, y, c, out) {
         const joinY = y + pre / 2;
         if (pre) { out.e += svgLine([[x, y], [x, y + pre]], c) + svgArrow(x, y + pre, "down", c); y += pre; }
         const i = nodes.push({ type: s.k, stmt: s, x: x - head.l, y, w: head.l + head.r, h: hh }) - 1;
@@ -3125,14 +3191,18 @@ function layoutFlow(prog, flowName, hooks) {
           edge(s, "true", [[tx, ty], [tx, y + hh + 8], [x, y + hh + 8], [x, top]], c, out);
           out.n += lbl(tx + 22, y + hh + 2, true, c);
         } else { edge(s, "true", [[x, y + hh], [x, top]], c, out); out.n += lbl(x + 22, y + hh + 11, true, c); }
-        B.draw(x, top, c, out);
+        for (const p of drawBody(B, J, x, top, c, out)) {
+          if (p.s.k === "break") { if (p.d > 0) wire([...p.from, [x + R, p.y]], c, out); else wire([...p.from, [x - L - 14, p.y], [x - L - 14, bb + 34], [x, bb + 34]], c, out); }
+          else if (p.d < 0) wire([...p.from, [x - L, p.y]], c, out);
+          else wire([...p.from, [x + R - 12, p.y], [x + R - 12, bb + 12], [x, bb + 12]], c, out);
+        }
         const bx = pre ? x : x - head.l, by = pre ? joinY : back;
-        out.e += svgLine([[x, bb], [x, bb + 12], [x - L, bb + 12], [x - L, by], [bx, by]], c) + svgArrow(bx, by, "right", c);
+        if (!(jumpsOn() && endsList(s.body) && !J.cont)) out.e += svgLine([[x, bb], [x, bb + 12], [x - L, bb + 12], [x - L, by], [bx, by]], c) + svgArrow(bx, by, "right", c);
         edge(s, "false", [[x + head.r, m], [x + R, m], [x + R, bb + 28], [x, bb + 28], [x, bb + 40]], c, out);
         out.n += lbl(x + head.r + 20, m - 10, false, c);
       } };
     }
-    return leaf(stmtType(s, names), stmtText(s), s);
+    return isJump(s) ? jumpBlock(s) : leaf(stmtType(s, names), stmtText(s), s);
   }
   const { items, ret } = splitReturn(f.body, isMain);
   const start = leaf("start", isMain ? "start" : funcHeader(f), null);
@@ -3198,6 +3268,22 @@ class RunError extends Error {
 }
 const BUILTIN = { sqrt: 1, abs: 1, ceil: 1, round: 1, min: 2, max: 2 }; // تابع کاربر با همین نام، اولویت دارد
 const RESERVED = new Set(["if", "else", "while", "for", "return", "input", "output", "newline", "int", "real", "void", "func", "main", "decl", "call", "do", "sqrt"]);
+/* پرش‌ها: break، continue و return زودهنگام (فقط در قراردادهایی که قاعده‌ی jumps آزاد است) */
+const jumpsOn = () => CONV.rules.jumps === "off";
+const isJump = s => s.k === "break" || s.k === "continue";
+const endsList = list => (list || []).some(ends);
+const ends = s => s.k === "return" || isJump(s) || (s.k === "if" && endsList(s.then) && endsList(s.else));
+const returnsAll = list => (list || []).some(s => s.k === "return" || (s.k === "if" && returnsAll(s.then) && returnsAll(s.else)));
+/* هر پرشِ یک حلقه از کدام سمت کشیده شود: سمتِ همان شاخه‌ای که در آن است؛ بیرون از شرط، break راست و continue چپ */
+function jumpSides(body) {
+  const m = new Map(), r = { map: m, bl: false, br: false, cl: false, cr: false, cont: false };
+  const walk = (list, side) => { for (const x of list || []) {
+    if (isJump(x)) { const d = side || (x.k === "break" ? 1 : -1); m.set(x, d); if (x.k === "break") r.bl = r.br = true; else { r.cont = true; r.cr = true; } }
+    else if (x.k === "if") { walk(x.then, side || -1); walk(x.else, side || 1); }
+  } };
+  walk(body, 0);
+  return r;
+}
 function walkStmts(list, fn, depth, parent) {
   for (const s of list) {
     fn(s, depth || 0, parent);
@@ -3249,7 +3335,8 @@ function staticCheck(prog, opt) {
   const free = !!(opt && opt.free); // برای رسمِ آزاد: جای تعریف و return و بدنه‌ی حلقه بررسی نمی‌شود
   const errs = [], funcs = new Map(), seen = new Set();
   const base = opt && opt.rules || CONV.rules;
-  const rules = free ? { declFirst: "off", doWhile: base.doWhile, syntax: base.syntax } : base;
+  const rules = free ? { declFirst: "off", doWhile: base.doWhile, syntax: base.syntax, jumps: base.jumps } : base;
+  const J = rules.jumps === "off";
   for (const f of prog.funcs) {
     if (seen.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `تابع «${f.name}» بیش از یک بار تعریف شده است.` });
     if (RESERVED.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `«${f.name}» کلمه‌ی رزروشده است.` });
@@ -3308,6 +3395,7 @@ function staticCheck(prog, opt) {
       if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => visit(parseExpr(x), o, true)); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
+      if (isJump(s) && rules.jumps === "error") add("error", s, s.k + " در قرارداد «" + CONV.short + "» نیست.");
       if (rules.syntax !== "off") {
         const lv = rules.syntax === "error" ? "error" : "warning";
         if (usesInc(s)) add(lv, o, incMsg());
@@ -3318,13 +3406,22 @@ function staticCheck(prog, opt) {
       if (s.k === "return") {
         if (isMain) add("error", s, "return فقط در زیرفلوچارت مجاز است.");
         else {
-          if (!free && s !== f.body[f.body.length - 1]) add("error", s, "هر زیرفلوچارت فقط یک return در انتهای خود دارد.");
+          if (!free && !J && s !== f.body[f.body.length - 1]) add("error", s, "هر زیرفلوچارت فقط یک return در انتهای خود دارد.");
           if (s.value) { visit(s.value, s, true); if (f.ret === "void") add("error", s, "تابع void مقدار برنمی‌گرداند."); }
         }
       }
     });
     const last = f.body[f.body.length - 1];
-    if (!free && !isMain && f.ret !== "void" && !(last && last.k === "return" && last.value)) add("error", last && last.k === "return" ? last : null, "این تابع باید در انتها مقدار برگرداند (return).");
+    if (!free) { // break/continue فقط داخل حلقه؛ بعد از پرش چیزی اجرا نمی‌شود
+      const flowCheck = (list, inLoop) => list.forEach((x, i) => {
+        if (isJump(x) && !inLoop && rules.jumps !== "error") add("error", x, x.k + " فقط داخل حلقه معنی دارد.");
+        if (J && i && ends(list[i - 1])) add("error", x, "این دستور هیچ‌وقت اجرا نمی‌شود (قبلش از مسیر خارج شده‌ای).");
+        if (x.k === "if") { flowCheck(x.then, inLoop); flowCheck(x.else || [], inLoop); }
+        if (x.k === "while" || x.k === "for") flowCheck(x.body, true);
+      });
+      flowCheck(f.body, false);
+    }
+    if (!free && !isMain && f.ret !== "void" && !(J && returnsAll(f.body)) && !(last && last.k === "return" && last.value)) add("error", last && last.k === "return" ? last : null, "این تابع باید در انتها مقدار برگرداند (return).");
   }
   return errs;
 }
@@ -3555,22 +3652,25 @@ function* runProgram(prog, opt) {
       edge = n.next;
     }
   }
-  /* returns {value} when a return statement was executed */
+  /* returns {value} when a return statement was executed، یا {jump} برای break / continue */
   function* exec(fr, list) {
     for (const s of list) {
+      if (isJump(s)) { yield* node(fr, s); return { jump: s.k }; }
       if (s.k === "for") {
         yield* node(fr, s, "init"); yield* assign(fr, s.init, s);
         for (;;) {
           yield* node(fr, s, "cond");
           if (!(yield* test(fr, s))) break;
-          const r = yield* exec(fr, s.body); if (r) return r;
+          const r = yield* exec(fr, s.body); if (r && !r.jump) return r;
+          if (r && r.jump === "break") break;
           yield* node(fr, s, "step"); yield* assign(fr, s.step, s);
         }
         continue;
       }
       if (s.k === "while" && s.post) {
         for (;;) {
-          const r = yield* exec(fr, s.body); if (r) return r;
+          const r = yield* exec(fr, s.body); if (r && !r.jump) return r;
+          if (r && r.jump === "break") break;
           yield* node(fr, s);
           if (!(yield* test(fr, s))) break;
         }
@@ -3580,7 +3680,8 @@ function* runProgram(prog, opt) {
         for (;;) {
           yield* node(fr, s);
           if (!(yield* test(fr, s))) break;
-          const r = yield* exec(fr, s.body); if (r) return r;
+          const r = yield* exec(fr, s.body); if (r && !r.jump) return r;
+          if (r && r.jump === "break") break;
         }
         continue;
       }
@@ -5004,7 +5105,7 @@ function selectRange(a, b) {
     S.sel = b; S.multi = null; S.anchor = b;
   } else {
     const lo = Math.min(ca.index, cb.index), hi = Math.max(ca.index, cb.index);
-    const sl = ca.list.slice(lo, hi + 1).filter(x => x.k !== "return");
+    const sl = ca.list.slice(lo, hi + 1).filter(x => !fixedReturn(x));
     S.multi = sl.length > 1 ? sl : null; S.sel = sl[sl.length - 1] || b;
     if (sl.length > 1) toast(faNum(sl.length) + " شکل انتخاب شد؛ می‌توانید کپی یا حذف کنید.");
   }
@@ -5013,13 +5114,13 @@ function selectRange(a, b) {
 function startRange() { S.rangeMode = true; toast("حالا شکلِ پایانِ محدوده را لمس کنید (در رایانه: Ctrl+کلیک)."); }
 function slotAfterSelection() {
   const c = S.sel && findCtx(S.sel);
-  if (c && S.sel.k !== "return") return { list: c.list, index: c.index + 1 };
+  if (c && !fixedReturn(S.sel)) return { list: c.list, index: c.index + 1 };
   return { list: flowDef(S.flow).body, index: endIndex() };
 }
-const NAMES = { if: "شرط", while: "حلقه while", for: "حلقه for", decl: "تعریف متغیر", input: "ورودی", output: "خروجی", newline: "سطر جدید", assign: "انتساب", callstmt: "فراخوانی", return: "بازگشت", conceptual: "دستور توصیفی", multi: "شکل چنددستوری" };
+const NAMES = { if: "شرط", while: "حلقه while", for: "حلقه for", decl: "تعریف متغیر", input: "ورودی", output: "خروجی", newline: "سطر جدید", assign: "انتساب", callstmt: "فراخوانی", return: "بازگشت", conceptual: "دستور توصیفی", multi: "شکل چنددستوری", break: "break", continue: "continue" };
 const nameOf = s => s.k === "while" && s.post ? "حلقه do-while" : NAMES[s.k];
 const INSERT_ITEMS = [["decl", "تعریف متغیر", "int a, b"], ["input", "ورودی", "input(x)"], ["output", "خروجی", "output(x)"], ["newline", "سطر جدید", "newline"],
-  ["assign", "انتساب / محاسبه", "c = a + b"], ["if", "شرط if / else", "a > b"], ["for", "حلقه for", "تکرار مشخص"], ["while", "حلقه while", "تکرار نامشخص"], ["dowhile", "حلقه do-while", "حداقل یک بار"],
+  ["assign", "انتساب / محاسبه", "c = a + b"], ["if", "شرط if / else", "a > b"], ["for", "حلقه for", "تکرار مشخص"], ["while", "حلقه while", "تکرار نامشخص"], ["dowhile", "حلقه do-while", "حداقل یک بار"], ["break", "خروج از حلقه", "break"], ["continue", "دور بعدی", "continue"], ["return", "return زودهنگام", "خروج از تابع"],
   ["call", "فراخوانی تابع", "f(a) یا c = f(a)"], ["do", "دستور توصیفی", "مفهومی"]];
 const ICONS = {
   decl: `<rect x="4" y="2" width="26" height="16"/><path d="M4 6h26"/>`, input: `<polygon points="4,9 12,2 30,2 30,18 4,18"/>`,
@@ -5032,8 +5133,15 @@ const ICONS_OLD = { // نمایش قدیمی حلقه: دایره‌ی ورود�
   while: `<circle cx="17" cy="3.5" r="2.5"/><path d="M17 6v1"/><polygon points="17,7 31,13 17,19 3,13"/>`,
   for: `<rect x="1" y="1" width="12" height="6"/><path d="M13 4h4.5"/><circle cx="20" cy="4" r="2.5"/><path d="M20 6.5v.5"/><polygon points="20,7 32,13 20,19 8,13"/>` };
 const insIcon = k => (CONV.icons && CONV.icons[k]) || (LOOP_STYLE === "old" && ICONS_OLD[k]) || ICONS[k];
+function inLoop(list) {
+  let found = false;
+  const walk = (l, lp) => { if (l === list) found = found || lp; for (const x of l || []) { if (x.then) walk(x.then, lp); if (x.else) walk(x.else, lp); if ((x.k === "while" || x.k === "for") && x.body) walk(x.body, true); } };
+  walk(flowDef(S.flow).body, false);
+  return found;
+}
+const fixedReturn = s => s.k === "return" && flowDef(S.flow).body[flowDef(S.flow).body.length - 1] === s; // return پایانی
 function openInsertMenu(slot) {
-  openSheet("درج دستور", `<div class="insert-grid">${INSERT_ITEMS.filter(([k]) => k !== "dowhile" || CONV.rules.doWhile === "off").map(([k, n, h]) => `<button class="insert-card" data-ins="${k}"><svg class="mini-shape" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${insIcon(k)}</svg><span>${n}</span><small>${h}</small></button>`).join("")}</div>`);
+  openSheet("درج دستور", `<div class="insert-grid">${INSERT_ITEMS.filter(([k]) => k === "dowhile" ? CONV.rules.doWhile === "off" : k === "break" || k === "continue" ? jumpsOn() && inLoop(slot.list) : k === "return" ? jumpsOn() && S.flow !== "main" : true).map(([k, n, h]) => `<button class="insert-card" data-ins="${k}"><svg class="mini-shape" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${insIcon(k)}</svg><span>${n}</span><small>${h}</small></button>`).join("")}</div>`);
   if (S.clip && S.clip.length) {
     const g = $("#sheet .insert-grid"), b = document.createElement("button");
     b.className = "insert-card"; b.style.cssText = "grid-column:1/-1;height:46px;min-height:0;font-weight:700;color:var(--accent);border-color:var(--accent)"; b.dataset.paste = "1";
@@ -5043,13 +5151,13 @@ function openInsertMenu(slot) {
   $$("#sheet .insert-card[data-ins]").forEach(b => b.onclick = () => { closeSheet(); doInsert(b.dataset.ins, slot); });
 }
 function defaultStmt(kind) {
-  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}", dowhile: "do {\n} while (x > 0)",
+  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}", dowhile: "do {\n} while (x > 0)", break: "break", continue: "continue", return: flowDef(S.flow).ret && flowDef(S.flow).ret !== "void" ? "return(0)" : "return",
     call: "call " + ((S.prog.funcs[0] && S.prog.funcs[0].name) || "f") + "(" + (S.prog.funcs[0] ? S.prog.funcs[0].params.map(p => p.name).join(", ") : "") + ")", do: 'do "متن دستور"' }[kind];
   return parseProgram("main {\n" + code + "\n}").main.body[0];
 }
 function doInsert(kind, slot) {
   const st = defaultStmt(kind);
-  if (kind === "newline") { mutate(() => slot.list.splice(slot.index, 0, st), "افزودن «سطر جدید»"); return; }
+  if (kind === "newline" || isJump(st)) { mutate(() => { slot.list.splice(slot.index, 0, st); S.sel = st; }, "افزودن «" + NAMES[st.k] + "»"); return; }
   // a new statement is only added when its form is saved
   editStmt(st, () => {
     let { list, index } = slot;
@@ -5063,7 +5171,7 @@ function doInsert(kind, slot) {
 }
 function removeStmt(stmt, force) {
   if (!stmt || !findCtx(stmt)) return;
-  if (stmt.k === "return") { toast("return پایان زیرفلوچارت است و حذف نمی‌شود.", "err"); return; }
+  if (fixedReturn(stmt)) { toast("return پایان زیرفلوچارت است و حذف نمی‌شود.", "err"); return; }
   let inner = 0; walkStmts([stmt], () => inner++);
   if (!force && inner > 1) {
     openModal("حذف ساختار", `<p style="line-height:2">حذف «${nameOf(stmt)}» کل ساختار و ${faNum(inner - 1)} دستور داخل آن را حذف می‌کند.</p>`,
@@ -5077,7 +5185,7 @@ function moveStmt(stmt, dir) {
   const c = stmt && findCtx(stmt);
   if (!c) return;
   const j = c.index + dir, other = c.list[j];
-  if (stmt.k === "return" || !other || other.k === "return") { toast("در این جهت جابه‌جایی ممکن نیست."); return; }
+  if (fixedReturn(stmt) || !other || fixedReturn(other)) { toast("در این جهت جابه‌جایی ممکن نیست."); return; }
   mutate(() => { c.list[c.index] = other; c.list[j] = stmt; }, "جابه‌جایی «" + (nameOf(stmt) || "شکل") + "»");
 }
 const cloneStmt = s => parseProgram("main {\n" + serStmt(s, 0).replace(/\n{2,}/g, "\n") + "\n}").main.body[0];
@@ -5101,7 +5209,7 @@ function editComment(stmt) {
 }
 function copySel() {
   if (!S.sel) return;
-  const m = msel().filter(x => x.k !== "return");
+  const m = msel().filter(x => !fixedReturn(x));
   if (!m.length) return toast("return قابل کپی نیست.");
   S.clip = m.map(cloneStmt); toast(m.length > 1 ? faNum(m.length) + " شکل کپی شد." : "کپی شد."); renderActionBar();
 }
@@ -5114,7 +5222,7 @@ function pasteAt(slot) {
 }
 function pasteClip() { pasteAt(slotAfterSelection()); }
 function delSel() {
-  const m = msel().filter(x => x.k !== "return");
+  const m = msel().filter(x => !fixedReturn(x));
   if (m.length < 2) return removeStmt(S.sel);
   mutate(() => { for (const x of m) { const c = findCtx(x); if (c) c.list.splice(c.index, 1); S.breakpoints.delete(x); } S.sel = null; S.multi = null; }, "حذف " + faNum(m.length) + " شکل");
   toast(faNum(m.length) + " شکل حذف شد.", "", { label: "برگردان", fn: undo });
@@ -5131,11 +5239,11 @@ function toggleBreakpoint(stmt) {
 function renderActionBar() {
   const bar = $("#actionbar"), s = S.sel;
   if (!s || busy() || !findCtx(s)) { bar.classList.remove("open"); return; }
-  const ms = msel(), many = ms.length > 1, c0 = findCtx(s), canRange = c0 && c0.list.filter(x => x.k !== "return").length > 1;
+  const ms = msel(), many = ms.length > 1, c0 = findCtx(s), canRange = c0 && c0.list.filter(x => !fixedReturn(x)).length > 1;
   const acts = many
     ? [["کپی (" + faNum(ms.length) + ")", copySel, true], ["چسباندن", pasteClip, !!S.clip], ["حذف (" + faNum(ms.length) + ")", delSel, true], ["لغو انتخاب", () => { S.multi = null; renderCanvas(); renderActionBar(); }, true]]
-    : [["ویرایش", () => editStmt(s), s.k !== "newline"], ["کپی", copySel, s.k !== "return"], ["چسباندن", pasteClip, !!S.clip], ["↑", () => moveStmt(s, -1), true], ["↓", () => moveStmt(s, 1), true],
-    ["انتخاب محدوده", startRange, canRange && s.k !== "return"], [s.cm ? "کامنت •" : "کامنت", () => editComment(s), true], ["تا / باز", () => toggleFold(s), ["if", "for", "while"].includes(s.k)], ["توقف‌گاه", () => toggleBreakpoint(s), true], ["حذف", () => removeStmt(s), s.k !== "return"]];
+    : [["ویرایش", () => editStmt(s), s.k !== "newline" && !isJump(s)], ["کپی", copySel, !fixedReturn(s)], ["چسباندن", pasteClip, !!S.clip], ["↑", () => moveStmt(s, -1), true], ["↓", () => moveStmt(s, 1), true],
+    ["انتخاب محدوده", startRange, canRange && !fixedReturn(s)], [s.cm ? "کامنت •" : "کامنت", () => editComment(s), true], ["تا / باز", () => toggleFold(s), ["if", "for", "while"].includes(s.k)], ["توقف‌گاه", () => toggleBreakpoint(s), true], ["حذف", () => removeStmt(s), !fixedReturn(s)]];
   bar.innerHTML = "";
   for (const [label, fn, show] of acts) if (show) {
     const b = document.createElement("button"); b.className = "btn sm"; if (label.startsWith("کامنت")) b.innerHTML = ic("comment") + " " + esc(label); else b.textContent = label; b.onclick = fn;
@@ -5295,7 +5403,7 @@ function attachAutocomplete(fields, mode) {
   cur = fields[0]; update();
 }
 function editStmt(st, onSave) {
-  if (!st || st.k === "newline") return;
+  if (!st || st.k === "newline" || isJump(st)) return;
   const row = (id, label, val, fa) => `<div class="form-row"><label>${label}</label><input id="${id}" ${fa ? 'class="fa"' : ""} value="${attr(val)}" spellcheck="false" autocomplete="off" autocapitalize="off"></div>`;
   // فرم‌های چندسطری: هر سطرِ تکست‌اریا یک دستور است (؛ هم به‌عنوان جداکننده پذیرفته می‌شود)
   const trow = (id, label, val, fa) => `<div class="form-row"><label>${label}</label><textarea id="${id}" ${fa ? 'class="fa"' : ""} rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" style="width:100%;min-height:2.4em;resize:vertical;box-sizing:border-box">${esc(val)}</textarea></div>`;
@@ -5756,7 +5864,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       }
       flows.push(fl.name); fidxOf.set(fl.name, fi);
       decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr]));
-      return { scope, ret: fl.ret, fi, n: 0, decl: [], si: -1 };
+      return { scope, ret: fl.ret, fi, n: 0, decl: [], si: -1, loops: [] };
     });
     const tmp = ctx => { const t = "__t" + ctx.n++; ctx.decl.push(t); return t; };
     const val = A => A.t === "poly" ? "(" + A.c + ").v" : A.c;
@@ -5940,10 +6048,16 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
             if (s.else && s.else.length) { out.push(pad + "} else {"); emitStmts(s.else, ctx, ind + 1, out); }
             out.push(pad + "}"); break;
           }
+          case "break": case "continue": {
+            const l = ctx.loops[ctx.loops.length - 1]; if (l === undefined) throw NC;
+            out.push(pad + "CH.st(" + si + ");");
+            out.push(pad + "break " + (s.k === "break" ? "B" : "C") + l + ";"); break; // continue: خروج از بلوکِ بدنه
+          }
           case "while": {
-            out.push(pad + "for (;;) {");
+            const l = (ctx.nl = (ctx.nl || 0) + 1), body = () => { ctx.loops.push(l); out.push(pad + "  C" + l + ": {"); emitStmts(s.body, ctx, ind + 2, out); out.push(pad + "  }"); ctx.loops.pop(); };
+            out.push(pad + "B" + l + ": for (;;) {");
             if (s.post) {
-              emitStmts(s.body, ctx, ind + 1, out);
+              body();
               out.push(pad + "  CH.st(" + si + ");");
               const P = emitE(s.cond.e, ctx), tp = tmp(ctx);
               out.push(pad + "  " + tp + " = (" + val(P) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + tp + ", " + si + ");");
@@ -5954,18 +6068,19 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
             const C0 = emitE(s.cond.e, ctx), t0 = tmp(ctx);
             out.push(pad + "  " + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + t0 + ", " + si + ");");
             out.push(pad + "  if (!" + t0 + ") break;");
-            emitStmts(s.body, ctx, ind + 1, out);
+            body();
             out.push(pad + "}"); break;
           }
           case "for": {
+            const l = (ctx.nl = (ctx.nl || 0) + 1);
             out.push(pad + "CH.st(" + si + ");");
             out.push(emitAssign(s.init, si, ctx, pad));
-            out.push(pad + "for (;;) {");
+            out.push(pad + "B" + l + ": for (;;) {");
             out.push(pad + "  CH.st(" + si + ");");
             const C0 = emitE(s.cond, ctx), t0 = tmp(ctx);
             out.push(pad + "  " + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(s.cond.text) + ", " + t0 + ", " + si + ");");
             out.push(pad + "  if (!" + t0 + ") break;");
-            emitStmts(s.body, ctx, ind + 1, out);
+            ctx.loops.push(l); out.push(pad + "  C" + l + ": {"); emitStmts(s.body, ctx, ind + 2, out); out.push(pad + "  }"); ctx.loops.pop();
             out.push(pad + "  CH.st(" + si + ");");
             out.push(emitAssign(s.step, si, ctx, pad + "  "));
             out.push(pad + "}"); break;
@@ -7026,6 +7141,7 @@ function genCode0(prog, lang, opt) {
       case "assign": put(n, assignCode(s.expr) + (PY ? "" : ";")); break;
       case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
+      case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
       case "return": {
         const rt = cur.ret;
         put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), rt) : "") + (PY ? "" : ";"));
@@ -7040,22 +7156,23 @@ function genCode0(prog, lang, opt) {
       case "while":
         if (s.post) {
           put(n, PY ? "while True:" : "do {");
-          block(s.body, n + 1);
-          if (PY) { put(n + 1, `if not (${cond(s.cond)}):`); put(n + 2, "break"); } else put(n, `} while (${cond(s.cond)});`);
+          const check = m => { put(m, `if not (${cond(s.cond)}):`); put(m + 1, "break"); };
+          loopPre.push(PY ? check : null); block(s.body, n + 1); loopPre.pop();
+          if (PY) check(n + 1); else put(n, `} while (${cond(s.cond)});`);
           break;
         }
         put(n, PY ? `while ${cond(s.cond)}:` : `while (${cond(s.cond)}) {`);
-        block(s.body, n + 1);
+        loopPre.push(null); block(s.body, n + 1); loopPre.pop();
         if (!PY) put(n, "}");
         break;
       case "for":
         if (PY) {
           put(n, assignCode(s.init));
           put(n, `while ${ex(s.cond)}:`);
-          block(s.body, n + 1); put(n + 1, assignCode(s.step));
+          loopPre.push(m => put(m, assignCode(s.step))); block(s.body, n + 1); loopPre.pop(); put(n + 1, assignCode(s.step));
         } else {
           put(n, `for (${assignCode(s.init)}; ${ex(s.cond)}; ${assignCode(s.step)}) {`);
-          block(s.body, n + 1); put(n, "}");
+          loopPre.push(null); block(s.body, n + 1); loopPre.pop(); put(n, "}");
         }
         break;
       default: err("دستور پشتیبانی‌نشده: " + s.k);
@@ -7067,6 +7184,7 @@ function genCode0(prog, lang, opt) {
     walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null })); });
   }
   let cur = { ret: "int" };
+  const loopPre = []; // کاری که پیش از continue لازم است (وقتی حلقه به while تبدیل شده)
   const protos = [], fnLines = [];
   const paramList = f => f.params.map(p => p.isArr ? `${p.type === "int" ? INT : REAL} ${ID(p.name)}[]` : `${p.type === "int" ? INT : REAL} ${ID(p.name)}`).join(", ");
   for (const f of prog.funcs) {
@@ -7463,6 +7581,7 @@ function genNat(prog, lang, opt) {
       case "assign": put(n, stepCode(s.expr) + (PY ? "" : ";")); break;
       case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
+      case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
       case "return": put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), cur.ret) : "") + (PY ? "" : ";")); break;
       case "if": {
         const kw = asElif ? (PY ? "elif" : "} else if") : "if";
@@ -7481,22 +7600,23 @@ function genNat(prog, lang, opt) {
       case "while":
         if (s.post) {
           put(n, PY ? "while True:" : "do {");
-          block(s.body, n + 1);
-          if (PY) { put(n + 1, `if not (${cond(s.cond)}):`); put(n + 2, "break"); } else put(n, `} while (${cond(s.cond)});`);
+          const check = m => { put(m, `if not (${cond(s.cond)}):`); put(m + 1, "break"); };
+          loopPre.push(PY ? check : null); block(s.body, n + 1); loopPre.pop();
+          if (PY) check(n + 1); else put(n, `} while (${cond(s.cond)});`);
           break;
         }
         put(n, PY ? `while ${cond(s.cond)}:` : `while (${cond(s.cond)}) {`);
-        block(s.body, n + 1);
+        loopPre.push(null); block(s.body, n + 1); loopPre.pop();
         if (!PY) put(n, "}");
         break;
       case "for":
         if (PY) {
           const r = rangeOf(s);
-          if (r) { put(n, `for ${ID(s.init.target.name)} in ${r}:`); block(s.body, n + 1); }
-          else { put(n, stepCode(s.init)); put(n, `while ${ex(s.cond)}:`); block(s.body, n + 1); put(n + 1, stepCode(s.step)); }
+          if (r) { put(n, `for ${ID(s.init.target.name)} in ${r}:`); loopPre.push(null); block(s.body, n + 1); loopPre.pop(); }
+          else { put(n, stepCode(s.init)); put(n, `while ${ex(s.cond)}:`); loopPre.push(m => put(m, stepCode(s.step))); block(s.body, n + 1); loopPre.pop(); put(n + 1, stepCode(s.step)); }
         } else {
           put(n, `for (${stepCode(s.init)}; ${ex(s.cond)}; ${stepCode(s.step)}) {`);
-          block(s.body, n + 1); put(n, "}");
+          loopPre.push(null); block(s.body, n + 1); loopPre.pop(); put(n, "}");
         }
         break;
       default: err("دستور پشتیبانی‌نشده: " + s.k);
@@ -7510,6 +7630,7 @@ function genNat(prog, lang, opt) {
     (f.params || []).forEach(p => escapes.add(p.name));
   }
   let cur = { ret: "int" };
+  const loopPre = [];
   const protoItems = [], fnLines = [];
   let needProto = false;
   const paramList = f => f.params.map(p => p.isArr ? `${tIdx(p.type)} ${ID(p.name)}[]` : `${tIdx(p.type)} ${ID(p.name)}`).join(", ");
@@ -7568,7 +7689,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-25c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-25d"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -8548,7 +8669,8 @@ function buildFlow(f, fi, names, anyLoop) {
   }
   const isBack = e => byId.get(e.to).type === "connector" && dom.get(e.from).has(e.to);
   const visited = new Set([startId]);
-  const parsed = n => { try { return contentStmt(n, names); } catch (e) { fail(e.message, n); } };
+  const parsed = n => { let r; try { r = contentStmt(n, names); } catch (e) { fail(e.message, n); }
+    if (r && isJump(r)) fail("در رسم دستی شکل " + r.k + " لازم نیست؛ فلش را مستقیم به مقصدش بکش.", n); return r; };
   /* follows arrows until end/return, a connector, or the return arrow of `loop` */
   function seq(edge, loop) {
     const list = [];
@@ -8834,6 +8956,7 @@ function analyzeDrawing(rules) {
         if (s && n.type === "return" && f.ret && f.ret !== "void" && !s.value) core("این تابع باید مقدار برگرداند؛ مثلاً return(s).", n);
       }
       if (s && !s.k) s = { k: n.type === "for" ? "for" : "if", ...s };
+      if (s && isJump(s)) core("در رسم دستی شکل " + s.k + " لازم نیست؛ فلش را مستقیم به مقصدش بکش.", n);
       if (s) s._node = n.id;
       const node = { id: n.id, type: n.type, s };
       for (const e of f.edges) if (e.from === n.id && set.has(e.to)) {
