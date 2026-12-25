@@ -590,6 +590,21 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 #welcome .st-col .st-link:nth-of-type(2){animation-delay:.04s}#welcome .st-col .st-link:nth-of-type(3){animation-delay:.08s}#welcome .st-col .st-link:nth-of-type(4){animation-delay:.12s}
 #welcome{transition:opacity .25s}
 #draw.open{animation:mFade .2s ease}
+.conv-grid{display:flex;flex-wrap:wrap;gap:10px}
+.conv-card{flex:1 1 220px;max-width:100%;border:2px solid var(--border);border-radius:12px;padding:8px;text-align:center;min-width:0}
+.conv-card.on{border-color:var(--primary)}
+.conv-pick{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
+.conv-pick small{display:block;font-size:var(--fs-xs);color:var(--text2)}
+.conv-pv{margin:8px 0}
+.conv-acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.conv-design{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.conv-live{flex:1 1 200px;max-height:60vh;overflow:auto;position:sticky;top:0;text-align:center;background:#fff;border-radius:8px;border:1px solid var(--border);z-index:1}
+.conv-form{flex:1 1 250px}
+.conv-form label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;font-size:var(--fs-s)}
+.conv-form select,.conv-form input:not([type=checkbox]):not([type=color]){font:inherit;font-size:16px;padding:3px 6px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--bg);color:inherit;width:11em;max-width:55%}
+.conv-form h4{margin:12px 0 4px}
+.conv-form input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}
+@media (max-width:600px){.conv-live{flex-basis:100%;max-height:27vh;top:-10px}}
 #draw.running #d-tools,#draw.running #d-palette,#draw.running #d-hintline,#draw.running #d-tabs .x,#draw.running #d-tabs>.btn{display:none}
 #draw.running #d-task,#draw.running #d-toggle{display:none}
 .d-tbl th{font-family:var(--sans)}
@@ -896,7 +911,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۳ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۴ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1581,6 +1596,14 @@ do "میانگین را حساب کن"
 </table>
 <p>در هر قراردادی لازم است: دقیقاً یک start، از هر شکل فلش خروجی (از شرط دو تا)، و متنِ درستِ دستور.</p>
 <p>قرارداد همراه پروژه و لینک اشتراک می‌ماند. تمرین‌ها همیشه با قرارداد درس داوری می‌شوند. در قرارداد استاندارد، خط برگشتِ حلقه به خطِ بالای شکل می‌پیوندد (لوزی و شش‌ضلعی یک ورودی دارند) و دو شاخه‌ی if در دو نقطه‌ی جدا به هم می‌رسند.</p>
+<h3>قرارداد خودت را بساز</h3>
+<p>در پنجره‌ی «قرارداد رسم»، زیر هر قرارداد آماده «کپی و تغییر» را بزن. می‌توانی شکلِ هر دستور، برچسب‌های True / False، رنگ‌ها، دایره‌ی ادغام، شکل برگشت حلقه و سطح هر قاعده‌ی «بررسی» (خطا / هشدار / آزاد) را عوض کنی و پیش‌نمایشش را همان‌جا ببینی.</p>
+<ul>
+<li>قرارداد ساخته‌شده را با <strong>لینک</strong> یا <strong>فایل</strong> به دیگران بده. لینک و فایلِ پروژه هم قراردادش را همراه دارد.</li>
+<li>خروجی‌های قرارداد شخصی سطرِ «قرارداد رسم: … (تغییریافته از …)» دارند تا با قرارداد درس اشتباه نشوند.</li>
+<li>قرارداد فقط ظاهر رسم و «بررسی» را عوض می‌کند؛ زبان و اجرای برنامه همان است.</li>
+<li>قراردادهای شخصی در همین مرورگر ذخیره می‌شوند و در پشتیبان‌گیری هستند.</li>
+</ul>
 <h3>اجرا روی رسم</h3>
 <p>در حالت رسم دکمه‌ی <strong>▶ اجرا</strong> فلوچارت را همان‌طور که کشیده‌ای اجرا می‌کند و فلش‌ها را دنبال می‌کند؛ لازم نیست ساختار if یا حلقه داشته باشد. شکلِ جاری رنگی می‌شود و متغیرها، خروجی و جدول گام‌ها را می‌بینی. «گام بعد»، «خودکار»، «تا آخر» و «از نو» دارد. چند ورودی را می‌توانی یک‌جا با فاصله بدهی.</p>
 <p>اگر رسم ساختار if و حلقه داشته باشد، بعد از «بررسی» می‌توانی آن را به‌صورت برنامه باز کنی و کد C++ / Python و جدول ردیابیِ کامل بگیری. رسمِ بدون ساختار فعلاً فقط در همین حالت رسم اجرا می‌شود.</p>
@@ -2638,7 +2661,7 @@ let CONV = CONV_COURSE;
 const LIGHT = { ...CONV.colors.light };
 const BW = { ...CONV.colors.bw };
 function setConvention(id) {
-  CONV = CONV_LIST.find(c => c.id === id) || CONV_COURSE;
+  CONV = convById(id) || CONV_COURSE;
   Object.assign(LIGHT, CONV.colors.light); Object.assign(BW, CONV.colors.bw);
   let loops = "new"; try { if (CONV.oldLoops && localStorage.getItem("fc.loops") === "old") loops = "old"; } catch (e) {}
   LOOP_STYLE = loops;
@@ -2656,17 +2679,191 @@ function chooseConvention(id) {
   if (typeof drawOpen === "function" && drawOpen()) { stopDrawRun(); D.bad = null; showResult(""); drawAll(); }
   toast("قرارداد «" + CONV.name + "» فعال شد. برنامه همان است؛ فقط شکلِ رسم عوض شده.", "ok");
 }
+/* ───────── قراردادهای شخصی: کپیِ یک قراردادِ آماده با شکل‌ها، برچسب‌ها، رنگ‌ها و قواعدِ دلخواه ───────── */
+const CONV_KEY = "fc.myconv", CONV_MAX = 20;
+const CONV_ROLES = [["start", "start"], ["end", "end"], ["return", "return"], ["process", "انتساب"], ["declare", "تعریف متغیر"], ["call", "فراخوانی تابع"], ["input", "ورودی"], ["output", "خروجی"], ["decision", "شرط"], ["for", "حلقه‌ی for"], ["while", "حلقه‌ی while"]];
+const CONV_ALLOWED = {
+  start: ["ellipse", "stadium"], end: ["ellipse", "stadium"], return: ["ellipse", "stadium"], process: ["rect"], declare: ["declare", "rect"], call: ["call", "rect"],
+  input: ["card", "slant", "rect"], output: ["slant", "card", "rect"], decision: ["diamond", "hexagon"], for: ["forTri", "hexagon"], while: ["pentagon", "diamond", "hexagon"],
+};
+const SHAPE_NAME = { ellipse: "بیضی / دایره", stadium: "بیضیِ کشیده", rect: "مستطیل", declare: "مستطیل با خط بالا", call: "مستطیل دوخطی", card: "کارتِ گوشه‌بریده", slant: "متوازی‌الاضلاع", diamond: "لوزی", hexagon: "شش‌ضلعی", forTri: "مستطیل و مثلث", pentagon: "پنج‌ضلعی" };
+const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس" };
+const LEVEL_NAME = { error: "خطا", warn: "هشدار", off: "آزاد" };
+const SHAPE_ICON = {
+  ellipse: `<ellipse cx="17" cy="10" rx="13" ry="8"/>`, stadium: `<rect x="3" y="4" width="28" height="12" rx="6"/>`, rect: `<rect x="4" y="3" width="26" height="14"/>`,
+  declare: `<rect x="4" y="3" width="26" height="14"/><path d="M4 7h26"/>`, call: `<rect x="4" y="3" width="26" height="14"/><path d="M8 3v14M26 3v14"/>`, card: `<polygon points="4,9 12,3 30,3 30,17 4,17"/>`,
+  slant: `<polygon points="9,3 32,3 25,17 2,17"/>`, diamond: `<polygon points="17,2 32,10 17,18 2,10"/>`, hexagon: `<polygon points="2,10 8,3 26,3 32,10 26,17 8,17"/>`,
+  forTri: `<path d="M3 3h18v14H3zM3 10h18M21 3l11 7-11 7"/>`, pentagon: `<polygon points="3,3 23,3 31,10 23,17 3,17"/>`,
+};
+const WORD_ICON = { start: "start", end: "end", return: "return", declare: "int", input: "in", output: "out" };
+let MY_CONVS = [];
+const convBase = id => [CONV_COURSE, CONV_ISO, CONV_FREE].find(c => c.id === id) || CONV_COURSE;
+/* هر چیزی که از حافظه، لینک یا فایل می‌آید از این صافی رد می‌شود */
+function cleanSpec(x) {
+  if (!x || typeof x !== "object") return null;
+  const base = convBase(x.base), pick = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined;
+  const text = (v, n, d) => (typeof v === "string" && v.replace(/[\u0000-\u001f\u200e\u200f\u202a-\u202e\u2066-\u2069"<>]/g, "").trim().slice(0, n)) || d;
+  const spec = {
+    id: typeof x.id === "string" && /^u-[a-z0-9]{4,12}$/.test(x.id) ? x.id : "u-" + Math.random().toString(36).slice(2, 8),
+    base: base.id, name: text(x.name, 30, "قرارداد من"), shapes: {}, labels: {}, rules: {}, colors: {},
+    mergeDot: typeof x.mergeDot === "boolean" ? x.mergeDot : !!base.mergeDot, loopJoin: typeof x.loopJoin === "boolean" ? x.loopJoin : !!base.loopJoin,
+  };
+  for (const [role] of CONV_ROLES) { const v = pick(x.shapes, role); spec.shapes[role] = CONV_ALLOWED[role].includes(v) ? v : base.shapes[role]; }
+  for (const k of ["t", "f"]) spec.labels[k] = text(pick(x.labels, k), 10, base.labels[k]);
+  if (spec.labels.t === spec.labels.f) spec.labels = { ...base.labels };
+  for (const k in RULE_NAME) { const v = pick(x.rules, k); spec.rules[k] = ["error", "warn", "off"].includes(v) ? v : base.rules[k]; }
+  for (const k of ["stroke", "t", "f"]) { const v = pick(x.colors, k); spec.colors[k] = typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : base.colors.light[k]; }
+  return spec;
+}
+function composeConv(spec) {
+  const base = convBase(spec.base), icons = {};
+  for (const [role] of CONV_ROLES) {
+    const sh = spec.shapes[role], word = WORD_ICON[role];
+    if (role === "process" || role === "call" || role === "decision" || sh === base.shapes[role]) { // شکلِ دست‌نخورده آیکنِ همان قرارداد پایه را دارد
+      const k = role === "declare" ? "decl" : role; if (base.icons && base.icons[k]) icons[k] = base.icons[k];
+      if (sh === base.shapes[role]) continue;
+    }
+    icons[role === "declare" ? "decl" : role === "decision" ? "if" : role] = SHAPE_ICON[sh] + (word ? `<text x="17" y="12.6" font-size="${word.length > 4 ? 6 : 7}" text-anchor="middle" stroke="none" fill="currentColor">${word}</text>` : "");
+  }
+  return {
+    ...base, id: spec.id, custom: true, base: base.id, name: spec.name, short: spec.name.length > 12 ? spec.name.slice(0, 11) + "…" : spec.name,
+    about: "تغییریافته از «" + base.name + "»", shapes: spec.shapes, labels: spec.labels, rules: spec.rules, mergeDot: spec.mergeDot, loopJoin: spec.loopJoin,
+    colors: { light: { ...base.colors.light, ...spec.colors }, bw: base.colors.bw }, icons: Object.keys(icons).length ? icons : base.icons,
+  };
+}
+function loadMyConvs() {
+  try { const l = JSON.parse(localStorage.getItem(CONV_KEY) || "[]"); MY_CONVS = (Array.isArray(l) ? l : []).map(cleanSpec).filter(Boolean).slice(0, CONV_MAX); } catch (e) { MY_CONVS = []; }
+}
+function saveMyConvs() { try { localStorage.setItem(CONV_KEY, JSON.stringify(MY_CONVS)); } catch (e) { toast("ذخیره‌ی قرارداد در این مرورگر ممکن نشد؛ فایلش را نگه دار.", "err"); } }
+const convById = id => CONV_LIST.find(c => c.id === id) || (MY_CONVS.some(s => s.id === id) ? composeConv(MY_CONVS.find(s => s.id === id)) : null);
+const convSpec = id => MY_CONVS.find(s => s.id === id);
+/* قراردادی که همراه لینک یا فایل آمده: اگر همان را داریم همان، اگر نه اضافه می‌شود (بدون بازنویسیِ قرارداد خودمان) */
+function importConv(raw) {
+  const spec = cleanSpec(raw); if (!spec) return "course";
+  const body = s => JSON.stringify({ ...s, id: 0 }), same = MY_CONVS.find(s => body(s) === body(spec));
+  if (same) return same.id;
+  if (MY_CONVS.length >= CONV_MAX) { toast("جا برای قرارداد تازه نیست (حداکثر " + faNum(CONV_MAX) + ")؛ با قرارداد درس باز شد.", "err"); return "course"; }
+  if (MY_CONVS.some(s => s.id === spec.id)) spec.id = cleanSpec({ ...spec, id: "" }).id;
+  MY_CONVS.push(spec); saveMyConvs(); return spec.id;
+}
+/* یک کار را موقتاً با قراردادی دیگر انجام می‌دهد */
+function withConv(conv, fn) {
+  const was = CONV, loops = LOOP_STYLE;
+  CONV = conv; Object.assign(LIGHT, conv.colors.light); LOOP_STYLE = conv.oldLoops ? loops : "new";
+  try { return fn(); } finally { CONV = was; Object.assign(LIGHT, was.colors.light); LOOP_STYLE = loops; }
+}
+const CONV_SAMPLE = "func int twice(int x) {\n  return(x * 2)\n}\nmain {\n  decl int i, n\n  input(n)\n  for (i = 0; i < n; i = i + 1) {\n    if (i % 2 == 0) {\n      output(i)\n    }\n  }\n  while (n > 0) {\n    n = n / 2\n  }\n  n = twice(n)\n}";
+const CONV_CARD = "main {\n  decl int i, n\n  input(n)\n  for (i = 0; i < n; i = i + 1) {\n    output(i)\n  }\n}";
+function convPreview(conv, height, sample) {
+  return withConv(conv, () => {
+    const l = layoutFlow(parseProgram(sample || CONV_SAMPLE), "main", {});
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${l.width} ${l.height}" style="${height ? "height:" + height + "px;" : "width:100%;"}max-width:100%;background:#fff;border-radius:8px">${l.render(LIGHT)}</svg>`;
+  });
+}
 function openConventions() {
   closeSheet();
-  const sample = parseProgram("main {\n  decl int i, n\n  input(n)\n  for (i = 0; i < n; i = i + 1) {\n    if (i % 2 == 0) {\n      output(i)\n    }\n  }\n}"), was = CONV.id;
-  const cards = CONV_LIST.map(c => {
-    setConvention(c.id);
-    const l = layoutFlow(sample, "main", {}), svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${l.width} ${l.height}" style="height:230px;max-width:100%;background:#fff;border-radius:8px">${l.render(LIGHT)}</svg>`;
-    return `<button type="button" data-conv="${c.id}" style="flex:1 1 220px;border:2px solid ${c.id === was ? "var(--primary)" : "var(--border)"};border-radius:12px;background:transparent;color:inherit;font:inherit;padding:10px;cursor:pointer;text-align:center"><b>${esc(c.name)}${c.id === was ? " ✓" : ""}</b><div style="margin:8px 0">${svg}</div><small style="display:block;line-height:1.9">${esc(c.about)}</small></button>`;
+  const all = CONV_LIST.concat(MY_CONVS.map(composeConv));
+  const card = c => `<div class="conv-card${c.id === CONV.id ? " on" : ""}">
+      <button type="button" class="conv-pick" data-conv="${c.id}"><b>${esc(c.name)}${c.id === CONV.id ? " ✓" : ""}</b><div class="conv-pv">${convPreview(c, 240, CONV_CARD)}</div><small>${esc(c.about)}</small></button>
+      <div class="conv-acts">${c.custom ? `<button class="btn sm" data-edit="${c.id}">ویرایش</button><button class="btn sm" data-link="${c.id}">لینک</button><button class="btn sm" data-file="${c.id}">فایل</button><button class="btn sm ghost" data-rm="${c.id}">حذف</button>` : `<button class="btn sm" data-copy="${c.id}">کپی و تغییر</button>`}</div>
+    </div>`;
+  openModal("قرارداد رسم", `<div class="conv-grid">${all.map(card).join("")}</div><p class="hint">قرارداد همراه پروژه و لینک اشتراک می‌ماند. حلِ تمرین روی بوم با قرارداد درس باز و داوری می‌شود.</p>`,
+    [{ label: "واردکردن از فایل", fn: pickConvFile }, { label: "بستن", fn: closeModal }]);
+  const each = (attr, fn) => $$(`#modal-body [data-${attr}]`).forEach(b => b.onclick = () => fn(b.dataset[attr]));
+  each("conv", id => { closeModal(); chooseConvention(id); });
+  each("copy", id => {
+    if (MY_CONVS.length >= CONV_MAX) return toast("حداکثر " + faNum(CONV_MAX) + " قرارداد شخصی.", "err");
+    const b = convBase(id), c = b.colors.light;
+    openConvDesigner(cleanSpec({ base: id, name: "قرارداد من" + (MY_CONVS.length ? " " + faNum(MY_CONVS.length + 1) : ""), colors: { stroke: c.stroke, t: c.t, f: c.f } }), true);
   });
-  setConvention(was);
-  openModal("قرارداد رسم", `<div style="display:flex;flex-wrap:wrap;gap:10px">${cards.join("")}</div><p class="hint">قرارداد همراه پروژه و لینک اشتراک می‌ماند. حلِ تمرین روی بوم با قرارداد درس باز می‌شود.</p>`, [{ label: "بستن", fn: closeModal }]);
-  $$("[data-conv]").forEach(b => b.onclick = () => { closeModal(); chooseConvention(b.dataset.conv); });
+  each("edit", id => openConvDesigner(cleanSpec(convSpec(id)), false));
+  each("link", id => shareConv(convSpec(id)));
+  each("file", id => saveConvFile(convSpec(id)));
+  each("rm", id => openModal("حذف قرارداد", `<p>قرارداد «${esc(convSpec(id).name)}» حذف شود؟ پروژه‌هایی که با آن بودند با قرارداد درس نشان داده می‌شوند؛ خودِ برنامه‌ها تغییری نمی‌کنند.</p>`, [
+    { label: "حذف", primary: true, fn: () => {
+      MY_CONVS = MY_CONVS.filter(s => s.id !== id); saveMyConvs();
+      if (CONV.id === id) chooseConvention("course");
+      openConventions();
+    } }, { label: "انصراف", fn: openConventions }]));
+}
+function openConvDesigner(draft, isNew) {
+  const opt = (list, v, names) => list.map(x => `<option value="${x}"${x === v ? " selected" : ""}>${names[x]}</option>`).join("");
+  const shapeRows = CONV_ROLES.filter(([r]) => CONV_ALLOWED[r].length > 1).map(([r, n]) => `<label><span>${n}</span><select data-shape="${r}">${opt(CONV_ALLOWED[r], draft.shapes[r], SHAPE_NAME)}</select></label>`).join("");
+  const ruleRows = Object.keys(RULE_NAME).map(k => `<label><span>${RULE_NAME[k]}</span><select data-rule="${k}">${opt(["error", "warn", "off"], draft.rules[k], LEVEL_NAME)}</select></label>`).join("");
+  openModal(isNew ? "طراحی قرارداد" : "ویرایش قرارداد", `<div class="conv-design">
+    <div class="conv-live" id="cv-live"></div>
+    <div class="conv-form">
+      <label><span>نام</span><input id="cv-name" maxlength="30" value="${attr(draft.name)}"></label>
+      <h4>شکل‌ها</h4>${shapeRows}
+      <h4>برچسب‌ها و خط‌ها</h4>
+      <label><span>برچسب درست</span><input id="cv-t" maxlength="10" value="${attr(draft.labels.t)}"></label>
+      <label><span>برچسب نادرست</span><input id="cv-f" maxlength="10" value="${attr(draft.labels.f)}"></label>
+      <label><span>دایره‌ی ادغام بعد از if</span><input type="checkbox" id="cv-dot"${draft.mergeDot ? " checked" : ""}></label>
+      <label><span>برگشتِ حلقه به خطِ بالای شکل</span><input type="checkbox" id="cv-join"${draft.loopJoin ? " checked" : ""}></label>
+      <label><span>رنگ خط‌ها</span><input type="color" data-color="stroke" value="${draft.colors.stroke}"></label>
+      <label><span>رنگ «درست»</span><input type="color" data-color="t" value="${draft.colors.t}"></label>
+      <label><span>رنگ «نادرست»</span><input type="color" data-color="f" value="${draft.colors.f}"></label>
+      <h4>«بررسی» در طراحی آزاد</h4>${ruleRows}
+    </div></div>`,
+    [{ label: "ذخیره و استفاده", primary: true, fn: () => {
+      const spec = read();
+      if (!$("#cv-name").value.trim()) return toast("برای قرارداد یک نام بنویس.", "err");
+      if ($("#cv-t").value.trim() === $("#cv-f").value.trim()) return toast("دو برچسب باید متفاوت باشند.", "err");
+      const i = MY_CONVS.findIndex(s => s.id === spec.id);
+      if (i >= 0) MY_CONVS[i] = spec; else MY_CONVS.push(spec);
+      saveMyConvs(); closeModal();
+      if (CONV.id === spec.id) refreshConvention(); else chooseConvention(spec.id);
+    } }, { label: "انصراف", fn: openConventions }]);
+  const read = () => cleanSpec({
+    ...draft, name: $("#cv-name").value, labels: { t: $("#cv-t").value, f: $("#cv-f").value }, mergeDot: $("#cv-dot").checked, loopJoin: $("#cv-join").checked,
+    shapes: { ...draft.shapes, ...Object.fromEntries($$("#modal-body [data-shape]").map(e => [e.dataset.shape, e.value])) },
+    rules: Object.fromEntries($$("#modal-body [data-rule]").map(e => [e.dataset.rule, e.value])),
+    colors: Object.fromEntries($$("#modal-body [data-color]").map(e => [e.dataset.color, e.value])),
+  });
+  const live = () => { $("#cv-live").innerHTML = convPreview(composeConv(read())); };
+  $$("#modal-body input, #modal-body select").forEach(e => e.oninput = e.onchange = live);
+  live();
+}
+/* قراردادِ فعال ویرایش شده: دوباره رسم شود */
+function refreshConvention() {
+  setConvention(CONV.id);
+  if (S.prog) { renderCanvas(); fitToScreen(); saveLocal(); }
+  if (typeof drawOpen === "function" && drawOpen()) { stopDrawRun(); D.bad = null; showResult(""); drawPalette(); drawAll(); }
+}
+const convFileData = spec => ({ app: "ravand-convention", version: 1, spec });
+function saveConvFile(spec) {
+  download(new Blob([JSON.stringify(convFileData(spec), null, 2)], { type: "application/json" }), "convention-" + spec.id + ".json");
+  toast("فایل قرارداد ذخیره شد.", "ok");
+}
+function pickConvFile() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    if (f.size > 100000) return toast("این فایل قرارداد نیست.", "err");
+    const r = new FileReader();
+    r.onload = () => { try { const d = JSON.parse(String(r.result)); if (d.app !== "ravand-convention") throw 0; offerConv(d.spec); } catch (e) { toast("این فایل قرارداد نیست.", "err"); } };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+function offerConv(raw, done) {
+  const spec = cleanSpec(raw); if (!spec) return toast("این قرارداد خوانده نشد.", "err");
+  const end = () => { closeModal(); if (done) done(); };
+  openModal("قرارداد تازه", `<p>قرارداد «<b>${esc(spec.name)}</b>» (تغییریافته از «${esc(convBase(spec.base).name)}»):</p><div style="text-align:center">${convPreview(composeConv(spec), 260)}</div>`,
+    [{ label: "اضافه کن و استفاده کن", primary: true, fn: () => { end(); const id = importConv(spec); chooseConvention(id); } }, { label: "نه، ممنون", fn: end }], done);
+}
+async function shareConv(spec) {
+  let tok; try { tok = await packToken(spec); } catch (e) { return toast("ساختن لینک ممکن نشد.", "err"); }
+  const url = location.href.split("#")[0] + "#c=" + tok;
+  openModal("لینک قرارداد", `<p>هر کسی این لینک را باز کند می‌تواند قرارداد «${esc(spec.name)}» را به برنامه‌اش اضافه کند.${location.protocol === "file:" ? " (برنامه از روی فایل باز شده؛ این لینک فقط روی همین دستگاه کار می‌کند.)" : ""}</p><input id="share-url" readonly dir="ltr" style="width:100%" value="${attr(url)}">`,
+    [{ label: "کپی لینک", primary: true, fn: () => copyText(url) }, { label: "بازگشت", fn: openConventions }]);
+}
+/* متنِ قرارداد برای هوش مصنوعی (زبانِ برنامه عوض نمی‌شود؛ فقط رسم) */
+function convPromptNote() {
+  if (CONV.id === "course") return "";
+  return "\n\n=== قرارداد رسمِ فلوچارت (فقط برای توضیح و رسم؛ زبان برنامه همان است) ===\nنام: " + CONV.name + "\n" +
+    CONV_ROLES.map(([r, n]) => `${n}: ${SHAPE_NAME[CONV.shapes[r]]}`).join(" | ") + `\nبرچسب خروجی‌های شرط: ${CONV.labels.t} و ${CONV.labels.f}` +
+    (CONV.mergeDot ? "\nدو شاخه‌ی if در یک دایره‌ی اتصال به هم می‌رسند." : "\nدایره‌ی اتصال بعد از if لازم نیست.");
 }
 const condLabel = v => v ? CONV.labels.t : CONV.labels.f;
 const FA_RE = /[\u0600-\u06FF]/;
@@ -2796,7 +2993,7 @@ function layoutFlow(prog, flowName, hooks) {
     const ei = hooks.deferEdges ? ` data-ei="${edgeInfo.push({ stmt, label }) - 1}"` : "";
     out.e += `<g class="g-edge${a ? " active-run" : ""}"${ei}>${svgLine(pts, c)}${arrow ? svgArrow(pts[pts.length - 1][0], pts[pts.length - 1][1], arrow, c) : ""}</g>`;
   }
-  const lbl = (x, y, t, c) => svgText(x, y, condLabel(t), t ? c.t : c.f, CONV.id === "course" ? 12 : 14);
+  const lbl = (x, y, t, c) => svgText(x, y, condLabel(t), t ? c.t : c.f, CONV.labels.t === "True" ? 12 : 14);
   function block(s) {
     if ((s.k === "if" || s.k === "while" || s.k === "for") && hooks.folded && hooks.folded.has(s))
       return leaf(s.k === "if" || LOOP_STYLE === "old" ? "decision" : s.k, s.k === "for" && LOOP_STYLE !== "old" ? [s.init.text, s.cond.text, s.step.text].join("; ") : s.k === "for" ? s.cond.text : condText(s.cond), s, "⊕");
@@ -4299,7 +4496,7 @@ async function shareProblem(kind) {
   const build = async () => {
     const T = problemTests(state.ref), title = T.title || S.name || "سؤال";
     if (kind === "file") return { T, title };
-    const tok = await packToken({ n: title, t: serializeProgram(emptyProg()), i: [], q: T, p: 1, c: CONV.id === "course" ? undefined : CONV.id });
+    const tok = await packToken({ n: title, t: serializeProgram(emptyProg()), i: [], q: T, p: 1, c: CONV.id === "course" ? undefined : CONV.id, cs: convSpec(CONV.id) });
     return { T, title, url: location.href.split("#")[0] + "#s=" + tok };
   };
   openModal(kind === "link" ? "لینک سؤال" : "فایل سؤال", `${w.length ? `<p class="f-warn">${ic("warn")} ${w.map(esc).join(" ")}</p>` : ""}
@@ -6053,6 +6250,7 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
       if (!tables.length) items.push(textItem(["جدول ردیابی: " + (note || "برنامه چیزی اجرا نکرد.")], c, 12));
       else { tables.forEach(t => items.push(traceItem(t, c))); if (note) items.push(textItem([note], c, 11)); }
     }
+    if (CONV.custom && names.length) { const cn = textItem(["قرارداد رسم: " + CONV.name + " (تغییریافته از " + convBase(CONV.base).short + ")"], c, 11); cn.glue = true; cn.kind = "head"; items.unshift(cn); }
     if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; ti.kind = "head"; items.unshift(ti); }
     doc.push({ name: p.name, items });
   }
@@ -6291,12 +6489,14 @@ function openExport() {
 
 /* ---------- files, samples, dialogs ---------- */
 function saveProjectFile() {
-  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined, conv: CONV.id }, null, 2)], { type: "application/json" }), fileBase() + ".json");
+  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined, conv: CONV.id, convSpec: convSpec(CONV.id) }, null, 2)], { type: "application/json" }), fileBase() + ".json");
 }
 function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
   const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
   if (d && d.app === "flowchart-backup") throw new Error("این فایل پشتیبان است؛ از «پشتیبان‌گیری» بازیابی کن.");
-  return { name: d.name || name.replace(/\.\w+$/, ""), prog: programFrom(d), inputs: d.inputs, tests: d.tests, conv: isJson ? d.conv || "course" : undefined };
+  if (d && d.app === "ravand-convention") { importConv(d.spec); throw new Error("این فایل قرارداد بود و به «قرارداد رسم» اضافه شد"); }
+  const prog = programFrom(d);
+  return { name: d.name || name.replace(/\.\w+$/, ""), prog, inputs: d.inputs, tests: d.tests, conv: !isJson ? undefined : d.convSpec ? importConv(d.convSpec) : d.conv || "course" };
 }
 function openFilesInTabs(files) { // هر فایل json/txt در یک تب
   files = [...files]; if (!files.length) return;
@@ -6340,7 +6540,7 @@ async function streamBytes(bytes, Ctor, fmt, limit) {
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
 async function makeShareToken() {
-  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined, c: CONV.id === "course" ? undefined : CONV.id });
+  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined, c: CONV.id === "course" ? undefined : CONV.id, cs: convSpec(CONV.id) });
 }
 async function packToken(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
@@ -6350,7 +6550,7 @@ async function packToken(obj) {
 async function readShareToken(tok) {
   const d = await unpackToken(tok);
   if (!d || typeof d.t !== "string") throw new Error("لینک نامعتبر است.");
-  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, conv: CONV_LIST.some(c => c.id === d.c) ? d.c : "course", inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
+  return { name: String(d.n || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60) || (d.p ? "سؤال اشتراکی" : "فلوچارت اشتراکی"), text: d.t.slice(0, 200000), tests: d.q, problem: d.p === 1, conv: CONV_LIST.some(c => c.id === d.c) ? d.c : "course", cs: d.cs ? cleanSpec(d.cs) : null, inputs: Array.isArray(d.i) ? d.i.slice(0, 50).map(x => String(x).slice(0, 40)) : [] };
 }
 async function unpackToken(tok) {
   let bytes = b64u.dec(tok.slice(2));
@@ -6372,6 +6572,12 @@ async function openShare() {
 }
 function clearShareHash() { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) { location.hash = ""; } }
 async function handleShareHash() {
+  const cm = /^#c=([zu]\.[A-Za-z0-9_-]+)$/.exec(location.hash);
+  if (cm) {
+    hideStart();
+    try { offerConv(await unpackToken(cm[1]), clearShareHash); } catch (e) { toast("لینک قرارداد باز نشد؛ شاید ناقص کپی شده.", "err"); }
+    clearShareHash(); return true;
+  }
   const m = /^#s=([zu]\.[A-Za-z0-9_-]+)$/.exec(location.hash);
   if (!m) return false;
   hideStart();
@@ -6381,12 +6587,12 @@ async function handleShareHash() {
   if (d.problem) {
     const q = normTests(d.tests), pname = q.title || d.name;
     openModal("سؤال اشتراکی", `<p>برایتان یک سؤال فرستاده شده: «<b>${esc(pname)}</b>»</p>${q.statement ? `<div class="pr-stmt pr-mini">${esc(q.statement.length > 400 ? q.statement.slice(0, 400) + " …" : q.statement)}</div>` : ""}<p style="font-size:12px;opacity:.8">${faNum(q.cases.length)} آزمون${q.ref ? " و یک حلِ نمونه" : ""}. سؤال فقط متن و آزمون است و هیچ کدی خودکار اجرا نمی‌شود. در یک تب جدید باز می‌شود و پروژه‌ی فعلی‌ات می‌ماند.</p>`,
-      [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(pname, prog, [], q, d.conv); fitToScreen(); clearShareHash(); showPane("pane-tests"); toast("سؤال باز شد.", "ok"); } },
+      [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(pname, prog, [], q, d.cs ? importConv(d.cs) : d.conv); fitToScreen(); clearShareHash(); showPane("pane-tests"); toast("سؤال باز شد.", "ok"); } },
        { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
     return true;
   }
   openModal("فلوچارت اشتراکی", `<p>برایتان فلوچارت «<b>${esc(d.name)}</b>» فرستاده شده. بازش کنم؟</p><p style="font-size:12px;opacity:.8">پروژهٔ فعلی شما از بین نمی‌رود؛ در «پروژه‌های اخیر» صفحهٔ شروع می‌ماند.</p>`,
-    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests, d.conv); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
+    [{ label: "باز کن", primary: true, fn: () => { closeModal(); saveLocal(); openInTab(name, prog, d.inputs, d.tests, d.cs ? importConv(d.cs) : d.conv); fitToScreen(); clearShareHash(); toast("فلوچارت اشتراکی باز شد.", "ok"); } },
      { label: "نه، ممنون", fn: () => { closeModal(); clearShareHash(); } }], clearShareHash);
   return true;
 }
@@ -6413,6 +6619,8 @@ function restoreBackup(b) {
         const [mine, theirs] = mergeList(n), seen = new Set(mine.filter(Boolean).map(r => r.name));
         const extra = (Array.isArray(theirs) ? theirs : []).filter(r => r && typeof r.text === "string" && !seen.has(r.name));
         added = extra.length; localStorage.setItem(n, JSON.stringify([...mine, ...extra].slice(0, 40)));
+      } else if (n === "fc.myconv") {
+        const [, theirs] = mergeList(n); (Array.isArray(theirs) ? theirs : []).forEach(x => { if (x && !convSpec(x.id)) importConv(x); });
       } else if (n === "fc.solve.solved" || n === "fc.draw.solved") {
         const [mine, theirs] = mergeList(n); localStorage.setItem(n, JSON.stringify([...new Set([...(Array.isArray(mine) ? mine : []), ...(Array.isArray(theirs) ? theirs : [])])]));
       } else if (cur(n) === null) localStorage.setItem(n, k[n]); // چیزی را که الان دارید بازنویسی نمی‌کنیم
@@ -7205,7 +7413,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-24g"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-25a"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -7247,7 +7455,7 @@ function aiProblemPrompt() {
   return "من می‌خواهم یک سؤال برنامه‌نویسی (سطح مبانی برنامه‌سازی) برای تمرین با فلوچارت بسازم و با برنامه‌ی «روند» به دیگران بدهم.\n\nموضوع/ایده‌ی سؤال: (اینجا بنویس)\n\nخروجی را فقط در «یک بلاک کد JSON» بده، با این کلیدها:\n{\n  \"title\": \"عنوان کوتاه\",\n  \"statement\": \"صورت مسئله‌ی فارسی، متن ساده (بدون markdown و HTML)، با توضیح قالب ورودی و خروجی\",\n  \"solution\": \"حل نمونه به زبان «روند» طبق قواعد زیر (یک رشته؛ خط‌ها با \\\\n)\",\n  \"cases\": [ { \"name\": \"نام\", \"inputs\": [\"ورودی ۱\", \"ورودی ۲\"], \"expected\": \"خروجیِ دقیق؛ چند خط با \\\\n\" } ]\n}\n\nقواعد: ۴ تا ۸ آزمون بساز، شامل حالت‌های مرزی (مثل صفر یا کوچک‌ترین مقدار). خروجی هر آزمون را با حل خودت قدم‌به‌قدم در ذهن اجرا کن و مطمئن شو درست است. هر عدد را در inputs رشته بنویس. در expected اعداد با ۶ رقم اعشارِ حداکثر و بدون صفرهای اضافه (۲٫۵ → 2.5)، اعداد با فاصله در یک خط، و هر newline یک خط جدید.\n\n" + aiSpec("student") + "\n";
 }
 const aiSpec = k => { const t = AI_PROMPTS[k], a = t.indexOf("=== ساختار برنامه"), b = t.indexOf("=== مسئلهٔ من"); return t.slice(a, b < 0 ? undefined : b).trim(); };
-function copyPrompt(kind) { copyText(AI_PROMPTS[kind], kind === "student" ? "پرامپت دانشجویی کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس." : "پرامپت حرفه‌ای کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس."); }
+function copyPrompt(kind) { copyText(AI_PROMPTS[kind] + convPromptNote(), kind === "student" ? "پرامپت دانشجویی کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس." : "پرامپت حرفه‌ای کپی شد؛ در هوش مصنوعی بچسبان و مسئله‌ات را آخرش بنویس."); }
 function aiErrorText(code, msg, withSpec) {
   return (withSpec ? "من برنامه‌ی فلوچارت‌ساز «روند» را دارم که کدی با قواعد زیر را می‌پذیرد:\n\n" + aiSpec("student") + "\n\n=====\n\n" : "") +
     "کد زیر در «روند» وارد نشد.\nخطا: " + msg + "\n\nلطفاً فقط همین خطا را (طبق قواعد زبان «روند») اصلاح کن و کدِ کامل را در یک بلاک کد بده؛ منطق برنامه را عوض نکن.\n\n```\n" + code + "\n```\n";
@@ -7715,9 +7923,10 @@ function init() {
   on("#wc-samples2", () => { seenWelcome(); openSamples(); });
   $("#hero-art").innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="112" height="112"><rect width="512" height="512" rx="100" fill="#4c78b8"/><path d="M256 112 L388 244 L256 376 L124 244 Z" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 48 V110" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/><path d="M256 378 V448 M214 408 L256 452 L298 408" stroke="#fff" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"/></svg>`;
   initCanvasEvents(); initKeys(); initDraw();
+  loadMyConvs();
   if (!loadLocal()) { let c = "course"; try { c = localStorage.getItem("fc.conv") || "course"; } catch (e) {} setProject("پروژه‌ی من", emptyProg(), [], undefined, c); }
   hydrateIcons(); ensureTab(); renderTabbar();
-  const sharing = /^#s=/.test(location.hash);
+  const sharing = /^#[sc]=/.test(location.hash);
   if (sharing || get("fc.nostart") === "1") $("#welcome").classList.add("hidden"); else showStart();
   if (sharing) setTimeout(handleShareHash, 150);
   let wasMobile = isMobile();
