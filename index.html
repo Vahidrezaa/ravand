@@ -911,7 +911,7 @@ body.asking #fast-hud{display:none}
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۴ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۵ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 
@@ -1146,7 +1146,7 @@ decl int B[3] = {1, 2, 3}
 decl int n = 10, s = 0
 </code></pre>
 <ul>
-<li>متغیرها <strong>ابتدای هر فلوچارت</strong> (قبل از استفاده) تعریف می‌شوند.</li>
+<li>در قرارداد درس متغیرها <strong>ابتدای هر فلوچارت</strong> تعریف می‌شوند. در قرارداد آزاد (یا قرارداد خودت) می‌توانند وسطِ برنامه و داخل شرط و حلقه هم باشند؛ مثل C فقط همان‌جا و بعد از تعریفشان معتبرند.</li>
 <li>متغیر بدون مقداردهی <strong>مقدار ندارد</strong>؛ خواندنش خطا می‌دهد («متغیر «a» هنوز مقداردهی نشده است.»)، نه اینکه صفر فرض شود.</li>
 <li>در لیست اولیه‌ی آرایه، خانه‌های باقی‌مانده تعریف‌نشده می‌مانند؛ تعداد مقدارها نباید از اندازه بیشتر باشد (وگرنه خطا: «مقدار اولیه‌ی … از طول آرایه بیشتر است»).</li>
 <li>اندیس آرایه باید <strong>عدد صحیح</strong> و در بازه‌ی <code>0 … اندازه-۱</code> باشد.</li>
@@ -1169,6 +1169,10 @@ decl int n = 10, s = 0
 <td><code>s += x</code>، <code>n -= 1</code>، <code>p *= 2</code>، <code>q /= 2</code>، <code>r %= 3</code></td>
 </tr>
 <tr>
+<td>افزایش و کاهش</td>
+<td><code>i++</code>، <code>--n</code>، <code>A[k]++</code> (فقط به‌صورت دستورِ جدا، نه داخل عبارت)</td>
+</tr>
+<tr>
 <td>ورودی</td>
 <td><code>input(n)</code>، <code>input(a, b)</code>، <code>input(A[i])</code></td>
 </tr>
@@ -1185,12 +1189,20 @@ decl int n = 10, s = 0
 <td><code>if (a &gt; b) { ... } else { ... }</code></td>
 </tr>
 <tr>
+<td>شرط چندحالته</td>
+<td><code>if (...) { ... } else if (...) { ... } else { ... }</code></td>
+</tr>
+<tr>
 <td>حلقه while</td>
 <td><code>while (x &gt; 0) { ... }</code></td>
 </tr>
 <tr>
 <td>حلقه for</td>
 <td><code>for (i = 1; i &lt;= n; i = i + 1) { ... }</code></td>
+</tr>
+<tr>
+<td>حلقه do-while</td>
+<td><code>do { ... } while (x &gt; 0)</code> (بدنه حداقل یک بار اجرا می‌شود)</td>
 </tr>
 <tr>
 <td>فراخوانی</td>
@@ -1587,6 +1599,12 @@ do "میانگین را حساب کن"
 <td>آزاد</td>
 </tr>
 <tr>
+<td>استفاده از do-while</td>
+<td>هشدار</td>
+<td>آزاد</td>
+<td>آزاد</td>
+</tr>
+<tr>
 <td>شکلی که از start به آن راهی نیست</td>
 <td>خطا</td>
 <td>هشدار</td>
@@ -1606,6 +1624,7 @@ do "میانگین را حساب کن"
 </ul>
 <h3>اجرا روی رسم</h3>
 <p>در حالت رسم دکمه‌ی <strong>▶ اجرا</strong> فلوچارت را همان‌طور که کشیده‌ای اجرا می‌کند و فلش‌ها را دنبال می‌کند؛ لازم نیست ساختار if یا حلقه داشته باشد. شکلِ جاری رنگی می‌شود و متغیرها، خروجی و جدول گام‌ها را می‌بینی. «گام بعد»، «خودکار»، «تا آخر» و «از نو» دارد. چند ورودی را می‌توانی یک‌جا با فاصله بدهی.</p>
+<p>حلقه‌ی do-while را این‌طور بکش: دایره‌ی اتصال، بدنه، لوزی؛ فلش True لوزی به همان دایره برگردد و False ادامه بدهد.</p>
 <p>اگر رسم ساختار if و حلقه داشته باشد، بعد از «بررسی» می‌توانی آن را به‌صورت برنامه باز کنی و کد C++ / Python و جدول ردیابیِ کامل بگیری. رسمِ بدون ساختار فعلاً فقط در همین حالت رسم اجرا می‌شود.</p>
 <p>تعریف نمادها با پیش‌نمایش رسمی ISO 5807:1985 و قواعد خط‌ها با GOST 19.701-90 (استاندارد ملی روسیه بر پایه‌ی ISO 5807) تطبیق داده شده است؛ متن کاملِ بخشِ قواعدِ خود ISO خوانده نشده. نکته: نمادِ اختصاصی استاندارد برای حلقه «حد حلقه» (Loop limit، دو تکه در ابتدا و انتهای بدنه) است؛ این‌جا for با «آماده‌سازی» و while با «تصمیم» رسم می‌شود. کادر کامنت‌ها هم شکلِ استانداردِ حاشیه‌نویسی نیست.</p>
 <h2 id="ab-16">خروجی به C++‏، Python و C</h2>
@@ -2049,6 +2068,9 @@ function tokenizeExpr(src) {
 // power := primary ('^' unary)?   ← توان راست‌گرا است: 2^3^2 = 2^(3^2)
 // primary := num | str | id | id '(' args ')' | id '[' expr ']' (نمایه) | '[' expr ']' (جزء صحیح) | '(' expr ')'
 function parseExpr(src) {
+  // i++ / ++i / A[k]-- به‌صورت دستور: همان i += 1
+  const inc = /^\s*(?:(\+\+|--)\s*([A-Za-z_]\w*(?:\s*\[.*\])?)|([A-Za-z_]\w*(?:\s*\[.*\])?)\s*(\+\+|--))\s*$/.exec(src);
+  if (inc) { const e = parseExpr((inc[2] || inc[3]) + ((inc[1] || inc[4]) === "++" ? " += 1" : " -= 1")); e.text = src.trim(); return e; }
   const toks = tokenizeExpr(src);
   let p = 0;
   const peek = () => toks[p];
@@ -2276,7 +2298,7 @@ function findTopEq(s) { // برای decl با مقدار اولیه؛ خارج �
   return -1;
 }
 
-function parseBody(lines, li, ctx) {
+function parseBody(lines, li, ctx, mode) {
   // lines[li] سطری است که '{' آن را می‌بندد (مثل «main {» یا «} else {»)؛ تا '}' تنها
   const body = [];
   li++;
@@ -2287,6 +2309,8 @@ function parseBody(lines, li, ctx) {
     if (!t) { li++; continue; }
     if (t === "}") return { body, next: li + 1 };
     if (t === "} else {") return { body, elseFollows: true, next: li + 1 };
+    if (mode === "if" && /^}\s*else\s+if\s*\(/.test(t)) return { body, elseIf: true, next: li };
+    if (mode === "do") { const w = /^}\s*while\s*\((.*)\)\s*;?$/.exec(t); if (w) return { body, tail: w[1], next: li + 1 }; }
     const r = parseStatement(raw, li, ctx);
     if (ctx.cms && ctx.cms[li] && r.stmt && r.stmt.k) r.stmt.cm = ctx.cms[li];
     body.push(r.stmt);
@@ -2334,6 +2358,11 @@ function parseStatement(raw, li, ctx) {
     if (!args.length) throw new ParseError("دستور output نیاز به آرگومان دارد.", li);
     return { stmt: { k: "output", args }, next: li + 1 };
   }
+  if (/^do\s*\{$/.test(t)) {
+    const r = parseBody(ctx.lines, li, ctx, "do");
+    if (r.tail == null) throw new ParseError("بعد از بدنه‌ی do باید «} while (شرط)» بیاید.", li);
+    return { stmt: { k: "while", post: true, cond: parseCondOrConcept(r.tail, li), body: r.body }, next: r.next };
+  }
   if (t.startsWith("do ")) {
     const m = t.match(/^do\s+"(.*)"$/);
     if (!m) throw new ParseError("دستور توصیفی باید به شکل do \"متن\" باشد.", li);
@@ -2347,11 +2376,16 @@ function parseStatement(raw, li, ctx) {
     const cond = parseCondOrConcept(condSrc, li);
     const rest = t.slice(close + 1).trim();
     if (rest !== "{") throw new ParseError("بعد از شرط if آکولاد باز انتظار می‌رفت: «" + rest + "».", li);
-    const r = parseBody(ctx.lines, li, ctx);
+    const r = parseBody(ctx.lines, li, ctx, "if");
     const then = r.body;
     let next = r.next;
     let elseB = [];
-    if (r.elseFollows) {
+    if (r.elseIf) {
+      const r2 = parseStatement(ctx.lines[next].trim().replace(/^}\s*else\s+/, ""), next, ctx);
+      r2.stmt.elseIf = true; // تا در متن دوباره «else if» نوشته شود
+      if (ctx.cms && ctx.cms[next]) r2.stmt.cm = ctx.cms[next];
+      elseB = [r2.stmt]; next = r2.next;
+    } else if (r.elseFollows) {
       const r2 = parseBody(ctx.lines, next - 1, ctx);
       elseB = r2.body; next = r2.next;
     }
@@ -2491,10 +2525,12 @@ function serStmt0(s, ind) {
     case "multi": return pad + s.body.map(r => serStmt(r, 0)).join("; "); // سطرهای یک شکل با ؛
     case "if": {
       let out = pad + "if (" + serCond(s.cond) + ") {\n" + s.then.map(x => serStmt(x, ind + 1)).join("\n");
+      if (s.else && s.else.length === 1 && s.else[0].k === "if" && s.else[0].elseIf) return out + "\n" + pad + "} else " + serStmt(s.else[0], ind).trimStart();
       if (s.else && s.else.length) out += "\n" + pad + "} else {\n" + s.else.map(x => serStmt(x, ind + 1)).join("\n");
       return out + "\n" + pad + "}";
     }
-    case "while": return pad + "while (" + serCond(s.cond) + ") {\n" + s.body.map(x => serStmt(x, ind + 1)).join("\n") + "\n" + pad + "}";
+    case "while": if (s.post) return pad + "do {\n" + s.body.map(x => serStmt(x, ind + 1)).join("\n") + "\n" + pad + "} while (" + serCond(s.cond) + ")";
+      return pad + "while (" + serCond(s.cond) + ") {\n" + s.body.map(x => serStmt(x, ind + 1)).join("\n") + "\n" + pad + "}";
     case "for": return pad + `for (${serExpr(s.init)}; ${serExpr(s.cond)}; ${serExpr(s.step)}) {\n` + s.body.map(x => serStmt(x, ind + 1)).join("\n") + "\n" + pad + "}";
   }
   return pad + "?";
@@ -2580,6 +2616,11 @@ function compileFlow(prog, flowName) {
         const a = seq(s.then, [[d, "true"]]), b = seq(s.else || [], [[d, "false"]]);
         const c = node("connector", "", s); link(a.concat(b), c);
         tails = [[c, "next"]];
+      } else if (s.k === "while" && s.post) {
+        const c = node("connector", "", s); link(tails, c);
+        const body = seq(s.body, [[c, "next"]]), d = node("decision", condText(s.cond), s); link(body, d);
+        edges.push({ frm: d, to: c, label: "true", port: "back" });
+        tails = [[d, "false"]];
       } else if (s.k === "while" || s.k === "for") {
         const h = node(s.k, s.k === "for" ? [s.init.text, s.cond.text, s.step.text].join("; ") : condText(s.cond), s);
         link(tails, h);
@@ -2613,7 +2654,7 @@ function validateGraph(g) {
     const i = inC[n.id] || 0, b = inBack[n.id] || 0, o = out[n.id] || [];
     const tf = o.length === 2 && o.some(e => e.label === "true") && o.some(e => e.label === "false");
     if (n.type === "start") { if (i + b || o.length !== 1) err(n, "شروع باید بدون ورودی و با یک خروجی باشد."); }
-    else if (n.type === "connector") { if (i < 2 || o.length !== 1) err(n, "دایره‌ی اتصال باید حداقل دو ورودی و دقیقاً یک خروجی داشته باشد."); }
+    else if (n.type === "connector") { if (i + b < 2 || o.length !== 1) err(n, "دایره‌ی اتصال باید حداقل دو ورودی و دقیقاً یک خروجی داشته باشد."); }
     else if (n.type === "for" || n.type === "while") { if (i !== 1 || b !== 1 || !tf) err(n, "حلقه باید یک ورود، یک بازگشت و دو خروجی True/False داشته باشد."); }
     else if (i !== 1) err(n, "دو یا چند فلش مستقیم به یک شکل وارد شده‌اند؛ باید از دایره‌ی اتصال استفاده شود.");
     else if (n.type === "decision") { if (!tf) err(n, "شرط باید دو خروجی True و False داشته باشد."); }
@@ -2630,7 +2671,7 @@ const GAP = 40;
 const CONV_COURSE = {
   id: "course", name: "درس (پیش‌فرض)", short: "درس",
   about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
-  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error" },
+  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "warn" },
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -2643,7 +2684,7 @@ const CONV_ISO = {
   about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
   shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
   labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
-  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn" },
+  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off" },
   colors: CONV_COURSE.colors,
   icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
     end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
@@ -2654,7 +2695,7 @@ const CONV_ISO = {
 const CONV_FREE = { ...CONV_COURSE,
   id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
   about: "شکل‌های درس؛ در طراحی آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
-  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn" },
+  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off" },
 };
 const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];
 let CONV = CONV_COURSE;
@@ -2687,7 +2728,7 @@ const CONV_ALLOWED = {
   input: ["card", "slant", "rect"], output: ["slant", "card", "rect"], decision: ["diamond", "hexagon"], for: ["forTri", "hexagon"], while: ["pentagon", "diamond", "hexagon"],
 };
 const SHAPE_NAME = { ellipse: "بیضی / دایره", stadium: "بیضیِ کشیده", rect: "مستطیل", declare: "مستطیل با خط بالا", call: "مستطیل دوخطی", card: "کارتِ گوشه‌بریده", slant: "متوازی‌الاضلاع", diamond: "لوزی", hexagon: "شش‌ضلعی", forTri: "مستطیل و مثلث", pentagon: "پنج‌ضلعی" };
-const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس" };
+const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while" };
 const LEVEL_NAME = { error: "خطا", warn: "هشدار", off: "آزاد" };
 const SHAPE_ICON = {
   ellipse: `<ellipse cx="17" cy="10" rx="13" ry="8"/>`, stadium: `<rect x="3" y="4" width="28" height="12" rx="6"/>`, rect: `<rect x="4" y="3" width="26" height="14"/>`,
@@ -2803,7 +2844,7 @@ function openConvDesigner(draft, isNew) {
       <label><span>رنگ خط‌ها</span><input type="color" data-color="stroke" value="${draft.colors.stroke}"></label>
       <label><span>رنگ «درست»</span><input type="color" data-color="t" value="${draft.colors.t}"></label>
       <label><span>رنگ «نادرست»</span><input type="color" data-color="f" value="${draft.colors.f}"></label>
-      <h4>«بررسی» در طراحی آزاد</h4>${ruleRows}
+      <h4>سخت‌گیریِ «بررسی»</h4>${ruleRows}
     </div></div>`,
     [{ label: "ذخیره و استفاده", primary: true, fn: () => {
       const spec = read();
@@ -3017,6 +3058,25 @@ function layoutFlow(prog, flowName, hooks) {
         out.e += svgLine([[x, cy + (CONV.mergeDot ? 6 : 0)], [x, y + d.h + H + 14 + split]], c);
       } };
     }
+    if (s.k === "while" && s.post) { // do-while: اول بدنه، بعد لوزی؛ True به بالای بدنه برمی‌گردد
+      const d = shapeBox("decision", condText(s.cond)), B = seq(s.body), dot = CONV.mergeDot;
+      const L = Math.max(B.l, d.l) + 30, R = Math.max(B.r, d.r) + 8;
+      return { l: L + 4, r: R, h: 24 + B.h + d.h + 28, noArrow: true, draw(x, y, c, out) {
+        const joinY = y + 10, top = y + 24 + B.h, m = top + d.h / 2;
+        if (dot) {
+          out.n += `<circle class="n-outline" cx="${r1(x)}" cy="${r1(joinY)}" r="6" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+          out.e += svgLine([[x, y], [x, joinY - 6]], c) + svgArrow(x, joinY - 6, "down", c) + svgLine([[x, joinY + 6], [x, y + 24]], c);
+        } else out.e += svgLine([[x, y], [x, y + 24]], c);
+        out.e += svgArrow(x, y + 24, "down", c);
+        B.draw(x, y + 24, c, out);
+        const i = nodes.push({ type: "decision", stmt: s, x: x - d.l, y: top, w: d.l + d.r, h: d.h }) - 1;
+        out.n += `<g class="g-node ${hooks.cls ? hooks.cls(s, "decision") : ""}" data-i="${i}">${d.draw(x, top, c)}</g>`;
+        const bx = x - (dot ? 6 : 0);
+        edge(s, "true", [[x - d.l, m], [x - L, m], [x - L, joinY], [bx, joinY]], c, out, "right");
+        edge(s, "false", [[x, top + d.h], [x, top + d.h + 28]], c, out);
+        out.n += lbl(x - d.l - 18, m - 10, true, c) + lbl(x + 24, top + d.h + 12, false, c);
+      } };
+    }
     if ((s.k === "while" || s.k === "for") && LOOP_STYLE === "old") {
       // نمایش قدیمی: [init] → ○ → ◇ شرط → (True) بدنه [→ update] → برگشت به ○ ؛ False از نوک راست
       const d = shapeBox("decision", s.k === "for" ? s.cond.text : condText(s.cond)), B = seq(s.body);
@@ -3142,9 +3202,45 @@ function walkStmts(list, fn, depth, parent) {
   }
 }
 function inputTarget(a) { const e = parseExpr(a); if (e.k !== "var" && e.k !== "index") throw new ParseError("ورودی «" + a + "» باید متغیر یا خانه‌ی آرایه باشد.", 0); return e; }
+const declRowsOf = s => s.k === "decl" ? [s] : s.k === "multi" && s.sub === "decl" ? s.body : [];
+/* آیا این دستور تعریفی است که موتور سریع نمی‌شناسد؟ (داخل بلوک، یا دیرهنگام و دارای مقدار) */
+function lateDecl(body, s) {
+  if (!declRowsOf(s).length) return false;
+  const i = body.indexOf(s);
+  if (i < 0) return true;
+  return body.slice(0, i).some(x => !declRowsOf(x).length) && declRowsOf(s).some(r => r.vars.some(v => v.init != null && v.init !== ""));
+}
+/* متغیری که داخل یک بلوک تعریف شده، بیرون از آن دیده نمی‌شود (مثل C) */
+function scopeCheck(body, add) {
+  const inner = new Set();
+  walkStmts(body, (s, depth) => { if (depth) for (const r of declRowsOf(s)) r.vars.forEach(v => inner.add(v.name)); });
+  if (!inner.size) return;
+  const used = (e, out) => { if (!e || typeof e !== "object") return; if ((e.k === "var" || e.k === "index") && inner.has(e.name)) out.add(e.name); Object.values(e).forEach(v => used(v, out)); };
+  const parse = (src, out, fn) => { try { used(fn(src), out); } catch (e) {} };
+  const visit = (list, visible) => {
+    for (const s of list) {
+      if (declRowsOf(s).length) { for (const r of declRowsOf(s)) r.vars.forEach(v => visible.add(v.name)); continue; }
+      const out = new Set();
+      for (const r of s.k === "multi" ? s.body : [s]) {
+        if (r.k === "assign") used(r.expr, out);
+        if (r.k === "callstmt") used(r.call, out);
+        if (r.k === "return") used(r.value, out);
+        if (r.k === "input") r.args.forEach(a => parse(a, out, inputTarget));
+        if (r.k === "output") r.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) parse(a, out, parseExpr); });
+      }
+      if (s.k === "if" || s.k === "while") used(s.cond.e, out);
+      if (s.k === "for") [s.init, s.cond, s.step].forEach(e => used(e, out));
+      out.forEach(n => { if (!visible.has(n)) add("error", s, `متغیر «${n}» داخل یک بلوک تعریف شده و این‌جا دیده نمی‌شود.`); });
+      if (s.k === "if") { visit(s.then, new Set(visible)); visit(s.else || [], new Set(visible)); }
+      if (s.k === "while" || s.k === "for") visit(s.body, new Set(visible));
+    }
+  };
+  visit(body, new Set());
+}
 function staticCheck(prog, opt) {
   const free = !!(opt && opt.free); // برای رسمِ آزاد: جای تعریف و return و بدنه‌ی حلقه بررسی نمی‌شود
   const errs = [], funcs = new Map(), seen = new Set();
+  const rules = free ? { declFirst: "off", doWhile: CONV.rules.doWhile } : CONV.rules;
   for (const f of prog.funcs) {
     if (seen.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `تابع «${f.name}» بیش از یک بار تعریف شده است.` });
     if (RESERVED.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `«${f.name}» کلمه‌ی رزروشده است.` });
@@ -3178,7 +3274,7 @@ function staticCheck(prog, opt) {
     for (const s of f.body) {
       const declRows = s.k === "decl" ? [s] : s.k === "multi" && s.sub === "decl" ? s.body : []; // شکل تعریف چندسطری
       if (declRows.length) {
-        if (seenOther && !free) add("warning", s, "تعریف متغیر باید بلافاصله بعد از start باشد.");
+        if (seenOther && !free && rules.declFirst !== "off") add("warning", s, "تعریف متغیر باید بلافاصله بعد از start باشد.");
         // متغیرها به ترتیب تعریف می‌شوند؛ مقدار اولیه فقط از متغیرهای قبلی (یا پارامترها) مجاز است — مثل خود اجرا
         for (const row of declRows) for (const v of row.vars) {
           declare(v.name, s);
@@ -3190,16 +3286,20 @@ function staticCheck(prog, opt) {
       }
       else seenOther = true;
     }
+    // تعریف‌های داخل بلوک‌ها هم متغیرند (فقط داخل همان بلوک دیده می‌شوند)
+    walkStmts(f.body, (s, depth, parent) => { if (depth && s.k === "decl") for (const v of s.vars) declare(v.name, s); });
+    scopeCheck(f.body, add);
     walkStmts(f.body, (s, depth, parent) => {
       const o = parent && parent.k === "multi" ? parent : s; // خطای سطرهای یک شکل روی خود شکل نشان داده می‌شود
       if ((s.k === "decl" || (s.k === "multi" && s.sub === "decl")) && depth && !(parent && parent.k === "multi"))
-        add("error", o, "تعریف متغیر داخل شرط یا حلقه مجاز نیست.");
+        if (rules.declFirst !== "off") add(rules.declFirst === "error" ? "error" : "warning", o, "تعریف متغیر داخل شرط یا حلقه در این قرارداد مجاز نیست.");
       if (s.k === "assign") visit(s.expr, o, false);
       if (s.k === "callstmt") visit(s.call, o, false);
       if (s.k === "input") s.args.forEach(a => text(a, o, x => visit(inputTarget(x), o, true)));
       if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => visit(parseExpr(x), o, true)); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
+      if (s.post && rules.doWhile !== "off") add(rules.doWhile === "error" ? "error" : "warning", s, "do-while در قرارداد «" + CONV.short + "» نیست.");
       if (!free && (s.k === "while" || s.k === "for") && !s.body.length) add("error", o, "بدنه‌ی حلقه خالی است.");
       if (s.k === "return") {
         if (isMain) add("error", s, "return فقط در زیرفلوچارت مجاز است.");
@@ -3272,8 +3372,15 @@ function* runProgram(prog, opt) {
       fr.vars.set(d.name, { type: d.type, cells });
     }
   }
+  /* تعریف‌های ابتدای بدنه از همان آغاز انجام می‌شوند؛ تعریفی که بعد از دستورهای دیگر آمده و مقدار اولیه دارد، وقتی به آن برسیم */
+  const hoisted = new WeakSet();
   function* declare(fr, body) {
+    let late = false;
     for (const s of body) {
+      const rows = s.k === "decl" ? [s] : s.k === "multi" && s.sub === "decl" ? s.body : null;
+      if (!rows) { late = true; continue; }
+      if (late && rows.some(r => r.vars.some(v => v.init != null && v.init !== ""))) continue;
+      hoisted.add(s);
       if (s.k === "decl") yield* declOne(fr, s);
       else if (s.k === "multi" && s.sub === "decl") for (const row of s.body) yield* declOne(fr, row); // تعریفِ چندسطری در یک شکل
     }
@@ -3403,7 +3510,7 @@ function* runProgram(prog, opt) {
         yield { ev: "output", frame: fr, stmt: hd, text: parts.join(" ") };
         break;
       }
-      case "decl": break; // تعریف‌ها هنگام ساخته‌شدن فریم (declare) انجام شده‌اند
+      case "decl": break;
     }
   }
   /* اجرای مستقیمِ گرافِ رسم‌شده: فلش‌ها دنبال می‌شوند، حتی اگر ساختار if/حلقه نداشته باشند.
@@ -3447,6 +3554,14 @@ function* runProgram(prog, opt) {
         }
         continue;
       }
+      if (s.k === "while" && s.post) {
+        for (;;) {
+          const r = yield* exec(fr, s.body); if (r) return r;
+          yield* node(fr, s);
+          if (!(yield* test(fr, s))) break;
+        }
+        continue;
+      }
       if (s.k === "while") {
         for (;;) {
           yield* node(fr, s);
@@ -3460,6 +3575,7 @@ function* runProgram(prog, opt) {
         case "if": { const r = yield* exec(fr, (yield* test(fr, s)) ? s.then : (s.else || [])); if (r) return r; break; }
         case "assign": yield* assign(fr, s.expr, s); break;
         case "multi": { // چند دستور در یک شکل: به‌ترتیب اجرا می‌شوند؛ سطرهای خروجی هرکدام یک خط چاپ می‌کنند
+          if (s.sub === "decl") { if (!hoisted.has(s)) for (const row of s.body) yield* declOne(fr, row); break; }
           for (let i = 0; i < s.body.length; i++) {
             if (i) { if (s.sub === "output") yield { ev: "newline", frame: fr, stmt: s }; yield* node(fr, s); }
             yield* execRow(fr, s.body[i], s);
@@ -3481,6 +3597,7 @@ function* runProgram(prog, opt) {
           yield { ev: "output", frame: fr, stmt: s, text: parts.join(" ") };
           break;
         }
+        case "decl": if (!hoisted.has(s)) yield* declOne(fr, s); break; // تعریف‌های ابتدای بدنه در declare انجام شده‌اند
         case "newline": yield { ev: "newline", frame: fr, stmt: s }; break;
         case "conceptual": yield { ev: "output", frame: fr, stmt: s, text: s.text }; break;
         case "callstmt": if (s.call.name in BUILTIN && !funcs.has(s.call.name)) yield* evalE(fr, s.call); else yield* call(fr, s.call); break;
@@ -4886,22 +5003,23 @@ function slotAfterSelection() {
   return { list: flowDef(S.flow).body, index: endIndex() };
 }
 const NAMES = { if: "شرط", while: "حلقه while", for: "حلقه for", decl: "تعریف متغیر", input: "ورودی", output: "خروجی", newline: "سطر جدید", assign: "انتساب", callstmt: "فراخوانی", return: "بازگشت", conceptual: "دستور توصیفی", multi: "شکل چنددستوری" };
+const nameOf = s => s.k === "while" && s.post ? "حلقه do-while" : NAMES[s.k];
 const INSERT_ITEMS = [["decl", "تعریف متغیر", "int a, b"], ["input", "ورودی", "input(x)"], ["output", "خروجی", "output(x)"], ["newline", "سطر جدید", "newline"],
-  ["assign", "انتساب / محاسبه", "c = a + b"], ["if", "شرط if / else", "a > b"], ["for", "حلقه for", "تکرار مشخص"], ["while", "حلقه while", "تکرار نامشخص"],
+  ["assign", "انتساب / محاسبه", "c = a + b"], ["if", "شرط if / else", "a > b"], ["for", "حلقه for", "تکرار مشخص"], ["while", "حلقه while", "تکرار نامشخص"], ["dowhile", "حلقه do-while", "حداقل یک بار"],
   ["call", "فراخوانی تابع", "f(a) یا c = f(a)"], ["do", "دستور توصیفی", "مفهومی"]];
 const ICONS = {
   decl: `<rect x="4" y="2" width="26" height="16"/><path d="M4 6h26"/>`, input: `<polygon points="4,9 12,2 30,2 30,18 4,18"/>`,
   output: `<polygon points="9,3 32,3 25,17 2,17"/>`, newline: `<polygon points="9,3 32,3 25,17 2,17"/><path d="M22 7v4h-9l3-3m-3 3l3 3"/>`,
   assign: `<rect x="4" y="3" width="26" height="14"/>`, if: `<polygon points="17,2 33,10 17,18 1,10"/>`,
   for: `<rect x="2" y="2" width="18" height="16"/><path d="M2 10h18"/><polygon points="20,2 32,10 20,18"/>`,
-  while: `<polygon points="2,3 25,3 33,10 25,17 2,17"/><path d="M6 3v14"/>`, call: `<rect x="3" y="3" width="28" height="14"/><path d="M7 3v14M27 3v14"/>`,
+  while: `<polygon points="2,3 25,3 33,10 25,17 2,17"/><path d="M6 3v14"/>`, dowhile: `<polygon points="17,7 31,13 17,19 3,13"/><path d="M3 13V2h13"/>`, call: `<rect x="3" y="3" width="28" height="14"/><path d="M7 3v14M27 3v14"/>`,
   do: `<rect x="4" y="3" width="26" height="14"/><path d="M9 8h16M9 12h10"/>` };
 const ICONS_OLD = { // نمایش قدیمی حلقه: دایره‌ی ورودی + لوزی شرط (for: مقداردهی هم دارد)
   while: `<circle cx="17" cy="3.5" r="2.5"/><path d="M17 6v1"/><polygon points="17,7 31,13 17,19 3,13"/>`,
   for: `<rect x="1" y="1" width="12" height="6"/><path d="M13 4h4.5"/><circle cx="20" cy="4" r="2.5"/><path d="M20 6.5v.5"/><polygon points="20,7 32,13 20,19 8,13"/>` };
 const insIcon = k => (CONV.icons && CONV.icons[k]) || (LOOP_STYLE === "old" && ICONS_OLD[k]) || ICONS[k];
 function openInsertMenu(slot) {
-  openSheet("درج دستور", `<div class="insert-grid">${INSERT_ITEMS.map(([k, n, h]) => `<button class="insert-card" data-ins="${k}"><svg class="mini-shape" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${insIcon(k)}</svg><span>${n}</span><small>${h}</small></button>`).join("")}</div>`);
+  openSheet("درج دستور", `<div class="insert-grid">${INSERT_ITEMS.filter(([k]) => k !== "dowhile" || CONV.rules.doWhile === "off").map(([k, n, h]) => `<button class="insert-card" data-ins="${k}"><svg class="mini-shape" viewBox="0 0 34 20" fill="none" stroke="currentColor" stroke-width="1.4">${insIcon(k)}</svg><span>${n}</span><small>${h}</small></button>`).join("")}</div>`);
   if (S.clip && S.clip.length) {
     const g = $("#sheet .insert-grid"), b = document.createElement("button");
     b.className = "insert-card"; b.style.cssText = "grid-column:1/-1;height:46px;min-height:0;font-weight:700;color:var(--accent);border-color:var(--accent)"; b.dataset.paste = "1";
@@ -4911,7 +5029,7 @@ function openInsertMenu(slot) {
   $$("#sheet .insert-card[data-ins]").forEach(b => b.onclick = () => { closeSheet(); doInsert(b.dataset.ins, slot); });
 }
 function defaultStmt(kind) {
-  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}",
+  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}", dowhile: "do {\n} while (x > 0)",
     call: "call " + ((S.prog.funcs[0] && S.prog.funcs[0].name) || "f") + "(" + (S.prog.funcs[0] ? S.prog.funcs[0].params.map(p => p.name).join(", ") : "") + ")", do: 'do "متن دستور"' }[kind];
   return parseProgram("main {\n" + code + "\n}").main.body[0];
 }
@@ -4921,7 +5039,7 @@ function doInsert(kind, slot) {
   // a new statement is only added when its form is saved
   editStmt(st, () => {
     let { list, index } = slot;
-    if (st.k === "decl" || (st.k === "multi" && st.sub === "decl")) {
+    if ((st.k === "decl" || (st.k === "multi" && st.sub === "decl")) && CONV.rules.declFirst !== "off") {
       list = flowDef(S.flow).body; index = 0;
       while (list[index] && list[index].k === "decl") index++;
       if (slot.list !== list || slot.index !== index) toast("تعریف متغیر طبق قرارداد در ابتدای فلوچارت قرار گرفت.");
@@ -4934,19 +5052,19 @@ function removeStmt(stmt, force) {
   if (stmt.k === "return") { toast("return پایان زیرفلوچارت است و حذف نمی‌شود.", "err"); return; }
   let inner = 0; walkStmts([stmt], () => inner++);
   if (!force && inner > 1) {
-    openModal("حذف ساختار", `<p style="line-height:2">حذف «${NAMES[stmt.k]}» کل ساختار و ${faNum(inner - 1)} دستور داخل آن را حذف می‌کند.</p>`,
+    openModal("حذف ساختار", `<p style="line-height:2">حذف «${nameOf(stmt)}» کل ساختار و ${faNum(inner - 1)} دستور داخل آن را حذف می‌کند.</p>`,
       [{ label: "حذف کن", primary: true, fn: () => { closeModal(); removeStmt(stmt, true); } }, { label: "انصراف", fn: closeModal }]);
     return;
   }
-  mutate(() => { const c = findCtx(stmt); c.list.splice(c.index, 1); S.sel = null; S.breakpoints.delete(stmt); }, "حذف «" + (NAMES[stmt.k] || "شکل") + "»");
-  toast("«" + (NAMES[stmt.k] || "شکل") + "» حذف شد.", "", { label: "برگردان", fn: undo });
+  mutate(() => { const c = findCtx(stmt); c.list.splice(c.index, 1); S.sel = null; S.breakpoints.delete(stmt); }, "حذف «" + (nameOf(stmt) || "شکل") + "»");
+  toast("«" + (nameOf(stmt) || "شکل") + "» حذف شد.", "", { label: "برگردان", fn: undo });
 }
 function moveStmt(stmt, dir) {
   const c = stmt && findCtx(stmt);
   if (!c) return;
   const j = c.index + dir, other = c.list[j];
   if (stmt.k === "return" || !other || other.k === "return") { toast("در این جهت جابه‌جایی ممکن نیست."); return; }
-  mutate(() => { c.list[c.index] = other; c.list[j] = stmt; }, "جابه‌جایی «" + (NAMES[stmt.k] || "شکل") + "»");
+  mutate(() => { c.list[c.index] = other; c.list[j] = stmt; }, "جابه‌جایی «" + (nameOf(stmt) || "شکل") + "»");
 }
 const cloneStmt = s => parseProgram("main {\n" + serStmt(s, 0).replace(/\n{2,}/g, "\n") + "\n}").main.body[0];
 function cmMode() { return S.showCm === false ? "off" : S.cmIcons ? "icons" : "full"; }
@@ -4977,7 +5095,7 @@ function pasteAt(slot) {
   if (!S.clip || !S.clip.length) return;
   const sts = S.clip.map(cloneStmt), n = sts.length;
   mutate(() => { slot.list.splice(slot.index, 0, ...sts); S.sel = sts[n - 1]; S.multi = n > 1 ? sts : null; S.anchor = sts[0]; },
-    n > 1 ? "چسباندن " + faNum(n) + " شکل" : "چسباندن «" + (NAMES[sts[0].k] || "شکل") + "»");
+    n > 1 ? "چسباندن " + faNum(n) + " شکل" : "چسباندن «" + (nameOf(sts[0]) || "شکل") + "»");
   toast(n > 1 ? faNum(n) + " شکل چسبانده شد." : "چسبانده شد.");
 }
 function pasteClip() { pasteAt(slotAfterSelection()); }
@@ -5233,7 +5351,7 @@ function editStmt(st, onSave) {
       mutate(() => {
         // جایگزینی کامل شکل (وقتی نوع/ساختار عوض می‌شود): بقایای ساختار قبلی (مثل body/sub شکل چندسطری) نباید بماند
         if (n.k) for (const key of ["sub", "body", "vars", "args", "expr", "call", "value", "text", "cond", "init", "step", "then", "else", "target", "op"]) if (!(key in n)) delete st[key];
-        Object.assign(st, n); if (onSave) onSave(); else S.sel = st; }, (onSave ? "افزودن «" : "ویرایش «") + (NAMES[callLike ? "callstmt" : kind] || "شکل") + "»");
+        Object.assign(st, n); if (onSave) onSave(); else S.sel = st; }, (onSave ? "افزودن «" : "ویرایش «") + ((st.post ? nameOf(st) : NAMES[callLike ? "callstmt" : kind]) || "شکل") + "»");
     } catch (e) {
       // خطای درون‌فرمی: پیام دقیق زیر فیلد + کادر قرمز + مکان‌نما نزدیک محل خطا (به‌جای توست کلی که محل خطا را نشان نمی‌داد)
       const f = last || $("#modal-body input, #modal-body textarea");
@@ -5251,7 +5369,7 @@ function editStmt(st, onSave) {
       else toast(e.message, "err");
     }
   };
-  openModal((onSave ? "دستور جدید: " : "ویرایش ") + NAMES[callLike ? "callstmt" : kind], html, [{ label: "ذخیره", primary: true, fn: apply }, { label: "انصراف", fn: closeModal }]);
+  openModal((onSave ? "دستور جدید: " : "ویرایش ") + (st.post ? nameOf(st) : NAMES[callLike ? "callstmt" : kind]), html, [{ label: "ذخیره", primary: true, fn: apply }, { label: "انصراف", fn: closeModal }]);
   let last = $("#modal-body input, #modal-body textarea");
   $$("#modal-body input, #modal-body textarea").forEach(i => {
     i.onfocus = () => last = i;
@@ -5611,6 +5729,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
     const flCtx = flowsDef.map((fl, fi) => {
       walkStmts(fl.body, s => {
         if ((s.k === "if" || s.k === "while") && s.cond.k === "concept") throw NC; // برنامه‌ی مفهومی → مفسر
+        if (lateDecl(fl.body, s)) throw NC; // تعریفِ داخل بلوک یا با مقدار بعد از دستورها → مفسر
         if (!sIdx.has(s)) { sIdx.set(s, stmts.length); stmts.push(s); sflows.push(fl.name); }
       });
       const scope = new Map();
@@ -5807,6 +5926,14 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           }
           case "while": {
             out.push(pad + "for (;;) {");
+            if (s.post) {
+              emitStmts(s.body, ctx, ind + 1, out);
+              out.push(pad + "  CH.st(" + si + ");");
+              const P = emitE(s.cond.e, ctx), tp = tmp(ctx);
+              out.push(pad + "  " + tp + " = (" + val(P) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + tp + ", " + si + ");");
+              out.push(pad + "  if (!" + tp + ") break;");
+              out.push(pad + "}"); break;
+            }
             out.push(pad + "  CH.st(" + si + ");");
             const C0 = emitE(s.cond.e, ctx), t0 = tmp(ctx);
             out.push(pad + "  " + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + t0 + ", " + si + ");");
@@ -6895,6 +7022,12 @@ function genCode0(prog, lang, opt) {
         if (!PY) put(n, "}");
         break;
       case "while":
+        if (s.post) {
+          put(n, PY ? "while True:" : "do {");
+          block(s.body, n + 1);
+          if (PY) { put(n + 1, `if not (${cond(s.cond)}):`); put(n + 2, "break"); } else put(n, `} while (${cond(s.cond)});`);
+          break;
+        }
         put(n, PY ? `while ${cond(s.cond)}:` : `while (${cond(s.cond)}) {`);
         block(s.body, n + 1);
         if (!PY) put(n, "}");
@@ -6915,7 +7048,7 @@ function genCode0(prog, lang, opt) {
   function collect(f) {
     sc = new Map();
     (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr }));
-    for (const s of expand(f.body)) if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null }));
+    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null })); });
   }
   let cur = { ret: "int" };
   const protos = [], fnLines = [];
@@ -7330,6 +7463,12 @@ function genNat(prog, lang, opt) {
         break;
       }
       case "while":
+        if (s.post) {
+          put(n, PY ? "while True:" : "do {");
+          block(s.body, n + 1);
+          if (PY) { put(n + 1, `if not (${cond(s.cond)}):`); put(n + 2, "break"); } else put(n, `} while (${cond(s.cond)});`);
+          break;
+        }
         put(n, PY ? `while ${cond(s.cond)}:` : `while (${cond(s.cond)}) {`);
         block(s.body, n + 1);
         if (!PY) put(n, "}");
@@ -7350,7 +7489,7 @@ function genNat(prog, lang, opt) {
   function collect(f) {
     sc = new Map();
     (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr }));
-    for (const s of expand(f.body)) if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arrLen: d.arrLen, arr: d.arrLen != null }));
+    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arrLen: d.arrLen, arr: d.arrLen != null })); });
     escapes = new Set(); scanEscapes(f.body, []);
     (f.params || []).forEach(p => escapes.add(p.name));
   }
@@ -7413,7 +7552,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-25a"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-25b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -8397,6 +8536,7 @@ function buildFlow(f, fi, names, anyLoop) {
     const list = [];
     for (;;) {
       const n = byId.get(edge.to);
+      if (loop && loop.bottom === n) return { list, stop: "do" }; // رسیدن به شرطِ پایینِ do-while
       if (edge.in === "back") {
         if (n === loop) return { list, stop: "back" };
         fail("فلشِ برگشت به حلقه‌ی اشتباهی وصل شده؛ حلقه‌های تو در تو را از داخل به بیرون ببند.", n);
@@ -8405,6 +8545,19 @@ function buildFlow(f, fi, names, anyLoop) {
         if (isBack(edge)) {
           if (n === loop) return { list, stop: "back" };
           fail("فلشِ برگشت به دایره‌ی حلقه‌ی اشتباهی وصل شده؛ حلقه‌های تو در تو را از داخل به بیرون ببند.", n);
+        }
+        /* do-while: خروجیِ True یک لوزیِ پایین مستقیماً به همین دایره برمی‌گردد */
+        const back = f.edges.find(e => e.to === n.id && e.port === "true" && isBack(e) && byId.get(e.from).type === "decision");
+        const bottom = back && byId.get(back.from);
+        if (bottom && bottom.id !== out(n, "next").to) {
+          if (visited.has(n.id)) fail("مسیرها نامنظم‌اند.", n);
+          visited.add(n.id);
+          const body = seq(out(n, "next"), { bottom });
+          if (body.stop !== "do" || !body.list.length) fail("بدنه‌ی do-while باید از دایره شروع شود و به لوزیِ شرط برسد.", bottom);
+          visited.add(bottom.id);
+          list.push({ k: "while", post: true, cond: parsed(bottom).cond, body: body.list, _node: bottom.id });
+          edge = out(bottom, "false");
+          continue;
         }
         if (!anyLoop && LOOP_STYLE !== "old") fail("این الگوی «حلقه با لوزی و دایره» نمایش قدیمی است؛ طبق قرارداد جدید از شکل for یا while استفاده کن (یا نمایش قدیمی را روشن کن).", n);
         if (visited.has(n.id)) fail("مسیرها نامنظم‌اند.", n);
@@ -8455,7 +8608,7 @@ function buildDrawing() {
   const names = new Set(D.flows.slice(1).map(f => f.name));
   const bodies = D.flows.map((f, i) => buildFlow(f, i, names));
   const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
-  const err = staticCheck(prog)[0]; // warnings count too: declarations must come first
+  const err = staticCheck(prog).find(e => !(e.level === "warning" && e.msg.includes("do-while"))); // warnings count too: declarations must come first
   if (err) {
     const fi = Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow));
     throw new DrawError(err.msg, fi, err.stmt && err.stmt._node);
