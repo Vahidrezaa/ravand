@@ -1169,7 +1169,7 @@ decl int n = 10, s = 0
 <td><code>s += x</code>، <code>n -= 1</code>، <code>p *= 2</code>، <code>q /= 2</code>، <code>r %= 3</code></td>
 </tr>
 <tr>
-<td>افزایش و کاهش</td>
+<td>افزایش و کاهش (قرارداد درس ندارد)</td>
 <td><code>i++</code>، <code>--n</code>، <code>A[k]++</code> (فقط به‌صورت دستورِ جدا، نه داخل عبارت)</td>
 </tr>
 <tr>
@@ -1189,7 +1189,7 @@ decl int n = 10, s = 0
 <td><code>if (a &gt; b) { ... } else { ... }</code></td>
 </tr>
 <tr>
-<td>شرط چندحالته</td>
+<td>شرط چندحالته (قرارداد درس ندارد)</td>
 <td><code>if (...) { ... } else if (...) { ... } else { ... }</code></td>
 </tr>
 <tr>
@@ -1201,7 +1201,7 @@ decl int n = 10, s = 0
 <td><code>for (i = 1; i &lt;= n; i = i + 1) { ... }</code></td>
 </tr>
 <tr>
-<td>حلقه do-while</td>
+<td>حلقه do-while (قرارداد درس ندارد)</td>
 <td><code>do { ... } while (x &gt; 0)</code> (بدنه حداقل یک بار اجرا می‌شود)</td>
 </tr>
 <tr>
@@ -1600,7 +1600,13 @@ do "میانگین را حساب کن"
 </tr>
 <tr>
 <td>استفاده از do-while</td>
-<td>هشدار</td>
+<td>خطا</td>
+<td>آزاد</td>
+<td>آزاد</td>
+</tr>
+<tr>
+<td><code>i++</code>، <code>i--</code> و <code>else if</code></td>
+<td>خطا</td>
 <td>آزاد</td>
 <td>آزاد</td>
 </tr>
@@ -1624,7 +1630,7 @@ do "میانگین را حساب کن"
 </ul>
 <h3>اجرا روی رسم</h3>
 <p>در حالت رسم دکمه‌ی <strong>▶ اجرا</strong> فلوچارت را همان‌طور که کشیده‌ای اجرا می‌کند و فلش‌ها را دنبال می‌کند؛ لازم نیست ساختار if یا حلقه داشته باشد. شکلِ جاری رنگی می‌شود و متغیرها، خروجی و جدول گام‌ها را می‌بینی. «گام بعد»، «خودکار»، «تا آخر» و «از نو» دارد. چند ورودی را می‌توانی یک‌جا با فاصله بدهی.</p>
-<p>حلقه‌ی do-while را این‌طور بکش: دایره‌ی اتصال، بدنه، لوزی؛ فلش True لوزی به همان دایره برگردد و False ادامه بدهد.</p>
+<p>در قراردادهایی که do-while دارند، آن را این‌طور بکش: دایره‌ی اتصال، بدنه، لوزی؛ فلش True لوزی به همان دایره برگردد و False ادامه بدهد.</p>
 <p>اگر رسم ساختار if و حلقه داشته باشد، بعد از «بررسی» می‌توانی آن را به‌صورت برنامه باز کنی و کد C++ / Python و جدول ردیابیِ کامل بگیری. رسمِ بدون ساختار فعلاً فقط در همین حالت رسم اجرا می‌شود.</p>
 <p>تعریف نمادها با پیش‌نمایش رسمی ISO 5807:1985 و قواعد خط‌ها با GOST 19.701-90 (استاندارد ملی روسیه بر پایه‌ی ISO 5807) تطبیق داده شده است؛ متن کاملِ بخشِ قواعدِ خود ISO خوانده نشده. نکته: نمادِ اختصاصی استاندارد برای حلقه «حد حلقه» (Loop limit، دو تکه در ابتدا و انتهای بدنه) است؛ این‌جا for با «آماده‌سازی» و while با «تصمیم» رسم می‌شود. کادر کامنت‌ها هم شکلِ استانداردِ حاشیه‌نویسی نیست.</p>
 <h2 id="ab-16">خروجی به C++‏، Python و C</h2>
@@ -2069,8 +2075,8 @@ function tokenizeExpr(src) {
 // primary := num | str | id | id '(' args ')' | id '[' expr ']' (نمایه) | '[' expr ']' (جزء صحیح) | '(' expr ')'
 function parseExpr(src) {
   // i++ / ++i / A[k]-- به‌صورت دستور: همان i += 1
-  const inc = /^\s*(?:(\+\+|--)\s*([A-Za-z_]\w*(?:\s*\[.*\])?)|([A-Za-z_]\w*(?:\s*\[.*\])?)\s*(\+\+|--))\s*$/.exec(src);
-  if (inc) { const e = parseExpr((inc[2] || inc[3]) + ((inc[1] || inc[4]) === "++" ? " += 1" : " -= 1")); e.text = src.trim(); return e; }
+  const inc = /^\s*(?:(\+\+|--)\s*([A-Za-z_]\w*(?:\s*\[[^=]*\])?)|([A-Za-z_]\w*(?:\s*\[[^=]*\])?)\s*(\+\+|--))\s*$/.exec(src);
+  if (inc) { const e = parseExpr((inc[2] || inc[3]) + ((inc[1] || inc[4]) === "++" ? " += 1" : " -= 1")); e.text = src.trim(); e.inc = true; return e; }
   const toks = tokenizeExpr(src);
   let p = 0;
   const peek = () => toks[p];
@@ -2671,7 +2677,7 @@ const GAP = 40;
 const CONV_COURSE = {
   id: "course", name: "درس (پیش‌فرض)", short: "درس",
   about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
-  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "warn" },
+  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "error", syntax: "error" },
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -2684,7 +2690,7 @@ const CONV_ISO = {
   about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
   shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
   labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
-  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off" },
+  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off", syntax: "off" },
   colors: CONV_COURSE.colors,
   icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
     end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
@@ -2695,7 +2701,7 @@ const CONV_ISO = {
 const CONV_FREE = { ...CONV_COURSE,
   id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
   about: "شکل‌های درس؛ در طراحی آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
-  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off" },
+  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off" },
 };
 const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];
 let CONV = CONV_COURSE;
@@ -2728,7 +2734,7 @@ const CONV_ALLOWED = {
   input: ["card", "slant", "rect"], output: ["slant", "card", "rect"], decision: ["diamond", "hexagon"], for: ["forTri", "hexagon"], while: ["pentagon", "diamond", "hexagon"],
 };
 const SHAPE_NAME = { ellipse: "بیضی / دایره", stadium: "بیضیِ کشیده", rect: "مستطیل", declare: "مستطیل با خط بالا", call: "مستطیل دوخطی", card: "کارتِ گوشه‌بریده", slant: "متوازی‌الاضلاع", diamond: "لوزی", hexagon: "شش‌ضلعی", forTri: "مستطیل و مثلث", pentagon: "پنج‌ضلعی" };
-const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while" };
+const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while", syntax: "i++، i-- و else if" };
 const LEVEL_NAME = { error: "خطا", warn: "هشدار", off: "آزاد" };
 const SHAPE_ICON = {
   ellipse: `<ellipse cx="17" cy="10" rx="13" ry="8"/>`, stadium: `<rect x="3" y="4" width="28" height="12" rx="6"/>`, rect: `<rect x="4" y="3" width="26" height="14"/>`,
@@ -3237,10 +3243,13 @@ function scopeCheck(body, add) {
   };
   visit(body, new Set());
 }
+const usesInc = s => !!((s.expr && s.expr.inc) || (s.k === "for" && ((s.init && s.init.inc) || (s.step && s.step.inc))));
+const incMsg = () => "i++ و i-- در قرارداد «" + CONV.short + "» نیست؛ بنویس i = i + 1 یا i = i - 1.";
 function staticCheck(prog, opt) {
   const free = !!(opt && opt.free); // برای رسمِ آزاد: جای تعریف و return و بدنه‌ی حلقه بررسی نمی‌شود
   const errs = [], funcs = new Map(), seen = new Set();
-  const rules = free ? { declFirst: "off", doWhile: CONV.rules.doWhile } : CONV.rules;
+  const base = opt && opt.rules || CONV.rules;
+  const rules = free ? { declFirst: "off", doWhile: base.doWhile, syntax: base.syntax } : base;
   for (const f of prog.funcs) {
     if (seen.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `تابع «${f.name}» بیش از یک بار تعریف شده است.` });
     if (RESERVED.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `«${f.name}» کلمه‌ی رزروشده است.` });
@@ -3299,6 +3308,11 @@ function staticCheck(prog, opt) {
       if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => visit(parseExpr(x), o, true)); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
+      if (rules.syntax !== "off") {
+        const lv = rules.syntax === "error" ? "error" : "warning";
+        if (usesInc(s)) add(lv, o, incMsg());
+        if (s.elseIf) add(lv, s, "else if در قرارداد «" + CONV.short + "» نیست؛ شرط بعدی را داخل else بنویس.");
+      }
       if (s.post && rules.doWhile !== "off") add(rules.doWhile === "error" ? "error" : "warning", s, "do-while در قرارداد «" + CONV.short + "» نیست.");
       if (!free && (s.k === "while" || s.k === "for") && !s.body.length) add("error", o, "بدنه‌ی حلقه خالی است.");
       if (s.k === "return") {
@@ -5347,6 +5361,8 @@ function editStmt(st, onSave) {
       if (st.k === "conceptual") { if (!a) throw new Error("متن خالی است."); n = { k: "conceptual", text: a.replace(/"/g, "«") }; }
       if (st.k === "if" || st.k === "while") n = { cond: parseCondOrConcept(a, 0) };
       if (st.k === "for") n = (({ init, cond, step }) => ({ init, cond, step }))(parseOne(`for (${a}; ${v("f-b")}; ${v("f-c")}) {\n}`));
+      // در قرارداد سخت‌گیر، همان‌جا در فرم رد می‌شود
+      if (CONV.rules.syntax === "error" && [n, ...(n.body && n.sub ? n.body : [])].some(x => usesInc(st.k === "for" ? { ...x, k: "for" } : x))) throw new Error(incMsg());
       closeModal();
       mutate(() => {
         // جایگزینی کامل شکل (وقتی نوع/ساختار عوض می‌شود): بقایای ساختار قبلی (مثل body/sub شکل چندسطری) نباید بماند
@@ -7552,7 +7568,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-25b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-25c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -8495,6 +8511,8 @@ function countingFor(list, loop) {
   if (before.length > 1) list.push(before.length > 2 ? { ...prev, body: before.slice(0, -1) } : { ...before[0], _node: prev._node });
   return { k: "for", init: made.init, cond: made.cond, step: made.step, body, _node: loop._node };
 }
+/* تمرین‌ها همیشه با قواعد درس داوری می‌شوند */
+const drawRules = () => D && D.ex ? CONV_COURSE.rules : CONV.rules;
 function buildFlow(f, fi, names, anyLoop) {
   const byId = new Map(f.nodes.map(n => [n.id, n]));
   const fail = (msg, n) => { throw new DrawError((fi ? f.name + ": " : "") + msg, fi, n && n.id); };
@@ -8549,7 +8567,7 @@ function buildFlow(f, fi, names, anyLoop) {
         /* do-while: خروجیِ True یک لوزیِ پایین مستقیماً به همین دایره برمی‌گردد */
         const back = f.edges.find(e => e.to === n.id && e.port === "true" && isBack(e) && byId.get(e.from).type === "decision");
         const bottom = back && byId.get(back.from);
-        if (bottom && bottom.id !== out(n, "next").to) {
+        if (bottom && bottom.id !== out(n, "next").to && drawRules().doWhile !== "error") {
           if (visited.has(n.id)) fail("مسیرها نامنظم‌اند.", n);
           visited.add(n.id);
           const body = seq(out(n, "next"), { bottom });
@@ -8608,7 +8626,7 @@ function buildDrawing() {
   const names = new Set(D.flows.slice(1).map(f => f.name));
   const bodies = D.flows.map((f, i) => buildFlow(f, i, names));
   const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
-  const err = staticCheck(prog).find(e => !(e.level === "warning" && e.msg.includes("do-while"))); // warnings count too: declarations must come first
+  const err = staticCheck(prog, { rules: drawRules() })[0]; // warnings count too: declarations must come first
   if (err) {
     const fi = Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow));
     throw new DrawError(err.msg, fi, err.stmt && err.stmt._node);
@@ -8838,7 +8856,7 @@ function analyzeDrawing(rules) {
     run.push({ ...head, body: [], graph: g });
   });
   const pack = list => ({ funcs: list.slice(1), main: list[0] });
-  if (!issues.some(x => x.core)) for (const err of staticCheck(pack(chk), { free: true })) {
+  if (!issues.some(x => x.core)) for (const err of staticCheck(pack(chk), { free: true, rules })) {
     const fi = Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow));
     issues.push({ level: err.level, core: err.level === "error", flow: fi, node: err.stmt && err.stmt._node, msg: err.msg });
   }
@@ -8848,7 +8866,7 @@ function analyzeDrawing(rules) {
     try {
       const bodies = D.flows.map((f, i) => buildFlow(withJoins(f), i, names, CONV.id === "free"));
       const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
-      const err = staticCheck(prog).find(x => x.level === "error");
+      const err = staticCheck(prog, { rules }).find(x => x.level === "error");
       if (err) throw new DrawError(err.msg, Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow)), err.stmt && err.stmt._node);
       structured = prog;
     } catch (e) {
