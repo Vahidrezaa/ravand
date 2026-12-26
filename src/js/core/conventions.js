@@ -231,13 +231,6 @@ async function shareConv(spec) {
   openModal("لینک قرارداد", `<p>هر کسی این لینک را باز کند می‌تواند قرارداد «${esc(spec.name)}» را به برنامه‌اش اضافه کند.${location.protocol === "file:" ? " (برنامه از روی فایل باز شده؛ این لینک فقط روی همین دستگاه کار می‌کند.)" : ""}</p><input id="share-url" readonly dir="ltr" style="width:100%" value="${attr(url)}">`,
     [{ label: "کپی لینک", primary: true, fn: () => copyText(url) }, { label: "بازگشت", fn: openConventions }]);
 }
-/* متنِ قرارداد برای هوش مصنوعی (زبانِ برنامه عوض نمی‌شود؛ فقط رسم) */
-function convPromptNote() {
-  if (CONV.id === "course") return "";
-  return "\n\n=== قرارداد رسمِ فلوچارت (فقط برای توضیح و رسم؛ زبان برنامه همان است) ===\nنام: " + CONV.name + "\n" +
-    CONV_ROLES.map(([r, n]) => `${n}: ${SHAPE_NAME[CONV.shapes[r]]}`).join(" | ") + `\nبرچسب خروجی‌های شرط: ${CONV.labels.t} و ${CONV.labels.f}` +
-    (CONV.mergeDot ? "\nدو شاخه‌ی if در یک دایره‌ی اتصال به هم می‌رسند." : "\nدایره‌ی اتصال بعد از if لازم نیست.");
-}
 const condLabel = v => v ? CONV.labels.t : CONV.labels.f;
 const FA_RE = /[\u0600-\u06FF]/;
 let _measure = null;

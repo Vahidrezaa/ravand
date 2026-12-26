@@ -10,7 +10,7 @@ d tabs ['u-ID', 'u-ID']
 d check ✕
 ✓ رسم با قرارداد «img src=x onerror=alert(1)» سازگار است.
 ▶ اجرا روی همین رسم
- True
+
 d after delete ['u-ID', 1]
 d []
 m bad shapes []
@@ -25,6 +25,6 @@ m tabs ['u-ID', 'u-ID']
 m check ✕
 ✓ رسم با قرارداد «img src=x onerror=alert(1)» سازگار است.
 ▶ اجرا روی همین رسم
- True
+
 m after delete ['u-ID', 1]
 m []

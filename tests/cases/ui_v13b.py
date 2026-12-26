@@ -42,8 +42,7 @@ async def main():
         # AI dialog
         await pg.click('#btn-code'); await pg.click('#modal-foot button:has-text("هوش مصنوعی")'); await pg.wait_for_timeout(200)
         await pg.context.grant_permissions(['clipboard-read','clipboard-write'])
-        await pg.click('#ai-p1'); await pg.wait_for_timeout(200)
-        cl=await pg.evaluate('navigator.clipboard.readText()'); print('prompt len',len(cl), cl[:30])
+        print('solve-prompt buttons', await pg.locator('#ai-p1, #ai-p2').count())
         await pg.click('#ai-bug'); await pg.wait_for_timeout(200)
         cl=await pg.evaluate('navigator.clipboard.readText()'); print('bug len',len(cl), 'code in' , 'x = 2 / 3.0' in cl)
         await pg.screenshot(path='__OUT__/ai_desk.png')

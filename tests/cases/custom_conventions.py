@@ -37,7 +37,7 @@ async def main():
             await pg.evaluate('openDraw("free")'); await pg.wait_for_timeout(300)
             await pg.evaluate('D.flows=[{name:"main",ret:null,params:"",nodes:[{id:"a",type:"start",text:"",x:200,y:0},{id:"d",type:"declare",text:"int i",x:200,y:80},{id:"f",type:"for",text:"i = 0; i < 3; i = i + 1",x:200,y:170},{id:"p",type:"output",text:"i",x:200,y:300},{id:"e",type:"end",text:"",x:420,y:420}],edges:[{from:"a",port:"next",to:"d",in:"top"},{from:"d",port:"next",to:"f",in:"top"},{from:"f",port:"true",to:"p",in:"top"},{from:"p",port:"next",to:"f",in:"back"},{from:"f",port:"false",to:"e",in:"top"}]}]; D.cur=0; drawPalette(); drawAll(); drawFit(); checkDrawing()')
             await pg.wait_for_timeout(300); await pg.screenshot(path=f'v144/draw_{tag}.png')
-            print(tag,'check',await pg.evaluate('$("#d-result").innerText.slice(0,80)'), await pg.evaluate('convPromptNote().length>100'))
+            print(tag,'check',await pg.evaluate('$("#d-result").innerText.slice(0,80)'))
             await pg.evaluate('closeDraw(); openConventions()'); await pg.click(f'[data-rm] >> nth=0'); await pg.click('#modal-foot button.primary'); await pg.wait_for_timeout(300)
             print(tag,'after delete',await pg.evaluate('[CONV.id, MY_CONVS.length]'))
             print(tag,errs); await ctx.close()
