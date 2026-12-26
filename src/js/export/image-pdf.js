@@ -48,8 +48,10 @@ function exportProjects() { // پروژه‌های انتخاب‌شده برا�
   return ids.map(id => {
     if (id === TABS.active) return { name: S.name, prog: S.prog, inputs: S.inputs, flow: S.flow, live: true, conv: CONV.id };
     const rec = TABS.list.find(x => x.id === id);
-    try { return { name: rec.name || "بدون‌نام", prog: parseProgram(rec.text), inputs: rec.inputs || [], flow: "main", live: false, conv: rec.conv || "course" }; } catch (e) { return null; }
-  }).filter(Boolean);
+    const name = rec.name || "بدون‌نام";
+    try { return { name, prog: parseProgram(rec.text), inputs: rec.inputs || [], flow: "main", live: false, conv: rec.conv || "course" }; }
+    catch (e) { throw new Error("پروژه‌ی «" + name + "» خوانده نشد و در خروجی نمی‌آید؛ تیک آن را بردار. (" + e.message + ")"); } // بی‌صدا حذفش نمی‌کنیم
+  });
 }
 /* اجرای بی‌صدا (بدون دست‌زدن به صفحه) برای ساختن جدول ردیابیِ پروژه‌های غیرفعال */
 function silentTraceTables(prog, inputs) {
@@ -80,7 +82,15 @@ function textItem(lines, c, size) {
   const w = Math.max(200, ...lines.map(x => textWidth(x) + 60)), h = lines.length * 24 + 4;
   return { inner: lines.map((x, i) => svgText(w / 2, 14 + i * 24, x, c.text, i ? 12 : size || 16)).join(""), w, h };
 }
-function exportDoc() { // [{name, items}] — هر پروژه یک بخش
+function headerLines(name, multi) { // سربرگ؛ عنوانِ خودکار = نام همان پروژه (در چندپروژه‌ای نام هر کدام جداگانه نوشته می‌شود)
+  const title = EXP.title === EXP.titleAuto ? (multi ? "" : name) : EXP.title;
+  return [title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
+}
+function exportName() { // نام فایلِ خروجی از روی پروژه‌های انتخاب‌شده، نه فقط پروژه‌ی باز
+  const projs = exportProjects();
+  return projs.length > 1 ? "مجموعه " + faNum(projs.length) + " پروژه" : safeName(projs[0].name);
+}
+function exportDoc(once) { // [{name, items}] — هر پروژه یک بخش؛ once: سربرگ فقط یک بار (تصویر یکپارچه)
   const c = EXP.style === "bw" ? BW : LIGHT, projs = exportProjects(), multi = projs.length > 1, parts = contentParts(), doc = [];
   const convWas = CONV.id;
   try {
@@ -100,17 +110,16 @@ function exportDoc() { // [{name, items}] — هر پروژه یک بخش
     }
     if (CONV.custom && names.length) { const cn = textItem(["قرارداد رسم: " + CONV.name + " (تغییریافته از " + convBase(CONV.base).short + ")"], c, 11); cn.glue = true; cn.kind = "head"; items.unshift(cn); }
     if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; ti.kind = "head"; items.unshift(ti); }
-    doc.push({ name: p.name, items });
-  }
-  if (EXP.header && doc.length && doc[0].items.length) {
-    const lines = [EXP.title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
-    if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; doc[0].items.unshift(hi); }
+    if (EXP.header && (!once || !doc.length)) { const lines = headerLines(p.name, multi); if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; hi.info = true; items.unshift(hi); } }
+    // سطرِ کوچکِ بالای صفحه‌های ادامه، تا نام دانشجو روی همه‌ی برگه‌ها باشد
+    const run = EXP.header ? [EXP.student, EXP.sid].filter(Boolean) : [];
+    doc.push({ name: p.name, items, run: run.length ? run.concat(multi && p.name ? [p.name] : []).join("  |  ") : "" });
   }
   } finally { setConvention(convWas); }
   return doc;
 }
 const flowDefOf = (prog, name) => name === "main" ? prog.main : prog.funcs.find(f => f.name === name);
-function exportItems() { return exportDoc().flatMap(d => d.items); }
+function exportItems() { return exportDoc(true).flatMap(d => d.items); }
 function wrapSvg(inner, w, h, transparent, light) {
   // حالت «سبک»: فونت جاسازی نمی‌شود (حجم کم)؛ متن‌ها با فونت سیستمِ خانواده‌ی Vazirmatn/Tahoma رندر می‌شوند
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><style>${ligCss()}${light ? "svg text{font-family:Vazirmatn,Tahoma,sans-serif}" : fontCss()}</style>${transparent ? "" : `<rect width="100%" height="100%" fill="#ffffff"/>`}${inner}</svg>`;
@@ -172,12 +181,15 @@ function splitForPage(it, aw, ah, fullH) {
 }
 function buildPages(doc, pw, ph) { // چیدمانِ مشترکِ PDF برداری و تصویری: هر صفحه = فهرستی از قطعه‌های SVG با مختصات
   const M = 28, aw = pw - 2 * M, ah = ph - 2 * M - 14, pages = [];
-  const newPage = () => { const p = { els: [], y: 0 }; pages.push(p); return p; };
+  let run = "";
+  const newPage = () => { const p = { els: [], y: 0, run }; pages.push(p); return p; };
   for (const proj of doc) {
+    run = proj.run || "";
     let items = proj.items, cur = null;
     const charts = items.filter(i => i.kind === "chart");
     if (EXP.fit === "one" && charts.length) { // سربرگ + همه‌ی فلوچارت‌های پروژه کنار هم در «یک» صفحه
       const pg = newPage(); let y = 0;
+      if (items.some(i => i.info)) pg.run = ""; // این صفحه خودش سربرگ دارد
       for (const h of items.filter(i => i.kind === "head")) { const w = Math.ceil(h.w), hh = Math.ceil(h.h), sc = Math.min(1, aw / w); pg.els.push({ inner: h.inner, w, top: 0, part: hh, sc, x: M + (aw - w * sc) / 2, y: M + y }); y += hh * sc + 8; }
       const GAP = 28, ws = charts.map(c => Math.ceil(c.w)), hs = charts.map(c => Math.ceil(c.h));
       const rowW = ws.reduce((a, b) => a + b, 0) + GAP * (charts.length - 1), rowH = Math.max(...hs);
@@ -192,6 +204,7 @@ function buildPages(doc, pw, ph) { // چیدمانِ مشترکِ PDF بردار
       for (const pc of splitForPage(it, aw, avail, ah)) {
         const hh = pc.part * pc.sc;
         if (!cur || (cur.y + hh > ah && cur.els.length)) cur = newPage();
+        if (it.info) cur.run = "";
         cur.els.push({ inner: pc.inner, w: pc.w, top: pc.top, part: pc.part, sc: pc.sc, x: M + (aw - pc.w * pc.sc) / 2, y: M + cur.y });
         cur.y += hh + 10;
       }
@@ -219,7 +232,8 @@ const creditWidth = size => Math.ceil(Math.max(20, ...creditLinks().map(t => t.l
 function pageSvgBody(pg, i, n, pw, ph) {
   return pg.els.map(e => `<svg x="${e.x.toFixed(2)}" y="${e.y.toFixed(2)}" width="${(e.w * e.sc).toFixed(2)}" height="${(e.part * e.sc).toFixed(2)}" viewBox="0 ${e.top} ${e.w} ${e.part}">${e.inner}</svg>`).join("")
     + `<text x="${pw / 2}" y="${ph - 14}" text-anchor="middle" font-size="9" fill="#666" style="font-family:Vazirmatn,Tahoma,sans-serif">${faNum(i + 1)} / ${faNum(n)}</text>`
-    + (EXP.credit ? creditSvg(pw - 28, ph - 9, 8) : "");
+    + (EXP.credit ? creditSvg(pw - 28, ph - 9, 8) : "")
+    + (pg.run ? `<text x="${pw / 2}" y="17" text-anchor="middle" direction="rtl" font-size="9" fill="#555" style="font-family:Vazirmatn,Tahoma,sans-serif">${esc(pg.run)}</text>` : "");
 }
 function printPagesHtml(doc, pw, ph) {
   const pages = buildPages(doc, pw, ph);
@@ -241,7 +255,7 @@ body>*:not(#print-root){display:none!important}
 #print-root .pn{position:absolute;bottom:12pt;left:0;right:0;text-align:center;font:9pt Vazirmatn,sans-serif;color:#666}}`;
   const root = document.createElement("div"); root.id = "print-root"; root.innerHTML = html;
   document.head.appendChild(st); document.body.appendChild(root);
-  const oldTitle = document.title; document.title = doc.length > 1 ? "مجموعه " + faNum(doc.length) + " پروژه" : fileBase();
+  const oldTitle = document.title; document.title = exportName();
   // در موبایل afterprint تقریباً بلافاصله می‌آید (پیش از ساخته‌شدن پیش‌نمایش چاپ)؛ پس صفحه‌ی چاپ را زود پاک نمی‌کنیم
   // (روی صفحه display:none است) و تا خروجی بعدی یا چند دقیقه نگه می‌داریم
   clearTimeout(pdfPrint.t); pdfPrint.t = setTimeout(() => { document.title = oldTitle; root.remove(); st.remove(); }, 180000);
@@ -278,7 +292,8 @@ function download(blob, name) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
-const fileBase = () => ((S.name || "").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ").trim()) || "flowchart";
+const safeName = n => ((n || "").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ").trim()) || "flowchart";
+const fileBase = () => safeName(S.name);
 function openExport() {
   EXP.projects = null; // هر بار پیش‌فرض: فقط پروژه‌ی فعلی
   const seg = (key, label, opts) => `<div class="opt-row" id="row-${key}"><label>${label}</label><div class="seg" data-key="${key}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(EXP[key]) === v ? "active" : ""}">${t}</button>`).join("")}</div></div>`;
@@ -287,10 +302,10 @@ function openExport() {
   if (!EXP.title || EXP.title === EXP.titleAuto) { EXP.title = S.name; EXP.titleAuto = S.name; } // عنوان خودکار با نام پروژه‌ی فعلی همگام می‌ماند؛ عنوانی که خودت تایپ کرده‌ای دست نمی‌خورد
   const save = (kind) => async () => {
     try {
-      if (kind === "png") download(await pngBlob(), fileBase() + ".png");
-      if (kind === "svg") download(new Blob([combinedSvg(EXP.bg === "transparent", EXP.svgfont === "light").svg], { type: "image/svg+xml" }), fileBase() + ".svg");
-      if (kind === "pdf") { if (typeof window.print === "function") { pdfPrint(); toast("در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را انتخاب کن."); } else download(await pdfBlob(), fileBase() + ".pdf"); }
-      if (kind === "pdfimg") download(await pdfBlob(), fileBase() + ".pdf");
+      if (kind === "png") download(await pngBlob(), exportName() + ".png");
+      if (kind === "svg") download(new Blob([combinedSvg(EXP.bg === "transparent", EXP.svgfont === "light").svg], { type: "image/svg+xml" }), exportName() + ".svg");
+      if (kind === "pdf") { if (typeof window.print === "function") { pdfPrint(); toast("در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را انتخاب کن."); } else download(await pdfBlob(), exportName() + ".pdf"); }
+      if (kind === "pdfimg") download(await pdfBlob(), exportName() + ".pdf");
       if (kind === "csv") download(new Blob([csvText()], { type: "text/csv;charset=utf-8" }), fileBase() + "-trace.csv");
     } catch (e) { toast(e.message, "err"); }
   };
@@ -304,12 +319,17 @@ function openExport() {
     seg("svgfont", "فونت در فایل SVG", [["embed", "جاسازی‌شده (همه‌جا درست)"], ["light", "سبک (حجم کم)"]]) +
     seg("scale", "مقیاس PNG", [["1", "۱×"], ["2", "۲×"], ["4", "۴×"]]) + seg("layout", "صفحه‌ی PDF", [["portrait", "A4 عمودی"], ["landscape", "A4 افقی"]]) +
     seg("pv", "پیش‌نمایش", [["pages", "صفحه‌های PDF"], ["image", "تصویر یکپارچه (PNG/SVG)"]]) + seg("fit", "PDF", [["one", "همه‌ی شکل‌ها در یک صفحه"], ["multi", "چندصفحه‌ای (خوانا)"]]) +
-    (hasComments(S.prog) ? `<label class="checkline"><input type="checkbox" id="exp-cm" ${EXP.comments !== false ? "checked" : ""}> کامنت‌ها را در خروجی بیاور</label>` : "") +
+    (hasComments(S.prog) || TABS.list.length > 1 ? `<label class="checkline"><input type="checkbox" id="exp-cm" ${EXP.comments !== false ? "checked" : ""}> کامنت‌ها را در خروجی بیاور</label>` : "") +
     `<label class="checkline"><input type="checkbox" id="exp-header" ${EXP.header ? "checked" : ""}> سربرگ</label>
     <div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div>`,
     [{ label: "PNG", primary: true, fn: save("png") }, { label: "SVG", fn: save("svg") }, { label: "PDF", fn: save("pdf") }, { label: "PDF تصویری (دانلود مستقیم)", fn: save("pdfimg") }, { label: "CSV ردیابی", fn: save("csv") },
      { label: "کپی", fn: () => { try { navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob() })]).then(() => toast("کپی شد.", "ok"), () => toast("کپی در این مرورگر ممکن نیست.", "err")); } catch (e) { toast("کپی در این مرورگر ممکن نیست.", "err"); } } },
-     { label: "اشتراک‌گذاری", fn: async () => { try { const file = new File([await pngBlob()], fileBase() + ".png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else download(file, file.name); } catch (e) { if (e.name !== "AbortError") toast(e.message, "err"); } } }]);
+     { label: "اشتراک‌گذاری", fn: async () => { try { const file = new File([await pngBlob()], exportName() + ".png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] }); else download(file, file.name); } catch (e) { if (e.name !== "AbortError") toast(e.message, "err"); } } }]);
+  const syncTitle = () => { // تا وقتی عنوان را دستی عوض نکرده‌ای، کادر همان چیزی را نشان می‌دهد که چاپ می‌شود
+    const inp = $('#exp-fields [data-f="title"]'); if (!inp || EXP.title !== EXP.titleAuto) return;
+    const ids = EXP.projects || [], many = ids.length > 1, one = ids.length === 1 && ids[0] !== TABS.active ? (TABS.list.find(t => t.id === ids[0]) || {}).name : S.name;
+    inp.value = many ? "" : one || ""; inp.placeholder = many ? "خالی = نام هر پروژه جداگانه نوشته می‌شود" : "";
+  };
   const preview = () => { // پیش‌نمایش با همان چیدمانِ PDF (صفحه‌به‌صفحه)؛ بدون data-URI سنگین
     const host = $("#export-preview");
     try {
@@ -322,8 +342,8 @@ function openExport() {
   };
   $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; preview(); });
   $$("#exp-parts input").forEach(i => i.onchange = () => { EXP.parts = { ...EXP.parts, [i.dataset.part]: i.checked }; preview(); });
-  if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); preview(); };
-  $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); preview(); });
+  if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); syncTitle(); preview(); };
+  $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); syncTitle(); preview(); });
   if ($("#exp-credit")) {
     $("#exp-credit").onchange = e => { EXP.credit = e.target.checked; $("#exp-credit-sub").style.display = EXP.credit ? "" : "none"; preview(); };
     $("#exp-csite").onchange = e => { EXP.creditSite = e.target.checked; preview(); };
@@ -332,6 +352,6 @@ function openExport() {
   if ($("#exp-cm")) $("#exp-cm").onchange = e => { EXP.comments = e.target.checked; preview(); };
   $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = EXP.header ? "" : "none"; preview(); };
   $$("#exp-fields input").forEach(i => i.oninput = () => { EXP[i.dataset.f] = i.value; preview(); });
-  preview();
+  syncTitle(); preview();
 }
 

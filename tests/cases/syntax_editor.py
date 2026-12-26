@@ -21,7 +21,7 @@ async def main():
                 await pg.evaluate('step()')
                 await pg.wait_for_timeout(30)
                 if await pg.evaluate('R.status==="done"'): break
-            print('step', await pg.evaluate('[R.status, document.querySelector("#pane-out").textContent.trim().slice(0,30)]'))
+            print('step', await pg.evaluate('[R.status, document.querySelector("#pane-out").textContent.replace(/\s+/g," ").trim().slice(0,30)]'))
             print('trace', await pg.evaluate('[...document.querySelectorAll("table tr")].slice(0,14).map(r=>[...r.cells].map(c=>c.textContent.trim()).join("|"))'))
             await pg.evaluate('()=>{stopRun(); editStmt(S.prog.main.body[1])}'); await pg.wait_for_timeout(200)
             await pg.screenshot(path=f'v145/edit{w}.png')

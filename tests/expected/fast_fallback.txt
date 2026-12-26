@@ -1,0 +1,18 @@
+course multi_decl ["compiled", "same"]
+course multi_mid ["compiled", "same"]
+course late_arr ["compiled", "same"]
+course in_loop "rejected"
+course loop_uninit "rejected"
+course before ["متغیر «j» جایی استفاده شده که تعریفش دیده نمی‌شود (قبل از تعریف، یا بیرون از بلوک خودش)", "same"]
+course big_int ["compiled", "same"]
+course askcond ["برنامه شرطِ متنی («ready?») دارد که جوابش را باید خودت بدهی", "same"]
+free multi_decl ["compiled", "same"]
+free multi_mid ["compiled", "same"]
+free late_arr ["compiled", "same"]
+free in_loop ["compiled", "same"]
+free loop_uninit ["compiled", "same"]
+free before ["متغیر «j» جایی استفاده شده که تعریفش دیده نمی‌شود (قبل از تعریف، یا بیرون از بلوک خودش)", "same"]
+free big_int ["compiled", "same"]
+free askcond ["برنامه شرطِ متنی («ready?») دارد که جوابش را باید خودت بدهی", "same"]
+[False, True]
+[]

@@ -1,5 +1,5 @@
 ['مربع:tID', 'مجموع:tID', 'ماستر:tID']
-single build ms N pages dom 3 pdf bytes 28222
-multi build ms N pages dom 22 pdf bytes 299577
+single build ms N pages dom 3 pdf bytes 28364
+multi build ms N pages dom 22 pdf bytes 304170
 {'name': 'مربع', 'tabs': 3, 'status': 'done', 'rows': 35}
 []

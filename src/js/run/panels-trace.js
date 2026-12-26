@@ -1,6 +1,8 @@
 /* ---------- panels ---------- */
 function renderConsole() {
-  const el = $("#console");
+  const el = $("#console"), note = $("#run-note");
+  note.hidden = !R.slowWhy;
+  note.textContent = R.slowWhy ? "⚠ این اجرا با مفسر انجام شد، نه کامپایلر، و خیلی کندتر است. دلیل: " + R.slowWhy + "." : "";
   el.textContent = S.practice && !S.practice.checked ? "(در حالت تمرین پنهان است)" : R.lines.slice(-500).map(l => l.slice(-3000).join(" ")).join("\n");
   el.scrollTop = el.scrollHeight;
 }

@@ -110,3 +110,4 @@ body.asking #ask-inline{flex:none;position:static;margin:8px 0 0}
 body.asking #fast-hud{display:none}
 .ask-row input{flex:1;min-width:0}
 #ask-pm{flex:none;min-width:48px;font-size:18px;line-height:1}
+#run-note{font-size:12px;line-height:1.9;background:var(--surface2);border:1px solid var(--warn,#d97706);border-radius:var(--r-m);padding:6px 10px;margin-bottom:8px;flex:0 0 auto}

@@ -1,0 +1,9 @@
+multi [['اول', True, False, 'NAME1  |  401  |  اول'], ['دوم', True, False, 'NAME1  |  401  |  دوم']]
+name مجموعه ۲ پروژه
+image 1
+runOnFirstPages ['', '']
+one [['اول', True, True, 'NAME1  |  401']]
+oneName اول
+custom [True, True]
+toc [26, 26]
+[]

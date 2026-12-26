@@ -96,7 +96,11 @@ function runFast() {
   R.status = "running"; R.fast = true; R.opt.maxSteps = FAST_LIMIT; R.t0 = performance.now(); R.opt.deadline = R.t0 + FAST_TIME * 1000;
   setRunButtons();
   let c = null;
-  if (!wasBusy && !S.breakpoints.size) { try { c = compileProgram(S.prog); } catch (e) { c = null; } }
+  let why = "";
+  if (wasBusy) why = "اجرا از قبل نیمه‌کاره بود (گام‌به‌گام، مکث یا اجرای معمولی) و از همان‌جا ادامه پیدا کرد. برای اجرای کامپایلری اول «توقف» را بزن";
+  else if (S.breakpoints.size) why = "نقطه‌توقف گذاشته‌ای و فقط مفسر می‌تواند روی آن بایستد. برای اجرای کامپایلری نقطه‌توقف‌ها را بردار";
+  else { c = compileProgram(S.prog); if (!c) why = compileWhy; }
+  R.slowWhy = why;
   if (c) { // مسیر کامپایل‌شده: کل اجرا در یک تیک — ورودی‌ها از ردیف‌ها؛ کمبود ورودی → مودال + تکرار با ژورنال
     R.fastc = true;
     R.compiled = { fn: c.fn, stmts: c.stmts, sflows: c.sflows, flows: c.flows, decls: c.decls, dmaps: c.dmaps,
@@ -115,12 +119,12 @@ function fastLoop() {
   } while (r === "node" && R.status === "running" && (++n % 500 || performance.now() - t < 60));
   const hud = $("#fast-hud");
   if (R.status === "running") {
-    hud.textContent = "در حال اجرای سریع… " + faNum(R.steps || 0) + " گام"; hud.style.display = "block";
+    hud.textContent = (R.slowWhy ? "اجرا با مفسر (کندتر)… " : "در حال اجرای سریع… ") + faNum(R.steps || 0) + " گام"; hud.style.display = "block";
     setRunButtons(); R.timer = setTimeout(loop, 0); return;
   }
   hud.style.display = "none";
   renderRun(true);
-  if (R.status === "done" && !R.error) { if (!R.steps && !progHasWork(S.prog)) toast("برنامه خالی است؛ با یکی از دکمه‌های ＋ روی فلش‌ها اولین دستور را اضافه کن.", "ok"); else toast(`اجرا تمام شد: ${faNum(R.steps || 0)} گام در ${faNum(((performance.now() - R.t0) / 1000).toFixed(2))} ثانیه`, "ok"); }
+  if (R.status === "done" && !R.error) { if (!R.steps && !progHasWork(S.prog)) toast("برنامه خالی است؛ با یکی از دکمه‌های ＋ روی فلش‌ها اولین دستور را اضافه کن.", "ok"); else toast(`اجرا تمام شد: ${faNum(R.steps || 0)} گام در ${faNum(((performance.now() - R.t0) / 1000).toFixed(2))} ثانیه${R.slowWhy ? " (با مفسر؛ دلیلش بالای خروجی)" : ""}`, "ok"); }
 }
 function step() {
   if (R.status === "waiting") return;

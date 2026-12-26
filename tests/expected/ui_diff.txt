@@ -17,7 +17,7 @@ OK  builtins fastc= True | '4 3 3 3 1 9.5 1.414214' | ref: '4 3 3 3 1 9.5 1.4142
 OK  strout fastc= True | 'a= 3  x 4' | ref: 'a= 3  x 4'
 OK  while fastc= True | '\n✗ متغیر «s» هنوز مقداردهی نشده است.' | ref: 'متغیر «s» هنوز مقداردهی نشده است.'
 OK  cond fastc= True | '0' | ref: '0'
-OK  multi fastc= False | '1 2 1.5' | ref: '1 2 1.5'
+OK  multi fastc= True | '1 2 1.5' | ref: '1 2 1.5'
 OK  inf fastc= True | '\n✗ متغیر «i» هنوز مقداردهی نشده است.' | ref: 'متغیر «i» هنوز مقداردهی نشده است.'
 OK  intdivreal fastc= True | '3 3.5 0' | ref: '3 3.5 0'
 OK  incr fastc= True | '2 0 2.25' | ref: '2 0 2.25'

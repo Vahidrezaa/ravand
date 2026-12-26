@@ -16,7 +16,7 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 اگر کردی، `build.py` رویش نمی‌نویسد و هشدار می‌دهد.
 
 برای هر انتشار `APP_BUILD` را در `src/js/codegen/settings-ai-window.js` عوض کن تا دکمه‌ی «بررسی به‌روزرسانی»
-نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۶») در `src/template.html` است.
+نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۷») در `src/template.html` است.
 
 ## Release
 
