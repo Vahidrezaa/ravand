@@ -1,0 +1,16 @@
+after addcur [[["3","4"],"7"]]
+summary ۱ از ۲ آزمون قبول شد
+res2 ✗ پاسخ نادرست
+خروجی مورد انتظار:
+31
+خروجی برنامه:
+30
+hidden res ✗ پاسخ نادرست
+این آزمون پنهان است؛ ورودی و خروجی‌اش نشان داده نمی‌شود.
+['✓ قبول', '✗ سقف گام', '✗ ورودی کافی نیست', '✗ پاسخ نادرست']
+float ['✓ قبول', '✗ پاسخ نادرست']
+other tab tests 0
+back ['avg', 2, 'float']
+after reload ['avg', 2, 'float', 2]
+{"cmp":"exact","tol":0.000001,"ci":false,"limit":5000000,"cases":[{"id":"cID","name":"","inputs":[],"expected":"[object Object]","hidden":false}],"title":"","statement":"","ref":""}
+[]

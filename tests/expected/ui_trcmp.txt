@@ -1,0 +1,3 @@
+course eq True detail eq True
+course eq True detail eq True
+[]

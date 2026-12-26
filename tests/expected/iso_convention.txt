@@ -1,0 +1,2 @@
+d ['iso', 'قرارداد: استاندارد', 'none'] share iso reload iso switch iso export ['iso', 'iso', [True, False]] []
+m ['iso', 'قرارداد: استاندارد', 'none'] share iso reload iso switch iso export ['iso', 'iso', [True, False]] []

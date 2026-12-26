@@ -1,0 +1,5 @@
+desktop step 7 {'card': {'l': 356, 't': 169, 'r': 696, 'b': 370}, 'hole': {'l': -6, 't': 163, 'r': 345, 'b': 806}, 'pane': {'l': 0, 't': 169, 'r': 339, 'b': 800}, 'overlapCardPane': 0, 'holeCoversPane': 1}
+desktop step 8 {'card': {'l': 356, 't': 169, 'r': 696, 'b': 394}, 'hole': {'l': -6, 't': 163, 'r': 345, 'b': 806}, 'pane': {'l': 0, 't': 169, 'r': 339, 'b': 800}, 'overlapCardPane': 0, 'holeCoversPane': 1}
+mobile step 7 {'card': {'l': 25, 't': 12, 'r': 365, 'b': 213}, 'hole': {'l': -6, 't': 299, 'r': 396, 'b': 662}, 'pane': {'l': 0, 't': 354, 'r': 390, 'b': 656}, 'overlapCardPane': 0, 'holeCoversPane': 1}
+mobile step 8 {'card': {'l': 25, 't': 12, 'r': 365, 'b': 237}, 'hole': {'l': -6, 't': 299, 'r': 396, 'b': 662}, 'pane': {'l': 0, 't': 354, 'r': 390, 'b': 656}, 'overlapCardPane': 0, 'holeCoversPane': 1}
+[]

@@ -1,0 +1,34 @@
+/* ============ Design tokens ============ */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface2:#f1f3f7; --border:#dde2ea; --border2:#c8d0dd;
+  --text:#1a2233; --text2:#5b6472; --muted:#8a93a3;
+  --primary:#4c78b8; --primary-strong:#3a5f96; --primary-soft:#e6eefb;
+  --accent:#2e9e5b; --danger:#d64545; --warn:#c98a1a;
+  --stroke:#4c78b8; --nodefill:#ffffff;
+  --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 16px rgba(20,30,50,.07);
+  --shadow-lg:0 8px 32px rgba(20,30,50,.16);
+  --r-s:6px; --r-m:10px; --r-l:16px;
+  --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px;
+  --fs-xs:11px; --fs-s:12.5px; --fs-m:14px; --fs-l:16px; --fs-xl:19px; --fs-hero:clamp(20px,4vw,30px);
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Vazirmatn',system-ui,sans-serif;
+  --toolbar-h:52px; --tap:44px;
+}
+html[data-theme="dark"]{
+  --bg:#12161f; --surface:#1a2130; --surface2:#232b3d; --border:#2e3a52; --border2:#3d4a66;
+  --text:#e8ecf4; --text2:#a7b2c4; --muted:#77839a;
+  --primary:#6f9bdc; --primary-strong:#8db4ec; --primary-soft:#1f2c48;
+  --stroke:#7fa8d9; --nodefill:#20293c;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:var(--fs-m);background:var(--bg);color:var(--text);
+  overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font-family:var(--mono);font-size:var(--fs-m);color:var(--text);
+  background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-s);padding:8px 10px;outline:none;direction:ltr;text-align:left;min-height:var(--tap)}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+:lang(fa) input.fa{direction:rtl;text-align:right;font-family:var(--sans)}
+::selection{background:var(--primary-soft)}
+

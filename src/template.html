@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!--
+  Ravand — MIT License
+  Copyright (c) 2026 Vahidrezaa
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and
+  to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions
+  of the Software.
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+  TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+  THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+  CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="روند — فلوچارت‌ساز و اجراکننده با قراردادهای درس مبانی کامپیوتر و برنامه‌سازی؛ بساز، اجرا کن، جدول ردیابی ببین.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22116%22%20fill%3D%22%234c78b8%22/%3E%3Cpath%20d%3D%22M256%20112%20L388%20244%20L256%20376%20L124%20244%20Z%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2244%22/%3E%3Cpath%20d%3D%22M256%2048%20V110%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2244%22/%3E%3Cpath%20d%3D%22M256%20378%20V448%20M214%20408%20L256%20452%20L298%20408%22%20stroke%3D%22%23fff%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%2244%22/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="روند"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- پس از انتشار، دو آدرس زیر را با آدرس واقعی عوض کن (برای پیش‌نمایش لینک در تلگرام و ...) -->
+<meta property="og:type" content="website"><meta property="og:title" content="روند — فلوچارت‌ساز و اجراکننده">
+<meta property="og:description" content="فلوچارت را با قراردادهای درس بساز، اجرا کن و جدول ردیابی را ببین.">
+<meta property="og:url" content="https://vahidrezaa.github.io/ravand/"><meta property="og:image" content="https://vahidrezaa.github.io/ravand/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>روند — فلوچارت‌ساز و اجراکننده</title>
+<style>
+/*@include styles/fonts.css*/
+/*@include styles/tokens.css*/
+/*@include styles/app.css*/
+/*@include styles/extras.css*/
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 512 512" style="stroke-width:44;stroke-linecap:round;stroke-linejoin:round"><path d="M256 112 L388 244 L256 376 L124 244 Z"/><path d="M256 48 V110 M256 378 V448 M214 408 L256 452 L298 408"/></svg></span><span class="t">روند</span><span class="pname" id="proj-name" title="نام پروژه — برای تغییر کلیک کن"></span><span id="save-ind" title="ذخیره‌ی خودکار در همین مرورگر">✓ ذخیره شد</span></div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn" id="btn-new" title="پروژه جدید"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">جدید</span></button>
+      <button class="btn primary" id="btn-draw" title="تمرین رسم: خودت فلوچارت را بکش"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4zM14 7l3 3"/></svg><span class="lbl">تمرین رسم</span></button>
+      <button class="btn" id="btn-exercises" title="تمرین‌های کتاب: صورت کامل مسئله، حل در ویرایشگر یا رسم، و مقایسه‌ی خروجی"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span class="lbl">تمرین‌ها</span></button>
+      <button class="btn" id="btn-samples" title="نمونه‌ها"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="lbl">نمونه‌ها</span></button>
+      <button class="btn" id="btn-open" title="باز کردن فایل پروژه (JSON)"><svg class="ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="lbl">بازکردن</span></button>
+      <button class="btn" id="btn-save-json" title="ذخیره فایل پروژه (JSON)"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span class="lbl">ذخیره</span></button>
+      <button class="btn" id="btn-import-text" title="ورود متن (نشانه‌گذاری درس)"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><span class="lbl">ورود متن</span></button>
+      <button class="btn" id="btn-share" title="لینک اشتراک — فلوچارت را با یک لینک برای دیگران بفرست"><svg class="ic" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span class="lbl">لینک</span></button>
+      <button id="btn-backup" style="display:none" aria-hidden="true" tabindex="-1"></button>
+      <button class="btn" id="btn-code" title="مشاهده و کپی کد برنامه (بدون نیاز به خروجی گرفتن)"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="lbl">کد</span></button>
+      <button id="btn-rename" hidden></button><button id="btn-ai" hidden></button><button id="btn-codegen" hidden></button><button id="btn-tabs" hidden></button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn ghost icon-only" id="btn-undo" title="برگرداندن (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-redo" title="بازانجام (Ctrl+Y)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-copy" title="کپی (Ctrl+C)"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-paste" title="چسباندن (Ctrl+V)"><svg class="ic" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-delete" title="حذف (Delete)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="tb-group">
+      <button class="btn" id="btn-run" title="اجرا (F5)"><svg class="ic" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg><span class="lbl">اجرا</span></button>
+      <button class="btn" id="btn-fast" title="اجرای سریع، بدون انیمیشن (F6)"><svg class="ic" viewBox="0 0 24 24"><polygon points="3 4 12 12 3 20 3 4"/><polygon points="12 4 21 12 12 20 12 4"/></svg><span class="lbl">سریع</span></button>
+      <button class="btn" id="btn-step" title="گام بعد (F10)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg><span class="lbl">گام</span></button>
+      <button class="btn" id="btn-stop" title="توقف" disabled><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg><span class="lbl">توقف</span></button>
+      <button class="btn" id="btn-reset" title="از نو" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg><span class="lbl">ازنو</span></button>
+      <button class="btn ghost icon-only" id="btn-speed" title="تنظیم سرعت اجرا"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></button>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-group">
+      <button class="btn" id="btn-export" title="خروجی گرفتن (PNG/SVG/PDF/Trace)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span class="lbl">خروجی</span></button>
+      <button class="btn ghost icon-only" id="btn-settings" title="تنظیمات اجرا"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-theme" title="حالت روشن/تیره"><svg class="ic" viewBox="0 0 24 24" id="theme-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-more" title="بیشتر" style="display:none"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-start" title="صفحه‌ی شروع (Ctrl+Shift+H)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <button class="btn ghost icon-only" id="btn-help" title="راهنما"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+
+  <div id="doc-tabs" role="tablist" aria-label="پروژه‌های باز"></div>
+  <div id="flow-tabs"></div>
+  <div id="drop-veil" hidden><div><i data-ic="import"></i> فایل را رها کن تا در تب جدید باز شود<small>json یا txt</small></div></div>
+
+  <div id="taskbar">
+    <div class="tb-head">
+      <b id="tb-title"></b><span class="tb-page" id="tb-page"></span>
+      <span class="spacer"></span>
+      <button class="btn sm ghost task-toggle" id="tb-toggle"></button>
+      <button class="btn sm ghost" id="tb-fresh" style="display:none" title="پاک‌کردن راه‌حل ذخیره‌شده و شروع دوباره">↺ شروع دوباره</button>
+      <button class="btn sm" id="tb-hint">راهنمایی</button>
+      <button class="btn sm primary" id="tb-check">بررسی جواب</button>
+      <button class="btn sm ghost icon-only" id="tb-exit" title="خروج از حالت تمرین" aria-label="خروج از حالت تمرین">✕</button>
+    </div>
+    <div class="tb-text" id="tb-text"></div>
+    <div class="tb-sample" id="tb-sample"></div>
+  </div>
+
+  <div id="main">
+    <div id="stage">
+      <div id="canvas-wrap" tabindex="0" aria-label="بوم فلوچارت">
+        <div id="svg-host"></div>
+      </div>
+      <div id="stage-float">
+        <button class="btn icon-only" id="btn-zoom-in" title="بزرگ‌نمایی"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+        <button class="btn icon-only" id="btn-zoom-out" title="کوچک‌نمایی"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg></button>
+        <button class="btn icon-only" id="btn-cm" title="نمایش / پنهان‌کردن کامنت‌ها" style="display:none"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></svg></button>
+        <button class="btn icon-only" id="btn-fit" title="جا دادن در صفحه"><svg class="ic" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+        <button class="btn sm" id="btn-conv" title="قرارداد رسم فلوچارت"></button>
+        <button class="btn sm" id="btn-loopstyle" title="سبک رسم حلقه‌ها: قدیمی (لوزی) یا جدید (شکل for/while)"></button>
+        <button class="btn icon-only" id="btn-follow" title="دنبال‌کردن خودکار شکل فعال" style="display:none"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/></svg></button>
+      </div>
+      <div id="fast-hud"></div>
+      <div id="zoom-hud">۱۰۰٪</div>
+      <div id="actionbar"></div>
+      <div id="mobile-panel">
+        <div class="mp-head"><span id="mp-title">متغیرها</span><button class="btn sm" id="mp-close">بستن</button></div>
+        <div class="pane" id="pane-vars-m"></div>
+        <div class="pane" id="pane-out-m"></div>
+        <div class="pane" id="pane-trace-m"></div>
+      </div>
+    </div>
+
+    <div id="side">
+      <div class="tabs">
+        <button data-pane="pane-vars" class="active">متغیرها</button>
+        <button data-pane="pane-out">خروجی</button>
+        <button data-pane="pane-trace">ردیابی</button>
+        <button data-pane="pane-err">بررسی</button>
+        <button data-pane="pane-tests">آزمون‌ها</button>
+      </div>
+      <div class="pane active" id="pane-vars">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:8px">پشته‌ی فراخوانی</div>
+        <div id="callstack" style="margin-bottom:12px"></div>
+        <div id="var-list"></div>
+      </div>
+      <div class="pane" id="pane-out">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:8px">خروجی صفحه‌نمایش</div>
+        <div id="console" dir="ltr"></div>
+        <div id="ask-inline" hidden role="group" aria-label="ورودی برنامه">
+          <div id="ask-title"></div>
+          <div class="ask-row"><input id="ask-input" inputmode="decimal" autocomplete="off" aria-label="مقدار ورودی"><button type="button" id="ask-pm" class="btn" title="مثبت/منفی کردن عدد" aria-label="مثبت/منفی کردن عدد">±</button><button type="button" id="ask-ok" class="btn primary">ادامه</button><button type="button" id="ask-stop" class="btn" title="توقف اجرا">توقف</button></div>
+        </div>
+        <div style="font-size:12px;color:var(--text2);margin:14px 0 8px">ورودی‌ها <span style="color:var(--muted)">(به‌ترتیب مصرف؛ هنگام اجرا پرسیده می‌شوند)</span></div>
+        <div id="input-rows"></div>
+        <button class="btn sm" id="btn-add-input" style="margin-top:8px">+ افزودن ورودی</button>
+      </div>
+      <div class="pane" id="pane-trace">
+        <div class="opt-row" style="flex-wrap:wrap;gap:6px">
+          <div class="seg" id="trace-mode" title="شیوه‌ی جدول ردیابی"><button data-v="course">جدول درسی</button><button data-v="detail">گام‌به‌گام دقیق</button></div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" id="opt-condcol"> ارزیابی شرط‌ها</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" id="opt-repeat"> تکرار مقدارهای قبلی</label>
+          <button class="btn sm" id="btn-trace-csv">CSV</button>
+          <button class="btn sm" id="btn-trace-png">تصویر</button>
+          <button class="btn sm" id="btn-trace-practice">حالت تمرین</button>
+          <button class="btn sm primary" id="btn-trace-check" style="display:none">بررسی پاسخ‌ها</button>
+        </div>
+        <div id="trace-scroll" style="margin-top:8px"></div>
+      </div>
+      <div class="pane" id="pane-err">
+        <div id="problems"></div>
+      </div>
+      <div class="pane" id="pane-tests">
+        <div id="tests-ui"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobile-tabs">
+    <button data-mp="vars"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>متغیر</button>
+    <button data-mp="out"><svg class="ic" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></svg>خروجی</button>
+    <button data-mp="trace"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>ردیابی</button>
+    <button data-mp="err"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>بررسی</button>
+    <button data-mp="tests"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>آزمون</button>
+  </div>
+  <div id="mobile-runbar">
+    <button class="btn" id="mr-run"><svg class="ic" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>اجرا</button>
+    <button class="btn" id="mr-step"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4z"/><path d="M19 5v14"/></svg>گام</button>
+    <button class="btn" id="mr-fast"><svg class="ic" viewBox="0 0 24 24"><polygon points="3 4 12 12 3 20 3 4"/><polygon points="12 4 21 12 12 20 12 4"/></svg>سریع</button>
+    <button class="btn" id="mr-stop" disabled><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>توقف</button>
+    <button class="btn" id="mr-reset" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>ازنو</button>
+    <button class="btn" id="mr-insert"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>درج</button>
+  </div>
+</div>
+
+<div id="draw">
+  <header>
+    <button class="btn sm" id="d-close">→ بازگشت</button>
+    <button class="btn sm" id="d-pick">تمرین‌ها ▾</button>
+    <b id="d-title"></b>
+    <span class="spacer"></span>
+    <button class="btn sm" id="d-conv" title="قرارداد رسم"></button>
+    <button class="btn sm" id="d-loopstyle" title="سبک حلقه‌ها"></button>
+    <button class="btn sm ghost task-toggle" id="d-toggle"></button>
+    <button class="btn sm" id="d-hint">راهنمایی</button>
+    <button class="btn sm primary" id="d-check">بررسی</button>
+  </header>
+  <div id="d-task"></div>
+  <div id="d-tabs"></div>
+  <div id="d-stage">
+    <div id="d-canvas"><svg id="d-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"></svg></div>
+    <div id="d-tools">
+      <button class="btn sm primary" id="d-runbtn">▶ اجرا</button>
+      <button class="btn sm" id="d-undo">↶ برگرداندن</button>
+      <button class="btn sm" id="d-edit">متن</button>
+      <button class="btn sm" id="d-del">حذف</button>
+      <button class="btn sm" id="d-fit">جا دادن</button>
+      <button class="btn sm" id="d-names">نام شکل‌ها</button>
+      <button class="btn sm" id="d-clear">پاک‌کردن</button>
+    </div>
+    <div id="d-result"></div>
+    <div id="d-hintline"></div>
+    <div id="d-runp"></div>
+  </div>
+  <div id="d-palette"></div>
+</div>
+<div id="sheet-back"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grip"></div>
+  <div class="s-title" id="sheet-title"></div>
+  <div class="s-body" id="sheet-body"></div>
+</div>
+
+<div class="modal-back" id="modal-back">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header><span id="modal-title"></span><button class="btn ghost icon-only" id="modal-x" aria-label="بستن"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></header>
+    <div class="body" id="modal-body"></div>
+    <footer id="modal-foot"></footer>
+  </div>
+</div>
+
+<div id="first-hint" role="status" aria-live="polite"></div><div id="toast" role="status" aria-live="polite"></div>
+
+<div id="tour"><div class="t-block"></div><div class="t-hole"></div><div class="t-card"><h4 id="t-title"></h4><div id="t-text"></div><div class="t-foot"><button class="btn sm ghost" id="t-skip">رد کردن</button><span class="spacer"></span><span class="t-dots" id="t-dots"></span><button class="btn sm" id="t-auto" style="display:none">برایم انجام بده</button><button class="btn sm" id="t-prev">قبلی</button><button class="btn sm primary" id="t-next">بعدی</button></div></div></div>
+<div id="welcome" role="dialog" aria-label="صفحه‌ی شروع">
+  <div class="st">
+    <header class="st-head">
+      <div class="hero-art" id="hero-art"></div>
+      <div>
+        <h1>روند</h1>
+        <p>فلوچارت‌ساز و اجراکننده — فلوچارت را با قراردادهای درس «مبانی کامپیوتر و برنامه‌سازی» بساز، اجرا کن و جدول ردیابی را ببین.</p>
+      </div>
+    </header>
+    <div class="st-grid">
+      <section class="st-col">
+        <h2>شروع</h2>
+        <button class="st-link primary" id="wc-start"><span class="st-ic"><i data-ic="play"></i></span><span><b id="wc-start-t">ادامه‌ی کار</b><small id="wc-start-s">بازگشت به بوم</small></span></button>
+        <button class="st-link" id="wc-new"><span class="st-ic"><i data-ic="plus"></i></span><span><b>فلوچارت جدید</b><small>یک بوم خالی با نام دلخواه</small></span></button>
+        <button class="st-link" id="wc-open"><span class="st-ic"><i data-ic="folder"></i></span><span><b>باز کردن فایل…</b><small>پروژه‌ی ذخیره‌شده (JSON) یا متن</small></span></button>
+        <button class="st-link" id="wc-draw"><span class="st-ic"><i data-ic="pencil"></i></span><span><b>تمرین رسم</b><small>خودت شکل‌ها را بکش؛ برنامه فقط بررسی می‌کند</small></span></button>
+        <h2>اخیر</h2>
+        <div id="st-recent" class="st-recent"></div>
+      </section>
+      <section class="st-col">
+        <h2>یادگیری</h2>
+        <button class="st-link" id="wc-tour2"><span class="st-ic"><i data-ic="flow"></i></span><span><b>اولین فلوچارت من</b><small>تور عملی، حدود ۵ دقیقه</small></span></button>
+        <button class="st-link" id="wc-tour"><span class="st-ic"><i data-ic="compass"></i></span><span><b>تور آموزشی</b><small>آشنایی با بخش‌های برنامه، ۲ دقیقه</small></span></button>
+        <button class="st-link" id="wc-help"><span class="st-ic"><i data-ic="help"></i></span><span><b>راهنما و میانبرها</b><small>قوانین زبان و کلیدها</small></span></button>
+        <h2>تمرین و نمونه</h2>
+        <button class="st-link" id="wc-exercises"><span class="st-ic"><i data-ic="book"></i></span><span><b>تمرین‌های کتاب</b><small>۶۰ تمرین؛ حل کن و با جواب درست مقایسه کن</small></span></button>
+        <button class="st-link" id="wc-samples2"><span class="st-ic"><i data-ic="grid"></i></span><span><b>فهرست نمونه‌های درس</b><small>مثال‌های آماده‌ی جزوه</small></span></button>
+        <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
+      </section>
+    </div>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۴٫۶ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+  </div>
+</div>
+
+<!--@include about.html-->
+
+<script>
+/*@include js/core/conventions-course.js*/
+/*@include js/core/parser.js*/
+/*@include js/core/serializer.js*/
+/*@include js/core/flow-graph.js*/
+/*@include js/core/conventions.js*/
+/*@include js/render/shapes.js*/
+/*@include js/render/layout.js*/
+/*@include js/core/static-check.js*/
+/*@include js/run/interpreter.js*/
+/*@include js/practice/exercises-data.js*/
+/*@include js/ui/tabs.js*/
+/*@include js/practice/tests-tab.js*/
+/*@include js/practice/question-share.js*/
+/*@include js/ui/storage.js*/
+/*@include js/ui/canvas.js*/
+/*@include js/editor/structure-edits.js*/
+/*@include js/ui/modal.js*/
+/*@include js/editor/statement-editor.js*/
+/*@include js/run/execution-ui.js*/
+/*@include js/run/fast-engine.js*/
+/*@include js/run/panels-trace.js*/
+/*@include js/export/image-pdf.js*/
+/*@include js/export/files-share.js*/
+/*@include js/codegen/exact.js*/
+/*@include js/codegen/natural.js*/
+/*@include js/codegen/settings-ai-window.js*/
+/*@include js/ui/tour.js*/
+/*@include js/app/init.js*/
+/*@include js/app/pwa.js*/
+/*@include js/draw/geometry.js*/
+/*@include js/draw/canvas.js*/
+/*@include js/draw/check.js*/
+/*@include js/draw/project-tests.js*/
+/*@include js/draw/free-run.js*/
+/*@include js/practice/solve.js*/</script>
+</body>
+</html>

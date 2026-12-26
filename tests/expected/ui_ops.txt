@@ -1,0 +1,3 @@
+ascii False
+math True
+liga False

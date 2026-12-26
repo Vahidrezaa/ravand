@@ -1,0 +1,6 @@
+share {"cmp":"float","tol":0.01,"ci":false,"limit":5000,"cases":[{"id":"cID","name":"n","inputs":["3","4"],"expected":"7","hidden":true}],"title":"","statement":"","ref":""}
+file {"cmp":"float","tol":0.01,"ci":false,"limit":5000,"cases":[{"id":"cID","name":"n","inputs":["3","4"],"expected":"7","hidden":true}],"title":"","statement":"","ref":""}
+old file tests 0
+xss executed: 0 imgs in tests-ui: 0
+recent tests 1
+[]

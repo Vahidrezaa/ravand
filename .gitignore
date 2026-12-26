@@ -1,0 +1,5 @@
+# خروجیِ ساخت (GitHub Actions خودش می‌سازد)
+index.html
+.build-hash
+_site/
+__pycache__/

@@ -1,0 +1,29 @@
+dowhile course OUT ok unstructured ✕ قرارداد رعایت نشده: دو فلش مستقیم به یک شکل وارد شده‌اند؛ اول آن‌ها را با یک دایره‌ی اتص
+dowhile iso OUT ok unstructured ['w:دو فلش مستقیم به یک شکل وارد شده\u200cاند؛ اول آن\u200c']
+dowhile free OUT ok unstructured []
+break course OUT ok unstructured ✕ قرارداد رعایت نشده: فلوچارت باید دقیقاً یک شکل end داشته باشد.
+break iso OUT ok unstructured ['w:بیش از یک شکل end کشیده شده است.']
+break free OUT ok unstructured []
+break_none course OUT ok unstructured ✕ قرارداد رعایت نشده: فلوچارت باید دقیقاً یک شکل end داشته باشد.
+break_none iso OUT ok unstructured ['w:بیش از یک شکل end کشیده شده است.']
+break_none free OUT ok unstructured []
+nest1 course OUT ok structured ✕ قرارداد رعایت نشده: دو فلش مستقیم به یک شکل وارد شده‌اند؛ اول آن‌ها را با یک دایره‌ی اتص
+nest1 iso OUT ok structured []
+nest1 free OUT ok structured []
+nest2 course OUT ok structured ✕ قرارداد رعایت نشده: دو فلش مستقیم به یک شکل وارد شده‌اند؛ اول آن‌ها را با یک دایره‌ی اتص
+nest2 iso OUT ok structured []
+nest2 free OUT ok structured []
+nest3 course OUT ok structured ✕ قرارداد رعایت نشده: دو فلش مستقیم به یک شکل وارد شده‌اند؛ اول آن‌ها را با یک دایره‌ی اتص
+nest3 iso OUT ok structured []
+nest3 free OUT ok structured []
+rec course OUT ok unstructured ✕ قرارداد رعایت نشده: f: هر زیرفلوچارت دقیقاً یک return در انتها دارد.
+rec iso OUT ok unstructured ['w:f: بیش از یک شکل return کشیده شده است.']
+rec free OUT ok unstructured []
+d end: [True, '24', '', 'اجرا تمام شد.']
+d auto wait [True, 2, False]
+d closed [None, False, 'flex']
+d []
+m end: [True, '24', '', 'اجرا تمام شد.']
+m auto wait [True, 2, False]
+m closed [None, False, 'grid']
+m []

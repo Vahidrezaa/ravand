@@ -1,0 +1,18 @@
+cases 7 hidden 4 [[["123"],"6"],[["5"],"5"],[["0"],"0"],[["1171"],"10"],[["6196"],"22"],[["97690"],"31"],[["69903"],"27"]]
+det True
+۷ از ۷ آزمون با حل تو قبول شد.  بیشترین گامِ مصرف‌شده: ۲۰. سقف گام پیشنهادی (حدود ۳ برابر): ۱٬۰۰۰.
+limit 1000
+url len N
+file keys ['app', 'version', 'name', 'text', 'inputs', 'tests', 'problem'] main { } 7 False
+recv dialog: برایتان یک سؤال فرستاده شده: «مجموع ارقام»  عدد n را بخوان و مجموع ارقامش را چاپ کن. <img src=x onerror=window.__x=1>  ۷ آزمون و یک حلِ نمونه. سؤال فقط متن و آز
+after open: hash=  modal open: False tabs 1
+{"prog":"main {\n}","title":"مجموع ارقام","cases":7,"ref":true,"x":0,"img":false}
+pane visible True مجموع ارقام عدد n را بخوان و مجموع ارقامش را چاپ کن. <img src=x onerror=window._
+ERRS []
+ERRS2 []
+MODAL: این حل را سازنده‌ی سؤال فرستاده؛ اول خودت امتحان کن.  main { ['باز کردن در تب جدید', 'کپی', 'بستن']
+ref tab results ۷ از ۷ آزمون قبول شد
+file opened مجموع ارقام|7|main { }
+ai import دو برابر|2|true
+۲ از ۲ آزمون قبول شد
+[] []

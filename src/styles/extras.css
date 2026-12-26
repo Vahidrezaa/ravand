@@ -1,0 +1,112 @@
+/* ===== حرکت‌های ظریف (با prefers-reduced-motion خاموش می‌شوند) ===== */
+.btn{transition:background .15s,border-color .15s,transform .12s,box-shadow .15s}
+.btn:not(:disabled):active{transform:scale(.95)}
+.btn.primary:not(:disabled):hover{box-shadow:0 3px 10px -3px var(--primary)}
+.insert-card,.sample,.ex-row,.ftab,#d-palette button{transition:transform .15s,box-shadow .15s,background .15s,border-color .15s}
+.insert-card:hover,.ex-row:hover,#d-palette button:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.insert-card:active,#d-palette button:active{transform:scale(.96)}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes mUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes mSlide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes mRise{from{opacity:0;transform:translate(-50%,10px) scale(.95)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes mGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(46,158,91,.5))}50%{filter:drop-shadow(0 0 9px rgba(46,158,91,.9))}}
+@keyframes mSel{0%{stroke-width:7}100%{stroke-width:3.5}}
+.modal-back.open{animation:mFade .18s ease}
+.modal-back.open .modal{animation:mPop .22s cubic-bezier(.2,.8,.3,1)}
+#sheet-back{animation:mFade .18s ease}
+#sheet.open{animation:mUp .26s cubic-bezier(.2,.8,.3,1)}
+#welcome .st{animation:mPop .45s cubic-bezier(.2,.8,.3,1)}
+#welcome .st-link{animation:mSlide .35s both}
+#welcome .st-col .st-link:nth-of-type(2){animation-delay:.04s}#welcome .st-col .st-link:nth-of-type(3){animation-delay:.08s}#welcome .st-col .st-link:nth-of-type(4){animation-delay:.12s}
+#welcome{transition:opacity .25s}
+#draw.open{animation:mFade .2s ease}
+.conv-grid{display:flex;flex-wrap:wrap;gap:10px}
+.conv-card{flex:1 1 220px;max-width:100%;border:2px solid var(--border);border-radius:12px;padding:8px;text-align:center;min-width:0}
+.conv-card.on{border-color:var(--primary)}
+.conv-pick{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;padding:0;cursor:pointer}
+.conv-pick small{display:block;font-size:var(--fs-xs);color:var(--text2)}
+.conv-pv{margin:8px 0}
+.conv-acts{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.conv-design{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.conv-live{flex:1 1 200px;max-height:60vh;overflow:auto;position:sticky;top:0;text-align:center;background:#fff;border-radius:8px;border:1px solid var(--border);z-index:1}
+.conv-form{flex:1 1 250px}
+.conv-form label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;font-size:var(--fs-s)}
+.conv-form select,.conv-form input:not([type=checkbox]):not([type=color]){font:inherit;font-size:16px;padding:3px 6px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--bg);color:inherit;width:11em;max-width:55%}
+.conv-form h4{margin:12px 0 4px}
+.conv-form input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}
+@media (max-width:600px){.conv-live{flex-basis:100%;max-height:27vh;top:-10px}}
+#draw.running #d-tools,#draw.running #d-palette,#draw.running #d-hintline,#draw.running #d-tabs .x,#draw.running #d-tabs>.btn{display:none}
+#draw.running #d-task,#draw.running #d-toggle{display:none}
+.d-tbl th{font-family:var(--sans)}
+#d-runp{display:none;position:absolute;left:0;right:0;bottom:0;max-height:58%;overflow:auto;background:var(--surface);border-top:2px solid var(--accent);padding:8px var(--sp3);padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:var(--fs-s)}
+#draw.running #d-runp{display:block}
+.d-runbar{display:flex;gap:var(--sp1);flex-wrap:wrap}
+.d-status{margin:6px 0}
+.d-bad{color:var(--danger)}
+.d-ask{display:flex;gap:var(--sp2);align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.d-ask input{width:9em;font-family:var(--mono);font-size:16px;padding:4px 8px;border:1px solid var(--border);border-radius:var(--r-s);background:var(--bg);color:inherit}
+.d-io{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp3)}
+.d-io h4{margin:0 0 4px;font-size:var(--fs-xs);color:var(--text2)}
+.d-io pre{margin:0;background:var(--bg);border-radius:var(--r-s);padding:6px 10px;font-family:var(--mono);white-space:pre-wrap;word-break:break-word;max-height:130px;overflow:auto}
+.d-io>div{min-width:0}
+.d-io table,.d-tbl table{border-collapse:collapse;font-family:var(--mono);width:100%}
+.d-io td,.d-tbl td,.d-tbl th{border:1px solid var(--border);padding:2px 8px;word-break:break-word}
+.d-io>div:first-child{max-height:150px;overflow:auto}
+.d-tbl{max-height:200px;overflow:auto;margin-top:4px}
+.d-t{color:#2e9e5b}.d-f{color:#d64545}
+.d-issues{list-style:none;padding:0;margin:6px 0}
+.d-issues button{display:block;width:100%;text-align:start;background:transparent;border:0;border-bottom:1px solid var(--border);color:inherit;font:inherit;padding:6px 2px;cursor:pointer}
+.d-issue.err b{color:var(--danger)}
+.d-issue.warn b{color:#b7791f}
+.d-actions{display:flex;gap:var(--sp2);flex-wrap:wrap}
+#draw.open #d-palette{animation:mUp .3s cubic-bezier(.2,.8,.3,1)}
+#d-result.open{animation:mSlide .22s ease}
+#actionbar.open{animation:mRise .18s ease}
+#tour.open .t-card{animation:mPop .25s ease}
+#toast{transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s}
+.g-node .n-outline{transition:stroke .2s,fill .2s}
+.g-node.selected .n-outline{animation:mSel .3s ease-out}
+.g-node.active-run .n-outline{animation:mGlow 1.2s ease-in-out infinite}
+.g-edge.active-run polyline{transition:stroke .2s}
+.plus .dot{transition:r .12s,fill .12s,opacity .12s}
+#svg-host.smooth{transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.d-port .dot{transition:r .12s,fill .12s}
+.d-port:hover .dot{r:7.5}
+.var-row.changed,.arr-cell.changed{animation:mFade .4s ease}
+.problem{transition:background .15s}
+.ftab.active{transition:background .2s}
+#tour{position:fixed;inset:0;z-index:145;display:none;pointer-events:none} /* زیر شیت/مودال: فرم‌ها جلو می‌آیند و کاربر در حین تور آزاد است */
+#tour.open{display:block}
+#tour .t-block{position:absolute;inset:0}
+#tour .t-hole{position:absolute;border-radius:10px;box-shadow:0 0 0 9999px rgba(10,16,30,.62);outline:3px solid var(--accent);pointer-events:none;transition:all .25s ease}
+#tour .t-card{position:absolute;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--text);border-radius:var(--r-m);box-shadow:var(--shadow-lg);padding:14px 16px;font-size:var(--fs-s);line-height:1.9;direction:rtl;pointer-events:auto}
+#tour .t-card h4{margin:0 0 4px;font-size:16px}
+#tour .t-card .t-foot{display:flex;gap:6px;align-items:center;margin-top:10px}
+#tour .t-card .t-foot .spacer{flex:1}
+#tour .t-dots{font-size:11px;color:var(--text2)}
+
+/* — بهبودهای ممیزی کیفیت v13 — */
+.f-err{margin:8px 0 0;padding:8px 12px;border:1px solid var(--danger);border-radius:8px;background:rgba(179,38,30,.07);color:var(--danger);font-size:var(--fs-s);line-height:1.8}
+#modal-body input.bad,#modal-body textarea.bad{border-color:var(--danger)!important;box-shadow:0 0 0 2px rgba(179,38,30,.15)!important}
+.ask-row{display:flex;gap:8px;align-items:stretch}
+/* ورودی برنامه: همان‌جا زیر خروجی (مثل ترمینال)، چسبیده به پایین پنل تا همیشه خروجی بالایش دیده شود */
+#ask-inline{position:sticky;bottom:0;z-index:5;margin:10px -2px 0;padding:10px;background:var(--surface);border:1.5px solid var(--primary);border-radius:12px;box-shadow:0 -6px 16px rgba(20,30,50,.12);display:flex;flex-direction:column;gap:8px}
+#ask-inline[hidden]{display:none}
+#ask-title{font-size:13px;font-weight:700}
+#ask-inline .ask-row input{font-size:16px;padding:8px 10px;direction:ltr;text-align:left;min-width:0}
+#console.asking{border-color:var(--primary)}
+body.asking #app{height:var(--vvh,100dvh)}
+/* هنگام پرسیدن ورودی: خروجی کل جای خالی را می‌گیرد و خودش اسکرول می‌خورد؛ فیلد ورودی زیرش ثابت می‌ماند */
+body.asking #pane-out.active{display:flex;flex-direction:column;overflow:hidden}
+body.asking #pane-out > :not(#console):not(#ask-inline){display:none}
+body.asking #console{flex:1 1 auto;min-height:44px;max-height:none;overflow:auto}
+body.asking #ask-inline{flex:none;position:static;margin:8px 0 0}
+/* موبایل: هنگام ورودی، پنل خروجی تمام‌صفحه (به اندازه‌ی بخش دیدنیِ صفحه، بالای کیبورد) می‌شود */
+@media(max-width:1023px){
+  body.asking #app.expanded-panel #mobile-panel{position:fixed;left:0;right:0;top:0;bottom:auto;height:var(--vvh,100dvh);z-index:200;border-top:0;padding-bottom:env(safe-area-inset-bottom)}
+  body.asking #mp-close{display:none}
+}
+body.asking #fast-hud{display:none}
+.ask-row input{flex:1;min-width:0}
+#ask-pm{flex:none;min-width:48px;font-size:18px;line-height:1}

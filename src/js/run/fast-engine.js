@@ -1,0 +1,408 @@
+/* ---------- موتور کامپایلریِ «اجرای سریع» — همان معنای مفسر، ولی به‌صورت JS بومی ----------
+   runFast برای برنامه‌های کامپایل‌شدنی (نه مفهومی، بدون نقطه‌توقف، اجرای تازه) از این موتور
+   می‌رود؛ در کوچک‌ترین تردید بی‌صدا همان مسیر مفسرِ قبلی اجرا می‌شود (fallback بدون ریسک). */
+const LIMIT_MSG = "بیش از " + FAST_LIMIT.toLocaleString("fa-IR") + " گام اجرا شد. اگر حلقه یا بازگشتِ بی‌پایان داری، همان است؛ اگر برنامه‌ات فقط سنگین است (مثل فیبوناچیِ بازگشتی با ورودی بزرگ)، از «اجرای سریع» استفاده کن.";
+let CURC = null; // بافتِ اجرای کامپایل‌شده‌ی جاری
+const CH = {
+  err(msg) { const C = CURC; throw new RunError(msg, C ? (C.stmts[C.cur] || null) : null, C ? (C.sflows[C.cur] || null) : null); },
+  ue(n) { CH.err("متغیر «" + n + "» هنوز مقداردهی نشده است."); },
+  ichk(v) { if (!(Math.abs(v) <= 9007199254740991)) CH.err(v !== v || Math.abs(v) === Infinity ? "حاصل محاسبه عدد معتبری نیست (سرریز)." : INT_MSG); return v === 0 ? 0 : v; },
+  chk(v) { if (!Number.isFinite(v)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); return v === 0 ? 0 : v; },
+  idiv(a, b) { if (b === 0) CH.err("تقسیم بر صفر."); const r = Math.trunc(a / b); if (!Number.isFinite(r)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); return r === 0 ? 0 : r; },
+  fdiv(a, b) { if (b === 0) CH.err("تقسیم بر صفر."); const r = a / b; if (!Number.isFinite(r)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); return r === 0 ? 0 : r; },
+  imod(a, b) { if (b === 0) CH.err("باقیمانده بر صفر."); return a % b; },
+  ipow(a, b, isInt) { const r = Math.pow(a, b); if (!Number.isFinite(r)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); if (isInt && Math.abs(r) > 9007199254740991) CH.err(INT_MSG); return r === 0 ? 0 : r; },
+  ti(v) { const C = CURC; if (v % 1 !== 0 && !C.warned) { C.warned = true; toast("بخش اعشاری هنگام انتساب به متغیر صحیح حذف شد."); } const r = Math.trunc(v); if (Math.abs(r) > 9007199254740991) CH.err(INT_MSG); return r === 0 ? 0 : r; },
+  f6(v) { if (Math.abs(v) >= 1e21) return BigInt(v).toString(); return fmtReal(v); },
+  fi(v) { return String(v); },
+  /* عبارت‌های «توانِ صحیح با توانِ متغیر» نوعشان فقط در زمان اجرا معلوم می‌شود؛ همانند
+     مفسر با جعبه‌ی {t, v} کار می‌کنند (بقیه‌ی عبارت‌ها عدد خالص‌اند و سریع می‌مانند) */
+  bmk(t, v) { if (!Number.isFinite(v)) CH.err("حاصل محاسبه عدد معتبری نیست (سرریز)."); if (t === "int" && Math.abs(v) > 9007199254740991) CH.err(INT_MSG); return { t: t, v: v === 0 ? 0 : v }; },
+  bnum(v) { if (!v || (v.t !== "int" && v.t !== "real")) CH.err("عملوند باید عدد باشد."); return v; },
+  bbin(op, a, b) {
+    a = CH.bnum(a); b = CH.bnum(b);
+    const int = a.t === "int" && b.t === "int", t = int ? "int" : "real";
+    switch (op) {
+      case "+": return CH.bmk(t, a.v + b.v);
+      case "-": return CH.bmk(t, a.v - b.v);
+      case "*": return CH.bmk(t, a.v * b.v);
+      case "/": if (b.v === 0) CH.err("تقسیم بر صفر."); return CH.bmk(t, int ? Math.trunc(a.v / b.v) : a.v / b.v);
+      case "%": if (!int) CH.err("عملگر % فقط برای اعداد صحیح است."); if (b.v === 0) CH.err("باقیمانده بر صفر."); return CH.bmk("int", a.v % b.v);
+      case "^": { const r = Math.pow(a.v, b.v); return CH.bmk(int && Number.isInteger(r) ? "int" : "real", r); }
+      case "<": return CH.bmk("int", +(a.v < b.v));
+      case "<=": return CH.bmk("int", +(a.v <= b.v));
+      case ">": return CH.bmk("int", +(a.v > b.v));
+      case ">=": return CH.bmk("int", +(a.v >= b.v));
+      case "==": return CH.bmk("int", +(a.v === b.v));
+      case "!=": return CH.bmk("int", +(a.v !== b.v));
+    }
+    CH.err("عملگر ناشناخته: " + op);
+  },
+  bneg(a) { a = CH.bnum(a); return CH.bmk(a.t, -a.v); },
+  bnot(a) { a = CH.bnum(a); return CH.bmk("int", a.v === 0 ? 1 : 0); },
+  babs(a) { a = CH.bnum(a); return CH.bmk(a.t, Math.abs(a.v)); },
+  bmin(a, b) { a = CH.bnum(a); b = CH.bnum(b); return CH.bmk(a.t === "real" || b.t === "real" ? "real" : "int", Math.min(a.v, b.v)); },
+  bmax(a, b) { a = CH.bnum(a); b = CH.bnum(b); return CH.bmk(a.t === "real" || b.t === "real" ? "real" : "int", Math.max(a.v, b.v)); },
+  bsv(v, ty) { v = CH.bnum(v); if (ty === "int" && v.t === "real") { const C = CURC; if (v.v % 1 !== 0 && !C.warned) { C.warned = true; toast("بخش اعشاری هنگام انتساب به متغیر صحیح حذف شد."); } return CH.bmk("int", Math.trunc(v.v)).v; } return v.v; },
+  bfmt(v) { return fmtVal(CH.bnum(v)); },
+  ag(A, i, n) { if (i < 0 || i >= A.length) CH.err("اندیس " + i + " برای «" + n + "» خارج از محدوده است (طول " + A.length + ")."); const c = A[i]; if (c === undefined) CH.err("خانه‌ی " + n + "[" + i + "] هنوز مقداردهی نشده است."); return c; },
+  asgix(A, val, idx, n, ty, boxed, si) {
+    if (idx < 0 || idx >= A.length) CH.err("اندیس " + idx + " برای «" + n + "» خارج از محدوده است (طول " + A.length + ").");
+    const v = boxed ? CH.bsv(val, ty) : (ty === "int" ? CH.ti(val) : val);
+    A[idx] = v;
+    const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
+    if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n + "[" + idx + "]", val: ty === "real" ? CH.f6(v) : CH.fi(v), stmt: C.stmts[si] }); else R.omitted++;
+  },
+  st(i) { const C = CURC; C.cur = i; if (++C.s > C.maxSteps) CH.err(LIMIT_MSG); if ((C.s & 1048575) === 0 && performance.now() - C.t0 > FAST_TIME * 1000) CH.err(TIME_MSG(C.s, FAST_TIME)); },
+  asg(n, v, isReal, si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
+    if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n, val: isReal ? CH.f6(v) : CH.fi(v), stmt: C.stmts[si] }); else R.omitted++; },
+  cnd(text, r, si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
+    if (R.rows.length < ROW_HEAD) record({ kind: "cond", frame: C.fr[C.fr.length - 1], cond: text, result: r, stmt: C.stmts[si] }); else R.omitted++; },
+  out(text, si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
+    R.lines[R.lines.length - 1].push(text);
+    if (R.rows.length < ROW_HEAD) record({ kind: "output", frame: C.fr[C.fr.length - 1], text: text, stmt: C.stmts[si] }); else R.omitted++; },
+  nl(si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
+    R.lines.push([]);
+    if (R.rows.length < ROW_HEAD) record({ kind: "output", frame: C.fr[C.fr.length - 1], text: "⏎", stmt: C.stmts[si] }); else R.omitted++; },
+  ci(fidx, si, params) { const C = CURC;
+    const fr = { id: ++C.fid, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])) };
+    C.evc++; if (C.skip > 0) C.skip--; else { if (R.rows.length < ROW_HEAD) record({ kind: "call", frame: C.fr[C.fr.length - 1], child: fr, stmt: C.stmts[si] }); else R.omitted++; }
+    for (const p of params) { C.evc++; if (C.skip > 0) { C.skip--; continue; }
+      if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: fr, name: p[0], val: p[2] ? CH.f6(p[1]) : CH.fi(p[1]) }); else R.omitted++; }
+    C.fr.push(fr); R.frame = fr; },
+  co() { const C = CURC; C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; },
+  di(name, v, real) { const C = CURC, arr = (R.inits || (R.inits = [])); // مقدارِ اولیه‌ی تعریف متغیر برای «جدول درسی» (مثل رویداد decl مفسر)
+    arr.push({ frame: C.fr[C.fr.length - 1], name, val: real ? CH.f6(v) : CH.fi(v), stmt: null });
+    if (arr.length > ROW_HEAD + ROW_TAIL) arr.splice(ROW_HEAD, arr.length - ROW_HEAD - ROW_TAIL);
+    C.evc++; if (C.skip > 0) { C.skip--; return; } // بازپخشِ پس از ورودی: قبلاً ضبط شده
+    if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name, val: real ? CH.f6(v) : CH.fi(v), stmt: null, declInit: true }); else R.omitted++; }, // همان مقدار برای «جدول دقیق» (مفسر هم declInit می‌فرستد)
+  ci0() { const C = CURC; C.fr = [C.mainFr]; R.frame = C.mainFr; },
+  inp(name, fidx, snap) { const C = CURC;
+    if (C.cursor >= C.journal.length) { // ورودی تازه لازم است → مودال؛ سپس کل اجرا با ژورنالِ کامل تکرار می‌شود
+      const fr = C.fr[C.fr.length - 1];
+      if (snap) for (const k in snap) { const d = C.dmaps[fidx][k]; if (d && snap[k] !== undefined) fr.vars.set(k, d[1] ? { type: d[0], cells: snap[k] } : { type: d[0], val: { t: d[0], v: snap[k] } }); }
+      const e = new Error("ورودی لازم است"); e.__needInput = name; throw e; }
+    const raw = C.journal[C.cursor++], t = String(raw).trim(), n = Number(t);
+    if (t === "" || !Number.isFinite(n)) CH.err("ورودی «" + raw + "» عدد معتبری نیست.");
+    return n; },
+};
+function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچک‌ترین تردید null (بازگشت به مفسر) */
+  try {
+    const NC = {}; // پرتاب داخلی «کامپایل نشد»
+    const funcsMap = new Map(prog.funcs.map(f => [f.name, f]));
+    const flowsDef = [{ name: "main", params: [], body: prog.main.body, ret: null }].concat(prog.funcs.map(f => ({ name: f.name, params: f.params, body: f.body, ret: f.ret })));
+    const stmts = [], sIdx = new Map(), sflows = [], flows = [], decls = [], fidxOf = new Map();
+    const flCtx = flowsDef.map((fl, fi) => {
+      walkStmts(fl.body, s => {
+        if ((s.k === "if" || s.k === "while") && s.cond.k === "concept") throw NC; // برنامه‌ی مفهومی → مفسر
+        if (lateDecl(fl.body, s)) throw NC; // تعریفِ داخل بلوک یا با مقدار بعد از دستورها → مفسر
+        if (!sIdx.has(s)) { sIdx.set(s, stmts.length); stmts.push(s); sflows.push(fl.name); }
+      });
+      const scope = new Map();
+      fl.params.forEach(p => scope.set(p.name, { type: p.type, isArr: p.isArr, param: true }));
+      for (const s of fl.body) {
+        const rows = s.k === "decl" ? [s] : (s.k === "multi" && s.sub === "decl" ? s.body : []);
+        for (const row of rows) for (const v of row.vars) scope.set(v.name, { type: v.type, isArr: v.arrLen != null, param: false });
+      }
+      flows.push(fl.name); fidxOf.set(fl.name, fi);
+      decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr]));
+      return { scope, ret: fl.ret, fi, n: 0, decl: [], si: -1, loops: [] };
+    });
+    const tmp = ctx => { const t = "__t" + ctx.n++; ctx.decl.push(t); return t; };
+    const val = A => A.t === "poly" ? "(" + A.c + ").v" : A.c;
+    const wrap = A => A.t === "poly" ? A.c : 'CH.bmk("' + A.t + '", ' + A.c + ")";
+    const Q1 = s => JSON.stringify(s);
+    function coerceE(A, ty) {
+      if (A.t === "poly") return { c: "CH.bsv(" + A.c + ", " + Q1(ty) + ")", t: ty };
+      if (ty === "int" && A.t === "real") return { c: "CH.ti(" + A.c + ")", t: "int" };
+      return { c: A.c, t: ty === "real" ? "real" : A.t };
+    }
+    function emitE(e, ctx) { // خروجی: { c: کد، t: int|real|poly|arr|str }
+      const scope = ctx.scope;
+      switch (e.k) {
+        case "num": return { c: "(" + e.v + ")", t: e.text.includes(".") ? "real" : "int" };
+        case "str": return { c: Q1(e.v), t: "str" };
+        case "var": { const d = scope.get(e.name); if (!d) throw NC;
+          if (d.isArr) return { c: "v_" + e.name, t: "arr" };
+          return { c: d.param ? "v_" + e.name : "(v_" + e.name + " === undefined ? CH.ue(" + Q1(e.name) + ") : v_" + e.name + ")", t: d.type }; }
+        case "index": { const d = scope.get(e.name); if (!d) throw NC;
+          if (!d.isArr) return { c: "CH.err(" + Q1("«" + e.name + "» آرایه نیست.") + ")", t: d.type };
+          const I = emitE(e.idx, ctx);
+          if (I.t !== "int") return { c: "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ")", t: d.type };
+          return { c: "CH.ag(v_" + e.name + ", " + I.c + ", " + Q1(e.name) + ")", t: d.type }; }
+        case "un": { const A = emitE(e.a, ctx);
+          if (A.t === "arr" || A.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+          if (e.op === "floor") return { c: "CH.chk(Math.floor(" + val(A) + "))", t: "int" };
+          if (A.t === "poly") return { c: (e.op === "-" ? "CH.bneg(" : "CH.bnot(") + A.c + ")", t: "poly" };
+          return { c: e.op === "-" ? "CH.chk(-" + A.c + ")" : "((" + A.c + ") === 0 ? 1 : 0)", t: e.op === "-" ? A.t : "int" }; }
+        case "bin": {
+          if (e.op === "&&" || e.op === "||") {
+            const A = emitE(e.a, ctx); if (A.t === "arr" || A.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+            const B = emitE(e.b, ctx); if (B.t === "arr" || B.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+            return { c: e.op === "&&"
+              ? "(" + val(A) + " === 0 ? 0 : (" + val(B) + " !== 0 ? 1 : 0))"
+              : "(" + val(A) + " !== 0 ? 1 : (" + val(B) + " !== 0 ? 1 : 0))", t: "int" };
+          }
+          const A = emitE(e.a, ctx), B = emitE(e.b, ctx);
+          if (A.t === "arr" || A.t === "str" || B.t === "arr" || B.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+          const poly = A.t === "poly" || B.t === "poly";
+          if (["<", "<=", ">", ">=", "==", "!="].includes(e.op)) {
+            if (poly) return { c: "CH.bbin(" + Q1(e.op) + ", " + wrap(A) + ", " + wrap(B) + ").v", t: "int" };
+            return { c: "((" + A.c + ") " + e.op + " (" + B.c + ") ? 1 : 0)", t: "int" };
+          }
+          if (poly) return { c: "CH.bbin(" + Q1(e.op) + ", " + wrap(A) + ", " + wrap(B) + ")", t: "poly" };
+          const bothInt = A.t === "int" && B.t === "int";
+          switch (e.op) {
+            case "+": case "-": case "*": return { c: (bothInt ? "CH.ichk(" : "CH.chk(") + A.c + " " + e.op + " " + B.c + ")", t: bothInt ? "int" : "real" };
+            case "/": return bothInt ? { c: "CH.idiv(" + A.c + ", " + B.c + ")", t: "int" } : { c: "CH.fdiv(" + A.c + ", " + B.c + ")", t: "real" };
+            case "%": return bothInt ? { c: "CH.imod(" + A.c + ", " + B.c + ")", t: "int" } : { c: "(" + A.c + ", " + B.c + ", CH.err(" + Q1("عملگر % فقط برای اعداد صحیح است.") + "))", t: "int" }; // ابتدا عملوندها (ترتیب خطا مثل مفسر)
+            case "^":
+              if (!bothInt) return { c: "CH.ipow(" + A.c + ", " + B.c + ")", t: "real" };
+              // توانِ صحیح با توانِ لیترالِ نامنفی همیشه صحیح است؛ توانِ متغیر فقط در زمان اجرا معلوم می‌شود (poly)
+              if (e.b.k === "num" && e.b.v >= 0 && !e.b.text.includes(".")) return { c: "CH.ipow(" + A.c + ", " + B.c + ", 1)", t: "int" };
+              return { c: "CH.bbin(\"^\", " + wrap(A) + ", " + wrap(B) + ")", t: "poly" };
+          }
+          throw NC;
+        }
+        case "call": {
+          const user = funcsMap.get(e.name);
+          if (user) {
+            const fi = fidxOf.get(e.name), parts = [], rows = [];
+            e.args.forEach((arg, i) => {
+              const p = user.params[i];
+              const A = emitE(arg, ctx);
+              if (p.isArr) {
+                if (A.t !== "arr" || (arg.k === "var" && ctx.scope.get(arg.name).type !== p.type))
+                  parts.push("CH.err(" + Q1("آرگومان «" + p.name + "» باید آرایه‌ی " + p.type + " باشد.") + ")");
+                else parts.push(A.c);
+                rows.push(null); // آرایه در ردیفِ پارامتر نمی‌آید (مثل خود مفسر)
+              } else {
+                const cc = coerceE(A, p.type);
+                parts.push(cc.c);
+                rows.push("[" + Q1(p.name) + ", " + cc.c + ", " + (p.type === "real" ? 1 : 0) + "]");
+              }
+            });
+            const call = "FL" + fi + "(Q, __d + 1" + (parts.length ? ", " + parts.join(", ") : "") + ")";
+            const head = "__d >= 200 ? CH.err(" + Q1("عمق فراخوانی از ۲۰۰ بیشتر شد (فراخوانی بازگشتی بی‌پایان؟).") + ") : (CH.ci(" + fi + ", " + ctx.si + ", [" + rows.filter(Boolean).join(", ") + "]), ";
+            if (user.ret === "void") return { c: "(" + head + call + ", CH.co(), 0))", t: "void" };
+            const t = tmp(ctx);
+            return { c: "(" + head + t + " = " + call + ", CH.co(), " + t + "))", t: user.ret === "real" ? "real" : "int" };
+          }
+          if (e.name in BUILTIN) {
+            const args = e.args.map(a => emitE(a, ctx));
+            if (args.some(a => a.t === "arr" || a.t === "str")) return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+            const t0 = tmp(ctx);
+            switch (e.name) {
+              case "sqrt": return { c: "(" + t0 + " = " + val(args[0]) + ", " + t0 + " < 0 ? CH.err(" + Q1("sqrt برای عدد منفی تعریف نشده است.") + ") : CH.chk(Math.sqrt(" + t0 + ")))", t: "real" };
+              case "abs": return args[0].t === "poly" ? { c: "CH.babs(" + args[0].c + ")", t: "poly" } : { c: "CH.chk(Math.abs(" + args[0].c + "))", t: args[0].t };
+              case "ceil": return { c: "CH.chk(Math.ceil(" + val(args[0]) + "))", t: "int" };
+              case "round": return { c: "CH.chk(Math.sign(" + val(args[0]) + ") * Math.round(Math.abs(" + val(args[0]) + ")))", t: "int" };
+              case "min": case "max": {
+                if (args[0].t === "poly" || args[1].t === "poly") return { c: "CH.b" + e.name + "(" + wrap(args[0]) + ", " + wrap(args[1]) + ")", t: "poly" };
+                return { c: "CH.chk(Math." + e.name + "(" + args[0].c + ", " + args[1].c + "))", t: (args[0].t === "real" || args[1].t === "real") ? "real" : "int" };
+              }
+            }
+          }
+          throw NC;
+        }
+        default: throw NC; // انتساب داخل عبارت و… — اعتبارسنجی اجازه نمی‌دهد
+      }
+    }
+    function emitAssign(ex, si, ctx, pad) { // یک انتساب کامل؛ ترتیب ارزیابی مثل assign()/store() مفسر
+      const scope = ctx.scope, T = ex.target;
+      const readCur = () => {
+        if (T.k === "var") { const d = scope.get(T.name); if (!d) throw NC;
+          if (d.isArr) return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "arr" };
+          return { c: d.param ? "v_" + T.name : "(v_" + T.name + " === undefined ? CH.ue(" + Q1(T.name) + ") : v_" + T.name + ")", t: d.type }; }
+        const d = scope.get(T.name); if (!d || !d.isArr) return { c: "CH.err(" + Q1("«" + T.name + "» آرایه نیست.") + ")", t: "int" };
+        const I = emitE(T.idx, ctx);
+        if (I.t !== "int") return { c: "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ")", t: d.type };
+        return { c: "CH.ag(v_" + T.name + ", " + I.c + ", " + Q1(T.name) + ")", t: d.type };
+      };
+      let V = emitE(ex.value, ctx), pre = "";
+      if (V.t === "void") throw NC;
+      if (ex.op !== "=") { // مرکب: اول مقدار، بعد خواندنِ فعلیِ هدف، بعد عملگر — مثل خود مفسر
+        const tv = tmp(ctx), op = ex.op[0];
+        pre = tv + " = " + V.c + "; ";
+        const cur = readCur();
+        if (cur.t === "poly" || V.t === "poly") V = { c: "CH.bbin(" + Q1(op) + ", " + wrap(cur) + ", " + (V.t === "poly" ? tv : "CH.bmk(\"" + V.t + "\", " + tv + ")") + ")", t: "poly" };
+        else if (op === "/") V = { c: "CH." + (cur.t === "int" && V.t === "int" ? "idiv" : "fdiv") + "(" + cur.c + ", " + tv + ")", t: cur.t === "int" && V.t === "int" ? "int" : "real" };
+        else if (op === "%") V = cur.t === "int" && V.t === "int" ? { c: "CH.imod(" + cur.c + ", " + tv + ")", t: "int" } : { c: "CH.err(" + Q1("عملگر % فقط برای اعداد صحیح است.") + ")", t: "int" };
+        else V = { c: (cur.t === "int" && V.t === "int" ? "CH.ichk(" : "CH.chk(") + cur.c + " " + op + " " + tv + ")", t: cur.t === "int" && V.t === "int" ? "int" : "real" };
+      }
+      if (T.k === "var") {
+        const d = scope.get(T.name); if (!d) throw NC;
+        if (d.isArr) return pad + pre + "CH.err(" + Q1("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.") + ");";
+        return pad + pre + "v_" + T.name + " = " + coerceE(V, d.type).c + "; CH.asg(" + Q1(T.name) + ", v_" + T.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");";
+      }
+      const d = scope.get(T.name); if (!d) throw NC;
+      if (!d.isArr) return pad + pre + "CH.err(" + Q1("«" + T.name + "» آرایه نیست.") + ");";
+      const I = emitE(T.idx, ctx);
+      if (I.t !== "int") return pad + pre + "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ");";
+      return pad + pre + "CH.asgix(v_" + T.name + ", " + V.c + ", " + I.c + ", " + Q1(T.name) + ", " + Q1(d.type) + ", " + (V.t === "poly" ? 1 : 0) + ", " + si + ");";
+    }
+    function emitInputStmt(s, si, ctx, pad, out) {
+      const snap = "{" + [...ctx.scope.keys()].map(n => Q1(n) + ": v_" + n).join(", ") + "}";
+      for (const a of s.args) {
+        const tg = inputTarget(a);
+        const iv = "CH.inp(" + Q1(a) + ", " + ctx.fi + ", " + snap + ")";
+        if (tg.k === "var") {
+          const d = ctx.scope.get(tg.name); if (!d || d.isArr) throw NC;
+          out.push(pad + "v_" + tg.name + " = " + (d.type === "int" ? "CH.ti(" + iv + ")" : iv) + "; CH.asg(" + Q1(tg.name) + ", v_" + tg.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");");
+        } else {
+          const d = ctx.scope.get(tg.name); if (!d || !d.isArr) throw NC;
+          const I = emitE(tg.idx, ctx);
+          if (I.t !== "int") throw NC;
+          out.push(pad + "CH.asgix(v_" + tg.name + ", " + iv + ", " + I.c + ", " + Q1(tg.name) + ", " + Q1(d.type) + ", 0, " + si + ");");
+        }
+      }
+    }
+    function emitOutputStmt(s, si, ctx, pad, out) {
+      const parts = s.args.map(a => {
+        if (/^"[^"]*"$/.test(a)) return Q1(a.slice(1, -1));
+        const A = emitE(parseExpr(a), ctx);
+        if (A.t === "poly") return "CH.bfmt(" + A.c + ")";
+        if (A.t === "real") return "CH.f6(" + A.c + ")";
+        if (A.t === "int") return "CH.fi(" + A.c + ")";
+        if (A.t === "arr") return "(" + A.c + ", " + Q1("آرایه") + ")";
+        return Q1(a);
+      });
+      out.push(pad + "CH.out([" + parts.join(", ") + "].join(\" \"), " + si + ");");
+    }
+    function emitStmts(list, ctx, ind, out) {
+      const pad = "  ".repeat(ind);
+      for (const s of list) {
+        const si = sIdx.get(s); if (si === undefined) throw NC;
+        ctx.si = si;
+        switch (s.k) {
+          case "decl": out.push(pad + "CH.st(" + si + ");"); break;
+          case "assign": out.push(pad + "CH.st(" + si + ");"); out.push(emitAssign(s.expr, si, ctx, pad)); break;
+          case "input": out.push(pad + "CH.st(" + si + ");"); emitInputStmt(s, si, ctx, pad, out); break;
+          case "output": out.push(pad + "CH.st(" + si + ");"); emitOutputStmt(s, si, ctx, pad, out); break;
+          case "newline": out.push(pad + "CH.st(" + si + "); CH.nl(" + si + ");"); break;
+          case "conceptual": out.push(pad + "CH.st(" + si + "); CH.out(" + Q1(s.text) + ", " + si + ");"); break;
+          case "if": {
+            out.push(pad + "CH.st(" + si + ");");
+            const C0 = emitE(s.cond.e, ctx), t0 = tmp(ctx);
+            out.push(pad + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + t0 + ", " + si + ");");
+            out.push(pad + "if (" + t0 + ") {");
+            emitStmts(s.then, ctx, ind + 1, out);
+            if (s.else && s.else.length) { out.push(pad + "} else {"); emitStmts(s.else, ctx, ind + 1, out); }
+            out.push(pad + "}"); break;
+          }
+          case "break": case "continue": {
+            const l = ctx.loops[ctx.loops.length - 1]; if (l === undefined) throw NC;
+            out.push(pad + "CH.st(" + si + ");");
+            out.push(pad + "break " + (s.k === "break" ? "B" : "C") + l + ";"); break; // continue: خروج از بلوکِ بدنه
+          }
+          case "while": {
+            const l = (ctx.nl = (ctx.nl || 0) + 1), body = () => { ctx.loops.push(l); out.push(pad + "  C" + l + ": {"); emitStmts(s.body, ctx, ind + 2, out); out.push(pad + "  }"); ctx.loops.pop(); };
+            out.push(pad + "B" + l + ": for (;;) {");
+            if (s.post) {
+              body();
+              out.push(pad + "  CH.st(" + si + ");");
+              const P = emitE(s.cond.e, ctx), tp = tmp(ctx);
+              out.push(pad + "  " + tp + " = (" + val(P) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + tp + ", " + si + ");");
+              out.push(pad + "  if (!" + tp + ") break;");
+              out.push(pad + "}"); break;
+            }
+            out.push(pad + "  CH.st(" + si + ");");
+            const C0 = emitE(s.cond.e, ctx), t0 = tmp(ctx);
+            out.push(pad + "  " + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(condText(s.cond)) + ", " + t0 + ", " + si + ");");
+            out.push(pad + "  if (!" + t0 + ") break;");
+            body();
+            out.push(pad + "}"); break;
+          }
+          case "for": {
+            const l = (ctx.nl = (ctx.nl || 0) + 1);
+            out.push(pad + "CH.st(" + si + ");");
+            out.push(emitAssign(s.init, si, ctx, pad));
+            out.push(pad + "B" + l + ": for (;;) {");
+            out.push(pad + "  CH.st(" + si + ");");
+            const C0 = emitE(s.cond, ctx), t0 = tmp(ctx);
+            out.push(pad + "  " + t0 + " = (" + val(C0) + ") !== 0; CH.cnd(" + Q1(s.cond.text) + ", " + t0 + ", " + si + ");");
+            out.push(pad + "  if (!" + t0 + ") break;");
+            ctx.loops.push(l); out.push(pad + "  C" + l + ": {"); emitStmts(s.body, ctx, ind + 2, out); out.push(pad + "  }"); ctx.loops.pop();
+            out.push(pad + "  CH.st(" + si + ");");
+            out.push(emitAssign(s.step, si, ctx, pad + "  "));
+            out.push(pad + "}"); break;
+          }
+          case "return": {
+            out.push(pad + "CH.st(" + si + ");");
+            if (s.value) out.push(pad + "return " + coerceE(emitE(s.value, ctx), ctx.ret).c + ";");
+            else out.push(pad + "return undefined;"); break;
+          }
+          case "callstmt": { out.push(pad + "CH.st(" + si + ");"); out.push(pad + "(" + emitE(s.call, ctx).c + ");"); break; }
+          case "multi": {
+            out.push(pad + "CH.st(" + si + ");");
+            s.body.forEach((row, i) => {
+              if (i) { if (s.sub === "output") out.push(pad + "CH.nl(" + si + ");"); out.push(pad + "CH.st(" + si + ");"); }
+              if (row.k === "assign") out.push(emitAssign(row.expr, si, ctx, pad));
+              else if (row.k === "callstmt") out.push(pad + "(" + emitE(row.call, ctx).c + ");");
+              else if (row.k === "input") emitInputStmt(row, si, ctx, pad, out);
+              else if (row.k === "output") emitOutputStmt(row, si, ctx, pad, out);
+            }); break;
+          }
+          default: throw NC;
+        }
+      }
+    }
+    function emitFlow(fl, fi) {
+      const ctx = flCtx[fi], out = [], pro = [];
+      emitStmts(fl.body, ctx, 1, out);
+      ctx.si = -1; // خطای مقداردهیِ اولیه، مثل خود مفسر، دستور ندارد
+      for (const s of fl.body) {
+        const rows = s.k === "decl" ? [s] : (s.k === "multi" && s.sub === "decl" ? s.body : []);
+        for (const row of rows) for (const d of row.vars) {
+          if (d.arrLen == null) {
+            if (d.init != null && d.init !== "") pro.push("  v_" + d.name + " = " + coerceE(emitE(parseExpr(d.init), ctx), d.type).c + "; CH.di(" + Q1(d.name) + ", v_" + d.name + ", " + (d.type === "real" ? 1 : 0) + ");");
+          } else {
+            if (d.arrLen < 1 || d.arrLen > 100000) pro.push("  throw CH.err(" + Q1("طول آرایه‌ی «" + d.name + "» باید بین ۱ و ۱۰۰۰۰۰ باشد.") + ");");
+            else {
+              pro.push("  v_" + d.name + " = new Array(" + d.arrLen + ");");
+              if (d.init != null && d.init !== "") {
+                const parts = splitTopLevel(d.init, ",").map(x => x.trim()).filter(Boolean);
+                if (parts.length > d.arrLen) pro.push("  throw CH.err(" + Q1("مقدار اولیه‌ی «" + d.name + "» از طول آرایه بیشتر است.") + ");");
+                else parts.forEach((p, i) => pro.push("  v_" + d.name + "[" + i + "] = " + coerceE(emitE(parseExpr(p), ctx), d.type).c + "; CH.di(" + Q1(d.name + "[" + i + "]") + ", v_" + d.name + "[" + i + "], " + (d.type === "real" ? 1 : 0) + ");"));
+              }
+            }
+          }
+        }
+      }
+      const params = fl.params.map(p => "v_" + p.name).join(", ");
+      const lets = ([...ctx.scope.entries()].filter(x => !x[1].param).length ? "  let " + [...ctx.scope.entries()].filter(x => !x[1].param).map(x => "v_" + x[0]).join(", ") + ";\n" : "") + (ctx.decl.length ? "  let " + ctx.decl.join(", ") + ";\n" : "");
+      return "function FL" + fi + "(Q, __d" + (params ? ", " + params : "") + ") {\n" + lets + pro.join("\n") + (pro.length ? "\n" : "") + out.join("\n") + (out.length ? "\n" : "") + "  return undefined;\n}\n";
+    }
+    let src = '"use strict";\n';
+    flowsDef.forEach((fl, fi) => { src += emitFlow(fl, fi); });
+    src += "return function (Q) { CH.ci0(); FL0(Q, 0); };\n";
+    const fn = new Function("CH", src)(CH);
+    return { fn, stmts, sflows, flows, decls, dmaps: decls.map(d => { const m = {}; d.forEach(x => m[x[0]] = [x[1], x[2]]); return m; }) };
+  } catch (e) { return null; }
+}
+function runCompiledFast() {
+  const C = R.compiled;
+  if (!C) return;
+  CURC = C; C.t0 = performance.now(); C.cursor = 0; C.evc = 0; C.s = 0; C.fid = 1; C.fr = []; R.inits = []; // هر اجرا/بازپخش پیش‌درآمد را دوباره ثبت می‌کند
+  try {
+    C.fn(C);
+    R.steps = C.s; R.status = "done"; R.active = R.cond = null; R.compiled = null;
+    $("#fast-hud").style.display = "none";
+    renderRun(true);
+    if (!R.steps && !progHasWork(S.prog)) toast("برنامه خالی است؛ با یکی از دکمه‌های ＋ روی فلش‌ها اولین دستور را اضافه کن.", "ok");
+    else toast(`اجرا تمام شد: ${faNum(R.steps || 0)} گام در ${faNum(((performance.now() - R.t0) / 1000).toFixed(2))} ثانیه`, "ok");
+  } catch (e) {
+    if (e && e.__needInput) { askInput(e.__needInput); renderRun(true); return; } // waiting؛ پاسخ مودال با ژورنال ادامه می‌دهد
+    if (e instanceof RunError) {
+      R.status = "done"; R.compiled = null; R.active = R.cond = null; R.error = e.stmt || null;
+      R.lines.push(["✗ " + e.message]);
+      if (e.flow && flowDef(e.flow)) S.flow = e.flow;
+      $("#fast-hud").style.display = "none";
+      renderRun(true); toast(e.message, "err");
+    } else {
+      R.status = "done"; R.compiled = null; $("#fast-hud").style.display = "none"; renderRun(true);
+      throw e; // خطای غیرمنتظره را پنهان نمی‌کنیم
+    }
+  } finally { CURC = null; }
+}
+

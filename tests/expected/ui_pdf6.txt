@@ -1,0 +1,3 @@
+preview figs 7 ۷ صفحه (دقیقاً همین چیدمان در PDF می‌آید)
+image preview svg True
+[]

@@ -1,0 +1,16 @@
+default 0.666667 100 7.5
+dec2 0.67 100 7.5 [{"maxSteps":5000,"fastTime":3,"decimals":2},5000,3,"{\"maxSteps\":5000,\"fastTime\":3,\"decimals\":2}"]
+dec0 1 100 8
+cap -> Page.evaluate: RunError: بیش از ۱٬۰۰۰ گام اجرا شد. اگر حلقه یا بازگشتِ بی‌پایان 
+persist [{"maxSteps":5000,"fastTime":3,"decimals":2},5000,3,2]
+fast out [["0.667 100 7.5"]]
+['کپی کد', 'ذخیره .txt', 'خروجی C++ / Python / C', 'هوش مصنوعی', 'بستن']
+1|#include <iostream>|2|using namespace std;|3| |4|int main() {|5|    double x;|6|    int i;|7|    x = 2 / 3.0;|8|    cout << x << " " << 100.0 << " " << 7.5 << " ";|9|    for (i = 0; i < 1000; i++) {|10|        x++;|11|    }|12|    return 0;|13|}
+py 1|x = 2 / 3.0|2|print(x, 100.0, 7.5, end=" ")|3|for i in range(1000):|4|    x += 1
+c 1|#include <stdio.h>|2| |3|int main() {|4|    double x;|5|    int i;|6|    x = 2 / 3.0;|7|    printf("%g %g %g ", x, 100
+prompt len 6153 نقش تو:
+تو دستیار درس «مبانی ک
+bug len 4119 code in True
+err box True خطا: عبارت نامعتبر است.|کپی خطا برای هوش مصنوعی|کپی خطا + قواعد زبان (گفتگوی جدی
+کد زیر در «روند» وارد نشد.|خطا: عبارت نامعتبر است.||لطفاً فقط همین خطا را (طبق قواعد زبان «روند») اصلاح کن و کدِ کامل را
+errors []

@@ -1,0 +1,12 @@
+ins 'main {\n  decl int i = 0\n  do {\n  } while (i < 3)\n  output(i)\n}'
+fold [None, False]
+paste 2
+step ['done', 'خروجی صفحه\u200cنمایش\n        1 2 3']
+trace ['گام|متغیرهای محلی|خروجی صفحه\u200cنمایش', 'i|خروجی', '۱|0|', '۲|1|1', '۳|2|2', '۴|3|3', '۵||3']
+[]
+ins 'main {\n  decl int i = 0\n  do {\n  } while (i < 3)\n  output(i)\n}'
+fold [None, False]
+paste 2
+step ['done', 'خروجی صفحه\u200cنمایش\n        1 2 3']
+trace ['گام|متغیرهای محلی|خروجی صفحه\u200cنمایش', 'i|خروجی', '۱|0|', '۲|1|1', '۳|2|2', '۴|3|3', '۵||3']
+[]

@@ -1,0 +1,19 @@
+rows 21 sheetH 486.390625
+#btn-tabs {'modal': False, 'sheet': True, 'title': ''}
+#btn-new {'modal': True, 'sheet': False, 'title': 'پروژه\u200cی جدید'}
+#btn-rename {'modal': True, 'sheet': False, 'title': 'نام پروژه'}
+#btn-open {'modal': False, 'sheet': False, 'title': 'نام پروژه'}
+#btn-save-json {'modal': False, 'sheet': False, 'title': 'نام پروژه'}
+#btn-samples {'modal': True, 'sheet': False, 'title': 'نمونه\u200cهای درس'}
+#btn-code {'modal': True, 'sheet': False, 'title': 'کد برنامه'}
+#btn-cID {'modal': True, 'sheet': False, 'title': 'خروجی کد'}
+#btn-ai {'modal': True, 'sheet': False, 'title': 'هوش مصنوعی'}
+#btn-import-text {'modal': True, 'sheet': False, 'title': 'ورود متن'}
+#btn-share {'modal': False, 'sheet': False, 'title': 'ورود متن'}
+#btn-backup {'modal': True, 'sheet': False, 'title': 'پشتیبان\u200cگیری و بازیابی'}
+#btn-speed {'modal': True, 'sheet': False, 'title': 'سرعت اجرا'}
+#btn-conv {'modal': True, 'sheet': False, 'title': 'قرارداد رسم'}
+#btn-loopstyle {'modal': False, 'sheet': False, 'title': 'قرارداد رسم'}
+#btn-theme {'modal': False, 'sheet': False, 'title': 'قرارداد رسم'}
+#btn-settings {'modal': True, 'sheet': False, 'title': 'تنظیمات اجرا'}
+titles اولی دومی عنوان دستی []

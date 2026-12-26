@@ -1,0 +1,24 @@
+['decl', 'input', 'assign', 'if', 'output']
+multi [2, 3, 'کپی (۲)|حذف (۲)|لغو انتخاب']
+sel nodes 2
+paste card  چسباندن همین‌جا (۲ شکل)
+['decl', 'input', 'assign', 'if', 'output', 'input', 'assign'] 2
+nodes 10
+after delete ['decl', 'input', 'assign', 'if', 'output', 'input', 'assign']
+undo ['decl', 'input', 'assign', 'if', 'output']
+bar ویرایش|کپی|چسباندن|↑|↓|انتخاب محدوده| کامنت|توقف‌گاه|حذف
+rangeMode True
+code lines 9
+btn code modal کد برنامه
+['decl', 'input', 'assign', 'if', 'output']
+multi [2, 3, 'کپی (۲)|حذف (۲)|لغو انتخاب']
+sel nodes 2
+paste card  چسباندن همین‌جا (۲ شکل)
+['decl', 'input', 'assign', 'if', 'output', 'input', 'assign'] 2
+after delete ['decl', 'input', 'assign', 'if', 'output']
+undo ['decl', 'input', 'assign', 'if', 'output', 'input', 'assign']
+bar ویرایش|کپی|چسباندن|↑|↓|انتخاب محدوده| کامنت|توقف‌گاه|حذف
+rangeMode True
+code lines 11
+m code modal کد برنامه
+[]

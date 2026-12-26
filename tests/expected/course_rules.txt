@@ -1,0 +1,22 @@
+inc {"m": "main: i++ و i-- در قرارداد «درس» نیست؛ بنویس i = i + 1 یا i = i - 1.", "r": "rejected"}
+dec_for {"m": "main: i++ و i-- در قرارداد «درس» نیست؛ بنویس i = i + 1 یا i = i - 1.", "r": "rejected"}
+preinc {"m": "main: i++ و i-- در قرارداد «درس» نیست؛ بنویس i = i + 1 یا i = i - 1.", "r": "rejected"}
+elseif {"m": "main: else if در قرارداد «درس» نیست؛ شرط بعدی را داخل else بنویس.", "r": "rejected"}
+dowhile {"m": "main: do-while در قرارداد «درس» نیست.", "r": "rejected"}
+latedecl {"o": "1 2", "r": "ok", "w": 1}
+latedecl_noinit {"o": "1 1", "r": "ok", "w": 1}
+nested {"m": "main: تعریف متغیر داخل شرط یا حلقه در این قرارداد مجاز نیست.", "r": "rejected"}
+nested_out {"m": "main: متغیر «q» داخل یک بلوک تعریف شده و این‌جا دیده نمی‌شود.", "r": "rejected"}
+use_before {"o": "1", "r": "ok", "w": 1}
+dup {"m": "main: متغیر «i» دوباره تعریف شده است.", "r": "rejected"}
+out_inc {"m": "main: انتساب داخل عبارت مجاز نیست.", "r": "rejected"}
+brk {"m": "main: break در قرارداد «درس» نیست.", "r": "rejected"}
+cont {"m": "main: continue در قرارداد «درس» نیست.", "r": "rejected"}
+early {"m": "f: هر زیرفلوچارت فقط یک return در انتهای خود دارد.", "r": "rejected"}
+both_ret {"m": "f: هر زیرفلوچارت فقط یک return در انتهای خود دارد.", "r": "rejected"}
+ret_main {"m": "main: return فقط در زیرفلوچارت مجاز است.", "r": "rejected"}
+after_ret {"m": "f: هر زیرفلوچارت فقط یک return در انتهای خود دارد.", "r": "rejected"}
+var_named {"o": "1", "r": "ok", "w": 0}
+plain {"o": "10", "r": "ok", "w": 0}
+nestedif {"o": "2", "r": "ok", "w": 0}
+[]

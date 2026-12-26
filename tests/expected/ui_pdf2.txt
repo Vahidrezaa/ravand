@@ -1,0 +1,7 @@
+proj checkboxes 2
+preview ok False EXP.projects 2
+SVG 493926
+PNG 410171
+print called 2 pages 5
+kept after afterprint True
+[]

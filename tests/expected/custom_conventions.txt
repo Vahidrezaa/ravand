@@ -1,0 +1,30 @@
+d bad shapes []
+d saved ['u-ID', 'کلاس ما b', 'بله', 'warn', 'قرارداد: کلاس ما b', 1]
+d reload [True, 'کلاس ما b']
+d export [True, True]
+d share modal فلوچارت اشتراکی
+d after share ['کلاس ما b', 1, 'نه']
+d conv link (same, not duplicated) ['کلاس ما b', 1]
+d hostile file ['img src=x onerror=alert(1)', 'hexagon', 'pentagon', '#4c78b8', 'off', True]
+d tabs ['u-ID', 'u-ID']
+d check ✕
+✓ رسم با قرارداد «img src=x onerror=alert(1)» سازگار است.
+▶ اجرا روی همین رسم
+ True
+d after delete ['u-ID', 1]
+d []
+m bad shapes []
+m saved ['u-ID', 'کلاس ما b', 'بله', 'warn', 'قرارداد: کلاس ما b', 1]
+m reload [True, 'کلاس ما b']
+m export [True, True]
+m share modal فلوچارت اشتراکی
+m after share ['کلاس ما b', 1, 'نه']
+m conv link (same, not duplicated) ['کلاس ما b', 1]
+m hostile file ['img src=x onerror=alert(1)', 'hexagon', 'pentagon', '#4c78b8', 'off', True]
+m tabs ['u-ID', 'u-ID']
+m check ✕
+✓ رسم با قرارداد «img src=x onerror=alert(1)» سازگار است.
+▶ اجرا روی همین رسم
+ True
+m after delete ['u-ID', 1]
+m []

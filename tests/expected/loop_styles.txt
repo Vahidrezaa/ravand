@@ -1,0 +1,5 @@
+new exercises 60 pass 60 for(ref,drawn) [60, 60] crossings 0
+   []
+old exercises 60 pass 60 for(ref,drawn) [60, 60] crossings 0
+   []
+[]

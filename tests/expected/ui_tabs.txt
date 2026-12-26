@@ -1,0 +1,19 @@
+1 tabs at start 1 bar visible flex
+2 reuse blank 1 اول
+3 new tab 2 دوم 0
+4 fixture tab 3 E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت)
+5 back to first اول undo kept 1 1 text has a=2 True
+  second inputs 5
+6 run state after switch paused -> idle
+7 closed 2 closedStack 1 toast تب «E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت)» بسته شد.برگردان
+  reopened 3 E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت)
+8 after reload 3 اول|دوم|E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت) active E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت)
+9 drop veil shown True tabs اول|دوم|E00 — تعویض چرخ پنچر (مفهومی، با دو زیرفلوچارت)|از‌فایل|کد دوم toast 2 فایل باز شد. بازنشد: bad.png (فقط json و txt) veil hidden True
+10 exercise tab 6 5 E00
+   switch away: ex None back: ex E00
+11 limit 12
+[]
+12 mobile solo bar display none
+   two tabs bar flex
+   sheet rows 2
+[]

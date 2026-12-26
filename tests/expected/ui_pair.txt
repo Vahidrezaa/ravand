@@ -1,0 +1,6 @@
+quote '"hi"'
+paren-bracket 'a(b[0])'
+bs ''
+bs2 ''
+expr 'a = (1+2)*3'
+[]

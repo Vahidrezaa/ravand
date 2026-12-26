@@ -1,0 +1,27 @@
+func int f(int x) {
+  decl int c
+  c = x + 1
+  return(c)
+}
+func int g(int x) {
+  return(x * 2)
+}
+func int h(int x) {
+  return((x) + (1))
+}
+func void v() {
+  return
+}
+main {
+  decl int n
+  input(n)
+  output(f(n), g(n), h(n))
+}
+True 5 8 5 ['return(c)', 'return(x * 2)', 'return((x) + (1))', 'return']
+canvas has return(x * 2): False
+update link True
+toast بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.
+<span class="h-t">long</span> <span class="h-t">long</span> x <span class="h-o">=</span> max<span class="h-o">&lt;</span><span class="h-t">long</span> <span class="h-t">long</span><span class="h-o">&gt;</span><span class="h-p">(</span>a<span class="h-p">,</span> <span class="h-n">3</span><span class="h-p">)</span><span class="h-p">;</span> <span class="h-c">// hi</span>
+<span class="h-k">def</span> <span class="h-f">f</span><span class="h-p">(</span>a<span class="h-p">)</span><span class="h-p">:</span>  <span class="h-c"># c</span>
+<span class="h-k">#include</span> <span class="h-s">&lt;iostream&gt;</span>
+[]

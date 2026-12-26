@@ -1,0 +1,39 @@
+plain btn hidden none 0
+notes 3 btn flex
+roundtrip True
+main {
+  decl int n, s = 0 // شروع جمع
+  input(n)
+  decl int i
+  for (i = 1; i <= n; i = i + 1) { // تکرار تا n
+    s = s + i // اضافه کردن i به مجموع
+  }
+  output("a//b", s)
+}
+out done [["a//b 6"]]
+['ویرایش', 'کپی', '↑', '↓', 'انتخاب محدوده', ' کامنت', 'توقف\u200cگاه', 'حذف']
+after add خواندن n از کاربر 4
+undo None ↶ برگشت: افزودن کامنت
+paste keeps 4
+hidden notes 4
+export svg has notes [True, False]
+plain btn hidden none 0
+notes 3 btn flex
+roundtrip True
+main {
+  decl int n, s = 0 // شروع جمع
+  input(n)
+  decl int i
+  for (i = 1; i <= n; i = i + 1) { // تکرار تا n
+    s = s + i // اضافه کردن i به مجموع
+  }
+  output("a//b", s)
+}
+out done [["a//b 6"]]
+['ویرایش', 'کپی', '↑', '↓', 'انتخاب محدوده', ' کامنت', 'توقف\u200cگاه', 'حذف']
+after add خواندن n از کاربر 4
+undo None ↶ برگشت: افزودن کامنت
+paste keeps 4
+hidden notes 4
+export svg has notes [True, False]
+[]

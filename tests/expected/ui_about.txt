@@ -1,0 +1,5 @@
+d {'h2': 27, 'tables': 14, 'title': 'درباره و راهنمای کامل', 'ovx': False}
+name in start page? False
+m {'h2': 27, 'tables': 14, 'title': 'درباره و راهنمای کامل', 'ovx': False}
+name in start page? False
+[]

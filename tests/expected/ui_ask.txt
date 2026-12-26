@@ -1,0 +1,13 @@
+mobile {'top': 534, 'h': 94, 'vh': 640, 'out': 'حدس: 1 1 1 1 1\nتعداد سیاه و سفید را وارد کن:', 'title': 'مقدار black را وارد کن:', 'focus': 'ask-input', 'modal': False}
+ 2nd title مقدار white را وارد کن:
+ bad input keeps dock: True
+ after stop hidden: True idle False
+ step path status waiting dock shown True
+ resumed waiting
+desktop {'top': 694, 'h': 94, 'vh': 800, 'out': 'حدس: 1 1 1 1 1\nتعداد سیاه و سفید را وارد کن:', 'title': 'مقدار black را وارد کن:', 'focus': 'ask-input', 'modal': False}
+ 2nd title مقدار white را وارد کن:
+ bad input keeps dock: True
+ after stop hidden: True idle False
+ step path status waiting dock shown True
+ resumed waiting
+[]

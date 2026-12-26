@@ -1,0 +1,10 @@
+d start visible True
+modal پروژه‌ی جدید
+recent ['جمع'] ادامه‌ی «جمع»
+opened {'n': 'جمع', 'b': 3, 'hid': True}
+after disable, hidden: True
+m start visible True
+modal پروژه‌ی جدید
+recent ['جمع'] ادامه‌ی «جمع»
+opened {'n': 'جمع', 'b': 3, 'hid': True}
+[]

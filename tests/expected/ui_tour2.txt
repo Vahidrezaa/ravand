@@ -1,0 +1,23 @@
+d {'i': 0, 't': 'اولین فلوچارت من', 'auto': False, 'mode': 'detail'}
+d {'i': 1, 't': 'گام ۱ از ۷: تعریف متغیرها', 'auto': True, 'mode': 'detail'}
+d {'i': 2, 't': 'گام ۲ از ۷: ورودی', 'auto': True, 'mode': 'detail'}
+d {'i': 3, 't': 'گام ۳ از ۷: محاسبه', 'auto': True, 'mode': 'detail'}
+d {'i': 4, 't': 'گام ۴ از ۷: خروجی', 'auto': True, 'mode': 'detail'}
+d {'i': 5, 't': 'گام ۵ از ۷: اجرا! ▶', 'auto': True, 'mode': 'detail'}
+d {'i': 6, 't': 'گام ۶ از ۷: جدول ردیابی', 'auto': True, 'mode': 'detail'}
+d {'i': 7, 't': 'گام ۷ از ۷: دو نوع جدول', 'auto': True, 'mode': 'detail'}
+d {'i': 8, 't': 'تمام شد!', 'auto': False, 'mode': 'course'}
+d {'i': -1, 't': 'تمام شد!', 'auto': False, 'mode': 'detail'}
+d final {'i': -1, 'mode': 'detail', 'body': ['decl', 'input', 'assign', 'output']}
+m {'i': 0, 't': 'اولین فلوچارت من', 'auto': False, 'mode': 'detail'}
+m {'i': 1, 't': 'گام ۱ از ۷: تعریف متغیرها', 'auto': True, 'mode': 'detail'}
+m {'i': 2, 't': 'گام ۲ از ۷: ورودی', 'auto': True, 'mode': 'detail'}
+m {'i': 3, 't': 'گام ۳ از ۷: محاسبه', 'auto': True, 'mode': 'detail'}
+m {'i': 4, 't': 'گام ۴ از ۷: خروجی', 'auto': True, 'mode': 'detail'}
+m {'i': 5, 't': 'گام ۵ از ۷: اجرا! ▶', 'auto': True, 'mode': 'detail'}
+m {'i': 6, 't': 'گام ۶ از ۷: جدول ردیابی', 'auto': True, 'mode': 'detail'}
+m {'i': 7, 't': 'گام ۷ از ۷: دو نوع جدول', 'auto': True, 'mode': 'detail'}
+m {'i': 8, 't': 'تمام شد!', 'auto': False, 'mode': 'course'}
+m {'i': -1, 't': 'تمام شد!', 'auto': False, 'mode': 'detail'}
+m final {'i': -1, 'mode': 'detail', 'body': ['decl', 'input', 'assign', 'output']}
+[]
