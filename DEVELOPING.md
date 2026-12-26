@@ -18,6 +18,11 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 برای هر انتشار `APP_BUILD` را در `src/js/codegen/settings-ai-window.js` عوض کن تا دکمه‌ی «بررسی به‌روزرسانی»
 نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۶») در `src/template.html` است.
 
+## Release
+
+با هر push، اگر شماره‌ی اولین سرتیترِ `## x.y.z` در `CHANGELOG.md` هنوز Release نداشته باشد، GitHub Actions آن را
+می‌سازد و `ravand.html` را پیوست می‌کند. پس برای انتشارِ نسخه‌ی تازه کافی است بخشِ آن را بالای CHANGELOG بنویسی.
+
 ## ساختار
 
 | مسیر | محتوا |

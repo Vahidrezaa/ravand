@@ -1019,14 +1019,13 @@ do "میانگین را حساب کن"
 <hr/>
 <h2 id="ab-24">نصب و انتشار</h2>
 <p><strong>به‌روزرسانی:</strong> برنامه برای آفلاین‌بودن در مرورگر ذخیره می‌شود. وقتی آنلاین باشی، هنگام باز شدن اول نسخه‌ی تازه را از سرور می‌گیرد. در پایین «صفحه‌ی شروع» (و در «تنظیمات اجرا») دکمه‌ی <strong>بررسی به‌روزرسانی</strong> هست؛ اگر نسخه‌ی تازه‌ای باشد شماره‌ی هر دو را نشان می‌دهد و با یک کلیک جایگزین می‌کند، <strong>بدون پاک شدن پروژه‌ها و پیشرفت</strong>. (فقط روی نسخه‌ی آنلاین. GitHub Pages ممکن است تا حدود ده دقیقه بعد از پوش هنوز نسخه‌ی قبلی را بدهد.)</p>
-<p>پوشه‌ی برنامه این فایل‌ها را دارد: <code>index.html</code> (خود برنامه)، <code>manifest.webmanifest</code> و <code>sw.js</code> (برای نصب و آفلاین‌شدن)، و پوشه‌ی <code>icons/</code>. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
-<p><strong>استفاده‌ی شخصی:</strong> <code>index.html</code> را دانلود کن و با مرورگر باز کن.</p>
-<p><strong>انتشار با لینک ثابت (GitHub Pages):</strong>
-1. در GitHub یک مخزن عمومی بساز (مثلاً <code>ravand</code>).
-2. همه‌ی فایل‌های پوشه را (به‌همراه <code>icons/</code> و فایل خالی <code>.nojekyll</code>) آپلود کن.
-3. در Settings ← Pages، شاخه‌ی <code>main</code> و پوشه‌ی <code>/ (root)</code> را انتخاب کن.
-4. در <code>index.html</code> عبارت <code>vahidrezaa</code> را (در دو جای <code>og:url</code> و <code>og:image</code>) با نام کاربری GitHub خودت عوض کن تا پیش‌نمایش لینک در تلگرام درست دیده شود.
-5. لینک <code>https://&lt;نام‌کاربری&gt;.github.io/ravand/</code> را به بقیه بده. برای به‌روزرسانی فایل‌ها را جایگزین کن؛ کاربران آنلاین با باز کردن دوباره‌ی برنامه نسخه‌ی تازه را می‌گیرند.</p>
+<p>برنامه در نهایت <strong>یک فایلِ HTML</strong> است که کنارش <code>manifest.webmanifest</code>، <code>sw.js</code> (برای نصب و آفلاین‌شدن) و پوشه‌ی <code>icons/</code> قرار می‌گیرند. هیچ سرور یا کتابخانه‌ی خارجی لازم نیست.</p>
+<p><strong>استفاده‌ی شخصی:</strong> فایل <a href="https://github.com/Vahidrezaa/ravand/releases/latest/download/ravand.html" rel="noopener" target="_blank"><code>ravand.html</code></a> آخرین نسخه را دانلود کن و با مرورگر باز کن (در این حالت نصب و آفلاین‌شدنِ خودکار و دکمه‌ی به‌روزرسانی کار نمی‌کنند).</p>
+<p><strong>انتشار نسخه‌ی خودت (GitHub Pages):</strong>
+1. از مخزن <strong>Fork</strong> بگیر.
+2. در Settings ← Pages، گزینه‌ی <strong>Source</strong> را روی <strong>GitHub Actions</strong> بگذار و در تب Actions اجرای workflow را فعال کن.
+3. با هر push روی <code>main</code>، برنامه از <code>src/</code> ساخته و منتشر می‌شود. راهنمای کار با کد: <code>DEVELOPING.md</code>.
+4. اگر می‌خواهی پیش‌نمایش لینک درست دیده شود، در <code>src/template.html</code> نشانی‌های <code>og:url</code> و <code>og:image</code> را با نشانی خودت عوض کن.</p>
 <p><strong>نصب مثل اپ:</strong>
 - <strong>Chrome/Edge (کامپیوتر و اندروید):</strong> در صفحه‌ی شروع روی «نصب برنامه» بزن (یا از منوی مرورگر «Install»).
 - <strong>iPhone/iPad (Safari):</strong> دکمه‌ی Share ← «Add to Home Screen».

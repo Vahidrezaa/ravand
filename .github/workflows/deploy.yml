@@ -1,4 +1,5 @@
-# با هر push روی main: ساخت index.html از src/ و انتشار روی GitHub Pages
+# با هر push روی main: ساخت index.html از src/ و انتشار روی GitHub Pages.
+# اگر بالای CHANGELOG.md شماره‌ی نسخه‌ی تازه‌ای باشد، یک Release هم با تک‌فایل ساخته می‌شود.
 name: build and deploy
 
 on:
@@ -25,7 +26,7 @@ jobs:
       - run: |
           mkdir _site
           cp -r index.html sw.js manifest.webmanifest icons prompts LICENSE _site/
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -37,4 +38,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  release:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: create release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 tools/release_notes.py)
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Release v$version already exists."
+            exit 0
+          fi
+          python3 build.py -o ravand.html
+          gh release create "v$version" ravand.html --target "$GITHUB_SHA" --title "v$version" --notes-file release-notes.md
