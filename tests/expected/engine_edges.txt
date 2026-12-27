@@ -1,0 +1,24 @@
+error_in_first_decl compiled same
+    {"out": ["", "✗ متغیر «a» هنوز مقداردهی نشده است."], "at": 1, "vars": ["a=?", "b=?"]}
+error_after_call compiled same
+    {"out": ["f 1", "✗ متغیر «u» هنوز مقداردهی نشده است."], "at": 3, "vars": ["r=?", "u=?"]}
+mod_real compiled same
+    {"out": ["", "✗ متغیر «a» هنوز مقداردهی نشده است."], "at": 3, "vars": ["a=?", "b=2"]}
+power_index compiled same
+    {"out": ["6 9"], "at": -1, "vars": ["a[4]", "05162938", "n=1"]}
+round_overflow compiled same
+    {"out": ["", "✗ سرریز عدد صحیح: نتیجه از ±۹٬۰۰۷٬۱۹۹٬۲۵۴٬۷۴۰٬۹۹۱ (حدود ۹ کوادریلیون) بیشتر شد و دقتش از دست می‌رفت. برای عددهای بزرگ‌تر متغیر را real تعریف کن."], "at": 2, "vars": ["x=9007199254740991", "y=0"]}
+partial_array compiled same
+    {"out": ["", "✗ متغیر «z» هنوز مقداردهی نشده است."], "at": 1, "vars": ["z=?", "a[3]", "01122—"]}
+decl_in_block compiled same
+    {"out": ["0", "✗ تقسیم بر صفر."], "at": 5, "vars": ["i=1", "w=1", "q=?"]}
+compound_index_once compiled same
+    {"out": ["f 1 12"], "at": -1, "vars": ["a[2]", "01112"]}
+static_type_error_after_value compiled same
+    {"out": ["f 3", "✗ متغیر «u» هنوز مقداردهی نشده است."], "at": 4, "vars": ["a[2]", "0—1—", "u=?", "k=1"]}
+pause ['done', ['40000']]
+cpp_natural ['c = (a + b) * 2;', 'c = -(-c);', 'c = (int)round(c / 2.0);', 'c = (int)pow(a || b, 1);']
+cpp_exact ['int c = 0;', 'c = (int)ceil(a + b) * 2;', 'c = -(-c);', 'c = _rnd(c / 2.0);', 'c = _ipow(a || b, 1);']
+py_natural ['import math', 'c = (a + b) * 2', 'c = -(-c)', 'c = math.floor(c / 2.0 + 0.5)', 'c = int(bool(a or b)) ** 1']
+py_exact ['import math', 'c = 0', 'c = math.ceil(a + b) * 2', 'c = -(-c)', 'c = _rnd(c / 2.0)', 'c = (int(bool(a or b)) ** 1)']
+[]

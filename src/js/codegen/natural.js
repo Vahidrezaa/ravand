@@ -63,9 +63,9 @@ function genNat(prog, lang, opt) {
       case "index": s = ID(e.name) + "[" + V(e.idx) + "]"; break;
       case "un":
         if (e.op === "floor") {
-          if (ty(e.a) === "int") { s = ex(e.a, min); p = 9; break; }
+          if (ty(e.a) === "int") { s = PY && isBoolK(e.a) ? V(e.a) : ex(e.a, min); p = 9; break; }
           uses.add("math"); s = PY ? `math.floor(${V(e.a)})` : `(${INT})floor(${ex(e.a)})`;
-        } else if (e.op === "-") { s = "-" + ex(e.a, 8); p = 8; }
+        } else if (e.op === "-") { const t = PY && isBoolK(e.a) ? V(e.a) : ex(e.a, 8); s = t[0] === "-" ? "-(" + t + ")" : "-" + t; p = 8; } // «--x» در C کاهش است، نه دو منفی
         else if (PY) { s = "not " + ex(e.a, 8); p = 2.5; }
         else { s = "!" + ex(e.a, 8); p = 8; }
         break;
@@ -75,7 +75,7 @@ function genNat(prog, lang, opt) {
         const ints = ty(e.a) === "int" && ty(e.b) === "int";
         if (op === "^") {
           uses.add("math");
-          if (PY) { s = `${ex(e.a, 9)} ** ${ex(e.b, 9)}`; p = 8.5; }
+          if (PY) { s = `${isBoolK(e.a) ? V(e.a) : ex(e.a, 9)} ** ${isBoolK(e.b) ? V(e.b) : ex(e.b, 9)}`; p = 8.5; }
           else { s = ints ? `(${INT})pow(${ex(e.a)}, ${ex(e.b)})` : `pow(${ex(e.a)}, ${ex(e.b)})`; }
           break;
         }
@@ -92,6 +92,7 @@ function genNat(prog, lang, opt) {
           else if (op === "/" && ints) { sym = "//"; pyFloorNote = true; }
           else if (op === "%") pyFloorNote = true;
         }
+        if (op === "%" && !PY && !ints) err("عملگر % برای عدد اعشاری به C/C++ تبدیل نمی‌شود (در «روند» هم خطای اجرایی است).");
         s = side(e.a, false) + " " + sym + " " + side(e.b, true);
         break;
       }
@@ -114,7 +115,7 @@ function genNat(prog, lang, opt) {
           if (ts[0] === "int") { uses.add("stdlib"); return `abs(${ex(a[0])})`; }
           uses.add("math"); return C ? `fabs(${ex(a[0])})` : `abs(${ex(a[0])})`;
         case "ceil": case "round": {
-          if (ts[0] === "int") return V(a[0]);
+          if (ts[0] === "int") return /^(num|var|index|call)$/.test(a[0].k) ? V(a[0]) : `(${V(a[0])})`; // بدون پرانتز ceil(a + b) * 2 غلط می‌شد
           uses.add("math");
           if (PY) return e.name === "ceil" ? `math.ceil(${V(a[0])})` : `math.floor(${ex(a[0], 5)} + 0.5)`;
           return `(${INT})${e.name}(${ex(a[0])})`;
@@ -122,7 +123,8 @@ function genNat(prog, lang, opt) {
         case "min": case "max": {
           if (PY) return `${e.name}(${V(a[0])}, ${V(a[1])})`;
           const same = ts[0] === ts[1];
-          if (CPP && same) { uses.add("algo"); return `${e.name}(${ex(a[0])}, ${ex(a[1])})`; }
+          if (CPP && same) { uses.add("algo"); // نوع صریح وقتی استنتاج قالب شکست می‌خورد: long long کنار عدد ثابت، یا نتیجه‌ی مقایسه (bool)
+            const T = ts[0] === "int" && (INT !== "int" || a.some(isBoolK)) ? `<${INT}>` : ""; return `${e.name}${T}(${ex(a[0])}, ${ex(a[1])})`; }
           const A = ex(a[0], 5), B = ex(a[1], 5);
           return `(${A} ${e.name === "min" ? "<" : ">"} ${B} ? ${A} : ${B})`;
         }
@@ -228,6 +230,7 @@ function genNat(prog, lang, opt) {
       return L + " = " + cv(V(a.value), ty(a.value), tt);
     }
     const op = a.op[0], synth = { k: "bin", op, a: tgt, b: a.value };
+    if (op === "%" && !PY && !(tt === "int" && ty(a.value) === "int")) err("عملگر % برای عدد اعشاری به C/C++ تبدیل نمی‌شود (در «روند» هم خطای اجرایی است).");
     if (!PY && (op === "+" || op === "-") && a.value.k === "num" && a.value.v === 1 && !a.value.text.includes(".")) return L + op + op;
     if (ty(synth) === tt) {
       if (op === "/" && PY) { pyFloorNote = true; return `${L} //= ${V(a.value)}`; }

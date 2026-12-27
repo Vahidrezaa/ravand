@@ -31,6 +31,11 @@ function renderInputRows() {
 }
 
 /* ---------- trace ---------- */
+function arrayNames(def) { // آرایه بودن از خودِ تعریف (نه از قابِ اجرا، که بسته به مفسر/کامپایلر و اجراشدنِ تعریف فرق می‌کرد)
+  const set = new Set((def.params || []).filter(p => p.isArr).map(p => p.name));
+  walkStmts(def.body, s => { if (s.k === "decl") s.vars.forEach(v => { if (v.arrLen != null) set.add(v.name); }); });
+  return set;
+}
 const retRow = fr => fr && fr.ret !== undefined ? { ret: fmtVal({ t: fr.retReal ? "real" : "int", v: fr.ret }), frameId: fr.id } : null; // ردیفِ پایانیِ جدولِ تابع
 let TRACE_MODE = "course";
 try { if (localStorage.getItem("fc.tracemode") === "detail") TRACE_MODE = "detail"; } catch (e) {}
@@ -53,11 +58,11 @@ function courseTraceTables() {
     walkStmts(def.body, s => { if (s.k === "input") s.args.forEach(a => inputs.add(a.replace(/\[.*/, "").trim())); });
     const declared = (def.params || []).map(p => p.name);
     walkStmts(def.body, s => { if (s.k === "decl") s.vars.forEach(v => declared.push(v.name)); });
-    const base = n => n.replace(/\[.*/, "");
+    const arrays = arrayNames(def);
     const assigned = [...rows.filter(([r]) => r.kind === "assign").map(([r]) => r.name), ...inits.map(r => r.name)];
     const colsOf = n => {
       const cells = [...new Set(assigned.filter(a => a.startsWith(n + "[")))].sort((a, b) => parseInt(a.slice(n.length + 1)) - parseInt(b.slice(n.length + 1)));
-      const isArr = cells.length || rows.some(([r]) => r.frame.vars.get(n) && r.frame.vars.get(n).cells);
+      const isArr = cells.length || arrays.has(n);
       return isArr ? capCells(n, cells) : [n];
     };
     const inCols = [], locCols = [];
@@ -141,11 +146,11 @@ function traceTables() {
     walkStmts(def.body, s => { if (s.k === "input") s.args.forEach(a => inputs.add(a.replace(/\[.*/, "").trim())); });
     const declared = [...(def.params || []).map(p => p.name)];
     walkStmts(def.body, s => { if (s.k === "decl") s.vars.forEach(v => declared.push(v.name)); });
-    const cols = [];
+    const cols = [], arrays = arrayNames(def);
     const ordered = [...declared.filter(n => inputs.has(n)), ...declared.filter(n => !inputs.has(n))];
     for (const n of ordered) {
       const cells = [...new Set(rows.filter(([r]) => r.kind === "assign" && r.name.startsWith(n + "[")).map(([r]) => r.name))].sort((a, b) => parseInt(a.slice(n.length + 1)) - parseInt(b.slice(n.length + 1)));
-      const isArr = cells.length || rows.some(([r]) => r.frame.vars.get(n) && r.frame.vars.get(n).cells);
+      const isArr = cells.length || arrays.has(n);
       cols.push(...(isArr ? capCells(n, cells) : [n]));
     }
     const head = ["گام", ...cols, ...(showCond ? ["شرط"] : []), "خروجی"], cur = {}, out = [];

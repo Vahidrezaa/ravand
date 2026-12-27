@@ -83,7 +83,7 @@ function renderRun(full) {
 function run() {
   if (R.status === "running" || R.status === "waiting") return;
   if (R.status !== "paused" && !startRun("running")) return;
-  R.status = "running"; R.fast = false; loop();
+  R.status = "running"; R.fast = false; R.opt.deadline = 0; loop(); // مهلتِ «اجرای سریع» فقط برای خودش است
 }
 /* run without animation: the screen is only updated when execution stops */
 let FAST_TIME = 8; const FAST_LIMIT = 4000000000; // FAST_TIME از «تنظیمات اجرا» عوض می‌شود؛ اجرای سریع: سقفِ واقعی زمان است (۸ ثانیه)، نه تعداد گام
@@ -130,7 +130,7 @@ function step() {
   if (R.status === "waiting") return;
   if (R.status === "running") { clearTimeout(R.timer); $("#fast-hud").style.display = "none"; R.status = "paused"; renderRun(true); return; }
   if (R.status !== "paused" && !startRun("paused")) return;
-  R.fast = false; pump(); renderRun(true);
+  R.fast = false; R.opt.deadline = 0; pump(); renderRun(true);
 }
 function stopRun() {
   clearTimeout(R.timer); $("#fast-hud").style.display = "none";
@@ -140,6 +140,7 @@ function stopRun() {
 function resetRun() { stopRun(); R = newRun(); if (S.practice) S.practice = { answers: {}, checked: false }; renderRun(true); }
 function resumeWith(value, mode) {
   closeModal(); hideAskDock(); R.send = value; R.status = mode;
+  if (R.fast) { R.t0 = performance.now(); R.opt.deadline = R.t0 + FAST_TIME * 1000; } // زمانِ منتظرِ کاربر جزو مهلتِ اجرا حساب نشود
   if (R.compiled) { const C = R.compiled; C.journal.push(String(value)); C.skip = C.evc; runCompiledFast(); return; } // اجرای کامپایل‌شده: از نو با ژورنالِ کامل؛ خروجی‌های تکراری حذف می‌شوند
   if (mode === "running") loop(); else { pump(); renderRun(true); }
 }

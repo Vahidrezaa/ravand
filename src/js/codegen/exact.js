@@ -70,9 +70,9 @@ function genCode0(prog, lang, opt) {
       case "index": s = ID(e.name) + "[" + V(e.idx) + "]"; break;
       case "un":
         if (e.op === "floor") {
-          if (ty(e.a) === "int") { s = ex(e.a, min); p = 9; break; }
+          if (ty(e.a) === "int") { s = PY && isBoolK(e.a) ? V(e.a) : ex(e.a, min); p = 9; break; }
           if (PY) { uses.add("math"); s = `math.floor(${V(e.a)})`; } else s = `(long long)floor(${ex(e.a)})`;
-        } else if (e.op === "-") { s = "-" + ex(e.a, 8); p = 8; }
+        } else if (e.op === "-") { const t = PY && isBoolK(e.a) ? V(e.a) : ex(e.a, 8); s = t[0] === "-" ? "-(" + t + ")" : "-" + t; p = 8; } // «--x» در C کاهش است، نه دو منفی
         else { s = PY ? `(not ${ex(e.a, 8)})` : "!" + ex(e.a, 8); p = PY ? 9 : 8; }
         break;
       case "call": s = callCode(e); break;
@@ -80,11 +80,12 @@ function genCode0(prog, lang, opt) {
         const op = e.op;
         if (op === "^") {
           const ints = ty(e.a) === "int" && ty(e.b) === "int";
-          if (PY) { uses.add("math"); s = ints ? `(${ex(e.a, 7)} ** ${ex(e.b, 7)})` : `math.pow(${V(e.a)}, ${V(e.b)})`; }
+          if (PY) { uses.add("math"); s = ints ? `(${isBoolK(e.a) ? V(e.a) : ex(e.a, 9)} ** ${isBoolK(e.b) ? V(e.b) : ex(e.b, 9)})` : `math.pow(${V(e.a)}, ${V(e.b)})`; }
           else { if (ints) { uses.add("ipow"); s = `_ipow(${ex(e.a)}, ${ex(e.b)})`; } else s = `pow(${ex(e.a)}, ${ex(e.b)})`; }
           break;
         }
         const ints = ty(e.a) === "int" && ty(e.b) === "int";
+        if (op === "%" && !ints && !PY) err("عملگر % برای عدد اعشاری به C/C++ تبدیل نمی‌شود (در «روند» هم خطای اجرایی است).");
         p = PREC[op];
         const arith = !(op === "&&" || op === "||");
         const side = (x, right) => {
@@ -168,6 +169,7 @@ function genCode0(prog, lang, opt) {
     const tgt = a.target, tt = slot(tgt.name).type;
     if (a.op === "=") return lval(tgt) + " = " + cv(V(a.value), ty(a.value), tt);
     const op = a.op[0];
+    if (!PY && op === "%" && !(tt === "int" && ty(a.value) === "int")) err("عملگر % برای عدد اعشاری به C/C++ تبدیل نمی‌شود (در «روند» هم خطای اجرایی است).");
     if (!PY) return lval(tgt) + " " + op + "= " + ex(a.value, 5);
     const synth = { k: "bin", op, a: tgt, b: a.value };
     return lval(tgt) + " = " + cv(V(synth), ty(synth), tt);
@@ -286,7 +288,7 @@ function genCode0(prog, lang, opt) {
   const NS = String(DEC);
   if (PY) {
     H.push("import sys");
-    if (uses.has("math") || uses.has("fmt")) H.push("import math");
+    if (uses.has("math") || uses.has("fmt") || uses.has("rnd")) H.push("import math");
     if (uses.has("fmt")) H.push("from decimal import Decimal, ROUND_HALF_UP");
     H.push("");
     if (uses.has("min") || true) H.push("_min, _max, _abs = min, max, abs");

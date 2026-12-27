@@ -44,6 +44,7 @@ const CH = {
   bmin(a, b) { a = CH.bnum(a); b = CH.bnum(b); return CH.bmk(a.t === "real" || b.t === "real" ? "real" : "int", Math.min(a.v, b.v)); },
   bmax(a, b) { a = CH.bnum(a); b = CH.bnum(b); return CH.bmk(a.t === "real" || b.t === "real" ? "real" : "int", Math.max(a.v, b.v)); },
   bsv(v, ty) { v = CH.bnum(v); if (ty === "int" && v.t === "real") { const C = CURC; if (v.v % 1 !== 0 && !C.warned) { C.warned = true; toast("بخش اعشاری هنگام انتساب به متغیر صحیح حذف شد."); } return CH.bmk("int", Math.trunc(v.v)).v; } return v.v; },
+  bidx(v) { v = CH.bnum(v); if (v.t !== "int") CH.err("اندیس آرایه باید عدد صحیح باشد."); return v.v; },
   bfmt(v) { return fmtVal(CH.bnum(v)); },
   ag(A, i, n) { if (i < 0 || i >= A.length) CH.err("اندیس " + i + " برای «" + n + "» خارج از محدوده است (طول " + A.length + ")."); const c = A[i]; if (c === undefined) CH.err("خانه‌ی " + n + "[" + i + "] هنوز مقداردهی نشده است."); return c; },
   asgix(A, val, idx, n, ty, boxed, si) {
@@ -53,6 +54,7 @@ const CH = {
     const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
     if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n + "[" + idx + "]", val: ty === "real" ? CH.f6(v) : CH.fi(v), stmt: C.stmts[si] }); else R.omitted++;
   },
+  at(i) { CURC.cur = i; }, // مقداردهیِ تعریف‌ها گام نیست؛ فقط جای خطا
   st(i) { const C = CURC; C.cur = i; if (++C.s > C.maxSteps) CH.err(LIMIT_MSG); if ((C.s & 1048575) === 0 && performance.now() - C.t0 > FAST_TIME * 1000) CH.err(TIME_MSG(C.s, FAST_TIME)); },
   asg(n, v, isReal, si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
     if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n, val: isReal ? CH.f6(v) : CH.fi(v), stmt: C.stmts[si] }); else R.omitted++; },
@@ -66,16 +68,17 @@ const CH = {
     if (R.rows.length < ROW_HEAD) record({ kind: "output", frame: C.fr[C.fr.length - 1], text: "⏎", stmt: C.stmts[si] }); else R.omitted++; },
   ci(fidx, si, params) { const C = CURC, id = ++C.fid;
     // در بازپخشِ پس از ورودی، همان شیءِ قابی که در ردیف‌های قبلی ثبت شده دوباره استفاده می‌شود (تا خروجیِ تابع روی آن بنشیند)
-    const fr = (C.skip > 0 && C.kept.get(id)) || { id, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])), parent: C.fr[C.fr.length - 1], ret: undefined, retReal: false };
+    const fr = (C.skip > 0 && C.kept.get(id)) || { id, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])), parent: C.fr[C.fr.length - 1], ret: undefined, retReal: false, at: 0 };
+    fr.at = C.cur; // پس از بازگشت، خطای بعدیِ همان دستور روی خودش نشان داده شود
     C.evc++; if (C.skip > 0) C.skip--; else { if (R.rows.length < ROW_HEAD) { record({ kind: "call", frame: C.fr[C.fr.length - 1], child: fr, stmt: C.stmts[si] }); C.kept.set(id, fr); } else R.omitted++; }
     for (const p of params) { C.evc++; if (C.skip > 0) { C.skip--; continue; }
       if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: fr, name: p[0], val: p[2] ? CH.f6(p[1]) : CH.fi(p[1]) }); else R.omitted++; }
     C.fr.push(fr); R.frame = fr; },
-  co(v, real) { const C = CURC, f = C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; if (v !== undefined) { f.ret = v; f.retReal = real === 1; } },
+  co(v, real) { const C = CURC, f = C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; C.cur = f.at; if (v !== undefined) { f.ret = v; f.retReal = real === 1; } },
   snap(fidx, depth, vals) { const C = CURC, fr = C.fr[depth], dm = C.dmaps[fidx], late = C.late[fidx]; // مقدارِ نهاییِ متغیرها برای برگه‌ی «متغیرها»
     for (const k in vals) { const d = dm[k], v = vals[k];
       if (v === undefined && late.includes(k)) { fr.vars.delete(k); continue; } // هنوز به تعریفش نرسیده (مثل مفسر در فهرست نیست)
-      fr.vars.set(k, d[1] ? { type: d[0], cells: v ? Array.from(v, x => x === undefined ? null : { t: d[0], v: x }) : [] } : { type: d[0], val: v === undefined ? null : { t: d[0], v } }); } },
+      fr.vars.set(k, d[1] ? { type: d[0], cells: v ? Array.from(v, x => x === undefined ? null : { t: d[0], v: x }) : new Array(d[2] >= 1 && d[2] <= 100000 ? d[2] : 0).fill(null) } : { type: d[0], val: v === undefined || v === null ? null : { t: d[0], v } }); } },
   di(name, v, real, si) { const C = CURC, arr = (R.inits || (R.inits = [])); // مقدارِ اولیه‌ی تعریف متغیر برای «جدول درسی» (مثل رویداد decl مفسر)
     arr.push({ frame: C.fr[C.fr.length - 1], name, val: real ? CH.f6(v) : CH.fi(v), stmt: si == null ? null : C.stmts[si] });
     if (arr.length > ROW_HEAD + ROW_TAIL) arr.splice(ROW_HEAD, arr.length - ROW_HEAD - ROW_TAIL);
@@ -114,15 +117,17 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       for (const s of declStmts) for (const row of declRowsOf(s)) for (const v of row.vars) {
         const old = scope.get(v.name), isArr = v.arrLen != null;
         if (old && (old.type !== v.type || old.isArr !== isArr || old.param)) throw NC("متغیر «" + v.name + "» دو بار با دو نوع متفاوت تعریف شده است");
-        scope.set(v.name, { type: v.type, isArr, param: false });
+        scope.set(v.name, { type: v.type, isArr, param: false, len: isArr ? v.arrLen : 0 });
         if (deferred.has(s)) hidden.add(v.name);
       }
       flows.push(fl.name); fidxOf.set(fl.name, fi); late[fi] = [...hidden];
-      decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr]));
+      decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr, x[1].len]));
       // look: متغیرِ دیرتعریف‌شده فقط بعد از تعریفش (و داخل همان بلوک) دیده می‌شود
       const look = function (name) { const d = scope.get(name); if (!d || this.hidden.has(name)) throw noVar(name); return d; };
       return { scope, look, hidden, deferred, ret: fl.ret, fi, n: 0, decl: [], si: -1, loops: [] };
     });
+    const after = (vals, msg) => "(" + vals.map(v => v + ", ").join("") + "CH.err(" + JSON.stringify(msg) + "))";
+    const asIdx = I => I.t === "poly" ? { c: "CH.bidx(" + I.c + ")", t: "int" } : I;
     const tmp = ctx => { const t = "__t" + ctx.n++; ctx.decl.push(t); return t; };
     const val = A => A.t === "poly" ? "(" + A.c + ").v" : A.c;
     const wrap = A => A.t === "poly" ? A.c : 'CH.bmk("' + A.t + '", ' + A.c + ")";
@@ -145,24 +150,25 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           return { c: d.param ? "v_" + e.name : "(v_" + e.name + " === undefined ? CH.ue(" + Q1(e.name) + ") : v_" + e.name + ")", t: d.type }; }
         case "index": { const d = ctx.look(e.name);
           if (!d.isArr) return { c: "CH.err(" + Q1("«" + e.name + "» آرایه نیست.") + ")", t: d.type };
-          const I = emitE(e.idx, ctx);
-          if (I.t !== "int") return { c: "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ")", t: d.type };
+          const I = asIdx(emitE(e.idx, ctx));
+          if (I.t !== "int") return { c: after([I.c], "اندیس آرایه باید عدد صحیح باشد."), t: d.type };
           return { c: "CH.ag(v_" + e.name + ", " + I.c + ", " + Q1(e.name) + ")", t: d.type }; }
         case "un": { const A = emitE(e.a, ctx);
-          if (A.t === "arr" || A.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
-          if (e.op === "floor") return { c: "CH.chk(Math.floor(" + val(A) + "))", t: "int" };
+          if (A.t === "arr" || A.t === "str") return { c: after([A.c], "عملوند باید عدد باشد."), t: "int" };
+          if (e.op === "floor") return { c: "CH.ichk(Math.floor(" + val(A) + "))", t: "int" };
           if (A.t === "poly") return { c: (e.op === "-" ? "CH.bneg(" : "CH.bnot(") + A.c + ")", t: "poly" };
           return { c: e.op === "-" ? "CH.chk(-" + A.c + ")" : "((" + A.c + ") === 0 ? 1 : 0)", t: e.op === "-" ? A.t : "int" }; }
         case "bin": {
           if (e.op === "&&" || e.op === "||") {
-            const A = emitE(e.a, ctx); if (A.t === "arr" || A.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
-            const B = emitE(e.b, ctx); if (B.t === "arr" || B.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+            const A = emitE(e.a, ctx); if (A.t === "arr" || A.t === "str") return { c: after([A.c], "عملوند باید عدد باشد."), t: "int" };
+            const B = emitE(e.b, ctx); if (B.t === "arr" || B.t === "str") return { c: after([A.c, B.c], "عملوند باید عدد باشد."), t: "int" };
             return { c: e.op === "&&"
               ? "(" + val(A) + " === 0 ? 0 : (" + val(B) + " !== 0 ? 1 : 0))"
               : "(" + val(A) + " !== 0 ? 1 : (" + val(B) + " !== 0 ? 1 : 0))", t: "int" };
           }
           const A = emitE(e.a, ctx), B = emitE(e.b, ctx);
-          if (A.t === "arr" || A.t === "str" || B.t === "arr" || B.t === "str") return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+          if (A.t === "arr" || A.t === "str") return { c: after([A.c], "عملوند باید عدد باشد."), t: "int" };
+          if (B.t === "arr" || B.t === "str") return { c: after([A.c, B.c], "عملوند باید عدد باشد."), t: "int" };
           const poly = A.t === "poly" || B.t === "poly";
           if (["<", "<=", ">", ">=", "==", "!="].includes(e.op)) {
             if (poly) return { c: "CH.bbin(" + Q1(e.op) + ", " + wrap(A) + ", " + wrap(B) + ").v", t: "int" };
@@ -209,13 +215,14 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           }
           if (e.name in BUILTIN) {
             const args = e.args.map(a => emitE(a, ctx));
-            if (args.some(a => a.t === "arr" || a.t === "str")) return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "int" };
+            const bad = args.findIndex(a => a.t === "arr" || a.t === "str");
+            if (bad >= 0) return { c: after(args.slice(0, bad + 1).map(a => a.c), "عملوند باید عدد باشد."), t: "int" };
             const t0 = tmp(ctx);
             switch (e.name) {
               case "sqrt": return { c: "(" + t0 + " = " + val(args[0]) + ", " + t0 + " < 0 ? CH.err(" + Q1("sqrt برای عدد منفی تعریف نشده است.") + ") : CH.chk(Math.sqrt(" + t0 + ")))", t: "real" };
               case "abs": return args[0].t === "poly" ? { c: "CH.babs(" + args[0].c + ")", t: "poly" } : { c: "CH.chk(Math.abs(" + args[0].c + "))", t: args[0].t };
-              case "ceil": return { c: "CH.chk(Math.ceil(" + val(args[0]) + "))", t: "int" };
-              case "round": return { c: "(" + t0 + " = " + val(args[0]) + ", CH.chk(Math.sign(" + t0 + ") * Math.round(Math.abs(" + t0 + "))))", t: "int" };
+              case "ceil": return { c: "CH.ichk(Math.ceil(" + val(args[0]) + "))", t: "int" };
+              case "round": return { c: "(" + t0 + " = " + val(args[0]) + ", CH.ichk(Math.sign(" + t0 + ") * Math.round(Math.abs(" + t0 + "))))", t: "int" };
               case "min": case "max": {
                 if (args[0].t === "poly" || args[1].t === "poly") return { c: "CH.b" + e.name + "(" + wrap(args[0]) + ", " + wrap(args[1]) + ")", t: "poly" };
                 return { c: "CH.chk(Math." + e.name + "(" + args[0].c + ", " + args[1].c + "))", t: (args[0].t === "real" || args[1].t === "real") ? "real" : "int" };
@@ -234,10 +241,11 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           if (d.isArr) return { c: "CH.err(" + Q1("عملوند باید عدد باشد.") + ")", t: "arr" };
           return { c: d.param ? "v_" + T.name : "(v_" + T.name + " === undefined ? CH.ue(" + Q1(T.name) + ") : v_" + T.name + ")", t: d.type }; }
         const d = ctx.look(T.name); if (!d.isArr) return { c: "CH.err(" + Q1("«" + T.name + "» آرایه نیست.") + ")", t: "int" };
-        const I = emitE(T.idx, ctx);
-        if (I.t !== "int") return { c: "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ")", t: d.type };
-        return { c: "CH.ag(v_" + T.name + ", " + I.c + ", " + Q1(T.name) + ")", t: d.type };
+        const I = asIdx(emitE(T.idx, ctx));
+        if (I.t !== "int") return { c: after([I.c], "اندیس آرایه باید عدد صحیح باشد."), t: d.type };
+        return { c: "CH.ag(v_" + T.name + ", " + (idxVar = tmp(ctx)) + " = " + I.c + ", " + Q1(T.name) + ")", t: d.type }; // اندیس فقط یک بار حساب می‌شود
       };
+      let idxVar = null;
       let V = emitE(ex.value, ctx), pre = "";
       if (V.t === "void") throw NC("نتیجه‌ی یک تابع void در محاسبه استفاده شده است");
       if (ex.op !== "=") { // مرکب: اول مقدار، بعد خواندنِ فعلیِ هدف، بعد عملگر — مثل خود مفسر
@@ -246,18 +254,18 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
         const cur = readCur();
         if (cur.t === "poly" || V.t === "poly") V = { c: "CH.bbin(" + Q1(op) + ", " + wrap(cur) + ", " + (V.t === "poly" ? tv : "CH.bmk(\"" + V.t + "\", " + tv + ")") + ")", t: "poly" };
         else if (op === "/") V = { c: "CH." + (cur.t === "int" && V.t === "int" ? "idiv" : "fdiv") + "(" + cur.c + ", " + tv + ")", t: cur.t === "int" && V.t === "int" ? "int" : "real" };
-        else if (op === "%") V = cur.t === "int" && V.t === "int" ? { c: "CH.imod(" + cur.c + ", " + tv + ")", t: "int" } : { c: "CH.err(" + Q1("عملگر % فقط برای اعداد صحیح است.") + ")", t: "int" };
+        else if (op === "%") V = cur.t === "int" && V.t === "int" ? { c: "CH.imod(" + cur.c + ", " + tv + ")", t: "int" } : { c: "(" + cur.c + ", CH.err(" + Q1("عملگر % فقط برای اعداد صحیح است.") + "))", t: "int" };
         else V = { c: (cur.t === "int" && V.t === "int" ? "CH.ichk(" : "CH.chk(") + cur.c + " " + op + " " + tv + ")", t: cur.t === "int" && V.t === "int" ? "int" : "real" };
       }
       if (T.k === "var") {
         const d = ctx.look(T.name);
-        if (d.isArr) return pad + pre + "CH.err(" + Q1("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.") + ");";
+        if (d.isArr) return pad + pre + after([V.c], "کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.") + ";";
         return pad + pre + "v_" + T.name + " = " + coerceE(V, d.type).c + "; CH.asg(" + Q1(T.name) + ", v_" + T.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");";
       }
       const d = ctx.look(T.name);
-      if (!d.isArr) return pad + pre + "CH.err(" + Q1("«" + T.name + "» آرایه نیست.") + ");";
-      const I = emitE(T.idx, ctx);
-      if (I.t !== "int") return pad + pre + "CH.err(" + Q1("اندیس آرایه باید عدد صحیح باشد.") + ");";
+      if (!d.isArr) return pad + pre + after([V.c], "«" + T.name + "» آرایه نیست.") + ";";
+      const I = idxVar ? { c: idxVar, t: "int" } : asIdx(emitE(T.idx, ctx));
+      if (I.t !== "int") return pad + pre + after([V.c, I.c], "اندیس آرایه باید عدد صحیح باشد.") + ";";
       return pad + pre + "CH.asgix(v_" + T.name + ", " + V.c + ", " + I.c + ", " + Q1(T.name) + ", " + Q1(d.type) + ", " + (V.t === "poly" ? 1 : 0) + ", " + si + ");";
     }
     function emitInputStmt(s, si, ctx, pad, out) {
@@ -269,7 +277,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           out.push(pad + "v_" + tg.name + " = " + (d.type === "int" ? "CH.ti(" + iv + ")" : iv) + "; CH.asg(" + Q1(tg.name) + ", v_" + tg.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");");
         } else {
           const d = ctx.look(tg.name); if (!d.isArr) throw unknown();
-          const I = emitE(tg.idx, ctx);
+          const I = asIdx(emitE(tg.idx, ctx));
           if (I.t !== "int") throw NC("اندیس خانه‌ی ورودی عدد صحیح نیست");
           out.push(pad + "CH.asgix(v_" + tg.name + ", " + iv + ", " + I.c + ", " + Q1(tg.name) + ", " + Q1(d.type) + ", 0, " + si + ");");
         }
@@ -298,7 +306,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
             out.push(pad + "v_" + d.name + " = " + v + "; CH.di(" + Q1(d.name) + ", v_" + d.name + ", " + real + at + ");");
           } else {
             ctx.hidden.delete(d.name);
-            if (si != null) out.push(pad + "v_" + d.name + " = undefined;"); // مثل مفسر: تعریفِ دوباره مقدار را خالی می‌کند
+            if (si != null) out.push(pad + "v_" + d.name + " = undefined; d_" + d.name + " = 1;"); // مثل مفسر: تعریفِ دوباره مقدار را خالی می‌کند
           }
           continue;
         }
@@ -392,21 +400,27 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
     }
     function emitFlow(fl, fi) {
       const ctx = flCtx[fi], out = [], pro = [];
-      ctx.si = -1; // خطای مقداردهیِ اولیه، مثل خود مفسر، دستور ندارد
-      for (const s of fl.body) if (!ctx.deferred.has(s)) for (const row of declRowsOf(s)) emitDecl(row, ctx, "  ", pro, null); // تعریف‌های آغازِ بدنه
+      ctx.si = -1;
+      for (const s of fl.body) if (!ctx.deferred.has(s) && declRowsOf(s).length) { // تعریف‌های آغازِ بدنه
+        ctx.si = sIdx.get(s); pro.push("  CH.at(" + ctx.si + ");");
+        for (const row of declRowsOf(s)) emitDecl(row, ctx, "  ", pro, null);
+      }
+      ctx.si = -1;
       emitStmts(fl.body, ctx, 1, out);
       const params = fl.params.map(p => "v_" + p.name).join(", ");
       const lets = ([...ctx.scope.entries()].filter(x => !x[1].param).length ? "  let " + [...ctx.scope.entries()].filter(x => !x[1].param).map(x => "v_" + x[0]).join(", ") + ";\n" : "") + (ctx.decl.length ? "  let " + ctx.decl.join(", ") + ";\n" : "");
-      const snap = "CH.snap(" + fi + ", __d, {" + [...ctx.scope.keys()].map(n => Q1(n) + ": v_" + n).join(", ") + "});";
+      // d_x: «به تعریفِ بی‌مقدارِ وسطِ برنامه رسیده‌ایم» (null = تعریف‌شده ولی خالی؛ undefined = هنوز نرسیده)
+      const marks = late[fi] || [], markLets = marks.length ? "  let " + marks.map(n => "d_" + n).join(", ") + ";\n" : "";
+      const snap = "CH.snap(" + fi + ", __d, {" + [...ctx.scope.keys()].map(n => Q1(n) + ": " + (marks.includes(n) ? "v_" + n + " === undefined && d_" + n + " ? null : v_" + n : "v_" + n)).join(", ") + "});";
       // main: همیشه در پایان؛ توابع: فقط وقتی اجرا وسطشان قطع شود (خطا یا نیاز به ورودی)
       const tail = fi === 0 ? "} finally { " + snap + " }\n" : "} catch (__e) { " + snap + " throw __e; }\n";
-      return "function FL" + fi + "(Q, __d" + (params ? ", " + params : "") + ") {\n" + lets + "  try {\n" + pro.join("\n") + (pro.length ? "\n" : "") + out.join("\n") + (out.length ? "\n" : "") + "  return undefined;\n" + tail + "}\n";
+      return "function FL" + fi + "(Q, __d" + (params ? ", " + params : "") + ") {\n" + lets + markLets + "  try {\n" + pro.join("\n") + (pro.length ? "\n" : "") + out.join("\n") + (out.length ? "\n" : "") + "  return undefined;\n" + tail + "}\n";
     }
     let src = '"use strict";\n';
     flowsDef.forEach((fl, fi) => { src += emitFlow(fl, fi); });
     src += "return function (Q) { CH.ci0(); FL0(Q, 0); };\n";
     const fn = new Function("CH", "INT_MSG", src)(CH, INT_MSG);
-    return { fn, stmts, sflows, flows, decls, late, dmaps: decls.map(d => { const m = {}; d.forEach(x => m[x[0]] = [x[1], x[2]]); return m; }) };
+    return { fn, stmts, sflows, flows, decls, late, dmaps: decls.map(d => { const m = {}; d.forEach(x => m[x[0]] = [x[1], x[2], x[3]]); return m; }) };
   } catch (e) {
     compileWhy = e && e.nc ? e.nc : "ساختِ کد سریع در این مرورگر خطا داد (" + (e && e.message || e) + ")";
     return null;

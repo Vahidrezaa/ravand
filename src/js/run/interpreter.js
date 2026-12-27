@@ -47,25 +47,31 @@ function* runProgram(prog, opt) {
       }
       if (d.arrLen < 1 || d.arrLen > 100000) fail(`طول آرایه‌ی «${d.name}» باید بین ۱ و ۱۰۰۰۰۰ باشد.`);
       const cells = new Array(d.arrLen).fill(null);
+      fr.vars.set(d.name, { type: d.type, cells }); // پیش از مقدارها، تا خطا وسطِ فهرست خانه‌های پرشده را پنهان نکند
       if (d.init != null && d.init !== "") {
         const parts = splitTopLevel(d.init, ",").map(x => x.trim()).filter(Boolean);
         if (parts.length > d.arrLen) fail(`مقدار اولیه‌ی «${d.name}» از طول آرایه بیشتر است.`);
         for (let i = 0; i < parts.length; i++) { cells[i] = yield* coerce(yield* evalE(fr, parseExpr(parts[i])), d.type); yield { ev: "decl", frame: fr, name: d.name + "[" + i + "]", val: fmtVal(cells[i]), stmt: s }; }
       }
-      fr.vars.set(d.name, { type: d.type, cells });
     }
   }
   /* تعریف‌های ابتدای بدنه از همان آغاز انجام می‌شوند؛ تعریفی که بعد از دستورهای دیگر آمده و مقدار اولیه دارد، وقتی به آن برسیم */
   const hoisted = new WeakSet();
   function* declare(fr, body) {
     let late = false;
+    const todo = [];
     for (const s of body) {
       const rows = s.k === "decl" ? [s] : s.k === "multi" && s.sub === "decl" ? s.body : null;
       if (!rows) { late = true; continue; }
       if (late && rows.some(r => r.vars.some(v => v.init != null && v.init !== ""))) continue;
       hoisted.add(s);
-      if (s.k === "decl") yield* declOne(fr, s);
-      else if (s.k === "multi" && s.sub === "decl") for (const row of s.body) yield* declOne(fr, row); // تعریفِ چندسطری در یک شکل
+      todo.push([s, rows]); // تعریفِ چندسطری در یک شکل هم همین‌جاست
+    }
+    // اول همه‌ی نام‌ها (بی‌مقدار)، تا اگر مقداردهی خطا داد، فهرستِ متغیرها کامل باشد (مثل اجرای سریع)
+    for (const [, rows] of todo) for (const r of rows) for (const d of r.vars) fr.vars.set(d.name, d.arrLen == null ? { type: d.type, val: null } : { type: d.type, cells: d.arrLen >= 1 && d.arrLen <= 100000 ? new Array(d.arrLen).fill(null) : [] });
+    for (const [s, rows] of todo) {
+      stmtNow = s; flowNow = fr.fn; // خطای مقدار اولیه روی خودِ شکلِ تعریف نشان داده شود
+      for (const row of rows) yield* declOne(fr, row);
     }
   }
   const slotOf = (fr, name) => fr.vars.get(name) || fail(`متغیر «${name}» تعریف نشده است.`);
@@ -142,11 +148,11 @@ function* runProgram(prog, opt) {
     }
     fail("عملگر ناشناخته: " + op);
   }
-  function* store(fr, target, value, stmt) {
+  function* store(fr, target, value, stmt, at) {
     const s = slotOf(fr, target.name);
     let name = target.name, v;
     if (target.k === "index") {
-      const i = yield* index(fr, target, s);
+      const i = at !== undefined ? at : yield* index(fr, target, s);
       v = yield* coerce(value, s.type); s.cells[i] = v; name += `[${i}]`;
     } else {
       if (s.cells) fail("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.");
@@ -155,9 +161,16 @@ function* runProgram(prog, opt) {
     yield { ev: "assign", frame: fr, name, val: fmtVal(v), stmt };
   }
   function* assign(fr, e, stmt) {
-    let v = yield* evalE(fr, e.value);
-    if (e.op !== "=") v = binary(e.op[0], num(yield* evalE(fr, e.target)), num(v));
-    yield* store(fr, e.target, v, stmt);
+    let v = yield* evalE(fr, e.value), at;
+    if (e.op !== "=") {
+      let cur;
+      if (e.target.k === "index") { // A[f(x)] += 1 : اندیس (و تابعِ داخلش) فقط یک بار، مثل C
+        const s = slotOf(fr, e.target.name); at = yield* index(fr, e.target, s);
+        cur = s.cells[at] || fail(`خانه‌ی ${e.target.name}[${at}] هنوز مقداردهی نشده است.`);
+      } else cur = yield* evalE(fr, e.target);
+      v = binary(e.op[0], num(cur), num(v));
+    }
+    yield* store(fr, e.target, v, stmt, at);
   }
   function* node(fr, s, part) {
     stmtNow = s; flowNow = fr.fn;
@@ -318,8 +331,8 @@ function* runProgram(prog, opt) {
     return value;
   }
   const main = makeFrame("main", null);
-  yield* declare(main, prog.main.body);
   yield { ev: "call", frame: main, caller: null };
+  yield* declare(main, prog.main.body);
   if (prog.main.graph) yield* execGraph(main, prog.main.graph); else yield* exec(main, prog.main.body);
 }
 function runToEnd(prog, opt, stats) {
