@@ -216,11 +216,23 @@ function genNat(prog, lang, opt) {
   const lines = [];
   const put = (n, t) => lines.push("    ".repeat(n) + t);
   const lval = t => t.k === "index" ? ID(t.name) + "[" + V(t.idx) + "]" : ID(t.name);
-  function stepCode(a, forHead) { // «x = x + e» → x += e / x++
+  const hasCall = e => !!e && typeof e === "object" && ((e.k === "call" && userFns.has(e.name)) || ["a", "b", "idx", "target", "value"].some(k => hasCall(e[k])) || (e.args || []).some(hasCall));
+  /* پایتون: «A[i] op= v» ترتیبِ «روند» (اول مقدار، بعد اندیس، بعد خانه) و یک بار بودنِ تابعِ داخلِ اندیس را با متغیر کمکی نگه می‌دارد */
+  function pyTemps(a, n) {
+    let tgt = a.target, val = a.value;
+    if (PY && a.op !== "=" && tgt.k === "index" && (hasCall(tgt.idx) || hasCall(val))) {
+      if (hasCall(val)) { put(n, ID("_w") + " = " + V(val)); const t = ty(val); sc.set("_w", { type: t, arr: false }); val = { k: "var", name: "_w", text: "_w" }; }
+      if (hasCall(tgt.idx)) { put(n, ID("_k") + " = " + V(tgt.idx)); sc.set("_k", { type: "int", arr: false }); tgt = { k: "index", name: tgt.name, idx: { k: "var", name: "_k", text: "_k" } }; }
+      return { ...a, target: tgt, value: val };
+    }
+    return a;
+  }
+  function stepCode(a, n) { // «x = x + e» → x += e / x++
+    a = pyTemps(a, n);
     const tgt = a.target, tt = slot(tgt.name).type, L = lval(tgt);
     if (a.op === "=") {
       const b = a.value;
-      if (b.k === "bin" && ["+", "-", "*", "/"].includes(b.op) && (b.a.k === "var" || b.a.k === "index") && b.a.name === tgt.name && lval(b.a) === L && ty(b) === tt && !(b.op === "/" && tt !== "int")) {
+      if (b.k === "bin" && ["+", "-", "*", "/"].includes(b.op) && (b.a.k === "var" || b.a.k === "index") && b.a.name === tgt.name && lval(b.a) === L && !(tgt.k === "index" && (hasCall(tgt.idx) || hasCall(b.b))) && ty(b) === tt && !(b.op === "/" && tt !== "int")) {
         const one = b.b.k === "num" && b.b.v === 1 && !b.b.text.includes(".");
         if (!PY && one && (b.op === "+" || b.op === "-")) return L + (b.op === "+" ? "++" : "--");
         const sym = b.op === "/" && PY ? "//" : b.op;
@@ -237,6 +249,7 @@ function genNat(prog, lang, opt) {
       if (op === "%" && PY) pyFloorNote = true;
       return `${L} ${op}= ${V(a.value)}`;
     }
+    if (!PY && tgt.k === "index" && (hasCall(tgt.idx) || hasCall(a.value))) return `${L} ${op}= ${V(a.value)}`; // در C هم همان تبدیل نوع انجام می‌شود، ولی تابع یک بار صدا زده می‌شود
     return L + " = " + cv(V(synth), ty(synth), tt);
   }
   const cLit = t => t.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
@@ -335,7 +348,7 @@ function genNat(prog, lang, opt) {
       case "decl": emitDecl(s, n); break;
       case "input": emitInput(s.args, n); break;
       case "newline": put(n, PY ? "print()" : CPP ? "cout << endl;" : 'printf("\\n");'); break;
-      case "assign": put(n, stepCode(s.expr) + (PY ? "" : ";")); break;
+      case "assign": put(n, stepCode(s.expr, n) + (PY ? "" : ";")); break;
       case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
       case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
@@ -370,7 +383,7 @@ function genNat(prog, lang, opt) {
         if (PY) {
           const r = rangeOf(s);
           if (r) { put(n, `for ${ID(s.init.target.name)} in ${r}:`); loopPre.push(null); block(s.body, n + 1); loopPre.pop(); }
-          else { put(n, stepCode(s.init)); put(n, `while ${ex(s.cond)}:`); loopPre.push(m => put(m, stepCode(s.step))); block(s.body, n + 1); loopPre.pop(); put(n + 1, stepCode(s.step)); }
+          else { put(n, stepCode(s.init, n)); put(n, `while ${ex(s.cond)}:`); loopPre.push(m => put(m, stepCode(s.step, m))); block(s.body, n + 1); loopPre.pop(); put(n + 1, stepCode(s.step, n + 1)); }
         } else {
           put(n, `for (${stepCode(s.init)}; ${ex(s.cond)}; ${stepCode(s.step)}) {`);
           loopPre.push(null); block(s.body, n + 1); loopPre.pop(); put(n, "}");

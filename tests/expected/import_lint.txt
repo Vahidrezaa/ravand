@@ -1,0 +1,90 @@
+--- False True 0
+1 E "int main() {" تابع اصلی فقط «main {» است (بدون int و پرانتز). => ["main {"]
+3 E "cin >> a >> b;" ورودی با input(…) نوشته می‌شود، نه cin. => ["    input(a, b)"]
+4 E "if (a > b)" «{» باید آخرِ همین سطر باشد، نه در سطر بعد. => ["    if (a > b) {"]
+6 E "cout << a << endl;" خروجی با output(…) و سطر جدید با newline نوشته می‌شود، نه cout. => ["        output(a)","        newline"]
+7 E "} else" بدنه باید بین { } باشد، حتی اگر یک دستور باشد. => ["    } else {","        output(b)","    }"]
+main {
+    int a, b;
+    input(a, b)
+    if (a > b) {
+        output(a)
+        newline
+    } else {
+        output(b)
+    }
+}
+--- False True 0
+1 E "#include <stdio.h>" این سطرِ کتابخانه در «روند» لازم نیست؛ حذفش کن. => []
+2 E "int sq(int x) {" تابع با کلمه‌ی func شروع می‌شود: «func int name(int a) {». => ["func int sq(int x) {"]
+5 E "int main(){" تابع اصلی فقط «main {» است (بدون int و پرانتز). => ["main {"]
+6 E "for(int i=0;i<5;i++){" متغیر حلقه را داخل for تعریف نکن؛ بالای main بنویس «decl int i». => [" for (i=0;i<5;i++){"]
+func int sq(int x) {
+  return x*x;
+}
+main {
+  decl int i
+ for (i=0;i<5;i = i + 1){
+  output(sq(i))
+  newline
+ }
+}
+--- False True 0
+1 E "def f(a):" این کد به سبک Python است (بلوک‌ها با تورفتگی). «روند» بلوک‌ها را با { } می‌شناسد؛ با دکمه‌ی زیر تبدیلش کن و بعد متغیرها را تعریف کن. => ["func int f(int a) {","  return a","}","main {","  x = int(input())","  if (x > 0 && x < 10) {","    print(\"ok\")","  }","}"]
+func int f(int a) {
+  return a
+}
+main {
+  decl int x
+  input(x)
+  if (x > 0 && x < 10) {
+    output("ok")
+  }
+}
+--- False True 0
+1 E "main {" «{» این سطر بسته نشده است (۱ تا «}» کم است). => ["}"]
+4 E "if (a = ۵) {" رقم فارسی/عربی؛ عددها باید انگلیسی باشند. در شرط برای مقایسه == بنویس (= فقط مقداردهی است). => ["  if (a == 5) {"]
+5 E "،" «،» باید «,» باشد. => ["    output(\"سلام\", a)"]
+6 E "}" else باید در همان سطرِ «}» نوشته شود: «} else {». => ["  } else {"]
+8 E "a = (a + 2" «)» جا افتاده است. => ["    a = (a + 2)"]
+10 E "while a <> 0" شرط داخل پرانتز می‌آید و سطر با «{» تمام می‌شود. عملگر درست: != ، <= ، >= و =. => ["  while (a != 0) {"]
+main {
+  decl int b
+  decl int a
+  input(a)
+  if (a == 5) {
+    output("سلام", a)
+  } else {
+    a = (a + 2)
+  }
+  while (a != 0) {
+    a = a - 1
+  }
+  output(b)
+}
+--- False True 0
+1 E "main{" شکل درست: «main {». => ["main {"]
+2 E "‌" نویسه‌ی نامرئی (معمولاً از تلگرام یا Word می‌آید). => ["decl int a"]
+main {
+decl int a
+ input(a)
+ output(a)
+}
+--- False False 4
+2 E "[" اندازه‌ی آرایه باید یک عدد ثابت باشد، مثل A[100] (متغیر یا خالی مجاز نیست).
+3 E "b" بعد از این‌جا چیز اضافه‌ای آمده؛ شاید عملگر، ویرگول یا ؛ جا افتاده است.
+4 E "+" عبارت ناقص است (مثلاً بعد از عملگر چیزی نیامده).
+7 E "foo = 2" این سطر بیرون از main و تابع‌هاست. شاید یک «}» قبل از آن اضافه است (یا «{» کم است).
+--- False False 1
+4 E "{" «{» تنها در یک سطر مجاز نیست؛ باید آخر سطرِ main / if / while / for / func باشد.
+--- False False 1
+3 E "main {" برنامه فقط یک main دارد.
+--- False False 1
+3 E "} else {" else بدون if: پیش از آن بدنه‌ی هیچ if‌ای بسته نمی‌شود.
+fixtures with errors []
+marks ['cin >> a;']
+still open True
+after fix [0, 0]
+after undo 1
+loaded [False, ['decl', 'input', 'output']]
+[]

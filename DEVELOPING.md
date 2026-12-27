@@ -16,7 +16,7 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 اگر کردی، `build.py` رویش نمی‌نویسد و هشدار می‌دهد.
 
 برای هر انتشار `APP_BUILD` را در `src/js/codegen/settings-ai-window.js` عوض کن تا دکمه‌ی «بررسی به‌روزرسانی»
-نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۱۱») در `src/template.html` است.
+نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۵٫۰») در `src/template.html` است.
 
 ## Release
 
@@ -30,7 +30,7 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 | `src/template.html` | اسکلتِ صفحه و **ترتیبِ** چیدنِ تکه‌ها |
 | `src/about.html` | صفحه‌ی «درباره» (ساخته‌شده از README با `python tools/update_about.py`) |
 | `src/styles/`، `src/fonts/` | استایل‌ها و فونت‌ها |
-| `src/js/core/` | قراردادها، تجزیه‌ی متنِ برنامه، گراف، «بررسی» |
+| `src/js/core/` | قراردادها، تجزیه‌ی متنِ برنامه، گراف، «بررسی»، خطایابیِ «ورود متن» (`lint.js`) |
 | `src/js/render/` | شکل‌ها و چیدمانِ فلوچارت |
 | `src/js/run/` | مفسر، موتورِ سریع، اجرا و ردیابی |
 | `src/js/editor/`، `src/js/ui/`، `src/js/app/` | ویرایشگر، رابط کاربری، راه‌اندازی و PWA |

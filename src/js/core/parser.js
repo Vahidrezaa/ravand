@@ -290,18 +290,20 @@ function findTopEq(s) { // برای decl با مقدار اولیه؛ خارج �
 
 function parseBody(lines, li, ctx, mode) {
   // lines[li] سطری است که '{' آن را می‌بندد (مثل «main {» یا «} else {»)؛ تا '}' تنها
-  const body = [];
+  const body = [], open = li;
   li++;
   while (true) {
-    if (li >= lines.length) throw new ParseError("آکولاد بسته‌شده پیدا نشد.", 0);
+    if (li >= lines.length) { const e = new ParseError("آکولاد بسته‌شده پیدا نشد.", 0); e.line = open; throw e; }
     const raw = lines[li];
     const t = raw.trim();
     if (!t) { li++; continue; }
     if (t === "}") return { body, next: li + 1 };
-    if (t === "} else {") return { body, elseFollows: true, next: li + 1 };
+    if (mode === "if" && t === "} else {") return { body, elseFollows: true, next: li + 1 };
     if (mode === "if" && /^}\s*else\s+if\s*\(/.test(t)) return { body, elseIf: true, next: li };
     if (mode === "do") { const w = /^}\s*while\s*\((.*)\)\s*;?$/.exec(t); if (w) return { body, tail: w[1], next: li + 1 }; }
-    const r = parseStatement(raw, li, ctx);
+    let r;
+    try { r = parseStatement(raw, li, ctx); } catch (e) { if (e.line == null) e.line = li; throw e; }
+    if (ctx.lineOf) ctx.lineOf.set(r.stmt, li);
     if (ctx.cms && ctx.cms[li] && r.stmt && r.stmt.k) r.stmt.cm = ctx.cms[li];
     body.push(r.stmt);
     li = r.next;
@@ -323,7 +325,8 @@ function parseStatement(raw, li, ctx) {
     }
     if (parts.length === 1) t = parts[0]; // سمی‌کلونِ انتهایی بی‌اثر است
   }
-  if (t === "{") return parseBody(ctx.lines, li, ctx);
+  if (t === "{") throw new ParseError("«{» تنها در یک سطر مجاز نیست؛ باید آخر سطرِ main / if / while / for / func باشد.", li);
+  if (t[0] === "}") throw new ParseError("«" + t + "» این‌جا جا ندارد («} else {» فقط بعد از بدنه‌ی if می‌آید).", li);
   // decl (نشانه‌گذاری: decl int a, b)
   if (/^decl\s+(int|real)\s+\S/.test(t)) {
     const vars = parseDecl(t.replace(/^decl\s+/, ""));
@@ -373,6 +376,7 @@ function parseStatement(raw, li, ctx) {
     let elseB = [];
     if (r.elseIf) {
       const r2 = parseStatement(ctx.lines[next].trim().replace(/^}\s*else\s+/, ""), next, ctx);
+      if (ctx.lineOf) ctx.lineOf.set(r2.stmt, next);
       r2.stmt.elseIf = true; // تا در متن دوباره «else if» نوشته شود
       if (ctx.cms && ctx.cms[next]) r2.stmt.cm = ctx.cms[next];
       elseB = [r2.stmt]; next = r2.next;
@@ -464,10 +468,10 @@ function commentOf(l) { // متنِ کامنتِ انتهای سطر (بعد ا�
   }
   return "";
 }
-function parseProgram(src) {
+function parseProgram(src, lineOf) {
   const raw = src.split("\n");
   const lines = raw.map(l => stripComment(l).trimEnd());
-  const ctx = { lines, cms: raw.map(commentOf) };
+  const ctx = { lines, cms: raw.map(commentOf), lineOf };
   let li = 0;
   const funcs = [];
   let main = null;
@@ -475,8 +479,10 @@ function parseProgram(src) {
     const t = lines[li].trim();
     if (!t) { li++; continue; }
     if (t === "main {") {
+      if (main) { const e = new ParseError("برنامه فقط یک main دارد.", li); e.line = li; throw e; }
       const r = parseBody(lines, li, ctx);
       main = { body: r.body };
+      if (lineOf) lineOf.set(main, li);
       li = r.next;
     } else if (t.startsWith("func ")) {
       const m = t.match(/^func\s+(int|real|void)\s+([A-Za-z_]\w*)\s*\((.*)\)\s*\{$/);
@@ -485,6 +491,7 @@ function parseProgram(src) {
       const params = parseParamList(m[3]);
       const r = parseBody(lines, li, ctx);
       funcs.push({ ret: m[1], name: m[2], params, body: r.body });
+      if (lineOf) lineOf.set(funcs[funcs.length - 1], li);
       li = r.next;
     } else if (t === "}") { li++; }
     else throw new ParseError("بیرون main/func چیزی انتظار نمی‌رفت: «" + t + "».", li);

@@ -11,7 +11,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-27b"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-27c"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -137,8 +137,10 @@ function openCode() {
 }
 function exportText() { download(new Blob([serializeProgram(S.prog)], { type: "text/plain;charset=utf-8" }), fileBase() + ".txt"); }
 function importText() {
-  openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label><textarea id="txt-in" style="width:100%;min-height:200px" spellcheck="false" placeholder="main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}"></textarea></div><div id="txt-err" class="ai-err" hidden></div>`,
-    [{ label: "بارگذاری", primary: true, fn: () => { const code = importClean($("#txt-in").value); if (/^\s*\{/.test(code) && importProblemJson(code)) return; try { const p = parseProgram(code); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { toast(e.message, "err"); showImportErr(code, e.message); } } }, { label: "انصراف", fn: closeModal }]);
+  let ed;
+  openModal("ورود متن", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی می‌آید)</label><input id="txt-name" class="fa" placeholder="نام پروژه؛ خالی = «برنامه‌ی واردشده»" spellcheck="false" autocomplete="off"></div><div class="form-row"><label>هر دستور در یک سطر؛ چند دستورِ یک شکل با ؛ جدا می‌شوند</label>${codeEditorHtml("main {&#10;  decl int a&#10;  input(a)&#10;  output(a)&#10;}")}</div><div id="txt-err" class="ai-err" hidden></div>`,
+    [{ label: "بارگذاری", primary: true, fn: () => { const code = importClean($("#txt-in").value); if (/^\s*\{/.test(code) && importProblemJson(code)) return; try { const p = parseProgram(code); closeModal(); openInTab(($("#txt-name").value || "").trim() || "برنامه‌ی واردشده", p); } catch (e) { ed.run(); ed.first(); toast("وارد نشد؛ خطاها زیر کد مشخص شده‌اند.", "err"); showImportErr(code, e.message); } } }, { label: "انصراف", fn: closeModal }]);
+  ed = attachCodeEditor();
   $("#txt-in").focus();
 }
 function importProblemJson(code) { // خروجیِ «پرامپت ساخت سؤال» (JSON) → یک تبِ سؤال

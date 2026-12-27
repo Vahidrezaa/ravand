@@ -165,7 +165,19 @@ function genCode0(prog, lang, opt) {
     }
   }
   function lval(t) { return t.k === "index" ? ID(t.name) + "[" + V(t.idx) + "]" : ID(t.name); }
-  function assignCode(a) {
+  const hasCall = e => !!e && typeof e === "object" && ((e.k === "call" && userFns.has(e.name)) || ["a", "b", "idx", "target", "value"].some(k => hasCall(e[k])) || (e.args || []).some(hasCall));
+  /* پایتون: «A[i] op= v» ترتیبِ «روند» (اول مقدار، بعد اندیس، بعد خانه) و یک بار بودنِ تابعِ داخلِ اندیس را با متغیر کمکی نگه می‌دارد */
+  function pyTemps(a, n) {
+    let tgt = a.target, val = a.value;
+    if (PY && a.op !== "=" && tgt.k === "index" && (hasCall(tgt.idx) || hasCall(val))) {
+      if (hasCall(val)) { put(n, ID("_w") + " = " + V(val)); const t = ty(val); sc.set("_w", { type: t, arr: false }); val = { k: "var", name: "_w", text: "_w" }; }
+      if (hasCall(tgt.idx)) { put(n, ID("_k") + " = " + V(tgt.idx)); sc.set("_k", { type: "int", arr: false }); tgt = { k: "index", name: tgt.name, idx: { k: "var", name: "_k", text: "_k" } }; }
+      return { ...a, target: tgt, value: val };
+    }
+    return a;
+  }
+  function assignCode(a, n) {
+    a = pyTemps(a, n);
     const tgt = a.target, tt = slot(tgt.name).type;
     if (a.op === "=") return lval(tgt) + " = " + cv(V(a.value), ty(a.value), tt);
     const op = a.op[0];
@@ -219,7 +231,7 @@ function genCode0(prog, lang, opt) {
       case "newline":
         if (PY) { uses.add("io"); put(n, "_nl()"); } else if (CPP) put(n, exact ? "_nl();" : "cout << endl;"); else { uses.add("io"); put(n, "_nl();"); }
         break;
-      case "assign": put(n, assignCode(s.expr) + (PY ? "" : ";")); break;
+      case "assign": put(n, assignCode(s.expr, n) + (PY ? "" : ";")); break;
       case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
       case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
@@ -248,9 +260,9 @@ function genCode0(prog, lang, opt) {
         break;
       case "for":
         if (PY) {
-          put(n, assignCode(s.init));
+          put(n, assignCode(s.init, n));
           put(n, `while ${ex(s.cond)}:`);
-          loopPre.push(m => put(m, assignCode(s.step))); block(s.body, n + 1); loopPre.pop(); put(n + 1, assignCode(s.step));
+          loopPre.push(m => put(m, assignCode(s.step, m))); block(s.body, n + 1); loopPre.pop(); put(n + 1, assignCode(s.step, n + 1));
         } else {
           put(n, `for (${assignCode(s.init)}; ${ex(s.cond)}; ${assignCode(s.step)}) {`);
           loopPre.push(null); block(s.body, n + 1); loopPre.pop(); put(n, "}");
