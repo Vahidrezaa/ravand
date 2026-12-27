@@ -42,6 +42,7 @@ jobs:
           python-version: "3.13"
       - run: pip install playwright==1.63.0
       - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get install -y poppler-utils   # pdfinfo برای تست ui_pdf5
       - run: python tests/run.py
 
   deploy:

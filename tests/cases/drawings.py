@@ -2,7 +2,8 @@
 import hashlib
 import asyncio,json,sys
 from playwright.async_api import async_playwright
-JS='''()=>{const R={};
+# عرضِ متن در این تست ثابت فرض می‌شود تا اثر انگشت به فونت‌های سیستم و زمانِ بارشدنِ فونت بسته نباشد.
+JS='''()=>{const R={}; textWidth = t => Math.ceil(String(t).length * 8.45);
 for(const style of ["new","old"]){ LOOP_STYLE=style;
  for(const fx of FIXTURES){const p=parseProgram(fx.code);
   for(const n of ["main",...p.funcs.map(f=>f.name)]){
