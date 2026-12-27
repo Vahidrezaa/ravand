@@ -10,7 +10,7 @@ async def main():
             await pg.evaluate('([c,i])=>{setProject("t",parseProgram(c),i);S.speed=5}',[code,inputs])
             await pg.evaluate('run()'); await pg.wait_for_function('R.status==="done"',timeout=8000)
             await pg.click('#side .tabs [data-pane=pane-trace]') if await pg.locator('#side .tabs [data-pane=pane-trace]').count() else None
-            return await pg.evaluate('''()=>{const t=traceTables();const f=(t)=>({g:(t.groups||[]).map(g=>g.label+':'+g.span),h:t.head.join('|'),r:t.rows.map(r=>r.call?{call:r.call,child:f(r.child)}:r.cells.map(c=>c.v).join('|'))});return f(t)}''')
+            return await pg.evaluate('''()=>{const t=traceTables();const f=(t)=>({g:(t.groups||[]).map(g=>g.label+':'+g.span),h:t.head.join('|'),r:t.rows.map(r=>r.call?{call:r.call,child:f(r.child)}:r.ret!==undefined?'ret '+r.ret:r.cells.map(c=>c.v).join('|'))});return f(t)}''')
         import pprint
         # E13-like
         pprint.pprint(await run('main {\n decl int N, i\n input(N)\n i=0\n while (i<=N) {\n  i=i+2\n  if (i<=N) {\n   output(i)\n  }\n }\n}',['5']))

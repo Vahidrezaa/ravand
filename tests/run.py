@@ -17,7 +17,8 @@ ROOT = HERE.parent
 
 NOISE = [  # چیزهایی که در هر اجرا فرق می‌کنند (شناسه‌ی تصادفی، زمان، مسیرِ موقت)
     (r"u-[a-z0-9]{6}", "u-ID"), (r"\bc[a-z0-9]{6}\b", "cID"), (r"\bt[a-z0-9]{12}\b", "tID"),
-    (r"build ms \d+", "build ms N"), (r"url len \d+", "url len N"), (r"file://\S*?app\.html", "file://APP"),
+    (r"build ms \d+", "build ms N"), (r"url len \d+", "url len N"), (r"pdf bytes \d+", "pdf bytes N"), (r"(?m)^(SVG|PNG) \d+$", r"\1 N"),  # اندازه‌ی فایل به فونت‌ها و نسخه‌ی مرورگر بسته است
+    (r"file://\S*?app\.html", "file://APP"),
 ]
 
 

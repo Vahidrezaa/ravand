@@ -14,9 +14,11 @@ function flatTraces(t, list) {
 }
 function traceItem(t, c, from, to) { const it = traceItem0(t, c, from, to); it.inner = fixOps(it.inner); return it; }
 function traceItem0(t, c, from, to) {
-  const allRows = t.rows.filter(r => !r.call && !r.gap && r.cells).map(r => [String(r.n), ...r.cells.map(x => String(x.v).replace(/\n/g, " ↵ "))]);
-  const widths = t.head.map((h, i) => Math.max(48, textWidth(h) + 20, ...allRows.map(r => textWidth(r[i]) + 20)));
+  const allRows = t.rows.filter(r => r.cells || r.ret !== undefined).map(r => r.cells ? [String(r.n), ...r.cells.map(x => String(x.v).replace(/\n/g, " ↵ "))] : { span: "\u200f↩ مقدار برگشتی (return): \u200e" + r.ret + "\u200f" });
+  const cellRows = allRows.filter(Array.isArray);
+  const widths = t.head.map((h, i) => Math.max(48, textWidth(h) + 20, ...cellRows.map(r => textWidth(r[i]) + 20)));
   if (t.groups) { let gi = 1; for (const g of t.groups) { const end = gi + g.span - 1; let sum = 0; for (let k = gi; k <= end; k++) sum += widths[k]; const need = textWidth(g.label) + 24; if (need > sum) widths[end] += need - sum; gi = end + 1; } }
+  for (const r of allRows) if (r.span) { const need = textWidth(r.span) + 30 - widths.reduce((a, b) => a + b, 0); if (need > 0) widths[widths.length - 1] += need; }
   const off = t.groups ? 30 : 0, part = from === undefined;
   const rows = part ? allRows : allRows.slice(from, to);
   const W = widths.reduce((a, b) => a + b, 0) + 40, H = 30 + off + 30 * (rows.length + 1) + 20;
@@ -32,6 +34,7 @@ function traceItem0(t, c, from, to) {
   }
   [t.head, ...rows].forEach((row, ri) => {
     let x = 20;
+    if (row.span) { const w = widths.reduce((a, b) => a + b, 0); s += `<rect x="20" y="${30 + off + ri * 30}" width="${w}" height="30" fill="#eef2f8" stroke="#9aa7bc"/>` + svgText(20 + w / 2, 45 + off + ri * 30, row.span, "#1a2233", 12); return; }
     row.forEach((v, i) => {
       s += `<rect x="${x}" y="${30 + off + ri * 30}" width="${widths[i]}" height="30" fill="${ri ? c.fill : "#eef2f8"}" stroke="#9aa7bc"/>` + svgText(x + widths[i] / 2, 45 + off + ri * 30, v, ri ? c.text : "#1a2233", 12);
       x += widths[i];
@@ -286,7 +289,7 @@ function csvText() {
   const tables = flatTraces(traceTables());
   if (!tables.length) throw new Error("جدول ردیابی خالی است؛ اول برنامه را اجرا کن.");
   const q = v => { let s = String(v); if (/^[=+@]/.test(s)) s = "'" + s; return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  return "\uFEFF" + tables.map(t => (tables.length > 1 ? q(t.title) + "\r\n" : "") + [...(t.groups ? [["", ...t.groups.flatMap(g => [g.label, ...Array(g.span - 1).fill("")])]] : []), t.head, ...t.rows.filter(r => !r.call).map(r => [r.n, ...r.cells.map(c => c.v)])].map(r => r.map(q).join(",")).join("\r\n")).join("\r\n\r\n");
+  return "\uFEFF" + tables.map(t => (tables.length > 1 ? q(t.title) + "\r\n" : "") + [...(t.groups ? [["", ...t.groups.flatMap(g => [g.label, ...Array(g.span - 1).fill("")])]] : []), t.head, ...t.rows.filter(r => r.cells || r.ret !== undefined).map(r => r.cells ? [r.n, ...r.cells.map(c => c.v)] : ["مقدار برگشتی (return)", r.ret])].map(r => r.map(q).join(",")).join("\r\n")).join("\r\n\r\n");
 }
 function download(blob, name) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;

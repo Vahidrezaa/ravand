@@ -305,8 +305,8 @@ function* runProgram(prog, opt) {
         fr.vars.set(p.name, v.slot);
       } else fr.vars.set(p.name, { type: p.type, val: yield* coerce(v, p.type) });
     }
+    yield { ev: "call", frame: fr, caller, stmt: back[0] }; // پیش از تعریف‌ها، تا ردیف‌ها به ترتیبِ «پارامترها، سپس مقدارهای اولیه» ثبت شوند
     yield* declare(fr, f.body);
-    yield { ev: "call", frame: fr, caller, stmt: back[0] };
     const r = f.graph ? yield* execGraph(fr, f.graph) : yield* exec(fr, f.body);
     let value = null;
     if (f.ret !== "void") {

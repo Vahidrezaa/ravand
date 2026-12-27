@@ -201,6 +201,7 @@ table.trace.course td{white-space:pre-line}
 table.trace td.fresh{background:var(--primary-soft);font-weight:700}
 .link-btn{background:none;border:0;color:var(--primary);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 table.trace tr.gap td{text-align:center;color:var(--muted);background:var(--primary-soft);font-size:11px;padding:4px 10px;letter-spacing:.3px}
+table.trace tr.ret td{font-family:inherit;text-align:start;font-weight:700;background:var(--primary-soft);padding:5px 10px}
 .trace-nested{padding-inline-start:14px;border-inline-start:2px solid var(--border2)}
 .trace-empty{color:var(--muted);text-align:center;padding:var(--sp5);font-size:var(--fs-s)}
 

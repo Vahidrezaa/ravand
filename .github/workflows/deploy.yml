@@ -30,6 +30,20 @@ jobs:
         with:
           path: _site
 
+  # تست‌ها جدا از انتشار اجرا می‌شوند: شکستشان (مثلاً به‌خاطر تفاوتِ محیط) جلوی به‌روزشدنِ سایت را نمی‌گیرد،
+  # ولی کلِ اجرا در Actions قرمز می‌شود و گزارشِ اختلاف در لاگِ همین کار است.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install playwright==1.63.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/run.py
+
   deploy:
     needs: build
     runs-on: ubuntu-latest

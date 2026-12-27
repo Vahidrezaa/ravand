@@ -12,7 +12,7 @@ async def main():
             for mode in ['compiled','interp']:
                 await pg.evaluate('([c,m])=>{setProject("t",parseProgram(c),["4"]);S.breakpoints.clear();if(m==="interp")S.breakpoints.add("zz");}',[code,mode])
                 await pg.evaluate('runFast()'); await pg.wait_for_function('R.status==="done"||R.status==="paused"',timeout=8000)
-                res[mode]=await pg.evaluate('''()=>{const f=t=>t&&({h:t.head.join("|"),r:t.rows.map(r=>r.call?{c:r.call,ch:f(r.child)}:r.cells.map(c=>c.v).join("|"))});
+                res[mode]=await pg.evaluate('''()=>{const f=t=>t&&({h:t.head.join("|"),r:t.rows.map(r=>r.call?{c:r.call,ch:f(r.child)}:r.ret!==undefined?'ret '+r.ret:r.cells.map(c=>c.v).join("|"))});
                   const out={};
                   TRACE_MODE="course";out.course=f(traceTables());TRACE_MODE="detail";out.detail=f(traceTables());return out}''')
             print('course eq',res['compiled']['course']==res['interp']['course'],'detail eq',res['compiled']['detail']==res['interp']['detail'])

@@ -64,23 +64,26 @@ const CH = {
   nl(si) { const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }
     R.lines.push([]);
     if (R.rows.length < ROW_HEAD) record({ kind: "output", frame: C.fr[C.fr.length - 1], text: "⏎", stmt: C.stmts[si] }); else R.omitted++; },
-  ci(fidx, si, params) { const C = CURC;
-    const fr = { id: ++C.fid, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])) };
-    C.evc++; if (C.skip > 0) C.skip--; else { if (R.rows.length < ROW_HEAD) record({ kind: "call", frame: C.fr[C.fr.length - 1], child: fr, stmt: C.stmts[si] }); else R.omitted++; }
+  ci(fidx, si, params) { const C = CURC, id = ++C.fid;
+    // در بازپخشِ پس از ورودی، همان شیءِ قابی که در ردیف‌های قبلی ثبت شده دوباره استفاده می‌شود (تا خروجیِ تابع روی آن بنشیند)
+    const fr = (C.skip > 0 && C.kept.get(id)) || { id, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])), parent: C.fr[C.fr.length - 1], ret: undefined, retReal: false };
+    C.evc++; if (C.skip > 0) C.skip--; else { if (R.rows.length < ROW_HEAD) { record({ kind: "call", frame: C.fr[C.fr.length - 1], child: fr, stmt: C.stmts[si] }); C.kept.set(id, fr); } else R.omitted++; }
     for (const p of params) { C.evc++; if (C.skip > 0) { C.skip--; continue; }
       if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: fr, name: p[0], val: p[2] ? CH.f6(p[1]) : CH.fi(p[1]) }); else R.omitted++; }
     C.fr.push(fr); R.frame = fr; },
-  co() { const C = CURC; C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; },
+  co(v, real) { const C = CURC, f = C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; if (v !== undefined) { f.ret = v; f.retReal = real === 1; } },
+  snap(fidx, depth, vals) { const C = CURC, fr = C.fr[depth], dm = C.dmaps[fidx], late = C.late[fidx]; // مقدارِ نهاییِ متغیرها برای برگه‌ی «متغیرها»
+    for (const k in vals) { const d = dm[k], v = vals[k];
+      if (v === undefined && late.includes(k)) { fr.vars.delete(k); continue; } // هنوز به تعریفش نرسیده (مثل مفسر در فهرست نیست)
+      fr.vars.set(k, d[1] ? { type: d[0], cells: v ? Array.from(v, x => x === undefined ? null : { t: d[0], v: x }) : [] } : { type: d[0], val: v === undefined ? null : { t: d[0], v } }); } },
   di(name, v, real, si) { const C = CURC, arr = (R.inits || (R.inits = [])); // مقدارِ اولیه‌ی تعریف متغیر برای «جدول درسی» (مثل رویداد decl مفسر)
     arr.push({ frame: C.fr[C.fr.length - 1], name, val: real ? CH.f6(v) : CH.fi(v), stmt: si == null ? null : C.stmts[si] });
     if (arr.length > ROW_HEAD + ROW_TAIL) arr.splice(ROW_HEAD, arr.length - ROW_HEAD - ROW_TAIL);
     C.evc++; if (C.skip > 0) { C.skip--; return; } // بازپخشِ پس از ورودی: قبلاً ضبط شده
     if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name, val: real ? CH.f6(v) : CH.fi(v), stmt: si == null ? null : C.stmts[si], declInit: true }); else R.omitted++; }, // همان مقدار برای «جدول دقیق» (مفسر هم declInit می‌فرستد)
   ci0() { const C = CURC; C.fr = [C.mainFr]; R.frame = C.mainFr; },
-  inp(name, fidx, snap) { const C = CURC;
+  inp(name) { const C = CURC;
     if (C.cursor >= C.journal.length) { // ورودی تازه لازم است → مودال؛ سپس کل اجرا با ژورنالِ کامل تکرار می‌شود
-      const fr = C.fr[C.fr.length - 1];
-      if (snap) for (const k in snap) { const d = C.dmaps[fidx][k]; if (d && snap[k] !== undefined) fr.vars.set(k, d[1] ? { type: d[0], cells: snap[k] } : { type: d[0], val: { t: d[0], v: snap[k] } }); }
       const e = new Error("ورودی لازم است"); e.__needInput = name; throw e; }
     const raw = C.journal[C.cursor++], t = String(raw).trim(), n = Number(t);
     if (t === "" || !Number.isFinite(n)) CH.err("ورودی «" + raw + "» عدد معتبری نیست.");
@@ -96,6 +99,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
     const funcsMap = new Map(prog.funcs.map(f => [f.name, f]));
     const flowsDef = [{ name: "main", params: [], body: prog.main.body, ret: null }].concat(prog.funcs.map(f => ({ name: f.name, params: f.params, body: f.body, ret: f.ret })));
     const stmts = [], sIdx = new Map(), sflows = [], flows = [], decls = [], fidxOf = new Map();
+    const late = [];
     const flCtx = flowsDef.map((fl, fi) => {
       // تعریف‌هایی که مثل مفسر «وقتی به آن‌ها رسیدیم» انجام می‌شوند: داخل بلوک، یا دیرهنگام و دارای مقدار
       const deferred = new Set(), declStmts = [];
@@ -113,7 +117,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
         scope.set(v.name, { type: v.type, isArr, param: false });
         if (deferred.has(s)) hidden.add(v.name);
       }
-      flows.push(fl.name); fidxOf.set(fl.name, fi);
+      flows.push(fl.name); fidxOf.set(fl.name, fi); late[fi] = [...hidden];
       decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr]));
       // look: متغیرِ دیرتعریف‌شده فقط بعد از تعریفش (و داخل همان بلوک) دیده می‌شود
       const look = function (name) { const d = scope.get(name); if (!d || this.hidden.has(name)) throw noVar(name); return d; };
@@ -181,26 +185,27 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
         case "call": {
           const user = funcsMap.get(e.name);
           if (user) {
-            const fi = fidxOf.get(e.name), parts = [], rows = [];
+            const fi = fidxOf.get(e.name), parts = [], rows = [], pre = []; // pre: هر آرگومان فقط یک بار و به‌ترتیب محاسبه می‌شود
             e.args.forEach((arg, i) => {
               const p = user.params[i];
               const A = emitE(arg, ctx);
               if (p.isArr) {
                 if (A.t !== "arr" || (arg.k === "var" && ctx.look(arg.name).type !== p.type))
-                  parts.push("CH.err(" + Q1("آرگومان «" + p.name + "» باید آرایه‌ی " + p.type + " باشد.") + ")");
+                  { pre.push("CH.err(" + Q1("آرگومان «" + p.name + "» باید آرایه‌ی " + p.type + " باشد.") + ")"); parts.push("undefined"); }
                 else parts.push(A.c);
                 rows.push(null); // آرایه در ردیفِ پارامتر نمی‌آید (مثل خود مفسر)
               } else {
-                const cc = coerceE(A, p.type);
-                parts.push(cc.c);
-                rows.push("[" + Q1(p.name) + ", " + cc.c + ", " + (p.type === "real" ? 1 : 0) + "]");
+                const a = tmp(ctx);
+                pre.push(a + " = " + coerceE(A, p.type).c);
+                parts.push(a);
+                rows.push("[" + Q1(p.name) + ", " + a + ", " + (p.type === "real" ? 1 : 0) + "]");
               }
             });
             const call = "FL" + fi + "(Q, __d + 1" + (parts.length ? ", " + parts.join(", ") : "") + ")";
-            const head = "__d >= 200 ? CH.err(" + Q1("عمق فراخوانی از ۲۰۰ بیشتر شد (فراخوانی بازگشتی بی‌پایان؟).") + ") : (CH.ci(" + fi + ", " + ctx.si + ", [" + rows.filter(Boolean).join(", ") + "]), ";
+            const head = "__d >= 200 ? CH.err(" + Q1("عمق فراخوانی از ۲۰۰ بیشتر شد (فراخوانی بازگشتی بی‌پایان؟).") + ") : (" + pre.map(x => x + ", ").join("") + "CH.ci(" + fi + ", " + ctx.si + ", [" + rows.filter(Boolean).join(", ") + "]), ";
             if (user.ret === "void") return { c: "(" + head + call + ", CH.co(), 0))", t: "void" };
             const t = tmp(ctx);
-            return { c: "(" + head + t + " = " + call + ", CH.co(), " + t + "))", t: user.ret === "real" ? "real" : "int" };
+            return { c: "(" + head + t + " = " + call + ", CH.co(" + t + ", " + (user.ret === "real" ? 1 : 0) + "), " + t + "))", t: user.ret === "real" ? "real" : "int" };
           }
           if (e.name in BUILTIN) {
             const args = e.args.map(a => emitE(a, ctx));
@@ -210,7 +215,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
               case "sqrt": return { c: "(" + t0 + " = " + val(args[0]) + ", " + t0 + " < 0 ? CH.err(" + Q1("sqrt برای عدد منفی تعریف نشده است.") + ") : CH.chk(Math.sqrt(" + t0 + ")))", t: "real" };
               case "abs": return args[0].t === "poly" ? { c: "CH.babs(" + args[0].c + ")", t: "poly" } : { c: "CH.chk(Math.abs(" + args[0].c + "))", t: args[0].t };
               case "ceil": return { c: "CH.chk(Math.ceil(" + val(args[0]) + "))", t: "int" };
-              case "round": return { c: "CH.chk(Math.sign(" + val(args[0]) + ") * Math.round(Math.abs(" + val(args[0]) + ")))", t: "int" };
+              case "round": return { c: "(" + t0 + " = " + val(args[0]) + ", CH.chk(Math.sign(" + t0 + ") * Math.round(Math.abs(" + t0 + "))))", t: "int" };
               case "min": case "max": {
                 if (args[0].t === "poly" || args[1].t === "poly") return { c: "CH.b" + e.name + "(" + wrap(args[0]) + ", " + wrap(args[1]) + ")", t: "poly" };
                 return { c: "CH.chk(Math." + e.name + "(" + args[0].c + ", " + args[1].c + "))", t: (args[0].t === "real" || args[1].t === "real") ? "real" : "int" };
@@ -256,10 +261,9 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       return pad + pre + "CH.asgix(v_" + T.name + ", " + V.c + ", " + I.c + ", " + Q1(T.name) + ", " + Q1(d.type) + ", " + (V.t === "poly" ? 1 : 0) + ", " + si + ");";
     }
     function emitInputStmt(s, si, ctx, pad, out) {
-      const snap = "{" + [...ctx.scope.keys()].map(n => Q1(n) + ": v_" + n).join(", ") + "}";
       for (const a of s.args) {
         const tg = inputTarget(a);
-        const iv = "CH.inp(" + Q1(a) + ", " + ctx.fi + ", " + snap + ")";
+        const iv = "CH.inp(" + Q1(a) + ")";
         if (tg.k === "var") {
           const d = ctx.look(tg.name); if (d.isArr) throw unknown();
           out.push(pad + "v_" + tg.name + " = " + (d.type === "int" ? "CH.ti(" + iv + ")" : iv) + "; CH.asg(" + Q1(tg.name) + ", v_" + tg.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");");
@@ -393,13 +397,16 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       emitStmts(fl.body, ctx, 1, out);
       const params = fl.params.map(p => "v_" + p.name).join(", ");
       const lets = ([...ctx.scope.entries()].filter(x => !x[1].param).length ? "  let " + [...ctx.scope.entries()].filter(x => !x[1].param).map(x => "v_" + x[0]).join(", ") + ";\n" : "") + (ctx.decl.length ? "  let " + ctx.decl.join(", ") + ";\n" : "");
-      return "function FL" + fi + "(Q, __d" + (params ? ", " + params : "") + ") {\n" + lets + pro.join("\n") + (pro.length ? "\n" : "") + out.join("\n") + (out.length ? "\n" : "") + "  return undefined;\n}\n";
+      const snap = "CH.snap(" + fi + ", __d, {" + [...ctx.scope.keys()].map(n => Q1(n) + ": v_" + n).join(", ") + "});";
+      // main: همیشه در پایان؛ توابع: فقط وقتی اجرا وسطشان قطع شود (خطا یا نیاز به ورودی)
+      const tail = fi === 0 ? "} finally { " + snap + " }\n" : "} catch (__e) { " + snap + " throw __e; }\n";
+      return "function FL" + fi + "(Q, __d" + (params ? ", " + params : "") + ") {\n" + lets + "  try {\n" + pro.join("\n") + (pro.length ? "\n" : "") + out.join("\n") + (out.length ? "\n" : "") + "  return undefined;\n" + tail + "}\n";
     }
     let src = '"use strict";\n';
     flowsDef.forEach((fl, fi) => { src += emitFlow(fl, fi); });
     src += "return function (Q) { CH.ci0(); FL0(Q, 0); };\n";
     const fn = new Function("CH", "INT_MSG", src)(CH, INT_MSG);
-    return { fn, stmts, sflows, flows, decls, dmaps: decls.map(d => { const m = {}; d.forEach(x => m[x[0]] = [x[1], x[2]]); return m; }) };
+    return { fn, stmts, sflows, flows, decls, late, dmaps: decls.map(d => { const m = {}; d.forEach(x => m[x[0]] = [x[1], x[2]]); return m; }) };
   } catch (e) {
     compileWhy = e && e.nc ? e.nc : "ساختِ کد سریع در این مرورگر خطا داد (" + (e && e.message || e) + ")";
     return null;
@@ -417,7 +424,7 @@ function runCompiledFast() {
     if (!R.steps && !progHasWork(S.prog)) toast("برنامه خالی است؛ با یکی از دکمه‌های ＋ روی فلش‌ها اولین دستور را اضافه کن.", "ok");
     else toast(`اجرا تمام شد: ${faNum(R.steps || 0)} گام در ${faNum(((performance.now() - R.t0) / 1000).toFixed(2))} ثانیه`, "ok");
   } catch (e) {
-    if (e && e.__needInput) { askInput(e.__needInput); renderRun(true); return; } // waiting؛ پاسخ مودال با ژورنال ادامه می‌دهد
+    if (e && e.__needInput) { R.steps = C.s; askInput(e.__needInput); renderRun(true); return; } // waiting؛ پاسخ مودال با ژورنال ادامه می‌دهد
     if (e instanceof RunError) {
       R.steps = C.s; R.status = "done"; R.compiled = null; R.active = R.cond = null; R.error = e.stmt || null;
       R.lines.push(["✗ " + e.message]);

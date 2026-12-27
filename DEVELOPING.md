@@ -16,7 +16,7 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 اگر کردی، `build.py` رویش نمی‌نویسد و هشدار می‌دهد.
 
 برای هر انتشار `APP_BUILD` را در `src/js/codegen/settings-ai-window.js` عوض کن تا دکمه‌ی «بررسی به‌روزرسانی»
-نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۹») در `src/template.html` است.
+نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۴٫۱۰») در `src/template.html` است.
 
 ## Release
 
@@ -56,6 +56,9 @@ python tests/run.py                    # همه (چند دقیقه)
 python tests/run.py course drawings    # بعضی
 python tests/run.py --update NAME      # ثبتِ خروجیِ تازه؛ فقط وقتی تغییر عمدی است
 ```
+
+همین تست‌ها با هر push در GitHub Actions هم اجرا می‌شوند (کار `test`). شکستشان جلوی انتشار سایت را نمی‌گیرد؛ فقط اجرا قرمز
+می‌شود. نسخه‌ی playwright در `.github/workflows/deploy.yml` ثابت شده است.
 
 هر تست چیزی چاپ می‌کند که با `tests/expected/` مقایسه می‌شود. اثرِ انگشتِ رسم‌ها (`drawings`) ممکن است با
 نسخه‌ی دیگرِ Chromium فرق کند؛ اگر بدونِ تغییرِ کد رد شد، اول همین را بررسی کن.

@@ -42,7 +42,7 @@ function pump() {
           }
           break;
         case "decl": { const arr = (R.inits || (R.inits = [])); arr.push({ frame: ev.frame, name: ev.name, val: ev.val, stmt: ev.stmt }); if (arr.length > ROW_HEAD + ROW_TAIL) arr.splice(ROW_HEAD, arr.length - ROW_HEAD - ROW_TAIL); record({ kind: "assign", frame: ev.frame, name: ev.name, val: ev.val, stmt: ev.stmt, declInit: true }); break; } // ردیف assign با نشان declInit تا «جدول دقیق» هم مقدار اولیه را نشان دهد؛ «جدول درسی» آن را رد می‌کند (از R.inits می‌نشیند)
-        case "ret": R.frame = ev.caller; break;
+        case "ret": R.frame = ev.caller; if (ev.value) { ev.frame.ret = ev.value.v; ev.frame.retReal = ev.value.t === "real"; } break;
         case "warn": toast(ev.msg); break;
       }
     }
@@ -103,7 +103,7 @@ function runFast() {
   R.slowWhy = why;
   if (c) { // مسیر کامپایل‌شده: کل اجرا در یک تیک — ورودی‌ها از ردیف‌ها؛ کمبود ورودی → مودال + تکرار با ژورنال
     R.fastc = true;
-    R.compiled = { fn: c.fn, stmts: c.stmts, sflows: c.sflows, flows: c.flows, decls: c.decls, dmaps: c.dmaps,
+    R.compiled = { fn: c.fn, stmts: c.stmts, sflows: c.sflows, flows: c.flows, decls: c.decls, dmaps: c.dmaps, late: c.late, kept: new Map(),
       journal: S.inputs.slice(), cursor: 0, skip: 0, evc: 0, warned: false, s: 0, maxSteps: FAST_LIMIT, cur: 0, fid: 1, fr: [],
       mainFr: { id: 1, fn: "main", vars: new Map(c.decls[0].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])) } };
     runCompiledFast(); return;

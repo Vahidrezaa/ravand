@@ -1,0 +1,25 @@
+vars course compiled same
+    {"steps": 28, "vars": ["i=5", "s=5", "a[3]", "001122", "never=?", "z=6"], "out": ["6"], "trace": ["|0|||||6|", "0|1|0|||||", "1|2||1||||", "2|3|||2|||", "3|4||||||", "4|5||||||", "|||||||6"]}
+vars detail compiled same
+    {"steps": 28, "vars": ["i=5", "s=5", "a[3]", "001122", "never=?", "z=6"], "out": ["6"], "trace": ["|0||||||", "0|||||||", "|1||||||", "||0|||||", "1|||||||", "|2||||||", "|||1||||", "2|||||||", "|3||||||", "||||2|||", "3|||||||", "|4||||||", "4|||||||", "|5||||||", "5|||||||", "||||||6|", "|||||||6"]}
+once course compiled same
+    {"steps": 9, "vars": ["r=3"], "out": ["g 1 g 2 g 2 3 3"], "trace": ["3|3 3", ["g", ["1|g 1", "return 2"]], ["g", ["2|g 2", "return 3"]], ["g", ["2|g 2", "return 3"]]]}
+once detail compiled same
+    {"steps": 9, "vars": ["r=3"], "out": ["g 1 g 2 g 2 3 3"], "trace": [["g", ["1|", "|g 1", "return 2"]], ["g", ["2|", "|g 2", "return 3"]], "3|", ["g", ["2|", "|g 2", "return 3"]], "|3 3"]}
+input_in_func course compiled same
+    {"steps": 10, "vars": ["a=6", "b=40"], "out": ["6 40"], "trace": ["6|40|6 40", ["rd", ["2|3|", "return 6"]], ["rd", ["10|4|", "return 40"]]]}
+input_in_func detail compiled same
+    {"steps": 10, "vars": ["a=6", "b=40"], "out": ["6 40"], "trace": [["rd", ["2||", "|3|", "return 6"]], "6||", ["rd", ["10||", "|4|", "return 40"]], "|40|", "||6 40"]}
+arr_param course compiled same
+    {"steps": 18, "vars": ["a[4]", "00112439"], "out": ["9"], "trace": ["9", ["fill", ["||||4||", "0|||||0|", "|1||||1|", "||4|||2|", "|||9||3|"]]]}
+arr_param detail compiled same
+    {"steps": 18, "vars": ["a[4]", "00112439"], "out": ["9"], "trace": [["fill", ["||||4||", "|||||0|", "0||||||", "|||||1|", "|1|||||", "|||||2|", "||4||||", "|||||3|", "|||9|||", "|||||4|"]], "9"]}
+init_order course compiled same
+    {"steps": 14, "vars": [], "out": ["8"], "trace": ["8", ["power", ["2|3||1|", "||1|2|", "||2|4|", "||3|8|", "return 8"]]]}
+init_order detail compiled same
+    {"steps": 14, "vars": [], "out": ["8"], "trace": [["power", ["2||||", "|3|||", "|||1|", "||1||", "|||2|", "||2||", "|||4|", "||3||", "|||8|", "||4||", "return 8"]], "8"]}
+runtime_error course compiled same
+    {"steps": 2, "vars": ["q=4", "w=?"], "out": ["", "✗ تقسیم بر صفر."], "trace": ["4||"]}
+runtime_error detail compiled same
+    {"steps": 2, "vars": ["q=4", "w=?"], "out": ["", "✗ تقسیم بر صفر."], "trace": ["4||"]}
+[]

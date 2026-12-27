@@ -31,6 +31,7 @@ function renderInputRows() {
 }
 
 /* ---------- trace ---------- */
+const retRow = fr => fr && fr.ret !== undefined ? { ret: fmtVal({ t: fr.retReal ? "real" : "int", v: fr.ret }), frameId: fr.id } : null; // ردیفِ پایانیِ جدولِ تابع
 let TRACE_MODE = "course";
 try { if (localStorage.getItem("fc.tracemode") === "detail") TRACE_MODE = "detail"; } catch (e) {}
 /* جدول درسی: هر ردیف یک «دور» است؛ ستون‌ها: ورودی | محلی | (شرط) | خروجی */
@@ -120,6 +121,7 @@ function courseTraceTables() {
       else if (r.kind === "call") { cur.counterOnly = false; const child = subtables < SUBTABLE_LIMIT ? (subtables++, table(r.child, r.child.fn, false)) : null; cur.calls.push({ call: r.child.fn, child, row: r }); }
     }
     flush();
+    const rr = retRow(frame); if (rr) out.push(rr);
     return { title: fnName, head, groups, rows: out };
   }
   return table(R.rows.length ? R.rows[0].frame : R.inits[0].frame, "main", true);
@@ -130,7 +132,8 @@ function traceTables() {
   if (!R.rows.length) return null;
   const showCond = $("#opt-condcol").checked, repeat = $("#opt-repeat").checked;
   let stepNo = 0, subtables = 0;
-  function table(frameId, fnName, root) {
+  function table(frame, fnName, root) {
+    const frameId = frame.id;
     const rows = R.rows.map((r, i) => [r, i]).filter(([r]) => r.frame.id === frameId);
     const def = flowDef(fnName);
     if (!def) return null;
@@ -152,7 +155,7 @@ function traceTables() {
       // مرزِ سر/دُم: یک ردیف «خلاصه شد» بین رخدادهای اول و آخر می‌نشیند
       if (R.omitted && !gapShown && i >= ROW_HEAD) { gapShown = true; out.push({ gap: true, root }); }
       if (r.kind === "call") {
-        const child = subtables < SUBTABLE_LIMIT ? (subtables++, table(r.child.id, r.child.fn, false)) : null;
+        const child = subtables < SUBTABLE_LIMIT ? (subtables++, table(r.child, r.child.fn, false)) : null;
         out.push({ call: r.child.fn, child, row: r, i });
         continue;
       }
@@ -163,9 +166,10 @@ function traceTables() {
       cells.push({ v: r.kind === "output" ? r.text : "", fresh: r.kind === "output" });
       out.push({ n, cells, row: r, i });
     }
+    const rr = retRow(frame); if (rr) out.push(rr);
     return { title: fnName, head, rows: out };
   }
-  return table(R.rows[0].frame.id, "main", true);
+  return table(R.rows[0].frame, "main", true);
 }
 let traceRowRefs = [];
 const TRACE_WIN_HEAD = 100, TRACE_WIN_TAIL = 200; let TRACE_ALL = false;
@@ -177,18 +181,23 @@ function traceHtml(t) {
     : `<table class="trace"><thead><tr>${t.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>`;
   // جدول‌های بسیار بلند: فقط سرِ جدول و آخرین ردیف‌ها ساخته می‌شود (ساختن هزاران ردیف × ده‌ها ستون صفحه را قفل می‌کرد)
   let rowsList = t.rows;
-  const plain = t.rows.reduce((n, r) => n + (r.gap || r.call ? 0 : 1), 0);
+  const plain = t.rows.reduce((n, r) => n + (r.gap || r.call || !r.cells ? 0 : 1), 0);
   let hidden = 0;
   const cap = Math.max(45, Math.floor(TRACE_CELLS / Math.max(1, t.head.length))), WH = Math.min(TRACE_WIN_HEAD, Math.floor(cap / 3)), WT = Math.min(TRACE_WIN_TAIL, cap - WH); // جدول پهن → ردیف کمتر
   if (!TRACE_ALL && plain > WH + WT) {
     let seen = 0, headEnd = -1, tailStart = -1;
-    t.rows.forEach((r, i) => { if (r.gap || r.call) return; seen++; if (seen === WH) headEnd = i; if (seen === plain - WT + 1) tailStart = i; });
+    t.rows.forEach((r, i) => { if (!r.cells) return; seen++; if (seen === WH) headEnd = i; if (seen === plain - WT + 1) tailStart = i; });
     hidden = plain - WH - WT;
     rowsList = [...t.rows.slice(0, headEnd + 1), { windowGap: true }, ...t.rows.slice(tailStart)];
   }
   for (const r of rowsList) {
     if (r.windowGap) { html += `<tr class="gap more"><td colspan="${t.head.length}">… ${faNum(hidden)} ردیف میانی برای سبک ماندن صفحه نمایش داده نمی‌شود — <button type="button" class="trace-all link-btn">نمایش همه (ممکن است کند شود)</button></td></tr>`; continue; }
     if (r.gap) { html += `<tr class="gap"><td colspan="${t.head.length}">${r.root ? "… " + faNum(R.omitted) + " رخداد میانی خلاصه شد …" : "…"}</td></tr>`; continue; }
+    if (r.ret !== undefined) {
+      let v = practice ? "" : `<bdi dir="ltr">${esc(r.ret)}</bdi>`;
+      if (practice) { const key = "ret:" + r.frameId, given = practice.answers[key] || "", state = !practice.checked ? "" : given.trim() === r.ret ? "good" : "bad"; v = `<input class="practice ${state}" data-key="${key}" data-exp="${attr(r.ret)}" value="${attr(given)}" autocomplete="off">`; }
+      html += `<tr class="ret"><td colspan="${t.head.length}">↩ مقدار برگشتی (return): ${v}</td></tr>`; continue;
+    }
     if (r.call) {
       if (r.child && r.child.rows.length && TRACE_BUDGET <= 0) { html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}() — برای سبک ماندن صفحه باز نشد</div></div></td></tr>`; TRACE_SKIPPED++; }
       else if (r.child && r.child.rows.length) html += `<tr class="sub"><td colspan="${t.head.length}"><div class="trace-nested"><div class="trace-title">↳ ${esc(r.call)}()</div>${traceHtml(r.child)}</div></td></tr>`;
