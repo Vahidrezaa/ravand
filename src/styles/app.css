@@ -331,7 +331,7 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 
 /* quick keys (mobile virtual symbols) */
 .quick-keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.quick-keys button{min-width:40px;min-height:40px;border:1px solid var(--border2);border-radius:var(--r-s);
+.quick-keys button{direction:ltr;unicode-bidi:isolate;min-width:40px;min-height:40px;border:1px solid var(--border2);border-radius:var(--r-s);
   font-family:var(--mono);background:var(--surface2);direction:ltr}
 
 /* welcome */

@@ -26,7 +26,7 @@ const CONV_ISO = {
 };
 const CONV_FREE = { ...CONV_COURSE,
   id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
-  about: "شکل‌های درس؛ در طراحی آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
+  about: "شکل‌های درس؛ در رسم آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
   rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off" },
 };
 const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];

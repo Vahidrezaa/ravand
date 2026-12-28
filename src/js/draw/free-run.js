@@ -146,7 +146,7 @@ function drawReveal(id) { // اگر شکل بیرون از دید است، بو�
   if (y < top + 30 || y > h - 40) D.panY += (top + h) / 2 - y;
   drawView();
 }
-/* «بررسی» در طراحی آزاد با قراردادهای غیر از «درس» */
+/* «بررسی» در رسم آزاد با قراردادهای غیر از «درس» */
 function checkByRules() {
   const a = analyzeDrawing(CONV.rules);
   D.attempts++; saveDraw();

@@ -222,7 +222,7 @@ function editDrawNode(n) {
   const row = (id, label, v, ph) => `<div class="form-row"><label>${label}</label><input id="${id}" value="${attr(v)}" placeholder="${ph || ""}" spellcheck="false" autocomplete="off" autocapitalize="off"></div>`;
   const p = (n.text || "").split(";");
   const html = (n.type === "for" ? row("de-a", "مقداردهی اولیه", (p[0] || "").trim()) + row("de-b", "شرط", (p[1] || "").trim()) + row("de-c", "بروزرسانی", (p[2] || "").trim())
-    : row("de-a", "متن داخل شکل", n.text || "")) + `<div class="quick-keys">${QUICK.map(k => `<button type="button" data-qk="${attr(k)}">${esc(k)}</button>`).join("")}</div>`;
+    : row("de-a", "متن داخل شکل", n.text || "")) + quickKeysHtml();
   const ok = () => {
     const v = id => $("#" + id).value.trim();
     const text = n.type === "for" ? [v("de-a"), v("de-b"), v("de-c")].join("; ") : v("de-a");
@@ -231,10 +231,8 @@ function editDrawNode(n) {
   openModal(D.names ? DNAME[n.type] : "متن شکل", html, [{ label: "ثبت", primary: true, fn: ok }, { label: "انصراف", fn: closeModal }]);
   let last = $("#modal-body input");
   $$("#modal-body input").forEach(i => i.onfocus = () => last = i);
-  $$("#modal-body [data-qk]").forEach(b => {
-    b.onpointerdown = e => e.preventDefault();
-    b.onclick = () => { const s = last.selectionStart, k = b.dataset.qk; last.value = last.value.slice(0, s) + k + last.value.slice(last.selectionEnd); last.focus(); last.selectionStart = last.selectionEnd = s + k.length; };
-  });
+  wireQuickKeys(() => last);
+  $$("#modal-body input").forEach(attachPairs);
   last.focus(); last.select();
 }
 function drawFuncDialog(i) {

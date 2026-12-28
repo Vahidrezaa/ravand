@@ -1,5 +1,40 @@
 /* ---------- statement editor ---------- */
-const QUICK = ["=", "==", "!=", "<=", ">=", "<", ">", "%", "^", "⌊⌋", "&&", "||", '"', "[", "]", "(", ")", "!", "+", "-", "*", "/"];
+// گروه‌ها به ترتیب: مقایسه، حساب، منطق، جفت‌ها (مکان‌نما بین‌شان می‌ماند)
+const QUICK = ["=", "==", "!=", "<", ">", "<=", ">=", "+", "-", "*", "/", "%", "^", "&&", "||", "!", "()", "[]", "⌊⌋", '""'];
+const QUICK_PAIRS = ["()", "[]", "⌊⌋", '""'];
+// dir=ltr لازم است: در متنِ راست‌به‌چپ «<» و «>» آینه می‌شوند و دکمه چیزی غیر از نوشته‌اش درج می‌کند
+const quickKeysHtml = () => `<div class="quick-keys" dir="ltr">${QUICK.map(k => `<button type="button" data-qk="${attr(k)}">${esc(k)}</button>`).join("")}</div>`;
+function wireQuickKeys(field) {
+  $$("#modal-body [data-qk]").forEach(b => {
+    b.onpointerdown = e => e.preventDefault();
+    b.onclick = () => {
+      const f = field(), k = b.dataset.qk, s = f.selectionStart, e = f.selectionEnd, pair = QUICK_PAIRS.includes(k);
+      const text = pair ? k[0] + f.value.slice(s, e) + k[1] : k; // متنِ انتخاب‌شده داخلِ جفت می‌رود
+      f.value = f.value.slice(0, s) + text + f.value.slice(e); f.focus();
+      f.selectionStart = f.selectionEnd = !pair ? s + k.length : s === e ? s + 1 : s + text.length;
+      f.dispatchEvent(new Event("input"));
+    };
+  });
+}
+/* بستن خودکار ( [ ⌊ " و پرش از روی بستنده هنگام تایپ */
+function attachPairs(f) {
+  f.addEventListener("beforeinput", ev => {
+    const PAIR = { "(": ")", "[": "]", "⌊": "⌋", '"': '"' }, v = f.value, s0 = f.selectionStart, s1 = f.selectionEnd;
+    const put = (text, caret) => { ev.preventDefault(); f.value = v.slice(0, s0) + text + v.slice(s1); f.selectionStart = f.selectionEnd = caret; f.dispatchEvent(new Event("input")); };
+    if (ev.inputType === "insertText" && ev.data && ev.data.length === 1) {
+      const ch = ev.data, next = v[s1];
+      if (s0 === s1 && (ch === ")" || ch === "]" || ch === "⌋" || ch === '"') && next === ch) { ev.preventDefault(); f.selectionStart = f.selectionEnd = s0 + 1; return; }
+      if (ch in PAIR) {
+        if (ch === '"') { const line = v.slice(0, s0).split("\n").pop(); if ((line.match(/"/g) || []).length % 2 || /\w$/.test(line)) return; }
+        if (s0 !== s1) return put(ch + v.slice(s0, s1) + PAIR[ch], s1 + 2);
+        if (next && /[\w"(\[⌊]/.test(next)) return;
+        return put(ch + PAIR[ch], s0 + 1);
+      }
+    } else if (ev.inputType === "deleteContentBackward" && s0 === s1 && s0 > 0 && PAIR[v[s0 - 1]] && v[s0] === PAIR[v[s0 - 1]]) {
+      ev.preventDefault(); f.value = v.slice(0, s0 - 1) + v.slice(s0 + 1); f.selectionStart = f.selectionEnd = s0 - 1; f.dispatchEvent(new Event("input"));
+    }
+  });
+}
 /* ---------- پیشنهاد خودکار (فقط در ویرایشگر) ---------- */
 function acCandidates(mode) {
   const out = [];
@@ -50,7 +85,8 @@ function attachAutocomplete(fields, mode) {
   };
   const accept = it => {
     const w = wordAt(cur); if (!w) return;
-    cur.value = cur.value.slice(0, w.start) + it[2] + cur.value.slice(w.pos);
+    const fn = it[2].endsWith("(") && cur.value[w.pos] !== "("; // تابع: پرانتز بسته و مکان‌نما داخلش
+    cur.value = cur.value.slice(0, w.start) + it[2] + (fn ? ")" : "") + cur.value.slice(w.pos);
     cur.selectionStart = cur.selectionEnd = w.start + it[2].length; cur.focus(); update();
   };
   fields.forEach(f => {
@@ -65,22 +101,7 @@ function attachAutocomplete(fields, mode) {
       else if (e.key === "Enter" && hi >= 0) { e.preventDefault(); e.stopPropagation(); accept(items[hi]); }
       else if (e.key === "Escape") { items = []; hi = -1; paint(); e.stopPropagation(); }
     }, true);
-    f.addEventListener("beforeinput", e => { // بستن خودکار ( [ " و پرش از روی بستنده
-      const PAIR = { "(": ")", "[": "]", '"': '"' }, v = f.value, s0 = f.selectionStart, s1 = f.selectionEnd;
-      const put = (text, caret) => { e.preventDefault(); f.value = v.slice(0, s0) + text + v.slice(s1); f.selectionStart = f.selectionEnd = caret; f.dispatchEvent(new Event("input")); };
-      if (e.inputType === "insertText" && e.data && e.data.length === 1) {
-        const ch = e.data, next = v[s1];
-        if (s0 === s1 && (ch === ")" || ch === "]" || ch === '"') && next === ch) { e.preventDefault(); f.selectionStart = f.selectionEnd = s0 + 1; return; }
-        if (ch in PAIR) {
-          if (ch === '"') { const line = v.slice(0, s0).split("\n").pop(); if ((line.match(/"/g) || []).length % 2 || /\w$/.test(line)) return; }
-          if (s0 !== s1) return put(ch + v.slice(s0, s1) + PAIR[ch], s1 + 2);
-          if (next && /[\w"(\[]/.test(next)) return;
-          return put(ch + PAIR[ch], s0 + 1);
-        }
-      } else if (e.inputType === "deleteContentBackward" && s0 === s1 && s0 > 0 && v[s0 - 1] in { "(": 1, "[": 1, '"': 1 } && v[s0] === { "(": ")", "[": "]", '"': '"' }[v[s0 - 1]]) {
-        e.preventDefault(); f.value = v.slice(0, s0 - 1) + v.slice(s0 + 1); f.selectionStart = f.selectionEnd = s0 - 1; f.dispatchEvent(new Event("input"));
-      }
-    });
+    attachPairs(f);
     f.addEventListener("keyup", e => { if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) update(); });
   });
   cur = fields[0]; update();
@@ -107,7 +128,7 @@ function editStmt(st, onSave) {
   if (st.k === "conceptual") html = row("f-a", "متن دستور", st.text, true);
   if (st.k === "if" || st.k === "while") html = row("f-a", 'شرط (برای حالت مفهومی داخل " " بنویس)', st.cond.k === "concept" ? '"' + st.cond.text + '"' : st.cond.e.text);
   if (st.k === "for") html = row("f-a", "مقداردهی اولیه", st.init.text) + row("f-b", "شرط", st.cond.text) + row("f-c", "بروزرسانی", st.step.text);
-  html += `<div class="quick-keys">${QUICK.map(k => `<button type="button" data-qk="${attr(k)}">${esc(k)}</button>`).join("")}</div><div class="f-err" id="f-err" hidden></div>`;
+  html += quickKeysHtml() + `<div class="f-err" id="f-err" hidden></div>`;
   const parseOne = line => parseProgram("main {\n" + line + "\n}").main.body[0];
   const apply = () => {
     try {
@@ -182,10 +203,7 @@ function editStmt(st, onSave) {
     i.onfocus = () => last = i;
     i.addEventListener("input", () => { i.classList.remove("bad"); const b = $("#f-err"); if (b) { b.hidden = true; b.textContent = ""; } }); // پاک‌شدن خطا با شروع تایپ
   });
-  $$("#modal-body [data-qk]").forEach(b => {
-    b.onpointerdown = e => e.preventDefault();
-    b.onclick = () => { const s = last.selectionStart, e = last.selectionEnd, k = b.dataset.qk; last.value = last.value.slice(0, s) + k + last.value.slice(e); last.focus(); last.selectionStart = last.selectionEnd = s + k.length; };
-  });
+  wireQuickKeys(() => last);
   if (last) { last.focus(); last.select(); }
   if (!(st.k === "conceptual")) attachAutocomplete($$("#modal-body input, #modal-body textarea"), kind === "decl" ? "decl" : kind === "input" ? "vars" : "all");
 }

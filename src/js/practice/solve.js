@@ -96,7 +96,7 @@ function wireExerciseRows() {
   });
 }
 function exerciseMenu() {
-  openModal("انتخاب تمرین رسم", `<p class="hint">حل‌شده: ${faNum(solvedSet().size)} از ${faNum(EXERCISES.length)} — با «حل در ویرایشگر» هم می‌توانی همان تمرین را با منوی درج بسازی و جوابت را مقایسه کنی.</p><button class="btn sample" data-ex="free"><span>طراحی آزاد (بدون صورت مسئله)</span></button>` + exerciseRows("draw"), [{ label: "بستن", fn: closeModal }]);
+  openModal("انتخاب تمرین رسم", `<p class="hint">حل‌شده: ${faNum(solvedSet().size)} از ${faNum(EXERCISES.length)} — با «حل در ویرایشگر» هم می‌توانی همان تمرین را با منوی درج بسازی و جوابت را مقایسه کنی.</p><button class="btn sample" data-ex="free"><span>رسم آزاد (بدون صورت مسئله)</span></button>` + exerciseRows("draw"), [{ label: "بستن", fn: closeModal }]);
   const free = $("#modal-body [data-ex='free']");
   if (free) free.onclick = () => { closeModal(); loadExercise("free"); };
   wireExerciseRows();
@@ -117,7 +117,7 @@ function solveExercise(ex) {
 }
 function exitExercise() {
   S.ex = null; renderTaskbar(); saveLocal();
-  toast("از حالت تمرین خارج شدی؛ طراحی آزاد.", "ok");
+  toast("از حالت تمرین خارج شدی؛ رسم آزاد.", "ok");
 }
 /* نمونه‌ی ورودی/خروجی؛ خروجی چندخطی به‌صورت بلوک با فاصله‌ها و خط‌ها نگه داشته می‌شود */
 function sampleHtml(t) {

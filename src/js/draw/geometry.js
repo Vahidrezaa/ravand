@@ -34,7 +34,15 @@ function clearLane(x, y1, y2, side, boxes) {
   }
   return x;
 }
-function route(a, b, inKind, boxes = []) {
+/* رسم دستی: وقتی مقصد کنار و کمی بالاتر است، فلش از فاصلهٔ بین دو شکل بالا می‌رود نه از دورِ هر دو */
+function gapLane(own, a, b, half, y1, y2, boxes) {
+  if (!own || Math.abs(b.x - a.x) > 300 || y2 - y1 > 130) return null; // فقط برای مقصدِ نزدیک؛ دورتر، مسیرِ بیرونی خواناتر است
+  const right = b.x > a.x, from = right ? own.x2 : own.x1, to = b.x + (right ? -half : half);
+  if ((right ? to - from : from - to) < 12) return null;
+  const x = from + (right ? 1 : -1) * Math.min(14, Math.abs(to - from) / 2);
+  return clearLane(x, y1, y2, right ? 1 : -1, boxes) === x ? x : null;
+}
+function route(a, b, inKind, boxes = [], own, half) {
   const P = (x, y) => [x, y], start = P(a.x, a.y);
   const stub = a.dir === "down" ? P(a.x, a.y + 18) : P(a.x + (a.dir === "left" ? -30 : 30), a.y);
   if (inKind === "back") {
@@ -52,6 +60,8 @@ function route(a, b, inKind, boxes = []) {
       const end = P(b.x + (x < b.x ? -9 : 9), cy);
       return a.dir === "down" ? [start, P(x, cy), end] : [start, P(x, a.y), P(x, cy), end];
     }
+    const gx = a.dir === "down" ? gapLane(own, a, b, 9, cy, stub[1], boxes) : null;
+    if (gx != null) return [start, stub, P(gx, stub[1]), P(gx, cy), P(b.x + (gx < b.x ? -9 : 9), cy)];
     const left = stub[0] <= b.x;
     const sx = clearLane(left ? Math.min(a.x, b.x) - 100 : Math.max(a.x, b.x) + 100, stub[1], cy, left ? -1 : 1, boxes);
     return [start, stub, P(sx, stub[1]), P(sx, cy), P(b.x + (sx < b.x ? -9 : 9), cy)];
@@ -60,6 +70,8 @@ function route(a, b, inKind, boxes = []) {
   if (a.dir === "down" && b.y > a.y + 2) { const my = a.y + Math.min(22, (b.y - a.y) / 2); return [start, P(a.x, my), P(b.x, my), t]; }
   if (a.dir !== "down" && b.y > a.y + 14 && (a.dir === "left" ? b.x < a.x - 10 : b.x > a.x + 10) && clearLane(b.x, a.y, b.y, side, boxes) === b.x) return [start, P(b.x, a.y), t];
   if (a.dir !== "down" && b.y > a.y + 40) { const x = clearLane(stub[0], a.y, b.y - 18, side, boxes); return [start, P(x, a.y), P(x, b.y - 18), P(b.x, b.y - 18), t]; }
+  const gx = a.dir === "down" ? gapLane(own, a, b, half || 0, b.y - 18, stub[1], boxes) : null;
+  if (gx != null) return [start, stub, P(gx, stub[1]), P(gx, b.y - 18), P(b.x, b.y - 18), t];
   const sx = clearLane(a.dir === "right" ? Math.max(a.x, b.x) + 100 : Math.min(a.x, b.x) - 100, stub[1], b.y - 18, a.dir === "right" ? 1 : -1, boxes);
   return [start, stub, P(sx, stub[1]), P(sx, b.y - 18), P(b.x, b.y - 18), t];
 }
@@ -70,6 +82,6 @@ function edgePoints(f, e) {
   if (!from) return null;
   const inKind = e.in === "back" ? "back" : b.type === "connector" ? "conn" : "top";
   const boxes = f.nodes.filter(n => n !== a && n !== b).map(n => { const g = geom(n, f); return { x1: n.x - g.l, x2: n.x + g.r, y1: n.y, y2: n.y + g.h }; });
-  return route(from, inKind === "back" ? backPort(b, gb) : { x: b.x, y: b.y }, inKind, boxes);
+  return route(from, inKind === "back" ? backPort(b, gb) : { x: b.x, y: b.y }, inKind, boxes, { x1: a.x - ga.l, x2: a.x + ga.r }, gb.l);
 }
 
