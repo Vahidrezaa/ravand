@@ -21,6 +21,7 @@ function openModal(title, html, buttons, onDismiss) {
   for (const b of buttons || []) { const el = document.createElement("button"); el.className = "btn" + (b.primary ? " primary" : ""); el.textContent = b.label; el.onclick = b.fn; foot.appendChild(el); }
   modalOnDismiss = onDismiss || null;
   $("#modal-back").classList.add("open");
+  requestAnimationFrame(() => { const t = $("#toast"); if (t.classList.contains("show")) placeMsg(t); }); // پیامِ قبلی روی دکمه‌های پنجره نماند
   setTimeout(() => { // فوکوس اولیه: اگر خودِ مودال چیزی را فوکوس نکرده باشد (دسترس‌پذیری)
     const box = $("#modal");
     if (box && !box.contains(document.activeElement)) {

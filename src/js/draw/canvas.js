@@ -102,7 +102,7 @@ function drawState() {
     ? `روی بوم بزن تا «${name}» ساخته و به فلشِ در انتظار وصل شود؛ یا روی شکلِ مقصدِ موجود بزن.`
     : D.place ? `روی بوم بزن تا «${name}» گذاشته شود.`
     : D.link ? "حالا شکل مقصد را بزن، یا از نوار پایین نوعِ شکلِ تازه را انتخاب کن."
-    : !dflow().nodes.length ? "یک شکل از نوار پایین انتخاب کن و روی بوم بزن." : "";
+    : !dflow().nodes.length ? "یک شکل را از نوار پایین بکش و روی بوم رها کن (یا انتخابش کن و روی بوم بزن)." : "";
 }
 function flashPalette() {
   const p = $("#d-palette");
@@ -151,6 +151,16 @@ function dconnect(link, toId, inKind, pos) {
     D.sel = D.selEdge = null;
   });
 }
+/* شکلِ تازه روی شکلِ دیگری نیفتد: به نزدیک‌ترین جای خالیِ بالا یا پایین می‌رود */
+function freeSpot(f, n) {
+  const g = geom(n, f), gap = 24;
+  const hit = y => f.nodes.find(o => { const q = geom(o, f); const level = n.type === "connector" && Math.abs(o.x - n.x) < 220; // دایرهٔ اتصال هم‌سطحِ شاخه‌ها نباشد، وگرنه فلش‌ها دور می‌زنند
+    return (level || n.x - g.l < o.x + q.r && n.x + g.r > o.x - q.l) && y < o.y + q.h + gap && y + g.h + gap > o.y; });
+  const walk = dir => { let y = n.y, o; for (let i = 0; i < 100 && (o = hit(y)); i++) y = dir > 0 ? Math.ceil((o.y + geom(o, f).h + gap) / 10) * 10 : Math.floor((o.y - g.h - gap) / 10) * 10; return y; };
+  if (!hit(n.y)) return;
+  const down = walk(1), up = walk(-1);
+  n.y = down - n.y <= n.y - up ? down : up;
+}
 function dplace(pos) {
   const f = dflow(), type = D.place;
   const oneEnd = D.ex || CONV.rules.singleEnd === "error";
@@ -159,6 +169,7 @@ function dplace(pos) {
   const near = f.nodes.find(o => Math.abs(o.x - n.x) < 25); if (near) n.x = near.x;
   const link = D.link; // اگر فلشی در انتظار است، شکل تازه همان‌جا به آن وصل می‌شود
   D.place = null; D.link = null;
+  freeSpot(f, n);
   dchange(() => {
     f.nodes.push(n); D.sel = id; D.selEdge = null;
     if (link && type !== "start") {
@@ -168,8 +179,43 @@ function dplace(pos) {
       f.edges.push({ from: link.from, port: link.port, to: id, in: inKind, ...(link.side && { side: link.side }) });
     }
   });
-  drawPalette();
+  drawPalette(); drawReveal(id);
   if (!["start", "end", "connector"].includes(type)) editDrawNode(n);
+}
+/* کشیدنِ شکل از نوار پایین و رها کردن روی بوم (در کنار روشِ «انتخاب شکل و زدن روی بوم») */
+function paletteDrag() {
+  const pal = $("#d-palette"), canvas = $("#d-canvas");
+  let st = null, justDragged = false;
+  const over = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && canvas.contains(el); };
+  const end = () => { if (st && st.ghost) st.ghost.remove(); canvas.classList.remove("drop"); st = null; };
+  pal.addEventListener("pointerdown", e => {
+    const b = e.target.closest("button[data-t]"); if (!b || e.button > 0 || !e.isPrimary || D.run) return;
+    end(); justDragged = false;
+    st = { b, type: b.dataset.t, id: e.pointerId, x: e.clientX, y: e.clientY, lift: e.pointerType === "mouse" ? 0 : 44, ghost: null };
+  });
+  window.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.id) return;
+    if (!st.ghost) {
+      if (Math.hypot(e.clientX - st.x, e.clientY - st.y) < 8) return;
+      st.ghost = document.createElement("div"); st.ghost.id = "d-ghost"; st.ghost.innerHTML = st.b.querySelector("svg").outerHTML;
+      document.body.appendChild(st.ghost);
+    }
+    const y = e.clientY - st.lift; // روی گوشی بالاتر از انگشت دیده می‌شود
+    st.ghost.style.left = e.clientX + "px"; st.ghost.style.top = y + "px";
+    const ok = over(e.clientX, y); st.ghost.classList.toggle("ok", ok); canvas.classList.toggle("drop", ok);
+  });
+  window.addEventListener("pointerup", e => {
+    if (!st || e.pointerId !== st.id) return;
+    const { ghost, type, lift } = st; end(); if (!ghost) return; // فقط یک تپ بود: کلیکِ عادی
+    justDragged = true; setTimeout(() => justDragged = false, 60);
+    const y = e.clientY - lift; if (!over(e.clientX, y)) return;
+    const r = canvas.getBoundingClientRect();
+    D.place = type; dplace({ x: (e.clientX - r.left - D.panX) / D.zoom, y: (y - r.top - D.panY) / D.zoom });
+    D.place = null; drawPalette(); drawState();
+  });
+  window.addEventListener("pointercancel", end);
+  pal.addEventListener("click", e => { if (justDragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+  pal.addEventListener("contextmenu", e => e.preventDefault());
 }
 function editDrawNode(n) {
   if (["start", "end", "connector"].includes(n.type)) return;

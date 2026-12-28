@@ -140,9 +140,10 @@ function drawReveal(id) { // اگر شکل بیرون از دید است، بو�
   const f = dflow(), n = f.nodes.find(x => x.id === id);
   if (!n) return;
   const r = $("#d-canvas").getBoundingClientRect(), g = geom(n, f), panel = $("#d-runp").offsetHeight;
+  const box = $("#d-result"), top = box.classList.contains("open") ? box.offsetHeight + 16 : 0; // زیر کادرِ نتیجه پنهان نماند
   const h = r.height - panel, x = D.panX + n.x * D.zoom, y = D.panY + (n.y + g.h / 2) * D.zoom;
   if (x < 60 || x > r.width - 60) D.panX += r.width / 2 - x;
-  if (y < 40 || y > h - 40) D.panY += h / 2 - y;
+  if (y < top + 30 || y > h - 40) D.panY += (top + h) / 2 - y;
   drawView();
 }
 /* «بررسی» در طراحی آزاد با قراردادهای غیر از «درس» */
@@ -154,7 +155,7 @@ function checkByRules() {
   drawAll(); if (D.bad) drawReveal(D.bad);
   const actions = a.broken ? "" : `<div class="d-actions"><button class="btn sm primary" id="d-go">▶ اجرا روی همین رسم</button>${a.structured ? `<button class="btn sm" id="d-run">بازکردن به‌صورت برنامه (کد و ردیابی)</button>` : ""}</div>`;
   showResult((errors.length ? "<b>ایرادها:</b>" : list.length ? "<b>قابل‌قبول است، با این هشدارها:</b>" : `<b>✓ رسم با قرارداد «${esc(CONV.name)}» سازگار است.</b>`) + (list.length ? issueList(list) : "") + actions, !errors.length);
-  wireIssues(list);
+  wireIssues(list); if (D.bad) drawReveal(D.bad);
   const go = $("#d-go"); if (go) go.onclick = startDrawRun;
   const open = $("#d-run"); if (open) open.onclick = () => { closeDraw(); openInTab("رسم من", parseProgram(serializeProgram(a.structured)), []); };
 }
@@ -168,10 +169,10 @@ function startDrawRun() {
   if (a.broken) { // فقط ایرادهایی که جلوی اجرا را می‌گیرند
     const list = a.issues.filter(x => x.core);
     D.cur = list[0].flow || 0; D.bad = list[0].node || null; drawAll(); if (D.bad) drawReveal(D.bad);
-    showResult("<b>هنوز قابل اجرا نیست:</b>" + issueList(list)); wireIssues(list); return;
+    showResult("<b>هنوز قابل اجرا نیست:</b>" + issueList(list)); wireIssues(list); if (D.bad) drawReveal(D.bad); return;
   }
   D.sel = D.selEdge = D.link = D.place = D.bad = null; showResult("");
-  D.run = { prog: a.prog, inputs: [] };
+  hideHint(); D.run = { prog: a.prog, inputs: [] };
   $("#draw").classList.add("running");
   resetDrawRun(); drawFit();
 }
@@ -289,6 +290,7 @@ function renderDrawRun() {
   $$("#d-runp [data-ans]").forEach(b => b.onclick = () => answerDrawRun(b.dataset.ans));
 }
 function showResult(html, good) {
+  if (html) hideHint();
   const box = $("#d-result");
   box.className = html ? "open " + (good ? "good" : "bad") : "";
   box.innerHTML = html ? `<button class="btn sm ghost" id="d-result-x" aria-label="بستن">✕</button><div>${html}</div>` : "";
@@ -304,7 +306,9 @@ function checkDrawing() {
     D.attempts++; saveDraw();
     if (e.flow != null) D.cur = e.flow;
     D.bad = e.node || null; drawAll();
-    showResult(`<b>قرارداد رعایت نشده:</b> ${esc(e.message)}`); return;
+    const bn = D.bad && dflow().nodes.find(x => x.id === D.bad);
+    const who = bn && bn.type !== "start" && bn.type !== "end" ? `«${esc(DNAME[bn.type])}${bn.text ? ` <bdi dir="ltr">${esc(bn.text)}</bdi>` : ""}»: ` : "";
+    showResult(`<b>قرارداد رعایت نشده:</b> ${who}${esc(e.message)}`); if (D.bad) drawReveal(D.bad); return;
   }
   drawAll(); D.attempts++; saveDraw();
   const open = `<div><button class="btn sm" id="d-run">باز کردن رسم من در ویرایشگر</button></div>`;

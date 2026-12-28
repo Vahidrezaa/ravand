@@ -154,7 +154,7 @@ function firstHint(id) {
   if (seen[id]) return;
   // اگر کلیک پنجره‌ای باز کرده یا پیامی داده، راهنما مزاحم نمی‌شود و برای دفعهٔ بعد می‌ماند
   if (modalOpen() || $("#sheet").classList.contains("open") || $("#toast").classList.contains("show")) return;
-  if ($("#draw").classList.contains("open") && !id.startsWith("d-")) return;
+  if ($("#draw").classList.contains("open") && (!id.startsWith("d-") || $("#d-result").classList.contains("open") || (D && D.run))) return;
   seen[id] = 1; try { localStorage.setItem("fc.hints", JSON.stringify(seen)); } catch (e) {}
   const h = $("#first-hint"); h.innerHTML = ic("bulb") + " " + msg; placeMsg(h); h.classList.add("show");
   clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove("show"), 4200);

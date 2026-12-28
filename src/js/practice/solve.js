@@ -316,6 +316,7 @@ function initDraw() {
   document.addEventListener("click", e => { if (!e.target.closest("#d-more")) { $("#d-menu").hidden = true; $("#d-more").setAttribute("aria-expanded", "false"); } }); on("#d-undo", dundo); on("#d-del", ddelete);
   on("#d-edit", () => { const n = dflow().nodes.find(x => x.id === D.sel); if (n) editDrawNode(n); });
   on("#d-fit", drawFit);
+  paletteDrag();
   on("#d-names", () => { D.names = !D.names; drawPalette(); drawState(); });
   on("#d-clear", () => openModal("پاک‌کردن", "<p>همه‌ی شکل‌های این فلوچارت پاک شود؟</p>", [{ label: "پاک کن", primary: true, fn: () => { closeModal(); dchange(() => { dflow().nodes = []; dflow().edges = []; D.sel = D.selEdge = D.link = null; }); drawFit(); } }, { label: "انصراف", fn: closeModal }]));
 }
