@@ -3,7 +3,8 @@ function renderConsole() {
   const el = $("#console"), note = $("#run-note");
   note.hidden = !R.slowWhy;
   note.textContent = R.slowWhy ? "⚠ این اجرا با مفسر انجام شد، نه کامپایلر، و خیلی کندتر است. دلیل: " + R.slowWhy + "." : "";
-  el.textContent = S.practice && !S.practice.checked ? "(در حالت تمرین پنهان است)" : R.lines.slice(-500).map(l => l.slice(-3000).join(" ")).join("\n");
+  if (S.practice && !S.practice.checked) el.textContent = "(در حالت تمرین پنهان است)";
+  else el.innerHTML = R.lines.slice(-500).map(l => { const s = l.slice(-3000).join(" "); return s.startsWith("✗ ") ? `<bdi dir="rtl">${esc(s)}</bdi>` : esc(s); }).join("\n"); // پیام خطا فارسی است: راست‌به‌چپ
   el.scrollTop = el.scrollHeight;
 }
 function renderVars() {

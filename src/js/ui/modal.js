@@ -15,7 +15,7 @@ document.addEventListener("click", ev => {
 function armGhost() { if (lastUpPos && Date.now() - lastUpPos.t < 250) ghostClick = { x: lastUpPos.x, y: lastUpPos.y, t: Date.now() }; }
 let modalOnDismiss = null;
 function openModal(title, html, buttons, onDismiss) {
-  closeSheet(); armGhost();
+  closeSheet(); armGhost(); hideHint();
   $("#modal-title").textContent = title; $("#modal-body").innerHTML = html;
   const foot = $("#modal-foot"); foot.innerHTML = "";
   for (const b of buttons || []) { const el = document.createElement("button"); el.className = "btn" + (b.primary ? " primary" : ""); el.textContent = b.label; el.onclick = b.fn; foot.appendChild(el); }
@@ -31,7 +31,8 @@ function openModal(title, html, buttons, onDismiss) {
 }
 function closeModal() { modalOnDismiss = null; $("#modal-back").classList.remove("open"); }
 function dismissModal() { const f = modalOnDismiss; closeModal(); if (f) f(); }
-function openSheet(title, html) { armGhost(); $("#sheet-title").textContent = title; $("#sheet-body").innerHTML = html; $("#sheet").classList.add("open"); $("#sheet-back").style.display = "block"; setTimeout(() => { const box = $("#sheet"); if (box && !box.contains(document.activeElement)) { const b = box.querySelector("button"); if (b) b.focus(); } }, 60); }
+const hideHint = () => { const h = $("#first-hint"); if (h) h.classList.remove("show"); };
+function openSheet(title, html) { armGhost(); hideHint(); $("#sheet-title").textContent = title; $("#sheet-body").innerHTML = html; $("#sheet").classList.add("open"); $("#sheet-back").style.display = "block"; setTimeout(() => { const box = $("#sheet"); if (box && !box.contains(document.activeElement)) { const b = box.querySelector("button"); if (b) b.focus(); } }, 60); }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheet-back").style.display = "none"; }
 const modalOpen = () => $("#modal-back").classList.contains("open");
 /* آیا برنامه‌ی فعلی دستور واقعی دارد؟ (هشدارِ «کنار گذاشته می‌شود» فقط وقت کار واقعی؛ پیام اجرای خالی) */
@@ -48,3 +49,14 @@ document.addEventListener("keydown", ev => {
   else if (!ev.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { ev.preventDefault(); first.focus(); }
 });
 
+/* نوار بالای دسکتاپ هیچ دکمه‌ای را بیرون از صفحه نگذارد: اول برچسب‌ها و بعد فاصله‌ها جمع می‌شوند */
+function fitToolbar() {
+  const t = $("#toolbar"), steps = ["tb-c1", "tb-c2", "tb-c3"];
+  t.classList.remove(...steps);
+  if (window.innerWidth < 1024) return;
+  for (const c of steps) { if (t.scrollWidth <= t.clientWidth) break; t.classList.add(c); }
+}
+window.addEventListener("resize", fitToolbar);
+if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitToolbar)).observe($("#toolbar .brand"));
+if (document.fonts) document.fonts.ready.then(fitToolbar);
+requestAnimationFrame(fitToolbar);

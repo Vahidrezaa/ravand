@@ -39,7 +39,7 @@ function loadExercise(id) {
   saveDraw(); drawAll(); drawFit(); showResult("");
 }
 function openDraw(id) {
-  stopRun(); closeSheet();
+  stopRun(); closeSheet(); hideHint();
   $("#draw").classList.add("open");
   if (!D || id) loadExercise(id || store.get("fc.draw.last") || "E05");
   else { drawAll(); drawFit(); }

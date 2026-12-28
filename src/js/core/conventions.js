@@ -242,8 +242,9 @@ function textWidth(t) {
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 const r1 = v => Math.round(v * 10) / 10;
 function svgText(x, y, t, fill, size) {
-  const fa = FA_RE.test(t);
-  return `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" dominant-baseline="central" font-family="${fa ? "Vazirmatn, sans-serif" : "'JetBrains Mono', monospace"}" font-size="${size || 14}" direction="${fa ? "rtl" : "ltr"}" xml:space="preserve" fill="${fill}">${esc(t)}</text>`;
+  const fa = FA_RE.test(t), rtl = fa && FA_RE.test(String(t).replace(/"[^"]*"?/g, "")); // فارسیِ فقط داخلِ رشته: خودِ دستور چپ‌به‌راست است
+  if (fa && !rtl) t = String(t).replace(/"([^"]*)"/g, (m, s) => FA_RE.test(s) ? '"\u2068' + s + '\u2069"' : m);
+  return `<text x="${r1(x)}" y="${r1(y)}" text-anchor="middle" dominant-baseline="central" font-family="${fa ? "Vazirmatn, sans-serif" : "'JetBrains Mono', monospace"}" font-size="${size || 14}" direction="${rtl ? "rtl" : "ltr"}" xml:space="preserve" fill="${fill}">${esc(t)}</text>`;
 }
 function svgLine(pts, c) { return `<polyline points="${pts.map(p => r1(p[0]) + "," + r1(p[1])).join(" ")}" fill="none" stroke="${c.stroke}" stroke-width="2"/>`; }
 function svgArrow(x, y, dir, c) {

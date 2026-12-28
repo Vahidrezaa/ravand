@@ -138,8 +138,12 @@ html[data-theme="dark"]{color-scheme:dark}
 #toast:not(.show){visibility:hidden}
 #canvas-wrap{outline:none;-webkit-tap-highlight-color:transparent}
 #toolbar .btn{white-space:nowrap}
-@media(min-width:1024px) and (max-width:1699px){#toolbar .brand+.tb-sep+.tb-group .lbl{display:none}}
-@media(min-width:1024px) and (max-width:1499px){#toolbar .lbl,#toolbar .brand .t{display:none}#toolbar .btn{min-width:0;padding:0 9px}#toolbar{gap:2px}#toolbar .tb-sep{margin:0}}
+/* دسکتاپ: برچسب‌ها فقط تا جایی که جا باشد (fitToolbar در ui/modal.js کلاس‌ها را به‌ترتیب اضافه می‌کند) */
+#toolbar.tb-c1 .tb-group:not(.tb-run) .lbl{display:none}
+#toolbar.tb-c2 .lbl,#toolbar.tb-c2 .brand .t{display:none}
+#toolbar.tb-c2 .btn{min-width:0;padding:0 9px}#toolbar.tb-c2{gap:2px}#toolbar.tb-c2 .tb-sep{margin:0}
+#toolbar.tb-c3 .btn{width:32px;padding:0;justify-content:center}#toolbar.tb-c3{gap:1px;padding:0 6px}#toolbar.tb-c3 .tb-group{gap:0}
+#toolbar.tb-c3 .pname,#toolbar.tb-c3 #save-ind{display:none}
 #stage-float{position:absolute;left:var(--sp3);top:var(--sp3);display:flex;flex-direction:column;gap:var(--sp1);z-index:20}
 #stage-float .btn{background:var(--surface);box-shadow:var(--shadow)}
 #stage-float #btn-loopstyle,#stage-float #btn-conv{font-size:11px;padding:0 8px;color:var(--text)}
@@ -261,7 +265,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:
 .code-view{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;background:var(--surface2,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.25));border-radius:var(--r-m);padding:10px 0;max-height:58vh;overflow:auto;white-space:pre;user-select:text}
 .code-view{--h-k:#8250df;--h-t:#0b7e8a;--h-s:#1a7f37;--h-n:#c2570c;--h-c:#8b949e;--h-f:#0969da;--h-b:#0969da;--h-o:#cf222e;--h-p:#6e7781}
 html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h-n:#ffa657;--h-c:#7d8590;--h-f:#79c0ff;--h-b:#79c0ff;--h-o:#ff7b72;--h-p:#8b949e}
-.h-k{color:var(--h-k);font-weight:600}.h-t{color:var(--h-t)}.h-s{color:var(--h-s);unicode-bidi:isolate}.h-n{color:var(--h-n)}.h-c{unicode-bidi:isolate;color:var(--h-c);font-style:italic}.h-f{color:var(--h-f)}.h-b{color:var(--h-b);font-style:italic}.h-o{color:var(--h-o)}.h-p{color:var(--h-p)}
+.h-k{color:var(--h-k);font-weight:600}.h-t{color:var(--h-t)}.h-s{color:var(--h-s);unicode-bidi:plaintext}.h-n{color:var(--h-n)}.h-c{unicode-bidi:isolate;color:var(--h-c);font-style:italic}.h-f{color:var(--h-f)}.h-b{color:var(--h-b);font-style:italic}.h-o{color:var(--h-o)}.h-p{color:var(--h-p)}
 .code-view .cl{display:flex;padding:0 12px 0 0}.code-view .cl i{flex:none;width:38px;text-align:right;padding-right:10px;margin-right:8px;color:var(--text2);font-style:normal;opacity:.7;border-right:1px solid var(--border,rgba(127,127,127,.25));user-select:none}
 .toast-act{margin-inline-start:14px;background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:3px 12px;font:inherit;cursor:pointer}
 #first-hint{position:fixed;top:64px;right:50%;transform:translate(50%,-20px);opacity:0;pointer-events:none;z-index:310;max-width:min(92vw,420px);
@@ -517,3 +521,14 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 .lint-fix{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:4px}
 .lint-fix pre{flex:1;min-width:0;margin:0;direction:ltr;text-align:left;font-family:var(--mono);font-size:12px;background:var(--surface2);border-radius:4px;padding:4px 8px;overflow:auto}
 .lint-fix button{flex:none;margin-inline-start:auto}
+/* ---------- ریزه‌کاری‌های ظاهری ---------- */
+textarea.fa,select{font-family:var(--sans)}
+textarea.fa{direction:rtl;text-align:right}
+.modal .form-row>input:not([type=checkbox]):not([type=radio]),.modal .form-row>select{width:100%;box-sizing:border-box}
+.opt-row:has(>#exp-parts){flex-direction:column;align-items:flex-start}
+@media(max-width:1023px){
+  #toolbar .tb-sep{display:none}
+  /* پیام‌ها بالا می‌آیند تا روی دکمه‌های اجرا و دکمه‌های پنجره‌ها نیفتند */
+  #toast{bottom:auto;top:calc(8px + env(safe-area-inset-top));transform:translate(50%,-160%);opacity:0}
+  #toast.show{transform:translate(50%,0);opacity:1}
+}
