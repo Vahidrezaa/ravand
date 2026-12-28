@@ -80,7 +80,9 @@ const CH = {
     if (src.length > dst.length) CH.err("آرایه‌ی برگشتی (" + src.length + " خانه) در «" + n + "» (طول " + dst.length + ") جا نمی‌شود.");
     const C = CURC;
     for (let i = 0; i < src.length; i++) {
+      const had = dst[i];
       dst[i] = src[i];
+      if (had == null && src[i] == null) continue; // خانه‌ی خالی→خالی ردیف نمی‌خواهد (مثل مفسر)
       C.evc++; if (C.skip > 0) { C.skip--; continue; }
       if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n + "[" + i + "]", val: dst[i] === undefined ? "" : ty === "real" ? CH.f6(dst[i]) : CH.fi(dst[i]), stmt: C.stmts[si] }); else R.omitted++;
     }
@@ -208,6 +210,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
               if (p.isArr) {
                 if (A.t !== "arr" || (arg.k === "var" && ctx.look(arg.name).type !== p.type))
                   { pre.push("CH.err(" + Q1("آرگومان «" + p.name + "» باید آرایه‌ی " + p.type + " باشد.") + ")"); parts.push("undefined"); }
+                else if (arg.k === "call") { const a = tmp(ctx); pre.push(a + " = " + A.c); parts.push(a); } // g(f()): f پیش از ورود به g اجرا می‌شود (مثل مفسر)
                 else parts.push(A.c);
                 rows.push(null); // آرایه در ردیفِ پارامتر نمی‌آید (مثل خود مفسر)
               } else {

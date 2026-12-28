@@ -42,8 +42,10 @@ function arrayNames(def) { // آرایه بودن از خودِ تعریف (نه
 /* مقدار برگشتیِ آرایه‌ای: خانه‌های مقدارگرفته (حداکثر ۱۲ خانه) + طول — در اجرای عادی خانه‌ها جعبه‌اند و در کامپایلری عددِ خام */
 const fmtRetArr = (cells, real) => {
   const one = c => c == null ? "—" : fmtVal(typeof c === "object" ? c : { t: real ? "real" : "int", v: c });
-  const shown = Array.from(cells.slice(0, 12), one).join(" "); // Array.from: خانه‌های خالیِ آرایه‌ی خامِ کامپایلر را هم از تابع می‌گذراند (map رد می‌کند)
-  return (cells.length > 12 ? shown + " …" : shown) + " [" + faNum(cells.length) + "]";
+  let used = cells.length; // خانه‌های خالیِ انتهای آرایه نشان داده نمی‌شوند
+  while (used && cells[used - 1] == null) used--;
+  const shown = Array.from(cells.slice(0, Math.min(used, 12)), one).join(" ") || "—"; // Array.from: خانه‌های خالیِ آرایه‌ی خامِ کامپایلر را هم از تابع می‌گذراند (map رد می‌کند)
+  return (used > 12 ? shown + " …" : shown) + " [" + faNum(cells.length) + "]";
 };
 const retRow = fr => fr && fr.ret !== undefined ? { ret: fr.retArr ? fmtRetArr(fr.ret, fr.retReal) : fmtVal({ t: fr.retReal ? "real" : "int", v: fr.ret }), frameId: fr.id } : null; // ردیفِ پایانیِ جدولِ تابع
 let TRACE_MODE = "course";

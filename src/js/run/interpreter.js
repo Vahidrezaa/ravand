@@ -160,7 +160,10 @@ function* runProgram(prog, opt) {
           if (value.slot.type !== s.type) fail(`آرایه‌ی برگشتی از نوع ${value.slot.type} است، ولی «${target.name}» آرایه‌ی ${s.type} است.`);
           const src = value.slot.cells;
           if (src.length > s.cells.length) fail(`آرایه‌ی برگشتی (${src.length} خانه) در «${target.name}» (طول ${s.cells.length}) جا نمی‌شود.`);
-          for (let i = 0; i < src.length; i++) { s.cells[i] = src[i]; yield { ev: "assign", frame: fr, name: target.name + "[" + i + "]", val: fmtVal(src[i]), stmt }; }
+          for (let i = 0; i < src.length; i++) {
+            const had = s.cells[i]; s.cells[i] = src[i];
+            if (had || src[i]) yield { ev: "assign", frame: fr, name: target.name + "[" + i + "]", val: fmtVal(src[i]), stmt }; // خانه‌ی خالی→خالی ردیف نمی‌خواهد
+          }
           return;
         }
         fail("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد؛ خانه‌اش را مشخص کن (مثل A[i] = 0).");
