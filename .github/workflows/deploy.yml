@@ -30,8 +30,7 @@ jobs:
         with:
           path: _site
 
-  # تست‌ها جدا از انتشار اجرا می‌شوند: شکستشان (مثلاً به‌خاطر تفاوتِ محیط) جلوی به‌روزشدنِ سایت را نمی‌گیرد،
-  # ولی کلِ اجرا در Actions قرمز می‌شود و گزارشِ اختلاف در لاگِ همین کار است.
+  # سایت و Release فقط بعد از موفقیتِ تست‌ها منتشر می‌شوند؛ گزارشِ اختلاف در لاگِ همین کار است.
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -46,7 +45,7 @@ jobs:
       - run: python tests/run.py
 
   deploy:
-    needs: build
+    needs: [build, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

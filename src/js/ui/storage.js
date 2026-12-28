@@ -9,7 +9,19 @@ function saveLocal() {
     if (saveLocal.last !== undefined && saveLocal.last !== text + "|" + S.name) {
       const i = $("#save-ind"); if (i) { i.classList.add("on"); clearTimeout(i._t); i._t = setTimeout(() => i.classList.remove("on"), 1800); }
     }
-    saveLocal.last = text + "|" + S.name;
+    saveLocal.last = text + "|" + S.name; saveLocal.failed = false;
+  } catch (e) { // یک بار خبر می‌دهیم تا دانشجو فکر نکند کارش ذخیره شده
+    if (saveLocal.failed) return;
+    saveLocal.failed = true;
+    toast("ذخیرهٔ خودکار ممکن نشد (حافظهٔ مرورگر پر یا بسته است). از کارتان فایل بگیرید.", "err", { label: "دریافت فایل", fn: () => $("#btn-save").click() });
+  }
+}
+/* دادهٔ ذخیره‌شده‌ای که خوانده نمی‌شود، پیش از آن‌که ذخیرهٔ بعدی رویش بنویسد، کنار گذاشته می‌شود */
+function rescueBroken(key) {
+  try {
+    const raw = localStorage.getItem(key); if (!raw) return;
+    try { localStorage.setItem("fc.broken", raw); } catch (e) {}
+    setTimeout(() => toast("کار ذخیره‌شدهٔ قبلی خوانده نشد.", "err", { label: "دریافت نسخهٔ خام", fn: () => download(new Blob([raw], { type: "application/json" }), "ravand-recovered.json") }), 800);
   } catch (e) {}
 }
 /* پروژه‌های اخیر (برای صفحه‌ی شروع): تا ۸ مورد، بر اساس نام؛ پروژه‌ی خالی و تمرین‌های در حال حل ثبت نمی‌شوند */
@@ -52,7 +64,7 @@ function loadTabsLocal() {
     TABS.list = list; TABS.active = list.some(t => t.id === d.active) ? d.active : list[0].id;
     loadTabRec(activeTab()); renderTabbar();
     return true;
-  } catch (e) { TABS.list = []; TABS.active = null; return false; }
+  } catch (e) { TABS.list = []; TABS.active = null; rescueBroken("fc.tabs"); return false; }
 }
 function loadLocal() {
   if (loadTabsLocal()) return true;
@@ -63,7 +75,7 @@ function loadLocal() {
     if (d.flow && flowDef(d.flow)) { S.flow = d.flow; refresh(); fitToScreen(); }
     if (d.ex) { const ex = EXERCISES.find(e => e.id === d.ex); if (ex) { S.ex = ex; renderTaskbar(); } }
     return true;
-  } catch (e) { return false; }
+  } catch (e) { rescueBroken("fc.current"); return false; }
 }
 function setProject(name, prog, inputs, tests, conv) {
   stopRun(); R = newRun();

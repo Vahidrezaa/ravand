@@ -15,8 +15,8 @@ git add -A && git commit -m "..." && git push    # ۴. GitHub Actions می‌س�
 فقط پایتون لازم است (در Termux: `pkg install python`). `index.html` را دستی ویرایش نکن؛
 اگر کردی، `build.py` رویش نمی‌نویسد و هشدار می‌دهد.
 
-برای هر انتشار `APP_BUILD` را در `src/js/codegen/settings-ai-window.js` عوض کن تا دکمه‌ی «بررسی به‌روزرسانی»
-نسخه‌ی تازه را ببیند. برچسبِ نسخه («نسخه ۱٫۷٫۱») در `src/template.html` است.
+شمارهٔ نسخه فقط یک جا نوشته می‌شود: سرتیترِ اولِ `CHANGELOG.md`. برچسبِ داخل برنامه و «بررسی به‌روزرسانی»
+را `build.py` از همان پر می‌کند.
 
 ## Release
 

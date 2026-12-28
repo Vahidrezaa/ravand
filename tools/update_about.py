@@ -38,6 +38,10 @@ if toc:
     missing = set(ids.values()) - {a["data-go"] for a in toc.find_all("a")} - {ids.get("فهرست")}
     if missing:
         raise SystemExit("این بخش‌ها در فهرست README نیستند: " + ", ".join(sorted(missing)))
+for img in soup.find_all("img"):  # تصویرها فقط برای صفحه‌ی GitHub‌اند (داخل برنامه فایلشان نیست)
+    box = img.find_parent("p") or img
+    if not box.decomposed:
+        box.decompose()
 for a in soup.find_all("a"):
     href = a.get("href", "")
     if href.startswith("http"):

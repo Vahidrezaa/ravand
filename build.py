@@ -47,6 +47,12 @@ def main():
     args = ap.parse_args()
     out = pathlib.Path(args.out)
     data = read("template.html")
+    m = re.search(rb"^## (\d+\.\d+\.\d+)", (ROOT / "CHANGELOG.md").read_bytes(), re.M)
+    if not m:
+        sys.exit("خطا: در CHANGELOG.md سرتیترِ «## 1.2.3» پیدا نشد.")
+    version = m.group(1).decode()
+    fa = version.translate(str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫"))
+    data = data.replace(b"@@VERSION@@", version.encode()).replace(b"@@VERSION_FA@@", fa.encode())
     main_file = out.resolve() == ROOT / "index.html"
     if main_file and out.exists() and not args.force:
         old = out.read_bytes()
