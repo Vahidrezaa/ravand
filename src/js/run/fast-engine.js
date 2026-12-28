@@ -68,13 +68,23 @@ const CH = {
     if (R.rows.length < ROW_HEAD) record({ kind: "output", frame: C.fr[C.fr.length - 1], text: "⏎", stmt: C.stmts[si] }); else R.omitted++; },
   ci(fidx, si, params) { const C = CURC, id = ++C.fid;
     // در بازپخشِ پس از ورودی، همان شیءِ قابی که در ردیف‌های قبلی ثبت شده دوباره استفاده می‌شود (تا خروجیِ تابع روی آن بنشیند)
-    const fr = (C.skip > 0 && C.kept.get(id)) || { id, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])), parent: C.fr[C.fr.length - 1], ret: undefined, retReal: false, at: 0 };
+    const fr = (C.skip > 0 && C.kept.get(id)) || { id, fn: C.flows[fidx], vars: new Map(C.decls[fidx].map(d => [d[0], { type: d[1], cells: d[2] ? [] : null, val: null }])), parent: C.fr[C.fr.length - 1], ret: undefined, retReal: false, retArr: false, at: 0 };
     fr.at = C.cur; // پس از بازگشت، خطای بعدیِ همان دستور روی خودش نشان داده شود
     C.evc++; if (C.skip > 0) C.skip--; else { if (R.rows.length < ROW_HEAD) { record({ kind: "call", frame: C.fr[C.fr.length - 1], child: fr, stmt: C.stmts[si] }); C.kept.set(id, fr); } else R.omitted++; }
     for (const p of params) { C.evc++; if (C.skip > 0) { C.skip--; continue; }
       if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: fr, name: p[0], val: p[2] ? CH.f6(p[1]) : CH.fi(p[1]) }); else R.omitted++; }
     C.fr.push(fr); R.frame = fr; },
-  co(v, real) { const C = CURC, f = C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; C.cur = f.at; if (v !== undefined) { f.ret = v; f.retReal = real === 1; } },
+  co(v, real) { const C = CURC, f = C.fr.pop(); R.frame = C.fr[C.fr.length - 1]; C.cur = f.at; if (v !== undefined) { f.ret = v; f.retReal = real === 1; f.retArr = Array.isArray(v); } },
+  asgarr(dst, src, n, ty, si) { // کپیِ آرایه‌ی برگشتی تابع در آرایه‌ی مقصد — خانه‌به‌خانه، مثل خودِ مفسر
+    if (!src) CH.err("خروجی تابع آرایه نیست.");
+    if (src.length > dst.length) CH.err("آرایه‌ی برگشتی (" + src.length + " خانه) در «" + n + "» (طول " + dst.length + ") جا نمی‌شود.");
+    const C = CURC;
+    for (let i = 0; i < src.length; i++) {
+      dst[i] = src[i];
+      C.evc++; if (C.skip > 0) { C.skip--; continue; }
+      if (R.rows.length < ROW_HEAD) record({ kind: "assign", frame: C.fr[C.fr.length - 1], name: n + "[" + i + "]", val: dst[i] === undefined ? "" : ty === "real" ? CH.f6(dst[i]) : CH.fi(dst[i]), stmt: C.stmts[si] }); else R.omitted++;
+    }
+  },
   snap(fidx, depth, vals) { const C = CURC, fr = C.fr[depth], dm = C.dmaps[fidx], late = C.late[fidx]; // مقدارِ نهاییِ متغیرها برای برگه‌ی «متغیرها»
     for (const k in vals) { const d = dm[k], v = vals[k];
       if (v === undefined && late.includes(k)) { fr.vars.delete(k); continue; } // هنوز به تعریفش نرسیده (مثل مفسر در فهرست نیست)
@@ -100,7 +110,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
     const unknown = () => NC("ساختاری در برنامه هست که موتور کامپایلی پشتیبانی نمی‌کند");
     const noVar = name => NC("متغیر «" + name + "» جایی استفاده شده که تعریفش دیده نمی‌شود (قبل از تعریف، یا بیرون از بلوک خودش)");
     const funcsMap = new Map(prog.funcs.map(f => [f.name, f]));
-    const flowsDef = [{ name: "main", params: [], body: prog.main.body, ret: null }].concat(prog.funcs.map(f => ({ name: f.name, params: f.params, body: f.body, ret: f.ret })));
+    const flowsDef = [{ name: "main", params: [], body: prog.main.body, ret: null, retArr: false }].concat(prog.funcs.map(f => ({ name: f.name, params: f.params, body: f.body, ret: f.ret, retArr: !!f.retArr })));
     const stmts = [], sIdx = new Map(), sflows = [], flows = [], decls = [], fidxOf = new Map();
     const late = [];
     const flCtx = flowsDef.map((fl, fi) => {
@@ -124,7 +134,7 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       decls.push([...scope].map(x => [x[0], x[1].type, x[1].isArr, x[1].len]));
       // look: متغیرِ دیرتعریف‌شده فقط بعد از تعریفش (و داخل همان بلوک) دیده می‌شود
       const look = function (name) { const d = scope.get(name); if (!d || this.hidden.has(name)) throw noVar(name); return d; };
-      return { scope, look, hidden, deferred, ret: fl.ret, fi, n: 0, decl: [], si: -1, loops: [] };
+      return { scope, look, hidden, deferred, ret: fl.ret, retArr: !!fl.retArr, fi, n: 0, decl: [], si: -1, loops: [] };
     });
     const after = (vals, msg) => "(" + vals.map(v => v + ", ").join("") + "CH.err(" + JSON.stringify(msg) + "))";
     const asIdx = I => I.t === "poly" ? { c: "CH.bidx(" + I.c + ")", t: "int" } : I;
@@ -210,6 +220,10 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
             const call = "FL" + fi + "(Q, __d + 1" + (parts.length ? ", " + parts.join(", ") : "") + ")";
             const head = "__d >= 200 ? CH.err(" + Q1("عمق فراخوانی از ۲۰۰ بیشتر شد (فراخوانی بازگشتی بی‌پایان؟).") + ") : (" + pre.map(x => x + ", ").join("") + "CH.ci(" + fi + ", " + ctx.si + ", [" + rows.filter(Boolean).join(", ") + "]), ";
             if (user.ret === "void") return { c: "(" + head + call + ", CH.co(), 0))", t: "void" };
+            if (user.retArr) {
+              const t = tmp(ctx);
+              return { c: "(" + head + t + " = " + call + ", CH.co(" + t + ", " + (user.ret === "real" ? 1 : 0) + "), " + t + "))", t: "arr" };
+            }
             const t = tmp(ctx);
             return { c: "(" + head + t + " = " + call + ", CH.co(" + t + ", " + (user.ret === "real" ? 1 : 0) + "), " + t + "))", t: user.ret === "real" ? "real" : "int" };
           }
@@ -259,7 +273,12 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
       }
       if (T.k === "var") {
         const d = ctx.look(T.name);
-        if (d.isArr) return pad + pre + after([V.c], "کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.") + ";";
+        if (d.isArr) {
+          const vf = ex.value.k === "call" ? funcsMap.get(ex.value.name) : null;
+          if (ex.op === "=" && vf && vf.retArr && V.t === "arr")
+            return pad + pre + "CH.asgarr(v_" + T.name + ", " + V.c + ", " + Q1(T.name) + ", " + Q1(d.type) + ", " + si + ");";
+          return pad + pre + after([V.c], "کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.") + ";";
+        }
         return pad + pre + "v_" + T.name + " = " + coerceE(V, d.type).c + "; CH.asg(" + Q1(T.name) + ", v_" + T.name + ", " + (d.type === "real" ? 1 : 0) + ", " + si + ");";
       }
       const d = ctx.look(T.name);
@@ -378,8 +397,13 @@ function compileProgram(prog) { /* مدل → تابع JS؛ در صورت کوچ
           }
           case "return": {
             out.push(pad + "CH.st(" + si + ");");
-            if (s.value) out.push(pad + "return " + coerceE(emitE(s.value, ctx), ctx.ret).c + ";");
-            else out.push(pad + "return undefined;"); break;
+            if (s.value) {
+              const A = emitE(s.value, ctx);
+              if (ctx.retArr) { // آرایه‌ی برگشتی عیناً (بدون تبدیل نوع) بیرون می‌رود
+                if (A.t === "arr") out.push(pad + "return " + A.c + ";");
+                else out.push(pad + "return (" + A.c + ", CH.err(" + Q1("خروجی این تابع باید آرایه باشد؛ نام آرایه را برگردان، مثل return(A).") + "));");
+              } else out.push(pad + "return " + coerceE(A, ctx.ret).c + ";");
+            } else out.push(pad + "return undefined;"); break;
           }
           case "callstmt": { out.push(pad + "CH.st(" + si + ");"); out.push(pad + "(" + emitE(s.call, ctx).c + ");"); break; }
           case "multi": {

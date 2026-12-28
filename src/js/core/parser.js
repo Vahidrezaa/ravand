@@ -208,7 +208,8 @@ function parseExpr(src) {
 }
 
 // ---------- پارسر متنِ نشانه‌گذاری (بخش ۶) → مدل ----------
-// مدل: { funcs: [{ret, name, params:[{type,name,isArr}], body}], main: {body} }
+// مدل: { funcs: [{ret, retArr, name, params:[{type,name,isArr}], body}], main: {body} }
+// retArr: نوع بازگشتی آرایه است (int[] / real[])؛ خودِ آرایه با return(A) برمی‌گردد
 // دستورها: {k:'decl'|'input'|'output'|'newline'|'assign'|'callstmt'|'return'|'conceptual-do'|'if'|'while'|'for'}
 function splitTopLevel(s, sep) {
   // جداسازی در عمق صفرِ پرانتز/آکولاد/کوچک
@@ -238,6 +239,12 @@ function nameProblem(n) {
 }
 /* پارامتر آرایه: len طولِ نوشته‌شده در سربرگ است (null یعنی [] خالی؛ مجاز بودنش را «بررسی» طبق قرارداد می‌سنجد) */
 const paramText = p => p.type + " " + p.name + (p.isArr ? "[" + (p.len || "") + "]" : "");
+const retText = r => r == null ? "void" : (r.ret || "void") + (r.retArr ? "[]" : "");
+/* نوع بازگشتیِ سربرگ (مثل رشته‌ی «int[]» که در حالت رسم ذخیره می‌شود) → {ret, retArr} */
+function parseRet(r) {
+  const m = /^(int|real)(\[\])?$/.exec(String(r == null ? "" : r).trim());
+  return m ? { ret: m[1], retArr: !!m[2] } : { ret: r == null ? null : String(r), retArr: false };
+}
 function parseParamList(s) {
   const params = [];
   s = s.trim();
@@ -497,12 +504,14 @@ function parseProgram(src, lineOf) {
       if (lineOf) lineOf.set(main, li);
       li = r.next;
     } else if (t.startsWith("func ")) {
-      const m = t.match(/^func\s+(int|real|void)\s+([A-Za-z_]\w*)\s*\((.*)\)\s*\{$/);
-      if (!m) { const why = nameProblem(((t.match(/^func\s+(?:int|real|void)\s+([^\s(]+)/) || [])[1]) || ""); throw new ParseError("سربرگ تابع معتبر نیست: «" + t + "»" + (why ? " — " + why : "."), li); }
-      if (RESERVED.has(m[2])) throw new ParseError("سربرگ تابع معتبر نیست: «" + t + "» — " + nameProblem(m[2]), li);
-      const params = parseParamList(m[3]);
+      const m = t.match(/^func\s+(int|real|void)(\[\s*(.*?)\s*\])?\s+([A-Za-z_]\w*)\s*\((.*)\)\s*\{$/);
+      if (!m) { const why = nameProblem(((t.match(/^func\s+(?:int|real|void)(?:\s*\[[^\]]*\])?\s+([^\s(]+)/) || [])[1]) || ""); throw new ParseError("سربرگ تابع معتبر نیست: «" + t + "»" + (why ? " — " + why : "."), li); }
+      if (m[2] != null && m[1] === "void") throw new ParseError("سربرگ تابع معتبر نیست: «void[]» ندارد؛ تابع void مقدار برنمی‌گرداند.", li);
+      if (m[2] != null && m[3]) throw new ParseError("سربرگ تابع معتبر نیست: طول در نوع بازگشتی نوشته نمی‌شود؛ فقط " + m[1] + "[] (طول از خودِ آرایه‌ی برگردانده‌شده می‌آید).", li);
+      if (RESERVED.has(m[4])) throw new ParseError("سربرگ تابع معتبر نیست: «" + t + "» — " + nameProblem(m[4]), li);
+      const params = parseParamList(m[5]);
       const r = parseBody(lines, li, ctx);
-      funcs.push({ ret: m[1], name: m[2], params, body: r.body });
+      funcs.push({ ret: m[1], retArr: m[2] != null, name: m[4], params, body: r.body });
       if (lineOf) lineOf.set(funcs[funcs.length - 1], li);
       li = r.next;
     } else if (t === "}") { li++; }

@@ -9,7 +9,7 @@ fast out [["0.667 100 7.5"]]
 py 1|x = 2 / 3.0|2|print(x, 100.0, 7.5, end=" ")|3|for i in range(1000):|4|    x += 1
 c 1|#include <stdio.h>|2| |3|int main() {|4|    double x;|5|    int i;|6|    x = 2 / 3.0;|7|    printf("%g %g %g ", x, 100
 solve-prompt buttons 0
-bug len 4193 code in True
+bug len 4450 code in True
 err box True خطا: عبارت نامعتبر است.|کپی خطا برای هوش مصنوعی|کپی خطا + قواعد زبان (گفتگوی جدی
 کد زیر در «روند» وارد نشد.|خطا: عبارت نامعتبر است.||لطفاً فقط همین خطا را (طبق قواعد زبان «روند») اصلاح کن و کدِ کامل را
 errors []

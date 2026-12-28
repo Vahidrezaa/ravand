@@ -34,7 +34,7 @@ function serStmt0(s, ind) {
 function serializeProgram(p) {
   const out = [];
   for (const f of p.funcs) {
-    out.push(`func ${f.ret} ${f.name}(${f.params.map(paramText).join(", ")}) {`);
+    out.push(`func ${retText(f)} ${f.name}(${f.params.map(paramText).join(", ")}) {`);
     for (const s of f.body) out.push(serStmt(s, 1));
     out.push("}");
   }

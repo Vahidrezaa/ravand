@@ -52,7 +52,7 @@ function analyzeDrawing(rules) {
     const core = (msg, n) => add("error", fi, n, msg, true);
     let params = [];
     try { params = parseParamList(f.params); } catch (e) { core(e.message); }
-    const head = { ret: fi ? f.ret : null, name: fi ? f.name : "main", params };
+    const head = { ...(fi ? parseRet(f.ret) : { ret: null, retArr: false }), name: fi ? f.name : "main", params };
     const starts = f.nodes.filter(n => n.type === "start"), term = fi ? "return" : "end", terms = f.nodes.filter(n => n.type === term);
     if (starts.length !== 1) { core("فلوچارت باید دقیقاً یک شکل start داشته باشد.", starts[1]); return; }
     if (!terms.length) core(`فلوچارت شکل ${term} ندارد.`);
@@ -114,7 +114,7 @@ function analyzeDrawing(rules) {
   if (!broken) {
     try {
       const bodies = D.flows.map((f, i) => buildFlow(withJoins(f), i, names, CONV.id === "free"));
-      const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
+      const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ...parseRet(f.ret), name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
       const err = staticCheck(prog, { rules }).find(x => x.level === "error");
       if (err) throw new DrawError(err.msg, Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow)), err.stmt && err.stmt._node);
       structured = prog;

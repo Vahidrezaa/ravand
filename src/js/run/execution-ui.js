@@ -42,7 +42,7 @@ function pump() {
           }
           break;
         case "decl": { const arr = (R.inits || (R.inits = [])); arr.push({ frame: ev.frame, name: ev.name, val: ev.val, stmt: ev.stmt }); if (arr.length > ROW_HEAD + ROW_TAIL) arr.splice(ROW_HEAD, arr.length - ROW_HEAD - ROW_TAIL); record({ kind: "assign", frame: ev.frame, name: ev.name, val: ev.val, stmt: ev.stmt, declInit: true }); break; } // ردیف assign با نشان declInit تا «جدول دقیق» هم مقدار اولیه را نشان دهد؛ «جدول درسی» آن را رد می‌کند (از R.inits می‌نشیند)
-        case "ret": R.frame = ev.caller; if (ev.value) { ev.frame.ret = ev.value.v; ev.frame.retReal = ev.value.t === "real"; } break;
+        case "ret": R.frame = ev.caller; if (ev.value) { if (ev.value.t === "arr") { ev.frame.ret = ev.value.slot.cells; ev.frame.retReal = false; ev.frame.retArr = true; } else { ev.frame.ret = ev.value.v; ev.frame.retReal = ev.value.t === "real"; ev.frame.retArr = false; } } break;
         case "warn": toast(ev.msg); break;
       }
     }

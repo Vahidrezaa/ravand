@@ -87,13 +87,28 @@ function staticCheck(prog, opt) {
     /* آرگومانِ تابع: آرایه فقط با نامِ خالی‌اش می‌رود؛ پارامترِ عددی کلِ آرایه نمی‌گیرد */
     const argument = (arg, p, fn, stmt) => {
       const d = (arg.k === "var" || arg.k === "index") && info.get(arg.name);
+      const c = arg.k === "call" ? funcs.get(arg.name) : null;
       if (p.isArr) {
         if (arg.k === "var" && d && d.arr) { if (d.type !== p.type) add("error", stmt, `آرایه‌ی «${arg.name}» از نوع ${d.type} است، ولی تابع «${fn}» برای «${p.name}» آرایه‌ی ${p.type} می‌خواهد.`); return; }
+        if (c) { // خروجیِ تابعِ آرایه‌بازگردان مستقیم به پارامتر آرایه می‌رود: g(f())
+          if (!c.retArr) add("error", stmt, `تابع «${arg.name}» آرایه برنمی‌گرداند؛ برای «${p.name}» تابع «${fn}» نام یک آرایه‌ی ${p.type} بنویس.`);
+          else if (c.ret !== p.type) add("error", stmt, `آرایه‌ی برگشتی تابع «${arg.name}» از نوع ${c.ret} است، ولی تابع «${fn}» برای «${p.name}» آرایه‌ی ${p.type} می‌خواهد.`);
+          else visitCallArgs(arg, stmt);
+          return;
+        }
         if ((arg.k === "var" || arg.k === "index") && !d) return visit(arg, stmt, true); // تعریف‌نشده
         if (arg.k === "index" && d.arr) return add("error", stmt, `برای دادنِ کل آرایه به «${fn}» فقط نامش را بنویس: ${arg.name} (نه ${arg.text}، که یعنی فقط یک خانه).`);
         add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» آرایه است؛ اینجا باید نامِ یک آرایه‌ی ${p.type} بنویسی، نه ${arg.text || "عدد"}.`);
       } else if (arg.k === "var" && d && d.arr) add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» یک عدد است، ولی «${arg.name}» کل آرایه است. یک خانه بده (مثل ${arg.name}[i])؛ اگر باید کل آرایه برود، در سربرگ تابع بنویس ${d.type} ${p.name}[${d.len || 100}].`);
+      else if (c && c.retArr) add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» یک عدد است، ولی «${arg.text}» آرایه برمی‌گرداند. کلش را در یک آرایه بریز (مثل B = ${arg.text}) و بعد خانه بده.`);
       else visit(arg, stmt, true);
+    };
+    /* آرگومان‌های خودِ یک فراخوانی (برای مسیرهایی که مستقیم visit نمی‌شوند) */
+    const visitCallArgs = (e, stmt) => {
+      const g = funcs.get(e.name);
+      if (!g) return add("error", stmt, `تابع «${e.name}» وجود ندارد.`);
+      if (g.params.length !== e.args.length) return add("error", stmt, `تابع «${e.name}» ${g.params.length} آرگومان می‌خواهد، ${e.args.length} تا داده شده.`);
+      e.args.forEach((a, i) => argument(a, g.params[i], e.name, stmt));
     };
     const visit = (e, stmt, asValue) => {
       if (!e) return;
@@ -108,6 +123,7 @@ function staticCheck(prog, opt) {
         if (!g && !(e.name in BUILTIN)) add("error", stmt, `تابع «${e.name}» وجود ندارد.`);
         else if (want !== e.args.length) add("error", stmt, `تابع «${e.name}» ${want} آرگومان می‌خواهد، ${e.args.length} تا داده شده.`);
         if (g && g.ret === "void" && asValue) add("error", stmt, `تابع «${e.name}» خروجی ندارد و داخل عبارت نمی‌آید.`);
+        if (g && g.retArr && asValue) add("error", stmt, `خروجی تابع «${e.name}» آرایه است؛ داخل محاسبه نمی‌آید. کلش را در یک آرایه بریز (مثل B = ${e.name}()) و بعد با خانه‌هایش کار کن.`);
       }
       for (const k of ["a", "b", "idx"]) visit(e[k], stmt, true);
       if (e.k === "assign") { visit(e.target, stmt, true); visit(e.value, stmt, true); }
@@ -139,12 +155,28 @@ function staticCheck(prog, opt) {
       const o = parent && parent.k === "multi" ? parent : s; // خطای سطرهای یک شکل روی خود شکل نشان داده می‌شود
       if ((s.k === "decl" || (s.k === "multi" && s.sub === "decl")) && depth && !(parent && parent.k === "multi"))
         if (rules.declFirst !== "off") add(rules.declFirst === "error" ? "error" : "warning", o, "تعریف متغیر داخل شرط یا حلقه در این قرارداد مجاز نیست.");
-      if (s.k === "assign") visit(s.expr, o, false);
+      if (s.k === "assign") {
+        /* کلِ آرایه فقط از تابعی که آرایه برمی‌گرداند مقداردهی می‌شود: B = f() */
+        const T = s.expr.target, dT = (T.k === "var" || T.k === "index") && info.get(T.name);
+        const cf = s.expr.value && s.expr.value.k === "call" ? funcs.get(s.expr.value.name) : null;
+        if (cf && cf.retArr && s.expr.op === "=") {
+          if (T.k === "var" && dT && dT.arr) {
+            if (cf.ret !== dT.type) add("error", o, `آرایه‌ی برگشتی تابع «${cf.name}» از نوع ${cf.ret} است، ولی «${T.name}» آرایه‌ی ${dT.type} است.`);
+            else visitCallArgs(s.expr.value, o);
+          } else if (dT) {
+            if (T.k === "index") add("error", o, `خانه‌ی آرایه یک عدد می‌گیرد؛ خروجی تابع «${cf.name}» آرایه است. کلش را در یک آرایه بریز، مثل B = ${s.expr.value.text}.`);
+            else add("error", o, `خروجی تابع «${cf.name}» آرایه است؛ کلش را در یک آرایه‌ی ${cf.ret} بریز (مثل B = ${s.expr.value.text}) و بعد با خانه‌هایش کار کن.`);
+          } else visit(s.expr, o, false); // هدف تعریف‌نشده است؛ خودِ visit می‌گوید
+        } else visit(s.expr, o, false);
+      }
       if (s.k === "callstmt") visit(s.call, o, false);
       if (s.k === "input") s.args.forEach(a => text(a, o, x => visit(inputTarget(x), o, true)));
       if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => {
         const e = parseExpr(x), d = e.k === "var" && info.get(e.name);
-        if (d && d.arr) add("warning", o, `output(${e.name}) خانه‌های آرایه را چاپ نمی‌کند؛ با یک حلقه ${e.name}[i] را چاپ کن.`); else visit(e, o, true);
+        const g = e.k === "call" ? funcs.get(e.name) : null;
+        if (d && d.arr) add("warning", o, `output(${e.name}) خانه‌های آرایه را چاپ نمی‌کند؛ با یک حلقه ${e.name}[i] را چاپ کن.`);
+        else if (g && g.retArr) add("warning", o, `output(${e.text}) خانه‌های آرایه را چاپ نمی‌کند؛ اول آن را در یک آرایه بریز و بعد با یک حلقه چاپ کن.`);
+        else visit(e, o, true);
       }); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
@@ -160,7 +192,31 @@ function staticCheck(prog, opt) {
         if (isMain) add("error", s, "return فقط در زیرفلوچارت مجاز است.");
         else {
           if (!free && !J && s !== f.body[f.body.length - 1]) add("error", s, "هر زیرفلوچارت فقط یک return در انتهای خود دارد.");
-          if (s.value) { visit(s.value, s, true); if (f.ret === "void") add("error", s, "تابع void مقدار برنمی‌گرداند."); }
+          if (s.value) {
+            if (f.ret === "void") {
+              const g = s.value.k === "call" ? funcs.get(s.value.name) : null;
+              if (!(g && g.retArr)) visit(s.value, s, true); // مقدار عددی/آرایه‌ای: خطای خودش، بعد خطای void
+              add("error", s, "تابع void مقدار برنمی‌گرداند.");
+            } else if (f.retArr) { // خروجیِ این تابع خودش آرایه است: return(T) یا return(g())
+              if (s.value.k === "var") {
+                const d = info.get(s.value.name);
+                if (!d) visit(s.value, s, true); // تعریف‌نشده
+                else if (!d.arr) add("error", s, `«${s.value.name}» آرایه نیست؛ خروجی این تابع باید آرایه‌ی ${f.ret} باشد. نام یک آرایه را برگردان، مثل return(A).`);
+                else if (d.type !== f.ret) add("error", s, `آرایه‌ی «${s.value.name}» از نوع ${d.type} است، ولی تابع باید آرایه‌ی ${f.ret} برگرداند.`);
+              } else if (s.value.k === "call") {
+                const g = funcs.get(s.value.name);
+                if (g && g.retArr) {
+                  if (g.ret !== f.ret) add("error", s, `تابع «${g.name}» آرایه‌ی ${g.ret} برمی‌گرداند، ولی این تابع باید آرایه‌ی ${f.ret} برگرداند.`);
+                  else visitCallArgs(s.value, s);
+                } else if (g) add("error", s, `تابع «${g.name}» آرایه برنمی‌گرداند؛ خروجی این تابع باید آرایه‌ی ${f.ret} باشد.`);
+                else visit(s.value, s, true); // وجود ندارد؛ خودش می‌گوید
+              } else add("error", s, `خروجی این تابع باید آرایه‌ی ${f.ret} باشد؛ نام یک آرایه را برگردان، مثل return(A).`);
+            } else {
+              const g = s.value.k === "call" ? funcs.get(s.value.name) : null;
+              if (g && g.retArr) add("error", s, `خروجی تابع «${g.name}» آرایه است، ولی این تابع باید ${f.ret} برگرداند.`);
+              else visit(s.value, s, true);
+            }
+          }
         }
       }
     });

@@ -123,8 +123,8 @@ function editStmt(st, onSave) {
   if (kind === "input") html = trow("f-a", "متغیرها — هر سطر یک دستور ورودی (با ویرگول؛ خانه‌ی آرایه: A[i])", initVal !== null ? initVal : st.args.join(", "));
   if (kind === "output") html = trow("f-a", 'خروجی — هر سطر یک دستور و هر سطر خط خودش را چاپ می‌کند (متغیر، عبارت یا "پیام")', initVal !== null ? initVal : st.args.join(", "));
   if (kind === "assign" && !callLike) html = trow("f-a", "انتساب / محاسبه — هر سطر یک دستور (توان: a^b؛ جزء صحیح: [x] یا ⌊x⌋)", initVal !== null ? initVal : st.expr.text);
-  if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.<br>برای دادنِ آرایه فقط نامش را بنویس: <code dir="ltr">f(A)</code> (نه <code dir="ltr">A[]</code> یا <code dir="ltr">A[100]</code>).</div>`;
-  if (st.k === "return") html = row("f-a", "مقدار بازگشتی — در شکل به‌صورت return(مقدار) نوشته می‌شود (برای void خالی بگذار)", st.value ? st.value.text : "");
+  if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>تابعی که آرایه برمی‌گرداند (مثل <code dir="ltr">int[] f()</code>) را کل‌کل در یک آرایه بریز: <code dir="ltr">B = f()</code> (خانه‌هایش کپی می‌شود) یا مستقیم به تابع آرایه‌گیر بده: <code dir="ltr">g(f())</code>.<br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.<br>برای دادنِ آرایه فقط نامش را بنویس: <code dir="ltr">f(A)</code> (نه <code dir="ltr">A[]</code> یا <code dir="ltr">A[100]</code>).</div>`;
+  if (st.k === "return") html = row("f-a", "مقدار بازگشتی — در شکل به‌صورت return(مقدار) نوشته می‌شود (برای void خالی؛ تابعِ آرایه‌بازگردان: نام آرایه، مثل return(A))", st.value ? st.value.text : "");
   if (st.k === "conceptual") html = row("f-a", "متن دستور", st.text, true);
   if (st.k === "if" || st.k === "while") html = row("f-a", 'شرط (برای حالت مفهومی داخل " " بنویس)', st.cond.k === "concept" ? '"' + st.cond.text + '"' : st.cond.e.text);
   if (st.k === "for") html = row("f-a", "مقداردهی اولیه", st.init.text) + row("f-b", "شرط", st.cond.text) + row("f-c", "بروزرسانی", st.step.text);
@@ -214,7 +214,7 @@ function renderTabs() {
   for (const f of [null, ...S.prog.funcs]) {
     const name = f ? f.name : "main", b = document.createElement("button");
     b.className = "ftab" + (S.flow === name ? " active" : "");
-    b.innerHTML = `<span dir="ltr">${esc(f ? f.ret + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">${ic("pencil")}</span><span class="x" role="button" aria-label="حذف تابع" data-a="del" title="حذف تابع">✕</span>` : "");
+    b.innerHTML = `<span dir="ltr">${esc(f ? retText(f) + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">${ic("pencil")}</span><span class="x" role="button" aria-label="حذف تابع" data-a="del" title="حذف تابع">✕</span>` : "");
     b.onclick = ev => {
       const a = ev.target.dataset.a;
       if (a === "del") return deleteFunc(name);
@@ -231,21 +231,26 @@ function funcDialog(f) {
   const params = f ? f.params.map(paramText).join(", ") : "";
   openModal(f ? "ویرایش تابع" : "زیرفلوچارت جدید", `
     <div class="form-row"><label>نام تابع</label><input id="fn-name" value="${attr(f ? f.name : "")}" placeholder="MyPower" spellcheck="false" autocapitalize="off"></div>
-    <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="fn-ret">${["void", "int", "real"].map(r => `<option value="${r}" ${f && f.ret === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
+    <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="fn-ret">${["void", "int", "real", "int[]", "real[]"].map(r => `<option value="${r}" ${f && (f.retArr ? f.ret + "[]" : f.ret) === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
     <div class="form-row"><label>پارامترها</label><input id="fn-params" value="${attr(params)}" placeholder="int a, int A[100], int N" spellcheck="false" autocapitalize="off">
-      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ با طول ثابت، مثل A[100]؛ در فراخوانی فقط A).</div></div></div>`,
+      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ با طول ثابت، مثل A[100]؛ در فراخوانی فقط A). نوع int[] / real[] یعنی تابع کل آرایه برمی‌گرداند: داخلش return(A) و در فراخوانی B = f() (خانه‌ها کپی می‌شوند).</div></div></div>`,
     [{ label: f ? "ذخیره" : "افزودن", primary: true, fn: () => {
       try {
-        const name = $("#fn-name").value.trim(), ret = $("#fn-ret").value;
+        const name = $("#fn-name").value.trim(), retSel = $("#fn-ret").value;
+        const retArr = /\[\]$/.test(retSel), ret = retSel.replace(/\[\]$/, "");
         { const why = nameProblem(name); if (why) throw new Error("نام تابع: " + why); }
         if (S.prog.funcs.some(x => x !== f && x.name === name)) throw new Error("نام تکراری است.");
         const list = parseParamList($("#fn-params").value);
         closeModal();
-        if (!f) mutate(() => { S.prog.funcs.push({ ret, name, params: list, body: [{ k: "return", value: ret === "void" ? null : parseExpr("0") }] }); S.flow = name; S.sel = null; }, "افزودن تابع " + name);
+        if (!f) mutate(() => {
+          // تابعِ آرایه‌بازگردان با یک آرایه‌ی کوچک و return(A) شروع می‌شود تا از همان اول درست باشد
+          const seed = retArr ? [{ k: "decl", vars: parseDecl(ret === "int" ? "int A[1]" : "real A[1]"), text: ret === "int" ? "int A[1]" : "real A[1]" }, { k: "return", value: parseExpr("A") }] : [{ k: "return", value: ret === "void" ? null : parseExpr("0") }];
+          S.prog.funcs.push({ ret, retArr, name, params: list, body: seed }); S.flow = name; S.sel = null;
+        }, "افزودن تابع " + name);
         else mutate(() => {
-          const old = f.name; f.name = name; f.ret = ret; f.params = list;
+          const old = f.name; f.name = name; f.ret = ret; f.retArr = retArr; f.params = list;
           const last = f.body[f.body.length - 1];
-          if (last && last.k === "return") { if (ret === "void") last.value = null; else if (!last.value) last.value = parseExpr("0"); }
+          if (last && last.k === "return") { if (ret === "void") last.value = null; else if (!last.value) last.value = parseExpr(retArr ? "A" : "0"); }
           if (old !== name) { // rename calls (never inside strings)
             const text = serializeProgram(S.prog).replace(new RegExp(`"[^"\\n]*"|\\b${old}(?=\\s*\\()`, "g"), m => m[0] === '"' ? m : name);
             S.prog = parseProgram(text);

@@ -64,6 +64,7 @@ function lintHabits(t) {
 
   if (/^(?:(?:int|void)\s+)?main\s*(\([^)]*\))?\s*:?\s*\{?$/.test(s) && s !== "main {") return done(["main {"], "تابع اصلی فقط «main {» است (بدون int و پرانتز).");
   if ((m = /^(int|real|void|float|double|long long|long|bool)\s+([A-Za-z_]\w*)\s*\((.*)\)\s*\{?$/.exec(s))) return done([`func ${lintType(m[1])} ${m[2]}(${lintParams(m[3])}) {`], "تابع با کلمه‌ی func شروع می‌شود: «func int name(int a) {».");
+  if ((m = /^(int|real|float|double|long long|long|bool)\s*\*\s*([A-Za-z_]\w*)\s*\((.*)\)\s*\{?$/.exec(s))) return done([`func ${lintType(m[1])}[] ${m[2]}(${lintParams(m[3])}) {`], "بازگشت آرایه در «روند» با نوعِ int[] یا real[] نوشته می‌شود (نه int*).");
   if ((m = /^(?:def|function)\s+([A-Za-z_]\w*)\s*\((.*)\)\s*[:{]?$/.exec(s))) return done([`func int ${m[1]}(${lintArgs(m[2]).map(p => /^(int|real)\b/.test(p) ? p : "int " + p).join(", ")}) {`], "تابع این‌طور تعریف می‌شود: «func int name(int a) {» (نوع‌ها را بررسی کن).");
   if (/^func\s+(float|double|long long|long|bool)\b/.test(s) || /^func\s.*[(,]\s*(float|double|long|bool)\b/.test(s)) set(s.replace(/\b(float|double|long long|long|bool)\b/g, x => lintType(x)), "نوع‌ها فقط int و real هستند.");
 

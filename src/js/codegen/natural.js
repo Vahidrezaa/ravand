@@ -134,7 +134,12 @@ function genNat(prog, lang, opt) {
     if (f) curCalls.add(e.name);
     const args = e.args.map((x, i) => {
       const p = f && f.params[i];
-      if (!p || p.isArr) return V(x);
+      if (!p) return V(x);
+      if (p.isArr) {
+        const g = x.k === "call" && userFns.get(x.name);
+        if (!PY && g && g.retArr) return callCode(x) + ".data()"; // وکتورِ موقت تا پایانِ همین فراخوانی زنده است
+        return V(x);
+      }
       return cv(V(x), ty(x), p.type);
     });
     return ID(e.name, true) + "(" + args.join(", ") + ")";
@@ -230,6 +235,16 @@ function genNat(prog, lang, opt) {
   function stepCode(a, n) { // «x = x + e» → x += e / x++
     a = pyTemps(a, n);
     const tgt = a.target, tt = slot(tgt.name).type, L = lval(tgt);
+    /* کلِ آرایه فقط از تابعِ آرایه‌بازگردان مقدار می‌گیرد: B = f() */
+    const vf = a.value && a.value.k === "call" && userFns.get(a.value.name);
+    if (a.op === "=" && tgt.k === "var" && slot(tgt.name).arr && vf && vf.retArr) {
+      if (PY) return L + " = " + callCode(a.value); // لیست عیناً جایگزین می‌شود
+      if (C) err("بازگشت آرایه از تابع در خروجی C پشتیبانی نمی‌شود؛ C++ یا Python را انتخاب کن.");
+      const len = slot(tgt.name).len;
+      if (len == null) err(`طول آرایه‌ی «${tgt.name}» معلوم نیست؛ با طول ثابت تعریفش کن تا به C++ تبدیل شود.`);
+      uses.add("vector");
+      return "{ vector<" + tIdx(tt) + "> _r = " + callCode(a.value) + "; for (int _i = 0; _i < (int)_r.size() && _i < " + len + "; _i++) " + L + "[_i] = _r[_i]; }";
+    }
     if (a.op === "=") {
       const b = a.value;
       if (b.k === "bin" && ["+", "-", "*", "/"].includes(b.op) && (b.a.k === "var" || b.a.k === "index") && b.a.name === tgt.name && lval(b.a) === L && !(tgt.k === "index" && (hasCall(tgt.idx) || hasCall(b.b))) && ty(b) === tt && !(b.op === "/" && tt !== "int")) {
@@ -352,7 +367,23 @@ function genNat(prog, lang, opt) {
       case "callstmt": put(n, callCode(s.call) + (PY ? "" : ";")); break;
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
       case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
-      case "return": put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), cur.ret) : "") + (PY ? "" : ";")); break;
+      case "return": {
+        if (cur.retArr) { // خروجیِ خودِ تابع آرایه است: return(T) یا return(g())
+          const rc = s.value && s.value.k === "call" && userFns.get(s.value.name);
+          const ok = s.value && (s.value.k === "var" ? slot(s.value.name).arr : rc && rc.retArr);
+          if (!ok) err("خروجی این تابع آرایه است؛ نام یک آرایه (یا نتیجه‌ی تابعِ آرایه‌بازگردان) را برگردان، مثل return(T).");
+          if (!PY && !(rc && rc.retArr)) {
+            const d = slot(s.value.name), len = d.len;
+            if (len == null) err(`طول آرایه‌ی «${s.value.name}» معلوم نیست؛ با طول ثابت تعریفش کن تا به C++ تبدیل شود.`);
+            uses.add("vector");
+            put(n, "return vector<" + tIdx(d.type) + ">(" + ID(s.value.name) + ", " + ID(s.value.name) + " + " + len + ");");
+            break;
+          }
+          put(n, "return " + V(s.value) + (PY ? "" : ";")); // پایتون: لیست؛ C++: پاس‌دادن وکتور تابع دیگر
+          break;
+        }
+        put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), cur.ret) : "") + (PY ? "" : ";")); break;
+      }
       case "if": {
         const kw = asElif ? (PY ? "elif" : "} else if") : "if";
         put(n, PY ? `${kw} ${cond(s.cond)}:` : `${kw} (${cond(s.cond)}) {`);
@@ -394,8 +425,8 @@ function genNat(prog, lang, opt) {
   }
   function collect(f) {
     sc = new Map();
-    (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr }));
-    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arrLen: d.arrLen, arr: d.arrLen != null })); });
+    (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr, len: p.isArr ? p.len || null : null }));
+    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arrLen: d.arrLen, arr: d.arrLen != null, len: d.arrLen != null ? d.arrLen : null })); });
     escapes = new Set(); scanEscapes(f.body, []);
     (f.params || []).forEach(p => escapes.add(p.name));
   }
@@ -406,7 +437,11 @@ function genNat(prog, lang, opt) {
   const paramList = f => f.params.map(p => p.isArr ? `${tIdx(p.type)} ${ID(p.name)}[${p.len || ""}]` : `${tIdx(p.type)} ${ID(p.name)}`).join(", ");
   prog.funcs.forEach((f, fi) => {
     collect(f); cur = f; lines.length = 0; curCalls = new Set();
-    const rt = f.ret === "void" ? "void" : tIdx(f.ret);
+    let rt = f.ret === "void" ? "void" : tIdx(f.ret);
+    if (f.retArr) {
+      if (C) err("بازگشت آرایه از تابع در خروجی C پشتیبانی نمی‌شود؛ C++ یا Python را انتخاب کن.");
+      if (!PY) { rt = "vector<" + rt + ">"; uses.add("vector"); } // در پایتون نوع نوشته نمی‌شود
+    }
     if (PY) put(0, `def ${ID(f.name, true)}(${f.params.map(p => ID(p.name)).join(", ")}):`);
     else { protoItems.push(`${rt} ${ID(f.name, true)}(${paramList(f)});`); put(0, `${rt} ${ID(f.name, true)}(${paramList(f)}) {`); }
     let body = f.body.slice();
@@ -435,6 +470,7 @@ function genNat(prog, lang, opt) {
     if (uses.has("math")) H.push("#include <cmath>");
     if (uses.has("stdlib")) H.push("#include <cstdlib>");
     if (uses.has("algo")) H.push("#include <algorithm>");
+    if (uses.has("vector")) H.push("#include <vector>");
     H.push("using namespace std;");
   } else {
     H.push("#include <stdio.h>");

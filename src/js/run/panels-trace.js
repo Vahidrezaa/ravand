@@ -39,7 +39,13 @@ function arrayNames(def) { // آرایه بودن از خودِ تعریف (نه
   walkStmts(def.body, s => { if (s.k === "decl") s.vars.forEach(v => { if (v.arrLen != null) set.add(v.name); }); });
   return set;
 }
-const retRow = fr => fr && fr.ret !== undefined ? { ret: fmtVal({ t: fr.retReal ? "real" : "int", v: fr.ret }), frameId: fr.id } : null; // ردیفِ پایانیِ جدولِ تابع
+/* مقدار برگشتیِ آرایه‌ای: خانه‌های مقدارگرفته (حداکثر ۱۲ خانه) + طول — در اجرای عادی خانه‌ها جعبه‌اند و در کامپایلری عددِ خام */
+const fmtRetArr = (cells, real) => {
+  const one = c => c == null ? "—" : fmtVal(typeof c === "object" ? c : { t: real ? "real" : "int", v: c });
+  const shown = Array.from(cells.slice(0, 12), one).join(" "); // Array.from: خانه‌های خالیِ آرایه‌ی خامِ کامپایلر را هم از تابع می‌گذراند (map رد می‌کند)
+  return (cells.length > 12 ? shown + " …" : shown) + " [" + faNum(cells.length) + "]";
+};
+const retRow = fr => fr && fr.ret !== undefined ? { ret: fr.retArr ? fmtRetArr(fr.ret, fr.retReal) : fmtVal({ t: fr.retReal ? "real" : "int", v: fr.ret }), frameId: fr.id } : null; // ردیفِ پایانیِ جدولِ تابع
 let TRACE_MODE = "course";
 try { if (localStorage.getItem("fc.tracemode") === "detail") TRACE_MODE = "detail"; } catch (e) {}
 /* جدول درسی: هر ردیف یک «دور» است؛ ستون‌ها: ورودی | محلی | (شرط) | خروجی */

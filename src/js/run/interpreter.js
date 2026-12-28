@@ -155,7 +155,16 @@ function* runProgram(prog, opt) {
       const i = at !== undefined ? at : yield* index(fr, target, s);
       v = yield* coerce(value, s.type); s.cells[i] = v; name += `[${i}]`;
     } else {
-      if (s.cells) fail("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد.");
+      if (s.cells) {
+        if (value && value.t === "arr") { // B = f(): خانه‌های آرایه‌ی برگشتی جای خانه‌های هدف می‌نشیند
+          if (value.slot.type !== s.type) fail(`آرایه‌ی برگشتی از نوع ${value.slot.type} است، ولی «${target.name}» آرایه‌ی ${s.type} است.`);
+          const src = value.slot.cells;
+          if (src.length > s.cells.length) fail(`آرایه‌ی برگشتی (${src.length} خانه) در «${target.name}» (طول ${s.cells.length}) جا نمی‌شود.`);
+          for (let i = 0; i < src.length; i++) { s.cells[i] = src[i]; yield { ev: "assign", frame: fr, name: target.name + "[" + i + "]", val: fmtVal(src[i]), stmt }; }
+          return;
+        }
+        fail("کل آرایه را نمی‌توان یک‌جا مقداردهی کرد؛ خانه‌اش را مشخص کن (مثل A[i] = 0).");
+      }
       v = yield* coerce(value, s.type); s.val = v;
     }
     yield { ev: "assign", frame: fr, name, val: fmtVal(v), stmt };
@@ -324,7 +333,10 @@ function* runProgram(prog, opt) {
     let value = null;
     if (f.ret !== "void") {
       if (!r || !r.value) fail(`تابع «${f.name}» مقداری برنگرداند.`);
-      value = yield* coerce(r.value, f.ret);
+      if (f.retArr) { // خودِ آرایه برمی‌گردد؛ در مقصد (B = f()) خانه‌به‌خانه کپی می‌شود
+        if (r.value.t !== "arr" || r.value.slot.type !== f.ret) fail(`خروجی تابع «${f.name}» باید آرایه‌ی ${f.ret} باشد.`);
+        value = r.value;
+      } else value = yield* coerce(r.value, f.ret);
     }
     yield { ev: "ret", frame: fr, caller, value };
     [stmtNow, flowNow] = back;

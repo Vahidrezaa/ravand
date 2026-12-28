@@ -131,7 +131,11 @@ function genCode0(prog, lang, opt) {
     const args = e.args.map((x, i) => {
       const p = f && f.params[i];
       if (!p) return V(x);
-      if (p.isArr) return V(x);
+      if (p.isArr) {
+        const g = x.k === "call" && userFns.get(x.name);
+        if (!PY && g && g.retArr) return callCode(x) + ".data()"; // وکتورِ موقت تا پایانِ همین فراخوانی زنده است
+        return V(x);
+      }
       return cv(V(x), ty(x), p.type);
     });
     return ID(e.name, true) + "(" + args.join(", ") + ")";
@@ -179,6 +183,16 @@ function genCode0(prog, lang, opt) {
   function assignCode(a, n) {
     a = pyTemps(a, n);
     const tgt = a.target, tt = slot(tgt.name).type;
+    /* کلِ آرایه فقط از تابعِ آرایه‌بازگردان مقدار می‌گیرد: B = f() */
+    const vf = a.value && a.value.k === "call" && userFns.get(a.value.name);
+    if (a.op === "=" && tgt.k === "var" && slot(tgt.name).arr && vf && vf.retArr) {
+      if (PY) return lval(tgt) + " = " + callCode(a.value); // لیست عیناً جایگزین می‌شود
+      if (C) err("بازگشت آرایه از تابع در خروجی C پشتیبانی نمی‌شود؛ C++ یا Python را انتخاب کن.");
+      const len = slot(tgt.name).len;
+      if (len == null) err(`طول آرایه‌ی «${tgt.name}» معلوم نیست؛ با طول ثابت تعریفش کن تا به C++ تبدیل شود.`);
+      uses.add("vector");
+      return "{ vector<" + (tt === "int" ? INT : REAL) + "> _r = " + callCode(a.value) + "; for (int _i = 0; _i < (int)_r.size() && _i < " + len + "; _i++) " + lval(tgt) + "[_i] = _r[_i]; }";
+    }
     if (a.op === "=") return lval(tgt) + " = " + cv(V(a.value), ty(a.value), tt);
     const op = a.op[0];
     if (!PY && op === "%" && !(tt === "int" && ty(a.value) === "int")) err("عملگر % برای عدد اعشاری به C/C++ تبدیل نمی‌شود (در «روند» هم خطای اجرایی است).");
@@ -236,6 +250,20 @@ function genCode0(prog, lang, opt) {
       case "conceptual": put(n, (PY ? "# " : "// ") + s.text); break;
       case "break": case "continue": if (s.k === "continue" && loopPre.length && loopPre[loopPre.length - 1]) loopPre[loopPre.length - 1](n); put(n, s.k + (PY ? "" : ";")); break;
       case "return": {
+        if (cur.retArr) { // خروجیِ خودِ تابع آرایه است: return(T) یا return(g())
+          const rc = s.value && s.value.k === "call" && userFns.get(s.value.name);
+          const ok = s.value && (s.value.k === "var" ? slot(s.value.name).arr : rc && rc.retArr);
+          if (!ok) err("خروجی این تابع آرایه است؛ نام یک آرایه (یا نتیجه‌ی تابعِ آرایه‌بازگردان) را برگردان، مثل return(T).");
+          if (!PY && !(rc && rc.retArr)) {
+            const d = slot(s.value.name), len = d.len;
+            if (len == null) err(`طول آرایه‌ی «${s.value.name}» معلوم نیست؛ با طول ثابت تعریفش کن تا به C++ تبدیل شود.`);
+            uses.add("vector");
+            put(n, "return vector<" + (d.type === "int" ? INT : REAL) + ">(" + ID(s.value.name) + ", " + ID(s.value.name) + " + " + len + ");");
+            break;
+          }
+          put(n, "return " + V(s.value) + (PY ? "" : ";")); // پایتون: لیست؛ C++: پاس‌دادن وکتور تابع دیگر
+          break;
+        }
         const rt = cur.ret;
         put(n, "return" + (s.value ? " " + cv(V(s.value), ty(s.value), rt) : "") + (PY ? "" : ";"));
         break;
@@ -273,8 +301,8 @@ function genCode0(prog, lang, opt) {
   }
   function collect(f) {
     sc = new Map();
-    (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr }));
-    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null })); });
+    (f.params || []).forEach(p => sc.set(p.name, { type: p.type, arr: p.isArr, len: p.isArr ? p.len || null : null }));
+    walkStmts(f.body, s => { if (s.k === "decl") s.vars.forEach(d => sc.set(d.name, { type: d.type, arr: d.arrLen != null, len: d.arrLen != null ? d.arrLen : null })); });
   }
   let cur = { ret: "int" };
   const loopPre = []; // کاری که پیش از continue لازم است (وقتی حلقه به while تبدیل شده)
@@ -282,7 +310,11 @@ function genCode0(prog, lang, opt) {
   const paramList = f => f.params.map(p => p.isArr ? `${p.type === "int" ? INT : REAL} ${ID(p.name)}[${p.len || ""}]` : `${p.type === "int" ? INT : REAL} ${ID(p.name)}`).join(", ");
   for (const f of prog.funcs) {
     collect(f); cur = f; lines.length = 0;
-    const rt = f.ret === "void" ? "void" : (f.ret === "int" ? INT : REAL);
+    let rt = f.ret === "void" ? "void" : (f.ret === "int" ? INT : REAL);
+    if (f.retArr) {
+      if (C) err("بازگشت آرایه از تابع در خروجی C پشتیبانی نمی‌شود؛ C++ یا Python را انتخاب کن.");
+      if (!PY) { rt = "vector<" + rt + ">"; uses.add("vector"); } // در پایتون نوع نوشته نمی‌شود
+    }
     if (PY) put(0, `def ${ID(f.name, true)}(${f.params.map(p => ID(p.name)).join(", ")}):`);
     else { protos.push(`${rt} ${ID(f.name, true)}(${paramList(f)});`); put(0, `${rt} ${ID(f.name, true)}(${paramList(f)}) {`); }
     block(f.body, 1);
@@ -315,7 +347,9 @@ function genCode0(prog, lang, opt) {
   if (CPP) {
     H.push("#include <iostream>");
     if (exact) H.push("#include <string>", "#include <cstdio>");
-    H.push("#include <cmath>", "#include <cstdlib>", "#include <algorithm>", "using namespace std;", "");
+    H.push("#include <cmath>", "#include <cstdlib>", "#include <algorithm>");
+    if (uses.has("vector")) H.push("#include <vector>");
+    H.push("using namespace std;", "");
     if (uses.has("ipow")) H.push("static long long _ipow(long long a, long long b) {", "    long long r = 1;", "    while (b > 0) {", "        if (b & 1) r *= a;", "        b >>= 1;", "        if (b) a *= a;", "    }", "    return r;", "}", "");
     if (uses.has("rnd")) H.push("static long long _rnd(double x) {", "    return (long long)(x < 0 ? -floor(-x + 0.5) : floor(x + 0.5));", "}", "");
     if (exact) {

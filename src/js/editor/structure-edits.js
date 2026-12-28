@@ -62,7 +62,7 @@ function openInsertMenu(slot) {
   $$("#sheet .insert-card[data-ins]").forEach(b => b.onclick = () => { closeSheet(); doInsert(b.dataset.ins, slot); });
 }
 function defaultStmt(kind) {
-  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}", dowhile: "do {\n} while (x > 0)", break: "break", continue: "continue", return: flowDef(S.flow).ret && flowDef(S.flow).ret !== "void" ? "return(0)" : "return",
+  const code = { decl: "decl int x", input: "input(x)", output: "output(x)", newline: "newline", assign: "x = 0", if: "if (x > 0) {\n}", for: "for (i = 1; i <= N; i = i + 1) {\n}", while: "while (x > 0) {\n}", dowhile: "do {\n} while (x > 0)", break: "break", continue: "continue", return: flowDef(S.flow).ret && flowDef(S.flow).ret !== "void" ? (flowDef(S.flow).retArr ? "return(A)" : "return(0)") : "return",
     call: "call " + ((S.prog.funcs[0] && S.prog.funcs[0].name) || "f") + "(" + (S.prog.funcs[0] ? S.prog.funcs[0].params.map(p => p.name).join(", ") : "") + ")", do: 'do "متن دستور"' }[kind];
   return parseProgram("main {\n" + code + "\n}").main.body[0];
 }

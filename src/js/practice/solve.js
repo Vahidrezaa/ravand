@@ -14,7 +14,7 @@ function hintList(ex) {
     "یک جواب ممکن این شکل‌ها را دارد: " + Object.entries(count).map(([t, n]) => `${faNum(n)} × ${DNAME[t]}`).join("، ") + ".",
     "متغیرهای پیشنهادی: " + [...new Set(decls)].join(" ؛ "),
   ];
-  if (ref.funcs.length) list.splice(2, 0, "امضای زیرفلوچارت‌ها: " + ref.funcs.map(f => f.ret + " " + funcHeader(f)).join(" ؛ "));
+  if (ref.funcs.length) list.splice(2, 0, "امضای زیرفلوچارت‌ها: " + ref.funcs.map(f => retText(f) + " " + funcHeader(f)).join(" ؛ "));
   return list;
 }
 function drawHint() {

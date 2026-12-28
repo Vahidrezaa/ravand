@@ -200,7 +200,7 @@ function buildFlow(f, fi, names, anyLoop) {
 function buildDrawing() {
   const names = new Set(D.flows.slice(1).map(f => f.name));
   const bodies = D.flows.map((f, i) => buildFlow(f, i, names));
-  const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ret: f.ret, name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
+  const prog = { funcs: D.flows.slice(1).map((f, i) => ({ ...parseRet(f.ret), name: f.name, params: parseParamList(f.params), body: bodies[i + 1] })), main: { body: bodies[0] } };
   const err = staticCheck(prog, { rules: drawRules() })[0]; // warnings count too: declarations must come first
   if (err) {
     const fi = Math.max(0, D.flows.findIndex((f, i) => (i ? f.name : "main") === err.flow));
