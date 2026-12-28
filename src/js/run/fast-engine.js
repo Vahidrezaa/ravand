@@ -46,9 +46,9 @@ const CH = {
   bsv(v, ty) { v = CH.bnum(v); if (ty === "int" && v.t === "real") { const C = CURC; if (v.v % 1 !== 0 && !C.warned) { C.warned = true; toast("بخش اعشاری هنگام انتساب به متغیر صحیح حذف شد."); } return CH.bmk("int", Math.trunc(v.v)).v; } return v.v; },
   bidx(v) { v = CH.bnum(v); if (v.t !== "int") CH.err("اندیس آرایه باید عدد صحیح باشد."); return v.v; },
   bfmt(v) { return fmtVal(CH.bnum(v)); },
-  ag(A, i, n) { if (i < 0 || i >= A.length) CH.err("اندیس " + i + " برای «" + n + "» خارج از محدوده است (طول " + A.length + ")."); const c = A[i]; if (c === undefined) CH.err("خانه‌ی " + n + "[" + i + "] هنوز مقداردهی نشده است."); return c; },
+  ag(A, i, n) { if (i < 0 || i >= A.length) CH.err("اندیس " + i + " برای «" + n + "» خارج از محدوده است (طول " + A.length + "؛ خانه‌ها از 0 تا " + (A.length - 1) + ")."); const c = A[i]; if (c === undefined) CH.err("خانه‌ی " + n + "[" + i + "] هنوز مقداردهی نشده است."); return c; },
   asgix(A, val, idx, n, ty, boxed, si) {
-    if (idx < 0 || idx >= A.length) CH.err("اندیس " + idx + " برای «" + n + "» خارج از محدوده است (طول " + A.length + ").");
+    if (idx < 0 || idx >= A.length) CH.err("اندیس " + idx + " برای «" + n + "» خارج از محدوده است (طول " + A.length + "؛ خانه‌ها از 0 تا " + (A.length - 1) + ").");
     const v = boxed ? CH.bsv(val, ty) : (ty === "int" ? CH.ti(val) : val);
     A[idx] = v;
     const C = CURC; C.evc++; if (C.skip > 0) { C.skip--; return; }

@@ -28,7 +28,7 @@ async def main():
         await pg.click('#btn-run'); await pg.wait_for_timeout(1500); s1=await pg.evaluate('R.status')
         await pg.click('#btn-run'); await pg.wait_for_timeout(1500); print('bp',s1,await pg.evaluate('R.status'),await pg.inner_text('#console'))
         # runtime error highlight
-        await load('main {\n decl int A[2]\n A[5]=1\n}')
+        await load('main {\n decl int A[2]\n A[1+4]=1\n}')
         await pg.click('#btn-run'); await pg.wait_for_timeout(1500); print('err',await pg.locator('.g-node.err').count(), await pg.inner_text('#console'))
         # fold, move, delete structure, rename
         await load('func void p() {\n output("p")\n return\n}\nmain {\n decl int a\n a=1\n if (a>0) {\n  call p()\n }\n output(a)\n}')

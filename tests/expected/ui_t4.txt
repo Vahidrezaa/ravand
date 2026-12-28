@@ -2,7 +2,7 @@ ui samples bad: []
 1 2 6 6
 bp paused done 2
 err 1 
-✗ اندیس 5 برای «A» خارج از محدوده است (طول 2).
+✗ اندیس 5 برای «A» خارج از محدوده است (طول 2؛ خانه‌ها از 0 تا 1).
 func void q() {
   output("p")
   return

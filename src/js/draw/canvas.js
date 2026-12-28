@@ -241,7 +241,7 @@ function drawFuncDialog(i) {
     <div class="form-row"><label>نام تابع</label><input id="df-name" value="${attr(f ? f.name : "")}" spellcheck="false" autocapitalize="off"></div>
     <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="df-ret">${["void", "int", "real"].map(r => `<option ${f && f.ret === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
     <div class="form-row"><label>پارامترها</label><input id="df-params" value="${attr(f ? f.params : "")}" placeholder="int a, real B[]" spellcheck="false" autocapitalize="off">
-      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند؛ فقط آرایه‌ها (مثل B[]) ارجاع می‌شوند.</div></div></div>`,
+      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ B[]، در فراخوانی فقط B).</div></div></div>`,
     [{ label: f ? "ثبت" : "افزودن", primary: true, fn: () => {
       try {
         const name = $("#df-name").value.trim(), ret = $("#df-ret").value, params = $("#df-params").value.trim();

@@ -80,8 +80,13 @@ function parseExpr(src) {
         p++;
         const args = [];
         if (!(peek().t === "op" && peek().v === ")")) {
-          args.push(assign());
-          while (peek().t === "op" && peek().v === ",") { p++; args.push(assign()); }
+          const argOne = () => { // «f(real A)» — نوع فقط در سربرگِ تابع می‌آید
+            const a = peek(), b = toks[p + 1];
+            if (a.t === "id" && (a.v === "int" || a.v === "real") && b && b.t === "id") throw err(`در فراخوانی نوع نوشته نمی‌شود؛ «${a.v}» را بردار و فقط نام را بنویس.`, a);
+            args.push(assign());
+          };
+          argOne();
+          while (peek().t === "op" && peek().v === ",") { p++; argOne(); }
         }
         expect(")");
         const endPos = p < toks.length ? toks[p].pos : src.length;
@@ -89,6 +94,7 @@ function parseExpr(src) {
       }
       if (peek().t === "op" && peek().v === "[") {
         p++;
+        if (peek().t === "op" && peek().v === "]") throw err(`«${t.v}[]» فقط در سربرگِ تابع می‌آید. برای کل آرایه فقط «${t.v}» را بنویس و برای یک خانه ${t.v}[i].`, peek());
         const idx = expr();
         expect("]");
         const endPos = p < toks.length ? toks[p].pos : src.length;
@@ -237,6 +243,7 @@ function parseParamList(s) {
   for (const part of splitTopLevel(s, ",")) {
     const t = part.trim();
     const m = t.match(/^(int|real)\s+([A-Za-z_]\w*)(\s*\[\s*\])?$/);
+    if (!m && /^(int|real)\s+[A-Za-z_]\w*\s*\[[^\]]+\]$/.test(t)) throw new ParseError("پارامتر «" + t + "» معتبر نیست: در سربرگِ تابع اندازه‌ی آرایه نوشته نمی‌شود؛ بنویس " + t.replace(/\[.*\]/, "[]") + ".", 0);
     if (!m) { const why = nameProblem(((t.match(/^(?:int|real)\s+([^\s\[]+)/) || [])[1]) || ""); throw new ParseError("پارامتر «" + t + "» معتبر نیست" + (why ? ": " + why : ".") , 0); }
     if (RESERVED.has(m[2])) throw new ParseError("پارامتر «" + t + "» معتبر نیست: " + nameProblem(m[2]), 0);
     params.push({ type: m[1], name: m[2], isArr: !!m[3] });
@@ -269,6 +276,8 @@ function parseDecl(text) {
       try { parseExpr(vinit); } catch (e) { throw new ParseError("مقدار اولیه‌ی «" + name + "» معتبر نیست: " + e.message, 0); }
     }
     else if ((mm = t.match(/^([A-Za-z_]\w*)$/))) { name = mm[1]; }
+    else if (/^[A-Za-z_]\w*\s*\[[^\]]*\]\s*\[/.test(t)) throw new ParseError("تعریف «" + t + "» معتبر نیست: آرایه‌ی دوبعدی پشتیبانی نمی‌شود.", 0);
+    else if (/^[A-Za-z_]\w*\s*\[(?!\s*\d+\s*\])[^\]]*\]$/.test(t)) throw new ParseError("تعریف «" + t + "» معتبر نیست: اندازه‌ی آرایه باید یک عدد ثابت باشد، مثل A[100] (متغیر یا خالی مجاز نیست).", 0);
     else { const why = nameProblem((t.match(/^[^\s=\[]+/) || [""])[0]); throw new ParseError("تعریف «" + t + "» معتبر نیست" + (why ? ": " + why : "."), 0); }
     if (RESERVED.has(name)) throw new ParseError("تعریف «" + t + "» معتبر نیست: " + nameProblem(name), 0);
     vars.push({ type, name, arrLen: len, init: vinit });

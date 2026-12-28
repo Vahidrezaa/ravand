@@ -79,7 +79,7 @@ function* runProgram(prog, opt) {
     if (!slot.cells) fail(`«${e.name}» آرایه نیست.`);
     const i = yield* evalE(fr, e.idx);
     if (i.t !== "int") fail("اندیس آرایه باید عدد صحیح باشد.");
-    if (i.v < 0 || i.v >= slot.cells.length) fail(`اندیس ${i.v} برای «${e.name}» خارج از محدوده است (طول ${slot.cells.length}).`);
+    if (i.v < 0 || i.v >= slot.cells.length) fail(`اندیس ${i.v} برای «${e.name}» خارج از محدوده است (طول ${slot.cells.length}؛ خانه‌ها از 0 تا ${slot.cells.length - 1}).`);
     return i.v;
   }
   function* evalE(fr, e) {

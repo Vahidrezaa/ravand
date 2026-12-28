@@ -73,17 +73,33 @@ function staticCheck(prog, opt) {
     seen.add(f.name); funcs.set(f.name, f);
   }
   for (const f of [{ name: "main", params: [], body: prog.main.body, ret: null }, ...prog.funcs]) {
-    const isMain = f.ret === null, vars = new Set();
+    const isMain = f.ret === null, vars = new Set(), info = new Map(); // info: آرایه بودن، نوع و طولِ هر متغیر
     const add = (level, stmt, msg) => errs.push({ level, stmt, flow: f.name, msg: `${f.name}: ${msg}` });
     const declare = (name, stmt) => {
       if (vars.has(name)) add("error", stmt, `متغیر «${name}» دوباره تعریف شده است.`);
       if (RESERVED.has(name)) add("error", stmt, `«${name}» کلمه‌ی رزروشده است.`);
       vars.add(name);
     };
-    f.params.forEach(p => declare(p.name, null));
+    f.params.forEach(p => { declare(p.name, null); info.set(p.name, { arr: !!p.isArr, type: p.type, len: null, param: true }); });
+    const note = v => info.set(v.name, { arr: v.arrLen != null, type: v.type, len: v.arrLen });
+    /* آرگومانِ تابع: آرایه فقط با نامِ خالی‌اش می‌رود؛ پارامترِ عددی کلِ آرایه نمی‌گیرد */
+    const argument = (arg, p, fn, stmt) => {
+      const d = (arg.k === "var" || arg.k === "index") && info.get(arg.name);
+      if (p.isArr) {
+        if (arg.k === "var" && d && d.arr) { if (d.type !== p.type) add("error", stmt, `آرایه‌ی «${arg.name}» از نوع ${d.type} است، ولی تابع «${fn}» برای «${p.name}» آرایه‌ی ${p.type} می‌خواهد.`); return; }
+        if ((arg.k === "var" || arg.k === "index") && !d) return visit(arg, stmt, true); // تعریف‌نشده
+        if (arg.k === "index" && d.arr) return add("error", stmt, `برای دادنِ کل آرایه به «${fn}» فقط نامش را بنویس: ${arg.name} (نه ${arg.text}، که یعنی فقط یک خانه).`);
+        add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» آرایه است؛ اینجا باید نامِ یک آرایه‌ی ${p.type} بنویسی، نه ${arg.text || "عدد"}.`);
+      } else if (arg.k === "var" && d && d.arr) add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» یک عدد است، ولی «${arg.name}» کل آرایه است. یک خانه بده (مثل ${arg.name}[i])؛ اگر باید کل آرایه برود، در سربرگ تابع بنویس ${d.type} ${p.name}[].`);
+      else visit(arg, stmt, true);
+    };
     const visit = (e, stmt, asValue) => {
       if (!e) return;
       if ((e.k === "var" || e.k === "index") && !vars.has(e.name)) add("error", stmt, `متغیر «${e.name}» تعریف نشده است.`);
+      const d = (e.k === "var" || e.k === "index") && info.get(e.name);
+      if (d && e.k === "var" && d.arr) add("error", stmt, `«${e.name}» آرایه است؛ باید خانه‌اش را مشخص کنی، مثل ${e.name}[0] یا ${e.name}[i].`);
+      if (d && e.k === "index" && !d.arr) add("error", stmt, `«${e.name}» آرایه نیست و [ ] نمی‌گیرد.` + (d.param ? ` اگر باید آرایه باشد، در سربرگ تابع بنویس ${d.type} ${e.name}[].` : ""));
+      if (d && e.k === "index" && d.len > 0 && e.idx.k === "num" && Number.isInteger(e.idx.v) && e.idx.v >= d.len) add("error", stmt, `خانه‌ی ${e.name}[${e.idx.v}] وجود ندارد: خانه‌های «${e.name}» از 0 تا ${d.len - 1} هستند.`);
       if (e.k === "assign" && asValue) add("error", stmt, "انتساب داخل عبارت مجاز نیست.");
       if (e.k === "call") {
         const g = funcs.get(e.name), want = g ? g.params.length : BUILTIN[e.name];
@@ -93,7 +109,9 @@ function staticCheck(prog, opt) {
       }
       for (const k of ["a", "b", "idx"]) visit(e[k], stmt, true);
       if (e.k === "assign") { visit(e.target, stmt, true); visit(e.value, stmt, true); }
-      (e.args || []).forEach(a => visit(a, stmt, true));
+      const callee = e.k === "call" && funcs.get(e.name);
+      if (callee && callee.params.length === e.args.length) e.args.forEach((a, i) => argument(a, callee.params[i], e.name, stmt));
+      else (e.args || []).forEach(a => visit(a, stmt, true));
     };
     const text = (src, stmt, fn) => { try { fn(src); } catch (e) { add("error", stmt, e.message); } };
     let seenOther = false;
@@ -103,7 +121,7 @@ function staticCheck(prog, opt) {
         if (seenOther && !free && rules.declFirst !== "off") add("warning", s, "تعریف متغیر باید بلافاصله بعد از start باشد.");
         // متغیرها به ترتیب تعریف می‌شوند؛ مقدار اولیه فقط از متغیرهای قبلی (یا پارامترها) مجاز است — مثل خود اجرا
         for (const row of declRows) for (const v of row.vars) {
-          declare(v.name, s);
+          declare(v.name, s); note(v);
           if (v.init != null && v.init !== "") {
             const parts = v.arrLen == null ? [v.init] : splitTopLevel(v.init, ",").map(x => x.trim()).filter(Boolean);
             for (const p of parts) text(p, s, x => visit(parseExpr(x), s, true));
@@ -113,7 +131,7 @@ function staticCheck(prog, opt) {
       else seenOther = true;
     }
     // تعریف‌های داخل بلوک‌ها هم متغیرند (فقط داخل همان بلوک دیده می‌شوند)
-    walkStmts(f.body, (s, depth, parent) => { if (depth && s.k === "decl") for (const v of s.vars) declare(v.name, s); });
+    walkStmts(f.body, (s, depth, parent) => { if (depth && s.k === "decl") for (const v of s.vars) { declare(v.name, s); note(v); } });
     scopeCheck(f.body, add);
     walkStmts(f.body, (s, depth, parent) => {
       const o = parent && parent.k === "multi" ? parent : s; // خطای سطرهای یک شکل روی خود شکل نشان داده می‌شود
@@ -122,7 +140,10 @@ function staticCheck(prog, opt) {
       if (s.k === "assign") visit(s.expr, o, false);
       if (s.k === "callstmt") visit(s.call, o, false);
       if (s.k === "input") s.args.forEach(a => text(a, o, x => visit(inputTarget(x), o, true)));
-      if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => visit(parseExpr(x), o, true)); });
+      if (s.k === "output") s.args.forEach(a => { if (!/^"[^"]*"$/.test(a)) text(a, o, x => {
+        const e = parseExpr(x), d = e.k === "var" && info.get(e.name);
+        if (d && d.arr) add("warning", o, `output(${e.name}) خانه‌های آرایه را چاپ نمی‌کند؛ با یک حلقه ${e.name}[i] را چاپ کن.`); else visit(e, o, true);
+      }); });
       if ((s.k === "if" || s.k === "while") && s.cond.k === "expr") visit(s.cond.e, o, true);
       if (s.k === "for") { visit(s.init, o, false); visit(s.cond, o, true); visit(s.step, o, false); }
       if (isJump(s) && rules.jumps === "error") add("error", s, s.k + " در قرارداد «" + CONV.short + "» نیست.");

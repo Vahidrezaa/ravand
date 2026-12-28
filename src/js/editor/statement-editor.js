@@ -123,7 +123,7 @@ function editStmt(st, onSave) {
   if (kind === "input") html = trow("f-a", "متغیرها — هر سطر یک دستور ورودی (با ویرگول؛ خانه‌ی آرایه: A[i])", initVal !== null ? initVal : st.args.join(", "));
   if (kind === "output") html = trow("f-a", 'خروجی — هر سطر یک دستور و هر سطر خط خودش را چاپ می‌کند (متغیر، عبارت یا "پیام")', initVal !== null ? initVal : st.args.join(", "));
   if (kind === "assign" && !callLike) html = trow("f-a", "انتساب / محاسبه — هر سطر یک دستور (توان: a^b؛ جزء صحیح: [x] یا ⌊x⌋)", initVal !== null ? initVal : st.expr.text);
-  if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.</div>`;
+  if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.<br>برای دادنِ آرایه فقط نامش را بنویس: <code dir="ltr">f(A)</code> (نه <code dir="ltr">A[]</code> یا <code dir="ltr">A[100]</code>).</div>`;
   if (st.k === "return") html = row("f-a", "مقدار بازگشتی — در شکل به‌صورت return(مقدار) نوشته می‌شود (برای void خالی بگذار)", st.value ? st.value.text : "");
   if (st.k === "conceptual") html = row("f-a", "متن دستور", st.text, true);
   if (st.k === "if" || st.k === "while") html = row("f-a", 'شرط (برای حالت مفهومی داخل " " بنویس)', st.cond.k === "concept" ? '"' + st.cond.text + '"' : st.cond.e.text);
@@ -233,7 +233,7 @@ function funcDialog(f) {
     <div class="form-row"><label>نام تابع</label><input id="fn-name" value="${attr(f ? f.name : "")}" placeholder="MyPower" spellcheck="false" autocapitalize="off"></div>
     <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="fn-ret">${["void", "int", "real"].map(r => `<option value="${r}" ${f && f.ret === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
     <div class="form-row"><label>پارامترها</label><input id="fn-params" value="${attr(params)}" placeholder="int a, int A[], int N" spellcheck="false" autocapitalize="off">
-      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها (مثل A[]) ارجاع می‌شوند.</div></div></div>`,
+      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ A[]، در فراخوانی فقط A).</div></div></div>`,
     [{ label: f ? "ذخیره" : "افزودن", primary: true, fn: () => {
       try {
         const name = $("#fn-name").value.trim(), ret = $("#fn-ret").value;
