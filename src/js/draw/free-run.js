@@ -307,7 +307,7 @@ function checkDrawing() {
     showResult(`<b>قرارداد رعایت نشده:</b> ${esc(e.message)}`); return;
   }
   drawAll(); D.attempts++; saveDraw();
-  const open = `<div><button class="btn sm" id="d-run">اجرای گام‌به‌گامِ رسم من</button></div>`;
+  const open = `<div><button class="btn sm" id="d-run">باز کردن رسم من در ویرایشگر</button></div>`;
   const wire = () => { const b = $("#d-run"); if (b) b.onclick = () => { closeDraw(); openInTab(D.ex ? D.ex.id + " (رسم من)" : "رسم من", parseProgram(serializeProgram(prog)), D.ex ? fixedTests(D.ex)[0].inputs : []); }; };
   if (!D.ex) { showResult("✓ رسم تو با قراردادها سازگار است." + open, true); return wire(); }
   if (parseProgram(D.ex.fx.code).funcs.length && !prog.funcs.length) return showResult("این تمرین باید با زیرفلوچارت حل شود.");

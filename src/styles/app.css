@@ -256,7 +256,7 @@ kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:
 
 
 .pr-view{border:1px solid var(--border,#dde);border-radius:var(--r-m,10px);padding:10px 12px;margin-bottom:10px;background:var(--panel,rgba(0,0,0,.02))}.pr-title{font-weight:700;margin-bottom:6px}.pr-stmt{white-space:pre-wrap;line-height:1.9;word-break:break-word}.pr-mini{max-height:120px;overflow:auto;border:1px solid var(--border,#dde);border-radius:8px;padding:8px;margin:6px 0}
-.pr-box{margin-bottom:10px}.pr-box summary{cursor:pointer;font-weight:600;padding:4px 0}.pr-box textarea{width:100%}.pr-box input.fa{width:100%}.pr-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pr-ref{max-height:50vh;overflow:auto;background:rgba(0,0,0,.04);padding:8px;border-radius:8px;white-space:pre}
+.pr-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pr-ref{max-height:50vh;overflow:auto;background:rgba(0,0,0,.04);padding:8px;border-radius:8px;white-space:pre}
 .ai-help p{line-height:1.9;margin:6px 0}.ai-sec{font-weight:700;margin:14px 0 6px}.ai-btns{display:flex;flex-wrap:wrap;gap:8px}.ai-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.ai-row span{flex:1 1 100%;font-size:13px;opacity:.8}
 .ai-err{margin-top:10px;padding:10px;border-radius:var(--r-m);border:1px solid rgba(214,69,69,.5);background:rgba(214,69,69,.08)}.ai-err[hidden]{display:none}.ai-msg{line-height:1.8;margin-bottom:8px;word-break:break-word}
 .set-form .form-row{margin-bottom:14px}.set-form input{width:100%;max-width:200px}.set-form small{display:block;margin-top:4px;opacity:.75;line-height:1.7}
@@ -446,6 +446,15 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 #draw header{display:flex;align-items:center;gap:var(--sp2);padding:6px var(--sp3);background:var(--surface);border-bottom:1px solid var(--border);flex:none}
 #draw header .btn{white-space:nowrap;min-width:0}
 #d-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:var(--fs-s)}
+#draw header{position:relative}
+#d-close,#d-more,#d-hint,#d-check{flex:none}
+#d-pick{flex:0 1 auto;min-width:0;gap:6px}
+#d-close,#d-more{min-width:var(--tap);justify-content:center;font-size:16px}
+#d-menu{position:absolute;top:100%;left:6px;z-index:30;display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-m);box-shadow:var(--shadow-lg);min-width:200px}
+#d-menu[hidden]{display:none}
+#d-conv::before{content:"قرارداد رسم: "}
+#d-toggle{flex:none;align-self:stretch;padding:2px var(--sp3);font-size:var(--fs-xs);color:var(--text2);background:var(--surface);text-align:right;min-height:28px}
+#draw.free #d-hint,#draw.free #d-task,#draw.free #d-toggle{display:none}
 .ac-list{display:none;gap:6px;flex-wrap:wrap;margin-top:8px}
 .ac-list.open{display:flex;animation:fadein .15s ease-out}
 .ac-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 10px;min-height:38px;border:1px solid var(--primary);background:var(--primary-soft);color:var(--text);border-radius:var(--r-s);font-family:var(--mono);font-size:13px;max-width:100%}
@@ -495,7 +504,7 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 #d-palette span{display:none;font-size:10px;white-space:nowrap;font-family:var(--sans)}
 #d-palette.named span{display:block}
 .d-hints{padding-inline-start:22px;line-height:2}
-@media(max-width:620px){#d-title{display:none}#draw header{gap:4px;padding:6px}#d-palette{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#d-palette button{width:auto;min-width:0}#d-palette svg{width:36px}}
+@media(max-width:620px){#draw header{gap:4px;padding:6px}#d-palette{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#d-palette button{width:auto;min-width:0}#d-palette svg{width:36px}}
 @media(max-width:430px){#toolbar #btn-theme,#toolbar #btn-help,#toolbar #btn-start{display:none}}
 /* ---------- جعبه‌ی ورود متن: شماره‌ی سطر، خط موج‌دار و فهرست خطاها ---------- */
 .ced{display:flex;border:1px solid var(--border2);border-radius:var(--r-s);background:var(--surface);overflow:hidden;height:min(300px,38dvh);min-height:170px;text-align:left}
@@ -530,3 +539,17 @@ textarea.fa{direction:rtl;text-align:right}
   #toolbar .tb-sep{display:none}
   /* پیام‌ها بالا می‌آیند تا روی دکمه‌های اجرا و دکمه‌های پنجره‌ها نیفتند */
 }
+
+/* ---------- تب آزمون‌ها ---------- */
+.t-views{display:flex;gap:4px;padding:4px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-m);margin-bottom:10px}
+.t-views button{flex:1;min-height:36px;border-radius:var(--r-s);font-size:var(--fs-s);color:var(--text2)}
+.t-views button.active{background:var(--surface);color:var(--primary-strong);font-weight:700;box-shadow:var(--shadow)}
+#tests-ui .t-lead{font-size:12.5px;color:var(--text2);line-height:1.8;margin:0 0 10px}
+#tests-ui .t-bar .t-sum{margin:0 4px}
+#tests-ui .t-line{display:flex;align-items:center;gap:6px}
+#tests-ui .tc-secret{font-size:12px;color:var(--text2);margin-bottom:8px}
+#tests-ui .t-more summary{cursor:pointer;font-size:12.5px;color:var(--text2);padding:6px 0}
+#tests-ui .t-step{margin-bottom:16px}#tests-ui .t-step h4{font-size:var(--fs-s);margin:0 0 8px}
+#tests-ui .t-step .form-row input,#tests-ui .t-step textarea{width:100%;box-sizing:border-box}
+#tests-ui .tcase.tc-mini{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;font-size:12.5px}
+#tests-ui .tc-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

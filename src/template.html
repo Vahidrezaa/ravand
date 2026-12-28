@@ -199,17 +199,19 @@
 
 <div id="draw">
   <header>
-    <button class="btn sm" id="d-close">→ بازگشت</button>
-    <button class="btn sm" id="d-pick">تمرین‌ها ▾</button>
-    <b id="d-title"></b>
+    <button class="btn sm" id="d-close" aria-label="بازگشت" title="بازگشت">→</button>
+    <button class="btn sm" id="d-pick" title="انتخاب تمرین یا رسم آزاد"><b id="d-title"></b><span aria-hidden="true">▾</span></button>
     <span class="spacer"></span>
-    <button class="btn sm" id="d-conv" title="قرارداد رسم"></button>
-    <button class="btn sm" id="d-loopstyle" title="سبک حلقه‌ها"></button>
-    <button class="btn sm ghost task-toggle" id="d-toggle"></button>
     <button class="btn sm" id="d-hint">راهنمایی</button>
-    <button class="btn sm primary" id="d-check">بررسی</button>
+    <button class="btn sm" id="d-check"></button>
+    <button class="btn sm" id="d-more" aria-label="تنظیمات رسم" title="تنظیمات رسم" aria-haspopup="true" aria-expanded="false">⋯</button>
+    <div id="d-menu" hidden>
+      <button class="btn sm" id="d-conv" title="قرارداد رسم"></button>
+      <button class="btn sm" id="d-loopstyle" title="سبک حلقه‌ها"></button>
+    </div>
   </header>
   <div id="d-task"></div>
+  <button class="task-toggle" id="d-toggle" type="button"></button>
   <div id="d-tabs"></div>
   <div id="d-stage">
     <div id="d-canvas"><svg id="d-svg" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"></svg></div>
@@ -276,7 +278,7 @@
         <button class="st-link" id="wc-sample"><span class="st-ic"><i data-ic="eye"></i></span><span><b>دیدن یک نمونه</b><small>ماکزیمم سه عدد</small></span></button>
       </section>
     </div>
-    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۵٫۲ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
+    <footer class="st-foot"><label><input type="checkbox" id="st-show"> نمایش صفحه‌ی شروع هنگام باز کردن برنامه</label><span class="st-ver">نسخه ۱٫۶٫۰ · <a href="#" id="wc-install" style="display:none;color:inherit"><i data-ic="download"></i> نصب برنامه</a><span id="wc-install-sep" style="display:none"> · </span><a href="#" id="wc-backup" style="color:inherit">پشتیبان‌گیری</a> · <a href="#" id="wc-update" style="color:inherit">بررسی به‌روزرسانی</a> · <a href="#" id="wc-about" style="color:inherit">درباره، راهنمای کامل و مجوز</a> · میانبر: Ctrl+Shift+H</span></footer>
   </div>
 </div>
 

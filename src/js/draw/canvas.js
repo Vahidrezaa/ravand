@@ -55,8 +55,10 @@ function drawZoom(k, cx, cy) {
 }
 function drawAll() {
   const ex = D.ex;
-  $("#d-title").textContent = ex ? `${ex.id} — ${ex.fx.title}` : "طراحی آزاد";
-  let task = "فلوچارت دلخواهت را بکش؛ «بررسی» قراردادها را کنترل می‌کند.";
+  $("#d-title").textContent = ex ? `${ex.id} — ${ex.fx.title}` : "رسم آزاد";
+  $("#draw").classList.toggle("free", !ex); // در رسم آزاد نه صورت سؤال هست نه راهنمایی
+  const chk = $("#d-check"); chk.textContent = ex ? "بررسی جواب" : "کنترل قواعد"; chk.classList.toggle("primary", !!ex);
+  let task = "";
   if (ex) {
     const t = exerciseTests(ex)[0];
     task = `<span class="d-page">${esc(ex.fx.page)}</span> ${esc(ex.text)}<div class="d-sample">${sampleHtml(t)}</div>`;

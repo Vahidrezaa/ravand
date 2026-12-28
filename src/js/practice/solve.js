@@ -134,7 +134,7 @@ const taskCollapsed = () => { try { return localStorage.getItem("fc.taskcol") ==
 function setTaskCollapsed(v) {
   try { localStorage.setItem("fc.taskcol", v ? "1" : "0"); } catch (e) {}
   document.body.classList.toggle("task-col", v);
-  $$(".task-toggle").forEach(b => { b.textContent = v ? "▾ صورت سؤال" : "▴ جمع کردن"; b.setAttribute("aria-expanded", String(!v)); });
+  $$(".task-toggle").forEach(b => { b.textContent = v ? "▾ نمایش صورت سؤال" : "▴ بستن صورت سؤال"; b.setAttribute("aria-expanded", String(!v)); });
 }
 function renderTaskbar() {
   const bar = $("#taskbar");
@@ -311,7 +311,9 @@ function initDraw() {
   canvas.addEventListener("pointercancel", ev => up(ev, false));
   canvas.addEventListener("wheel", ev => { ev.preventDefault(); const r = canvas.getBoundingClientRect(); drawZoom(Math.exp(-Math.max(-100, Math.min(100, ev.deltaY)) * .0018), ev.clientX - r.left, ev.clientY - r.top); }, { passive: false });
   const on = (id, fn) => { $(id).onclick = fn; };
-  on("#d-runbtn", startDrawRun); on("#d-close", closeDraw); on("#d-pick", exerciseMenu); on("#d-check", checkDrawing); on("#d-hint", drawHint); on("#d-undo", dundo); on("#d-del", ddelete);
+  on("#d-runbtn", startDrawRun); on("#d-close", closeDraw); on("#d-pick", exerciseMenu); on("#d-check", checkDrawing); on("#d-hint", drawHint);
+  on("#d-more", () => { const m = $("#d-menu"); m.hidden = !m.hidden; $("#d-more").setAttribute("aria-expanded", String(!m.hidden)); });
+  document.addEventListener("click", e => { if (!e.target.closest("#d-more")) { $("#d-menu").hidden = true; $("#d-more").setAttribute("aria-expanded", "false"); } }); on("#d-undo", dundo); on("#d-del", ddelete);
   on("#d-edit", () => { const n = dflow().nodes.find(x => x.id === D.sel); if (n) editDrawNode(n); });
   on("#d-fit", drawFit);
   on("#d-names", () => { D.names = !D.names; drawPalette(); drawState(); });

@@ -1,17 +1,18 @@
 import asyncio,json
 from playwright.async_api import async_playwright
 CODE="main {\n  decl int n, s\n  input(n)\n  s = 0\n  while (n > 0) {\n    s = s + n % 10\n    n = n / 10\n  }\n  output(s)\n}"
-async def op(pg):
-    if not await pg.evaluate('document.querySelector("#pr-box").open'): await pg.click('#pr-box summary')
+async def op(pg): await pg.click('[data-view=make]')
+async def run_view(pg): await pg.click('[data-view=run]')
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); ctx=await b.new_context(viewport={'width':1280,'height':900}); pg=await ctx.new_page()
         errs=[]; pg.on("pageerror",lambda e:errs.append(str(e))); pg.on("dialog",lambda d:d.accept())
         await pg.goto('file://__APP__'); await pg.evaluate('localStorage.clear();localStorage.setItem("fc.nostart","1")'); await pg.reload(); await pg.wait_for_timeout(500)
         await pg.evaluate('(c)=>openInTab("digsum",parseProgram(c))',CODE)
-        await pg.click('[data-pane=pane-tests]'); await pg.wait_for_timeout(200)
+        await pg.click('[data-pane=pane-tests]'); await pg.wait_for_timeout(200); await op(pg)
         await pg.fill('#pr-title','مجموع ارقام'); await pg.fill('#pr-stmt','عدد n را بخوان و مجموع ارقامش را چاپ کن.\n<img src=x onerror=window.__x=1>')
         # cases
+        await run_view(pg)
         for v in ['123','5','0']:
             await pg.click('[data-a=add]'); ins=await pg.query_selector_all('.tc-in'); await ins[-1].fill(v)
             fills=await pg.query_selector_all('[data-a=fill]'); await fills[-1].click()
@@ -41,7 +42,7 @@ async def main():
         print('pane visible', await r.is_visible('.pr-view'), (await r.inner_text('.pr-view'))[:80].replace('\n',' '))
         # student solves: paste the solution through ref
         print('ERRS',errs2); await r.click('[data-a=pr-ref]'); print('ERRS2',errs2); await r.wait_for_timeout(200); print('MODAL:',(await r.inner_text('#modal-body'))[:60].replace('\n',' '), await r.eval_on_selector_all('#modal-foot button','b=>b.map(x=>x.textContent)')); await r.click('#modal-foot button.primary'); await r.wait_for_timeout(400)
-        await r.click('[data-pane=pane-tests]'); await r.click('[data-a=runall]'); await r.wait_for_timeout(800)
+        await r.click('[data-pane=pane-tests]'); await run_view(r); await r.click('[data-a=runall]'); await r.wait_for_timeout(800)
         print('ref tab results', await r.inner_text('.t-sum') if await r.query_selector('.t-sum') else 'no sum (tests not in ref tab)')
         # file open
         await r.evaluate('(t)=>{const p=readProjectText("q.json",t);openInTab(p.name,p.prog,p.inputs,p.tests)}',json.dumps(fj))

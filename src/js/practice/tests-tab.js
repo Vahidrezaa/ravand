@@ -19,42 +19,50 @@ function caseResultHtml(c, r, stale) {
   }
   return (stale ? `<div style="color:var(--muted);margin-bottom:3px">نتیجهٔ قدیمی (برنامه یا آزمون عوض شده)</div>` : "") + h;
 }
+let testsView = "run", cmpOpen = false; // «آزمایش برنامه» و «ساخت سؤال» دو کار جدا هستند
+document.addEventListener("toggle", e => { if (e.target && e.target.id === "t-more") cmpOpen = e.target.open; }, true);
+const caseTitle = (c, i) => c.name || "آزمون " + faNum(i + 1);
 function renderTests() {
   const host = $("#tests-ui"); if (!host || !S.tests) return;
   const T = S.tests, res = S.testRes, stale = !!res && res.sig !== testsSig();
   const cnt = T.cases.length, done = res ? T.cases.filter(c => res.items[c.id]).length : 0, pass = res ? T.cases.filter(c => res.items[c.id] && res.items[c.id].status === "ok").length : 0;
-  let h = problemSectionHtml(T) + `<div class="t-bar"><button class="btn sm primary" data-a="runall">اجرای همه</button><button class="btn sm" data-a="add">＋ آزمون</button><button class="btn sm" data-a="addcur">＋ از ورودی‌های فعلی</button></div>`;
-  if (res && cnt) h += `<div class="t-sum ${stale ? "" : pass === cnt ? "good" : "bad"}">${stale ? "نتیجهٔ قدیمی: " : ""}${faNum(pass)} از ${faNum(cnt)} آزمون قبول شد${done < cnt ? " (" + faNum(cnt - done) + " اجرا نشده)" : ""}</div>`;
-  h += `<div class="t-opts"><span>مقایسه:</span><div class="seg" id="t-cmp"><button data-v="exact" class="${T.cmp === "exact" ? "active" : ""}">دقیق</button><button data-v="float" class="${T.cmp === "float" ? "active" : ""}">اعشاری</button><button data-v="unordered" class="${T.cmp === "unordered" ? "active" : ""}">بدون ترتیب خطوط</button></div>`
-    + (T.cmp === "float" ? `<label>تلورانس <input type="text" id="t-tol" value="${T.tol}" inputmode="decimal"></label>` : "")
-    + `<label style="display:flex;align-items:center;gap:4px"><input type="checkbox" id="t-ci" ${T.ci ? "checked" : ""}> بزرگ/کوچکیِ حروف مهم نباشد</label>`
-    + `<label>سقف گام <input type="number" id="t-lim" min="100" max="${TEST_MAX.limit}" placeholder="${faNum(TEST_MAX.defLimit)}" value="${T.limit || ""}"></label></div>`;
-  if (!cnt) h += `<div class="t-empty">هنوز آزمونی نداری. هر آزمون یک ورودی و خروجیِ مورد انتظار است؛ برنامه را روی همهٔ آن‌ها اجرا می‌کنم و قبول یا رد را نشان می‌دهم.<br>سریع‌ترین راه: ورودی‌ها را در تب «خروجی» بنویس و «＋ از ورودی‌های فعلی» را بزن؛ خروجی از برنامهٔ فعلی ساخته می‌شود و می‌توانی اصلاحش کنی.</div>`;
-  T.cases.forEach((c, i) => {
-    const r = res && res.items[c.id];
-    h += `<div class="tcase ${r && !stale ? (r.status === "ok" ? "ok" : "bad") : ""}" data-i="${i}">
-      <div class="tc-head"><input class="tc-name fa" placeholder="آزمون ${faNum(i + 1)}" value="${attr(c.name)}" aria-label="نام آزمون"><label style="font-size:11px;display:flex;align-items:center;gap:3px"><input type="checkbox" class="tc-hid" ${c.hidden ? "checked" : ""}> پنهان</label><button class="btn sm ghost" data-a="del" aria-label="حذف آزمون">حذف</button></div>
-      <div class="tc-row"><label>ورودی‌ها (با فاصله، به‌ترتیب مصرف)</label><input class="tc-in" value="${attr(c.inputs.join(" "))}" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
-      <div class="tc-row"><label>خروجی مورد انتظار</label><textarea class="tc-exp" spellcheck="false">${esc(c.expected)}</textarea></div>
-      <div class="tc-acts"><button class="btn sm" data-a="fill">خروجی را از برنامهٔ من بساز</button><button class="btn sm" data-a="run">اجرا</button></div>
-      <div class="tc-res">${caseResultHtml(c, r, stale)}</div></div>`;
-  });
-  host.innerHTML = h;
+  const tabBtn = (v, t) => `<button data-view="${v}" class="${testsView === v ? "active" : ""}" aria-pressed="${testsView === v}">${t}</button>`;
+  host.innerHTML = `<div class="t-views">${tabBtn("run", "آزمایش برنامه")}${tabBtn("make", "ساخت سؤال")}</div>` + (testsView === "make" ? makeViewHtml(T) : runViewHtml(T, res, stale, cnt, done, pass));
   const tab = $("[data-pane=pane-tests]"); if (tab) tab.textContent = cnt ? "آزمون‌ها (" + faNum(cnt) + ")" : "آزمون‌ها";
   const mt = $("[data-mp=tests]"); if (mt) mt.classList.toggle("has-err", !!res && !stale && pass < cnt);
 }
-let prOpen = null; // باز یا بسته‌ماندنِ بخش «طرح سؤال» بعد از هر بازسازی
-document.addEventListener("toggle", e => { if (e.target && e.target.id === "pr-box") prOpen = e.target.open; }, true);
-function problemSectionHtml(T) {
-  const has = !!(T.statement || T.title);
-  if (prOpen === null && !has) prOpen = true;
-  return `${T.statement ? `<div class="pr-view">${T.title ? `<div class="pr-title">${esc(T.title)}</div>` : ""}<div class="pr-stmt">${esc(T.statement)}</div>${T.ref ? `<button class="btn sm" data-a="pr-ref">نمایش حلِ نمونه</button>` : ""}</div>` : ""}
-  <details class="pr-box" id="pr-box" ${(prOpen === null ? !has : prOpen) ? "open" : ""}><summary>${has ? "ویرایش سؤال و اشتراک" : "طرح سؤال (برای اشتراک با دیگران)"}</summary>
-    <div class="form-row"><label>عنوان سؤال</label><input id="pr-title" class="fa" maxlength="${TEST_MAX.title}" value="${attr(T.title)}" placeholder="مثلاً: مجموع ارقام" autocomplete="off"></div>
-    <div class="form-row"><label>صورت مسئله (متن ساده؛ فقط به‌صورت متن نشان داده می‌شود)</label><textarea id="pr-stmt" class="fa" rows="5" maxlength="${TEST_MAX.statement}" placeholder="عددی را بخوان و ... چاپ کن.">${esc(T.statement)}</textarea></div>
-    <div class="pr-acts"><button class="btn sm" data-a="pr-link">لینک سؤال</button><button class="btn sm" data-a="pr-file">فایل سؤال</button><button class="btn sm" data-a="pr-rand">ساخت آزمون تصادفی</button><button class="btn sm" data-a="pr-valid">اعتبارسنجی با حل من</button></div>
-    <p class="hint" style="margin:6px 0 0">سؤال = عنوان + صورت مسئله + آزمون‌های همین تب. برنامه‌ی فعلی‌ات همراهش نمی‌رود (مگر موقع اشتراک خودت بخواهی). خروجیِ مورد انتظار را با «خروجی را از برنامه‌ی من بساز» از حل خودت پر کن.</p>
-  </details>`;
+function runViewHtml(T, res, stale, cnt, done, pass) {
+  let h = T.statement ? `<div class="pr-view">${T.title ? `<div class="pr-title">${esc(T.title)}</div>` : ""}<div class="pr-stmt">${esc(T.statement)}</div>${T.ref ? `<button class="btn sm" data-a="pr-ref">نمایش حلِ نمونه</button>` : ""}</div>` : "";
+  h += `<p class="t-lead">${cnt ? "برنامه با ورودیِ هر آزمون اجرا و خروجی‌اش مقایسه می‌شود." : "یک ورودی و خروجیِ درستش را ثبت کنید تا برنامه خودکار سنجیده شود."}</p>`;
+  if (cnt) h += `<div class="t-bar"><button class="btn sm primary" data-a="runall">▶ اجرای همه</button>${res && done ? `<span class="t-sum ${stale ? "" : pass === cnt ? "good" : "bad"}">${stale ? "نتیجهٔ قدیمی: " : ""}${faNum(pass)} از ${faNum(cnt)} قبول${done < cnt ? " (" + faNum(cnt - done) + " اجرا نشده)" : ""}</span>` : ""}</div>`;
+  T.cases.forEach((c, i) => {
+    const r = res && res.items[c.id];
+    h += `<div class="tcase ${r && !stale ? (r.status === "ok" ? "ok" : "bad") : ""}" data-i="${i}">
+      <div class="tc-head"><input class="tc-name fa" placeholder="آزمون ${faNum(i + 1)}" value="${attr(c.name)}" aria-label="نام آزمون"><button class="btn sm ghost" data-a="del" aria-label="حذف آزمون" title="حذف">✕</button></div>`
+      + (c.hidden ? `<div class="tc-secret">ورودی و خروجیِ این آزمون پنهان است.</div>
+      <div class="tc-acts"><button class="btn sm" data-a="run">اجرا</button></div>`
+      : `<div class="tc-row"><label>ورودی</label><input class="tc-in" value="${attr(c.inputs.join(" "))}" placeholder="3 4" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+      <div class="tc-row"><label>خروجی درست</label><textarea class="tc-exp" rows="2" spellcheck="false">${esc(c.expected)}</textarea></div>
+      <div class="tc-acts"><button class="btn sm" data-a="run">اجرا</button><button class="btn sm ghost" data-a="fill" title="خروجیِ برنامهٔ فعلی را در «خروجی درست» می‌نویسد">پر کردن خروجی از برنامه</button></div>`)
+      + `<div class="tc-res">${caseResultHtml(c, r, stale)}</div></div>`;
+  });
+  h += `<div class="t-bar"><button class="btn sm${cnt ? "" : " primary"}" data-a="add">＋ آزمون</button><button class="btn sm" data-a="addcur" title="آزمون از ورودی‌های تب «خروجی» و خروجیِ برنامه">＋ از ورودی‌های فعلی</button></div>`;
+  if (cnt) h += `<details class="t-more" id="t-more" ${cmpOpen ? "open" : ""}><summary>تنظیمات مقایسه</summary><div class="t-opts"><div class="seg" id="t-cmp"><button data-v="exact" class="${T.cmp === "exact" ? "active" : ""}">دقیق</button><button data-v="float" class="${T.cmp === "float" ? "active" : ""}">اعشاری</button><button data-v="unordered" class="${T.cmp === "unordered" ? "active" : ""}">بدون ترتیب خطوط</button></div>`
+    + (T.cmp === "float" ? `<label>تلورانس <input type="text" id="t-tol" value="${T.tol}" inputmode="decimal"></label>` : "")
+    + `<label class="t-line"><input type="checkbox" id="t-ci" ${T.ci ? "checked" : ""}> بزرگ و کوچکیِ حروف مهم نباشد</label>`
+    + `<label>سقف گام <input type="number" id="t-lim" min="100" max="${TEST_MAX.limit}" placeholder="${faNum(TEST_MAX.defLimit)}" value="${T.limit || ""}"></label></div></details>`;
+  return h;
+}
+function makeViewHtml(T) {
+  const list = T.cases.map((c, i) => `<div class="tcase tc-mini" data-i="${i}"><span class="tc-label">${esc(caseTitle(c, i))} <code dir="ltr">${esc(c.inputs.join(" ").slice(0, 30))}</code></span><label class="t-line"><input type="checkbox" class="tc-hid" ${c.hidden ? "checked" : ""}> پنهان</label></div>`).join("");
+  return `<p class="t-lead">سؤالی بسازید و برای دیگران بفرستید تا آن را حل کنند. برنامهٔ شما همراهش نمی‌رود.</p>
+  <div class="t-step"><h4>۱. صورت سؤال</h4>
+    <div class="form-row"><label>عنوان</label><input id="pr-title" class="fa" maxlength="${TEST_MAX.title}" value="${attr(T.title)}" placeholder="مثلاً: مجموع ارقام" autocomplete="off"></div>
+    <div class="form-row"><label>متن</label><textarea id="pr-stmt" class="fa" rows="4" maxlength="${TEST_MAX.statement}" placeholder="عددی را بخوان و ... چاپ کن.">${esc(T.statement)}</textarea></div></div>
+  <div class="t-step"><h4>۲. آزمون‌ها (${faNum(T.cases.length)})</h4>
+    ${list || `<div class="t-empty">آزمون‌ها را در «آزمایش برنامه» اضافه کنید.</div>`}
+    <div class="pr-acts"><button class="btn sm" data-a="pr-rand">ساخت آزمون تصادفی</button><button class="btn sm" data-a="pr-valid">بررسی آزمون‌ها با حل من</button></div></div>
+  <div class="t-step"><h4>۳. ارسال</h4><div class="pr-acts"><button class="btn sm primary" data-a="pr-link">لینک سؤال</button><button class="btn sm" data-a="pr-file">فایل سؤال</button></div></div>`;
 }
 function addCase(c) { S.tests.cases.push(Object.assign({ id: "c" + Math.random().toString(36).slice(2, 8), name: "", inputs: [], expected: "", hidden: false }, c)); }
 function fillCase(c) { // خروجیِ برنامهٔ فعلی را برای ورودی‌های آزمون می‌سازد
@@ -81,7 +89,8 @@ async function runTests(only) {
 (() => {
   const root = () => $("#tests-ui");
   document.addEventListener("click", ev => {
-    const b = ev.target.closest && ev.target.closest("#tests-ui [data-a], #tests-ui #t-cmp button"); if (!b || !root().contains(b)) return;
+    const b = ev.target.closest && ev.target.closest("#tests-ui [data-a], #tests-ui [data-view], #tests-ui #t-cmp button"); if (!b || !root().contains(b)) return;
+    if (b.dataset.view) { testsView = b.dataset.view; return renderTests(); }
     const T = S.tests, card = b.closest(".tcase"), c = card ? T.cases[+card.dataset.i] : null;
     if (b.parentElement.id === "t-cmp") { T.cmp = b.dataset.v; renderTests(); testsSave(); return; }
     const a = b.dataset.a;

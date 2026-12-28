@@ -37,7 +37,7 @@
 .conv-form input[type=checkbox]{width:18px;height:18px;min-height:0;flex:none}
 @media (max-width:600px){.conv-live{flex-basis:100%;max-height:27vh;top:-10px}}
 #draw.running #d-tools,#draw.running #d-palette,#draw.running #d-hintline,#draw.running #d-tabs .x,#draw.running #d-tabs>.btn{display:none}
-#draw.running #d-task,#draw.running #d-toggle{display:none}
+#draw.running #d-task,#draw.running #d-toggle,#draw.running #d-check,#draw.running #d-hint{display:none}
 .d-tbl th{font-family:var(--sans)}
 #d-runp{display:none;position:absolute;left:0;right:0;bottom:0;max-height:58%;overflow:auto;background:var(--surface);border-top:2px solid var(--accent);padding:8px var(--sp3);padding-bottom:max(8px,env(safe-area-inset-bottom));font-size:var(--fs-s)}
 #draw.running #d-runp{display:block}

@@ -20,7 +20,7 @@ async def main():
         print('summary',await pg.inner_text('.t-sum'))
         print('res2',await pg.inner_text('.tcase >> nth=1 >> .tc-res'))
         # hidden
-        await pg.check('.tcase >> nth=1 >> .tc-hid'); await pg.wait_for_timeout(100)
+        await pg.click('[data-view=make]'); await pg.check('.tcase >> nth=1 >> .tc-hid'); await pg.click('[data-view=run]'); await pg.wait_for_timeout(100)
         print('hidden res',await pg.inner_text('.tcase >> nth=1 >> .tc-res'))
         # limit + loop program
         await pg.evaluate('(c)=>{S.tests.limit=100;S.tests.cases.push({id:"x1",name:"",inputs:["5"],expected:"1",hidden:false});renderTests()}')
