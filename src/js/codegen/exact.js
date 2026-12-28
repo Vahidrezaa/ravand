@@ -279,7 +279,7 @@ function genCode0(prog, lang, opt) {
   let cur = { ret: "int" };
   const loopPre = []; // کاری که پیش از continue لازم است (وقتی حلقه به while تبدیل شده)
   const protos = [], fnLines = [];
-  const paramList = f => f.params.map(p => p.isArr ? `${p.type === "int" ? INT : REAL} ${ID(p.name)}[]` : `${p.type === "int" ? INT : REAL} ${ID(p.name)}`).join(", ");
+  const paramList = f => f.params.map(p => p.isArr ? `${p.type === "int" ? INT : REAL} ${ID(p.name)}[${p.len || ""}]` : `${p.type === "int" ? INT : REAL} ${ID(p.name)}`).join(", ");
   for (const f of prog.funcs) {
     collect(f); cur = f; lines.length = 0;
     const rt = f.ret === "void" ? "void" : (f.ret === "int" ? INT : REAL);

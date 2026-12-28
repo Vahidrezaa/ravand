@@ -228,12 +228,12 @@ function renderTabs() {
   tabs.appendChild(add);
 }
 function funcDialog(f) {
-  const params = f ? f.params.map(p => p.type + " " + p.name + (p.isArr ? "[]" : "")).join(", ") : "";
+  const params = f ? f.params.map(paramText).join(", ") : "";
   openModal(f ? "ویرایش تابع" : "زیرفلوچارت جدید", `
     <div class="form-row"><label>نام تابع</label><input id="fn-name" value="${attr(f ? f.name : "")}" placeholder="MyPower" spellcheck="false" autocapitalize="off"></div>
     <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="fn-ret">${["void", "int", "real"].map(r => `<option value="${r}" ${f && f.ret === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
-    <div class="form-row"><label>پارامترها</label><input id="fn-params" value="${attr(params)}" placeholder="int a, int A[], int N" spellcheck="false" autocapitalize="off">
-      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ A[]، در فراخوانی فقط A).</div></div></div>`,
+    <div class="form-row"><label>پارامترها</label><input id="fn-params" value="${attr(params)}" placeholder="int a, int A[100], int N" spellcheck="false" autocapitalize="off">
+      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ با طول ثابت، مثل A[100]؛ در فراخوانی فقط A).</div></div></div>`,
     [{ label: f ? "ذخیره" : "افزودن", primary: true, fn: () => {
       try {
         const name = $("#fn-name").value.trim(), ret = $("#fn-ret").value;

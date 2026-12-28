@@ -3,7 +3,7 @@
 const CONV_COURSE = {
   id: "course", name: "درس (پیش‌فرض)", short: "درس",
   about: "قرارداد درس مبانی کامپیوتر: همان شکل‌ها و قواعدی که تا حالا داشتی.", mergeDot: true, oldLoops: true,
-  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "error", syntax: "error", jumps: "error" },
+  rules: { merge: "error", singleEnd: "error", structured: "error", declFirst: "error", callShape: "error", unreachable: "error", doWhile: "error", syntax: "error", jumps: "error", arrSize: "error" },
   shapes: { start: "ellipse", end: "ellipse", return: "ellipse", process: "rect", declare: "declare", call: "call", input: "card", output: "slant", decision: "diamond", for: "forTri", while: "pentagon" },
   labels: { t: "True", f: "False" },
   colors: {
@@ -16,7 +16,7 @@ const CONV_ISO = {
   about: "شروع و پایان بیضیِ کشیده، ورودی و خروجی متوازی‌الاضلاع، حلقه‌ی while با لوزی، for با شش‌ضلعی، برچسب بله/خیر و بدون دایره‌ی اتصال.",
   shapes: { start: "stadium", end: "stadium", return: "stadium", process: "rect", declare: "rect", call: "call", input: "slant", output: "slant", decision: "diamond", for: "hexagon", while: "diamond" },
   labels: { t: "بله", f: "خیر" }, mergeDot: false, loopJoin: true, oldLoops: false,
-  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off" },
+  rules: { merge: "off", singleEnd: "warn", structured: "warn", declFirst: "warn", callShape: "warn", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off", arrSize: "warn" },
   colors: CONV_COURSE.colors,
   icons: { start: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">start</text>`,
     end: `<rect x="3" y="4" width="28" height="12" rx="6"/><text x="17" y="12.6" font-size="7" text-anchor="middle" stroke="none" fill="currentColor">end</text>`,
@@ -27,7 +27,7 @@ const CONV_ISO = {
 const CONV_FREE = { ...CONV_COURSE,
   id: "free", name: "آزاد", short: "آزاد", oldLoops: false,
   about: "شکل‌های درس؛ در رسم آزاد هر مسیرکشی که قابل اجرا باشد پذیرفته می‌شود.",
-  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off" },
+  rules: { merge: "off", singleEnd: "off", structured: "off", declFirst: "off", callShape: "off", unreachable: "warn", doWhile: "off", syntax: "off", jumps: "off", arrSize: "off" },
 };
 const CONV_LIST = [CONV_COURSE, CONV_ISO, CONV_FREE];
 let CONV = CONV_COURSE;
@@ -60,7 +60,7 @@ const CONV_ALLOWED = {
   input: ["card", "slant", "rect"], output: ["slant", "card", "rect"], decision: ["diamond", "hexagon"], for: ["forTri", "hexagon"], while: ["pentagon", "diamond", "hexagon"],
 };
 const SHAPE_NAME = { ellipse: "بیضی / دایره", stadium: "بیضیِ کشیده", rect: "مستطیل", declare: "مستطیل با خط بالا", call: "مستطیل دوخطی", card: "کارتِ گوشه‌بریده", slant: "متوازی‌الاضلاع", diamond: "لوزی", hexagon: "شش‌ضلعی", forTri: "مستطیل و مثلث", pentagon: "پنج‌ضلعی" };
-const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while", syntax: "i++، i-- و else if", jumps: "break، continue و return زودهنگام" };
+const RULE_NAME = { merge: "چند فلش مستقیم به یک شکل", singleEnd: "بیش از یک end یا return", structured: "نداشتن ساختار if و حلقه", declFirst: "تعریف متغیر بعد از دستورها", callShape: "فراخوانی در شکل نامناسب", unreachable: "شکلِ دور از دسترس", doWhile: "استفاده از do-while", syntax: "\u2066i++\u2069، \u2066i--\u2069 و \u2066else if\u2069", jumps: "break، continue و return زودهنگام", arrSize: "آرایه‌ی بدون طول در سربرگ تابع" };
 const LEVEL_NAME = { error: "خطا", warn: "هشدار", off: "آزاد" };
 const SHAPE_ICON = {
   ellipse: `<ellipse cx="17" cy="10" rx="13" ry="8"/>`, stadium: `<rect x="3" y="4" width="28" height="12" rx="6"/>`, rect: `<rect x="4" y="3" width="26" height="14"/>`,

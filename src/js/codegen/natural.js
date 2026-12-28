@@ -403,7 +403,7 @@ function genNat(prog, lang, opt) {
   const loopPre = [];
   const protoItems = [], fnLines = [];
   let needProto = false;
-  const paramList = f => f.params.map(p => p.isArr ? `${tIdx(p.type)} ${ID(p.name)}[]` : `${tIdx(p.type)} ${ID(p.name)}`).join(", ");
+  const paramList = f => f.params.map(p => p.isArr ? `${tIdx(p.type)} ${ID(p.name)}[${p.len || ""}]` : `${tIdx(p.type)} ${ID(p.name)}`).join(", ");
   prog.funcs.forEach((f, fi) => {
     collect(f); cur = f; lines.length = 0; curCalls = new Set();
     const rt = f.ret === "void" ? "void" : tIdx(f.ret);

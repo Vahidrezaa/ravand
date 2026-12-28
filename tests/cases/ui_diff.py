@@ -15,7 +15,7 @@ CASES = [
  ("mod0","main {\n output(5 % 0)\n}",[]),
  ("ovf","main {\n decl int a, i\n a = 2\n for (i = 0; i < 2000; i = i + 1) {\n  a = a * a\n }\n output(a)\n}",[]),
  ("func","func int fact(int n) {\n decl int r\n if (n <= 1) {\n  r = 1\n } else {\n  r = n * fact(n - 1)\n }\n return r\n}\nmain {\n decl int n\n input(n)\n output(fact(n), fact(3) + fact(4))\n}",["6"]),
- ("arrparam","func void fill(int B[], int n) {\n decl int i\n for (i = 0; i < n; i = i + 1) {\n  B[i] = i * i\n }\n return\n}\nfunc real avg(int B[], int n) {\n decl int i\n decl real s\n s = 0\n for (i = 0; i < n; i = i + 1) {\n  s = s + B[i]\n }\n return s / n\n}\nmain {\n decl int A[4]\n fill(A, 4)\n output(A[3], avg(A, 4))\n}",[]),
+ ("arrparam","func void fill(int B[10], int n) {\n decl int i\n for (i = 0; i < n; i = i + 1) {\n  B[i] = i * i\n }\n return\n}\nfunc real avg(int B[10], int n) {\n decl int i\n decl real s\n s = 0\n for (i = 0; i < n; i = i + 1) {\n  s = s + B[i]\n }\n return s / n\n}\nmain {\n decl int A[4]\n fill(A, 4)\n output(A[3], avg(A, 4))\n}",[]),
  ("intparamcoerce","func real half(real x) {\n return x / 2\n}\nfunc int tw(int x) {\n return x * 2\n}\nmain {\n output(half(5), tw(2.9), half(tw(3)))\n}",[]),
  ("builtins","main {\n output(sqrt(16), abs(-3), ceil(2.1), round(2.5), min(3, 1), max(2, 9.5), sqrt(2))\n}",[]),
  ("strout","main {\n decl int a\n a = 3\n output(\"a=\", a)\n output(\"\")\n output(\"x\", a + 1)\n}",[]),

@@ -65,7 +65,7 @@ function staticCheck(prog, opt) {
   const free = !!(opt && opt.free); // برای رسمِ آزاد: جای تعریف و return و بدنه‌ی حلقه بررسی نمی‌شود
   const errs = [], funcs = new Map(), seen = new Set();
   const base = opt && opt.rules || CONV.rules;
-  const rules = free ? { declFirst: "off", doWhile: base.doWhile, syntax: base.syntax, jumps: base.jumps } : base;
+  const rules = free ? { declFirst: "off", doWhile: base.doWhile, syntax: base.syntax, jumps: base.jumps, arrSize: base.arrSize } : base;
   const J = rules.jumps === "off";
   for (const f of prog.funcs) {
     if (seen.has(f.name)) errs.push({ level: "error", flow: f.name, msg: `تابع «${f.name}» بیش از یک بار تعریف شده است.` });
@@ -81,6 +81,8 @@ function staticCheck(prog, opt) {
       vars.add(name);
     };
     f.params.forEach(p => { declare(p.name, null); info.set(p.name, { arr: !!p.isArr, type: p.type, len: null, param: true }); });
+    for (const p of f.params) if (p.isArr && !p.len && rules.arrSize !== "off")
+      errs.push({ level: rules.arrSize === "error" ? "error" : "warning", flow: f.name, msg: `${f.name}: طول آرایه‌ی «${p.name}» در سربرگ تابع مشخص نیست؛ بنویس ${p.type} ${p.name}[100] (یا هر عدد ثابت دیگر).` });
     const note = v => info.set(v.name, { arr: v.arrLen != null, type: v.type, len: v.arrLen });
     /* آرگومانِ تابع: آرایه فقط با نامِ خالی‌اش می‌رود؛ پارامترِ عددی کلِ آرایه نمی‌گیرد */
     const argument = (arg, p, fn, stmt) => {
@@ -90,7 +92,7 @@ function staticCheck(prog, opt) {
         if ((arg.k === "var" || arg.k === "index") && !d) return visit(arg, stmt, true); // تعریف‌نشده
         if (arg.k === "index" && d.arr) return add("error", stmt, `برای دادنِ کل آرایه به «${fn}» فقط نامش را بنویس: ${arg.name} (نه ${arg.text}، که یعنی فقط یک خانه).`);
         add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» آرایه است؛ اینجا باید نامِ یک آرایه‌ی ${p.type} بنویسی، نه ${arg.text || "عدد"}.`);
-      } else if (arg.k === "var" && d && d.arr) add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» یک عدد است، ولی «${arg.name}» کل آرایه است. یک خانه بده (مثل ${arg.name}[i])؛ اگر باید کل آرایه برود، در سربرگ تابع بنویس ${d.type} ${p.name}[].`);
+      } else if (arg.k === "var" && d && d.arr) add("error", stmt, `پارامتر «${p.name}» تابع «${fn}» یک عدد است، ولی «${arg.name}» کل آرایه است. یک خانه بده (مثل ${arg.name}[i])؛ اگر باید کل آرایه برود، در سربرگ تابع بنویس ${d.type} ${p.name}[${d.len || 100}].`);
       else visit(arg, stmt, true);
     };
     const visit = (e, stmt, asValue) => {
@@ -98,7 +100,7 @@ function staticCheck(prog, opt) {
       if ((e.k === "var" || e.k === "index") && !vars.has(e.name)) add("error", stmt, `متغیر «${e.name}» تعریف نشده است.`);
       const d = (e.k === "var" || e.k === "index") && info.get(e.name);
       if (d && e.k === "var" && d.arr) add("error", stmt, `«${e.name}» آرایه است؛ باید خانه‌اش را مشخص کنی، مثل ${e.name}[0] یا ${e.name}[i].`);
-      if (d && e.k === "index" && !d.arr) add("error", stmt, `«${e.name}» آرایه نیست و [ ] نمی‌گیرد.` + (d.param ? ` اگر باید آرایه باشد، در سربرگ تابع بنویس ${d.type} ${e.name}[].` : ""));
+      if (d && e.k === "index" && !d.arr) add("error", stmt, `«${e.name}» آرایه نیست و [ ] نمی‌گیرد.` + (d.param ? ` اگر باید آرایه باشد، در سربرگ تابع بنویس ${d.type} ${e.name}[100].` : ""));
       if (d && e.k === "index" && d.len > 0 && e.idx.k === "num" && Number.isInteger(e.idx.v) && e.idx.v >= d.len) add("error", stmt, `خانه‌ی ${e.name}[${e.idx.v}] وجود ندارد: خانه‌های «${e.name}» از 0 تا ${d.len - 1} هستند.`);
       if (e.k === "assign" && asValue) add("error", stmt, "انتساب داخل عبارت مجاز نیست.");
       if (e.k === "call") {

@@ -94,7 +94,7 @@ function parseExpr(src) {
       }
       if (peek().t === "op" && peek().v === "[") {
         p++;
-        if (peek().t === "op" && peek().v === "]") throw err(`«${t.v}[]» فقط در سربرگِ تابع می‌آید. برای کل آرایه فقط «${t.v}» را بنویس و برای یک خانه ${t.v}[i].`, peek());
+        if (peek().t === "op" && peek().v === "]") throw err(`«${t.v}[]» اینجا درست نیست. برای کل آرایه فقط «${t.v}» را بنویس و برای یک خانه ${t.v}[i].`, peek());
         const idx = expr();
         expect("]");
         const endPos = p < toks.length ? toks[p].pos : src.length;
@@ -236,17 +236,20 @@ function nameProblem(n) {
   if (RESERVED.has(n)) return "«" + n + "» کلمه‌ی رزروشده است و نمی‌تواند نام باشد.";
   return "";
 }
+/* پارامتر آرایه: len طولِ نوشته‌شده در سربرگ است (null یعنی [] خالی؛ مجاز بودنش را «بررسی» طبق قرارداد می‌سنجد) */
+const paramText = p => p.type + " " + p.name + (p.isArr ? "[" + (p.len || "") + "]" : "");
 function parseParamList(s) {
   const params = [];
   s = s.trim();
   if (!s) return params;
   for (const part of splitTopLevel(s, ",")) {
-    const t = part.trim();
-    const m = t.match(/^(int|real)\s+([A-Za-z_]\w*)(\s*\[\s*\])?$/);
-    if (!m && /^(int|real)\s+[A-Za-z_]\w*\s*\[[^\]]+\]$/.test(t)) throw new ParseError("پارامتر «" + t + "» معتبر نیست: در سربرگِ تابع اندازه‌ی آرایه نوشته نمی‌شود؛ بنویس " + t.replace(/\[.*\]/, "[]") + ".", 0);
-    if (!m) { const why = nameProblem(((t.match(/^(?:int|real)\s+([^\s\[]+)/) || [])[1]) || ""); throw new ParseError("پارامتر «" + t + "» معتبر نیست" + (why ? ": " + why : ".") , 0); }
-    if (RESERVED.has(m[2])) throw new ParseError("پارامتر «" + t + "» معتبر نیست: " + nameProblem(m[2]), 0);
-    params.push({ type: m[1], name: m[2], isArr: !!m[3] });
+    const t = part.trim(), bad = why => new ParseError("پارامتر «" + t + "» معتبر نیست" + (why ? ": " + why : "."), 0);
+    const m = t.match(/^(int|real)\s+([A-Za-z_]\w*)(?:\s*\[\s*([^\[\]]*?)\s*\])?$/);
+    if (!m) throw bad(nameProblem(((t.match(/^(?:int|real)\s+([^\s\[]+)/) || [])[1]) || ""));
+    if (RESERVED.has(m[2])) throw bad(nameProblem(m[2]));
+    const isArr = m[3] !== undefined, len = m[3] ? Number(m[3]) : null;
+    if (m[3] && !(/^\d+$/.test(m[3]) && len >= 1 && len <= 100000)) throw bad("طول آرایه باید یک عدد ثابت از 1 تا 100000 باشد، مثل " + m[2] + "[100] (متغیر مجاز نیست).");
+    params.push({ type: m[1], name: m[2], isArr, len });
   }
   return params;
 }

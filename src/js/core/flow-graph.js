@@ -39,7 +39,7 @@ function stmtType(s, names) {
   return "process";
 }
 function funcHeader(f) {
-  return f.name + "(" + f.params.map(p => p.type + " " + p.name + (p.isArr ? "[]" : "")).join(", ") + ")";
+  return f.name + "(" + f.params.map(paramText).join(", ") + ")";
 }
 /* body without the closing return of a subflow (drawn as the terminal node) */
 function splitReturn(body, isMain) {

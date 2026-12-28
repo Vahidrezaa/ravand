@@ -888,7 +888,7 @@ const FIXTURES = [
   "id": "E53",
   "page": "ص۱۲۴",
   "title": "ادغام دو آرایه مرتب (تابعی)",
-  "code": "func void merge(int A[], int N, int B[], int M, int C[]) {\n  decl int i, j, k\n  i = 0\n  j = 0\n  for (k = 0; k < N + M; k = k + 1) {\n    if (j >= M) {\n      C[k] = A[i]\n      i = i + 1\n    } else {\n      if (i >= N) {\n        C[k] = B[j]\n        j = j + 1\n      } else {\n        if (A[i] <= B[j]) {\n          C[k] = A[i]\n          i = i + 1\n        } else {\n          C[k] = B[j]\n          j = j + 1\n        }\n      }\n    }\n  }\n  return\n}\nmain {\n  decl int A[100], B[100], C[200]\n  decl int N, M, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(A[i])\n  }\n  input(M)\n  for (i = 0; i < M; i = i + 1) {\n    input(B[i])\n  }\n  call merge(A, N, B, M, C)\n  for (i = 0; i < N + M; i = i + 1) {\n    output(C[i])\n  }\n}",
+  "code": "func void merge(int A[100], int N, int B[100], int M, int C[200]) {\n  decl int i, j, k\n  i = 0\n  j = 0\n  for (k = 0; k < N + M; k = k + 1) {\n    if (j >= M) {\n      C[k] = A[i]\n      i = i + 1\n    } else {\n      if (i >= N) {\n        C[k] = B[j]\n        j = j + 1\n      } else {\n        if (A[i] <= B[j]) {\n          C[k] = A[i]\n          i = i + 1\n        } else {\n          C[k] = B[j]\n          j = j + 1\n        }\n      }\n    }\n  }\n  return\n}\nmain {\n  decl int A[100], B[100], C[200]\n  decl int N, M, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(A[i])\n  }\n  input(M)\n  for (i = 0; i < M; i = i + 1) {\n    input(B[i])\n  }\n  call merge(A, N, B, M, C)\n  for (i = 0; i < N + M; i = i + 1) {\n    output(C[i])\n  }\n}",
   "tests": [
    "3 1 4 9 4 2 3 10 11 => \"1 2 3 4 9 10 11\"",
    "0 2 5 6 => \"5 6\""
@@ -898,7 +898,7 @@ const FIXTURES = [
   "id": "E54",
   "page": "ص۱۳۳",
   "title": "کمینه آرایه (تابع)",
-  "code": "func real minimum(real Nums[], int N) {\n  decl real m\n  decl int i\n  m = Nums[0]\n  for (i = 1; i < N; i = i + 1) {\n    if (Nums[i] < m) {\n      m = Nums[i]\n    }\n  }\n  return(m)\n}\nmain {\n  decl real Nums[100]\n  decl real m\n  decl int N, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(Nums[i])\n  }\n  m = minimum(Nums, N)\n  output(m)\n}",
+  "code": "func real minimum(real Nums[100], int N) {\n  decl real m\n  decl int i\n  m = Nums[0]\n  for (i = 1; i < N; i = i + 1) {\n    if (Nums[i] < m) {\n      m = Nums[i]\n    }\n  }\n  return(m)\n}\nmain {\n  decl real Nums[100]\n  decl real m\n  decl int N, i\n  input(N)\n  for (i = 0; i < N; i = i + 1) {\n    input(Nums[i])\n  }\n  m = minimum(Nums, N)\n  output(m)\n}",
   "tests": [
    "4 5 -2.5 9 0 => \"-2.5\""
   ]
@@ -907,7 +907,7 @@ const FIXTURES = [
   "id": "E55",
   "page": "ص۱۳۴",
   "title": "تابع linearSearch و برنامه main",
-  "code": "func int linearSearch(int A[], int N, int x) {\n  decl int i, pos\n  pos = -1\n  i = 0\n  while (i < N && pos == -1) {\n    if (A[i] == x) {\n      pos = i\n    }\n    i = i + 1\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int targets[4] = {92, 4, 26, 105}\n  decl int k, p\n  for (k = 0; k < 4; k = k + 1) {\n    p = linearSearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
+  "code": "func int linearSearch(int A[12], int N, int x) {\n  decl int i, pos\n  pos = -1\n  i = 0\n  while (i < N && pos == -1) {\n    if (A[i] == x) {\n      pos = i\n    }\n    i = i + 1\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int targets[4] = {92, 4, 26, 105}\n  decl int k, p\n  for (k = 0; k < 4; k = k + 1) {\n    p = linearSearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
   "tests": [
    "=> \"1 2 9 -1\""
   ]
@@ -916,7 +916,7 @@ const FIXTURES = [
   "id": "E56",
   "page": "ص۱۳۵",
   "title": "تابع binarySearch (اولین وقوع) و برنامه main",
-  "code": "func int binarySearch(int A[], int N, int x) {\n  decl int lo, hi, mid, pos\n  lo = 0\n  hi = N - 1\n  pos = -1\n  while (lo <= hi) {\n    mid = (lo + hi) / 2\n    if (A[mid] == x) {\n      pos = mid\n      hi = mid - 1\n    } else {\n      if (A[mid] < x) {\n        lo = mid + 1\n      } else {\n        hi = mid - 1\n      }\n    }\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {4, 7, 9, 18, 39, 54, 65, 70, 150, 240, 269, 402}\n  decl int targets[6] = {4, 54, 18, 269, 8, 210}\n  decl int k, p\n  for (k = 0; k < 6; k = k + 1) {\n    p = binarySearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
+  "code": "func int binarySearch(int A[12], int N, int x) {\n  decl int lo, hi, mid, pos\n  lo = 0\n  hi = N - 1\n  pos = -1\n  while (lo <= hi) {\n    mid = (lo + hi) / 2\n    if (A[mid] == x) {\n      pos = mid\n      hi = mid - 1\n    } else {\n      if (A[mid] < x) {\n        lo = mid + 1\n      } else {\n        hi = mid - 1\n      }\n    }\n  }\n  return(pos)\n}\nmain {\n  decl int Ary[12] = {4, 7, 9, 18, 39, 54, 65, 70, 150, 240, 269, 402}\n  decl int targets[6] = {4, 54, 18, 269, 8, 210}\n  decl int k, p\n  for (k = 0; k < 6; k = k + 1) {\n    p = binarySearch(Ary, 12, targets[k])\n    output(p)\n  }\n}",
   "tests": [
    "=> \"0 5 3 10 -1 -1\""
   ]
@@ -925,7 +925,7 @@ const FIXTURES = [
   "id": "E57",
   "page": "ص۱۳۶",
   "title": "مرتب‌سازی حبابی (تابع)",
-  "code": "func void bubbleSort(int A[], int N) {\n  decl int i, j, t\n  for (i = 0; i < N - 1; i = i + 1) {\n    for (j = 0; j < N - 1 - i; j = j + 1) {\n      if (A[j] > A[j + 1]) {\n        t = A[j]\n        A[j] = A[j + 1]\n        A[j + 1] = t\n      }\n    }\n  }\n  return\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int i\n  call bubbleSort(Ary, 12)\n  for (i = 0; i < 12; i = i + 1) {\n    output(Ary[i])\n  }\n}",
+  "code": "func void bubbleSort(int A[12], int N) {\n  decl int i, j, t\n  for (i = 0; i < N - 1; i = i + 1) {\n    for (j = 0; j < N - 1 - i; j = j + 1) {\n      if (A[j] > A[j + 1]) {\n        t = A[j]\n        A[j] = A[j + 1]\n        A[j + 1] = t\n      }\n    }\n  }\n  return\n}\nmain {\n  decl int Ary[12] = {10, 92, 4, 85, 7, 18, 10, 54, 4, 26, 7, 4}\n  decl int i\n  call bubbleSort(Ary, 12)\n  for (i = 0; i < 12; i = i + 1) {\n    output(Ary[i])\n  }\n}",
   "tests": [
    "=> \"4 4 4 7 7 10 10 18 26 54 85 92\""
   ]

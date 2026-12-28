@@ -4,7 +4,7 @@ from playwright.async_api import async_playwright
 M=lambda b,f="": f+"main {\n"+b+"\n}"
 G='func int g(int x) {\n output("g", x)\n return(x + 1)\n}\n'
 RD="func int rd(int k) {\n decl int v\n input(v)\n return(v * k)\n}\n"
-FILL="func void fill(int a[], int n) {\n decl int i\n for (i = 0; i < n; i = i + 1) {\n  a[i] = i * i\n }\n}\n"
+FILL="func void fill(int a[10], int n) {\n decl int i\n for (i = 0; i < n; i = i + 1) {\n  a[i] = i * i\n }\n}\n"
 POW="func real power(real a, real b) {\n decl real i; decl real ans = 1\n for (i = 1; i <= b; i = i + 1) {\n  ans = ans * a\n }\n return(ans)\n}\n"
 CASES={
  'vars':M(" decl int i; decl int s = 0; decl int a[3]; decl int never\n for (i = 0; i < 5; i = i + 1) {\n  s = s + 1\n  if (i < 3) {\n   a[i] = i\n  }\n }\n decl int z = s + 1\n output(z)"),
