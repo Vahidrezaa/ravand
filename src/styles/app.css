@@ -235,6 +235,8 @@ table.trace tr.ret td{font-family:inherit;text-align:start;font-weight:700;backg
 .form-row{margin-bottom:var(--sp3)}
 .form-row label{display:block;font-size:var(--fs-s);color:var(--text2);margin-bottom:6px;font-weight:600}
 .form-row .hint{font-size:11px;color:var(--muted);margin-top:4px}
+.form-row label .eg{font-weight:400;color:var(--muted);white-space:nowrap}
+.form-row code{unicode-bidi:isolate}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp2) var(--sp3)}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
 .chip-row{display:flex;gap:6px;flex-wrap:wrap}
@@ -459,6 +461,11 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 .ac-list.open{display:flex;animation:fadein .15s ease-out}
 .ac-chip{display:inline-flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 10px;min-height:38px;border:1px solid var(--primary);background:var(--primary-soft);color:var(--text);border-radius:var(--r-s);font-family:var(--mono);font-size:13px;max-width:100%}
 .ac-chip small{font-family:inherit;font-size:10px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;direction:rtl}
+.ac-chip small[dir=ltr]{direction:ltr;font-family:var(--mono)}
+.ac-list.fns{flex-direction:column;flex-wrap:nowrap;max-height:184px;overflow-y:auto}
+.ac-list.fns .ac-chip{align-items:flex-start;direction:ltr;text-align:left;flex:none;width:100%}
+.ac-list.fns .ac-chip small{max-width:100%}
+.ftab,.ftab-add{flex:none;white-space:nowrap}
 .ac-chip.on{background:var(--primary);color:#fff}.ac-chip.on small{color:#fff}
 .exp-out{margin:2px 0 0;padding:6px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-s,6px);font-family:var(--mono);font-size:12px;line-height:1.35;white-space:pre;overflow:auto;max-height:9.5em;direction:ltr;text-align:left;unicode-bidi:isolate}
 .exp-label{margin-top:2px}
@@ -470,7 +477,7 @@ body.task-col #taskbar .tb-text,body.task-col #taskbar .tb-sample,body.task-col 
 .d-sample{font-size:var(--fs-xs);color:var(--text2)}
 .d-sample code{direction:ltr;unicode-bidi:isolate}
 #d-tabs{display:flex;gap:var(--sp2);padding:4px var(--sp3);overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);flex:none}
-#d-tabs>*{flex:none}
+#d-tabs>*{flex:none;white-space:nowrap}
 #d-stage{flex:1;position:relative;min-height:0}
 #d-canvas{position:absolute;inset:0;touch-action:none;direction:ltr;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
   background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:20px 20px}

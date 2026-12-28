@@ -1,0 +1,10 @@
+selected all: printArray,readArray,reverseArray
+tap -> "readArray(|)" chips in parens: N,myArray
+tap N -> "readArray(N|)" 
+at end: printArray,readArray,reverseArray
+second line -> "readArray(N)\nprintArray(|)"
+'' -> "reverseArray(|)"
+'myArray = ' -> "myArray = reverseArray(|)"
+typed rea: readArray
+"readArray(|)"
+[]

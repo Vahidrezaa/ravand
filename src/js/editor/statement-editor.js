@@ -46,7 +46,8 @@ function acCandidates(mode) {
     walkStmts(def.body, s => { if (s.k === "decl") s.vars.forEach(v => add(v.name, v.arrLen != null ? v.type + " (آرایه)" : v.type, v.name)); });
   }
   if (mode === "vars") return out;
-  S.prog.funcs.forEach(f => add(f.name, "تابع: " + funcHeader(f), f.name + "("));
+  // امضا چپ‌به‌راست نشان داده می‌شود (عضو چهارم)
+  S.prog.funcs.forEach(f => { if (!seen.has(f.name)) { seen.add(f.name); out.push([f.name, funcHeader(f).slice(f.name.length) + (f.ret === "void" ? "" : " → " + retText(f)), f.name + "(", "fn"]); } });
   [["sqrt", "ریشه‌ی دوم"], ["abs", "قدر مطلق"], ["ceil", "سقف"], ["round", "گرد کردن"], ["min", "کمینه"], ["max", "بیشینه"]].forEach(([n, t]) => { if (!S.prog.funcs.some(f => f.name === n)) add(n, "تابع آماده: " + t, n + "("); });
   return out;
 }
@@ -55,7 +56,14 @@ function attachAutocomplete(fields, mode) {
   const box = document.createElement("div"); box.className = "ac-list"; box.setAttribute("role", "listbox");
   const anchor = $("#modal-body .quick-keys"); if (!anchor) return;
   anchor.parentNode.insertBefore(box, anchor);
-  let cur = null, items = [], hi = -1;
+  // در فراخوانی، بدون تایپ هم فهرست می‌آید (idle): نام تابع‌ها، و داخل پرانتز متغیرها
+  let cur = null, items = [], hi = -1, idle = false;
+  const lineAround = f => {
+    const s = f.selectionStart, e = f.selectionEnd, v = f.value;
+    const from = v.lastIndexOf("\n", s - 1) + 1, nl = v.indexOf("\n", e), to = nl < 0 ? v.length : nl;
+    return { s, e, before: s ? v.slice(from, s) : "", after: v.slice(e, to), to };
+  };
+  const depthOf = text => { const t = text.replace(/"[^"]*"/g, ""); return (t.split("(").length - 1) - (t.split(")").length - 1); };
   const wordAt = f => {
     const pos = f.selectionStart, before = f.value.slice(0, pos), line = before.slice(before.lastIndexOf("\n") + 1);
     if ((line.match(/"/g) || []).length % 2) return null; // داخل رشته
@@ -68,33 +76,56 @@ function attachAutocomplete(fields, mode) {
     box.innerHTML = "";
     items.forEach((it, i) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "ac-chip" + (i === hi ? " on" : "");
-      b.innerHTML = `<b dir="ltr">${esc(it[0])}</b><small>${esc(it[1])}</small>`;
+      b.innerHTML = `<b dir="ltr">${esc(it[0])}</b><small${it[3] ? ' dir="ltr"' : ""}>${esc(it[1])}</small>`;
       b.onpointerdown = e => e.preventDefault();
       b.onclick = () => accept(it);
       box.appendChild(b);
     });
     box.classList.toggle("open", items.length > 0);
+    box.classList.toggle("fns", items.length > 0 && items.every(it => it[3]));
   };
   const update = () => {
     if (!cur) return;
     const w = wordAt(cur);
+    idle = !w && mode === "call";
+    if (idle) {
+      const all = acCandidates(mode), inside = depthOf(lineAround(cur).before) > 0;
+      const fns = new Set(S.prog.funcs.map(f => f.name));
+      items = all.filter(c => inside ? !c[2].endsWith("(") : fns.has(c[0])); hi = -1; return paint();
+    }
     if (!w) { items = []; hi = -1; return paint(); }
     const lw = w.w.toLowerCase(), all = acCandidates(mode);
     items = [...all.filter(c => c[0].toLowerCase().startsWith(lw) && c[0] !== w.w), ...all.filter(c => !c[0].toLowerCase().startsWith(lw) && c[0].toLowerCase().includes(lw) && lw.length > 1)].slice(0, 6);
     hi = -1; paint();
   };
   const accept = it => {
-    const w = wordAt(cur); if (!w) return;
+    const w = wordAt(cur);
+    if (!w) return idle && insert(it);
     const fn = it[2].endsWith("(") && cur.value[w.pos] !== "("; // تابع: پرانتز بسته و مکان‌نما داخلش
     cur.value = cur.value.slice(0, w.start) + it[2] + (fn ? ")" : "") + cur.value.slice(w.pos);
     cur.selectionStart = cur.selectionEnd = w.start + it[2].length; cur.focus(); update();
+  };
+  /* انتخاب از فهرست بدون تایپ: جای متنِ انتخاب‌شده؛ روی سطرِ پُر، در سطرِ تازه */
+  const insert = it => {
+    const f = cur, L = lineAround(f), isFn = it[2].endsWith("(");
+    let from = L.s, to = L.e, pre = "", text = it[2], post = "";
+    if (isFn) {
+      post = f.value[to] === "(" ? "" : ")";
+      if (from === to && depthOf(L.before) <= 0 && (L.before + L.after).trim()) {
+        if (/=\s*$/.test(L.before) && !L.after.trim()) pre = /\s$/.test(L.before) ? "" : " ";
+        else { from = to = L.to; pre = "\n"; post = ")"; }
+      }
+    }
+    f.value = f.value.slice(0, from) + pre + text + post + f.value.slice(to);
+    f.selectionStart = f.selectionEnd = from + pre.length + text.length; f.focus();
+    f.dispatchEvent(new Event("input"));
   };
   fields.forEach(f => {
     f.addEventListener("focus", () => { cur = f; update(); });
     f.addEventListener("input", () => { cur = f; update(); });
     f.addEventListener("click", () => { cur = f; update(); });
     f.addEventListener("keydown", e => {
-      if (!items.length) return;
+      if (!items.length || (idle && hi < 0)) return; // فهرستِ بدون‌تایپ کلیدهای متن را نمی‌گیرد
       if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); accept(items[hi < 0 ? 0 : hi]); }
       else if (e.key === "ArrowDown") { e.preventDefault(); hi = (hi + 1) % items.length; paint(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); hi = (hi - 1 + items.length) % items.length; paint(); }
@@ -119,12 +150,14 @@ function editStmt(st, onSave) {
   const callLike = isMulti ? (kind === "assign" && st.body.some(rowHasCall)) : (kind === "callstmt" || (kind === "assign" && hasUserCall(st.expr, userFns()))); // انتسابِ دارای فراخوانی تابع کاربر هم شکل فراخوانی است (مثل رسم آزاد و سند)
   const rowVal = r => r.k === "decl" ? r.text : r.k === "input" || r.k === "output" ? r.args.join(", ") : r.k === "assign" ? r.expr.text : r.call.text;
   const initVal = isMulti ? st.body.map(rowVal).join("\n") : null; // ویرایشِ شکل چنددستوری: سطرها جدا می‌شوند
-  if (kind === "decl") html = trow("f-a", "تعریف متغیر — هر سطر یک تعریف (int/real؛ آرایه: int A[5]؛ مقدار اولیه: int x = 3)", initVal !== null ? initVal : st.text);
-  if (kind === "input") html = trow("f-a", "متغیرها — هر سطر یک دستور ورودی (با ویرگول؛ خانه‌ی آرایه: A[i])", initVal !== null ? initVal : st.args.join(", "));
-  if (kind === "output") html = trow("f-a", 'خروجی — هر سطر یک دستور و هر سطر خط خودش را چاپ می‌کند (متغیر، عبارت یا "پیام")', initVal !== null ? initVal : st.args.join(", "));
-  if (kind === "assign" && !callLike) html = trow("f-a", "انتساب / محاسبه — هر سطر یک دستور (توان: a^b؛ جزء صحیح: [x] یا ⌊x⌋)", initVal !== null ? initVal : st.expr.text);
-  if (callLike) html = trow("f-a", "فراخوانی تابع — هر سطر یک دستور (بدون خروجی: f(a, b)؛ با خروجی: c = f(a, b))", initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + `<div class="hint">توابع: ${esc(S.prog.funcs.map(f => funcHeader(f)).join("، ") || "هنوز تابعی ساخته نشده")}<br>تابع دارای خروجی را می‌توانی همزمان به متغیر نسبت دهی: <code dir="ltr">c = countDigit(x)</code> یا داخل عبارت: <code dir="ltr">y = (MyPower(a, 5) + 1) / 2</code><br>تابعی که آرایه برمی‌گرداند (مثل <code dir="ltr">int[] f()</code>) را کل‌کل در یک آرایه بریز: <code dir="ltr">B = f()</code> (خانه‌هایش کپی می‌شود) یا مستقیم به تابع آرایه‌گیر بده: <code dir="ltr">g(f())</code>.<br>چند دستور در یک شکل: سطرها را با Enter جدا کن (یا ؛).<br>پارامترهای عددی با مقدار (کپی) به تابع می‌روند؛ تغییرشان داخل تابع روی متغیرهای فراخوان‌کننده اثری ندارد — فقط آرایه‌ها ارجاع می‌شوند.<br>برای دادنِ آرایه فقط نامش را بنویس: <code dir="ltr">f(A)</code> (نه <code dir="ltr">A[]</code> یا <code dir="ltr">A[100]</code>).</div>`;
-  if (st.k === "return") html = row("f-a", "مقدار بازگشتی — در شکل به‌صورت return(مقدار) نوشته می‌شود (برای void خالی؛ تابعِ آرایه‌بازگردان: نام آرایه، مثل return(A))", st.value ? st.value.text : "");
+  // برچسبِ کوتاه + یک نمونه‌ی کد در <bdi> (تا فارسی و کد قاطی نشوند)؛ توضیحِ کامل در README است
+  const eg = code => ` <span class="eg">مثل <code dir="ltr">${esc(code)}</code></span>`;
+  if (kind === "decl") html = trow("f-a", "تعریف متغیر؛ هر سطر یکی" + eg("int i, A[10]"), initVal !== null ? initVal : st.text);
+  if (kind === "input") html = trow("f-a", "ورودی" + eg("n, A[i]"), initVal !== null ? initVal : st.args.join(", "));
+  if (kind === "output") html = trow("f-a", "خروجی" + eg('"x =", x'), initVal !== null ? initVal : st.args.join(", "));
+  if (kind === "assign" && !callLike) html = trow("f-a", "انتساب؛ هر سطر یکی" + eg("s = s + a^2"), initVal !== null ? initVal : st.expr.text);
+  if (callLike) html = trow("f-a", "فراخوانی تابع" + eg("c = f(a)"), initVal !== null ? initVal : (st.k === "callstmt" ? st.call.text : st.expr.text)) + (S.prog.funcs.length ? "" : `<div class="hint">هنوز تابعی نساخته‌ای؛ با «+ زیرفلوچارت» بساز.</div>`);
+  if (st.k === "return") html = row("f-a", "مقدار بازگشتی (برای void خالی)" + (flowDef(S.flow) && flowDef(S.flow).retArr ? eg("A") : ""), st.value ? st.value.text : "");
   if (st.k === "conceptual") html = row("f-a", "متن دستور", st.text, true);
   if (st.k === "if" || st.k === "while") html = row("f-a", 'شرط (برای حالت مفهومی داخل " " بنویس)', st.cond.k === "concept" ? '"' + st.cond.text + '"' : st.cond.e.text);
   if (st.k === "for") html = row("f-a", "مقداردهی اولیه", st.init.text) + row("f-b", "شرط", st.cond.text) + row("f-c", "بروزرسانی", st.step.text);
@@ -205,7 +238,7 @@ function editStmt(st, onSave) {
   });
   wireQuickKeys(() => last);
   if (last) { last.focus(); last.select(); }
-  if (!(st.k === "conceptual")) attachAutocomplete($$("#modal-body input, #modal-body textarea"), kind === "decl" ? "decl" : kind === "input" ? "vars" : "all");
+  if (!(st.k === "conceptual")) attachAutocomplete($$("#modal-body input, #modal-body textarea"), kind === "decl" ? "decl" : kind === "input" ? "vars" : callLike ? "call" : "all");
 }
 
 /* ---------- subflows ---------- */
@@ -224,7 +257,7 @@ function renderTabs() {
     tabs.appendChild(b);
   }
   const add = document.createElement("button");
-  add.className = "btn sm"; add.textContent = "+ زیرفلوچارت (تابع)"; add.onclick = () => funcDialog(null);
+  add.className = "btn sm ftab-add"; add.textContent = "+ زیرفلوچارت (تابع)"; add.onclick = () => funcDialog(null);
   tabs.appendChild(add);
 }
 function funcDialog(f) {
@@ -233,7 +266,7 @@ function funcDialog(f) {
     <div class="form-row"><label>نام تابع</label><input id="fn-name" value="${attr(f ? f.name : "")}" placeholder="MyPower" spellcheck="false" autocapitalize="off"></div>
     <div class="form-grid"><div class="form-row"><label>نوع خروجی</label><select id="fn-ret">${["void", "int", "real", "int[]", "real[]"].map(r => `<option value="${r}" ${f && (f.retArr ? f.ret + "[]" : f.ret) === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
     <div class="form-row"><label>پارامترها</label><input id="fn-params" value="${attr(params)}" placeholder="int a, int A[100], int N" spellcheck="false" autocapitalize="off">
-      <div class="hint">عددها با مقدار (کپی) پاس می‌شوند و تغییرشان فقط داخل تابع می‌ماند؛ فقط آرایه‌ها ارجاع می‌شوند (در سربرگ با طول ثابت، مثل A[100]؛ در فراخوانی فقط A). نوع int[] / real[] یعنی تابع کل آرایه برمی‌گرداند: داخلش return(A) و در فراخوانی B = f() (خانه‌ها کپی می‌شوند).</div></div></div>`,
+      <div class="hint">آرایه با طول ثابت: <code dir="ltr">real A[100]</code></div></div></div>`,
     [{ label: f ? "ذخیره" : "افزودن", primary: true, fn: () => {
       try {
         const name = $("#fn-name").value.trim(), retSel = $("#fn-ret").value;
