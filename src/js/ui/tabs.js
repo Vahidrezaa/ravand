@@ -98,10 +98,31 @@ function openTabsSheet() {
   $("#ts-new").onclick = () => { closeSheet(); newTab(); };
 }
 
+/* جای پیام‌های شناور: پایینِ ناحیهٔ خالیِ صفحه (بالای نوارهای دکمه)، یا بیرون از پنجرهٔ باز. خودِ پیام لمس را رد می‌کند. */
+function placeMsg(el) {
+  const vw = document.documentElement.clientWidth, vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+  el.style.maxWidth = Math.min(vw - 24, 420) + "px";
+  const h = el.offsetHeight, rect = s => { const e = $(s), r = e && e.getBoundingClientRect(); return r && r.width && r.height ? r : null; };
+  const box = modalOpen() ? rect("#modal") : $("#sheet").classList.contains("open") ? rect("#sheet") : null;
+  let x = vw / 2, y;
+  if (box) { // #sheet ممکن است هنوز در حال بالا آمدن باشد؛ از ارتفاعش جای نهایی را حساب می‌کنیم
+    const top = modalOpen() ? box.top : Math.min(box.top, vh - box.height);
+    y = top >= h + 12 ? top - h - 6 : vh - box.bottom >= h + 12 ? box.bottom + 6 : 6;
+  } else if ($("#draw").classList.contains("open")) {
+    const r = rect("#d-runp") || rect("#d-tools"); y = (r ? r.top : vh - 60) - h - 8;
+  } else if (isMobile() && $("#app").classList.contains("expanded-panel") && rect("#mobile-panel")) { // بالای پنلِ پایین، نه روی محتوایش
+    y = rect("#mobile-panel").top - h - 8;
+  } else {
+    const r = rect("#stage"); if (r && r.height > h + 20) { x = r.left + r.width / 2; el.style.maxWidth = Math.min(r.width - 24, 420) + "px"; y = r.bottom - el.offsetHeight - 10; } else y = 6;
+  }
+  el.style.left = x + "px"; el.style.top = Math.max(6, Math.min(y, vh - el.offsetHeight - 6)) + "px";
+}
 function toast(msg, kind, act) {
+  hideHint();
   const t = $("#toast");
   t.textContent = msg; t.className = "show " + (kind || "");
   if (act) { const b = document.createElement("button"); b.className = "toast-act"; b.textContent = act.label; b.onclick = () => { t.className = ""; act.fn(); }; t.appendChild(b); }
+  placeMsg(t); requestAnimationFrame(() => placeMsg(t)); // اگر همان لحظه پنجره‌ای باز یا بسته شد
   clearTimeout(t._h); t._h = setTimeout(() => t.className = "", kind === "err" ? 5000 : act ? 5000 : 2600);
 }
 
@@ -131,12 +152,15 @@ function firstHint(id) {
   const msg = FIRST_HINTS[id]; if (!msg) return;
   let seen = {}; try { seen = JSON.parse(localStorage.getItem("fc.hints") || "{}"); } catch (e) {}
   if (seen[id]) return;
+  // اگر کلیک پنجره‌ای باز کرده یا پیامی داده، راهنما مزاحم نمی‌شود و برای دفعهٔ بعد می‌ماند
+  if (modalOpen() || $("#sheet").classList.contains("open") || $("#toast").classList.contains("show")) return;
+  if ($("#draw").classList.contains("open") && !id.startsWith("d-")) return;
   seen[id] = 1; try { localStorage.setItem("fc.hints", JSON.stringify(seen)); } catch (e) {}
-  const h = $("#first-hint"); h.innerHTML = ic("bulb") + " " + msg; h.classList.add("show");
+  const h = $("#first-hint"); h.innerHTML = ic("bulb") + " " + msg; placeMsg(h); h.classList.add("show");
   clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove("show"), 4200);
 }
 document.addEventListener("click", ev => {
   const b = ev.target.closest && ev.target.closest("button[id]");
-  if (b && !b.disabled) firstHint(b.id);
+  if (b && !b.disabled) b.addEventListener("click", () => firstHint(b.id), { once: true }); // بعد از کارِ خودِ دکمه
 }, true);
 

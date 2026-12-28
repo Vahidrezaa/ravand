@@ -64,7 +64,7 @@
 #d-result.open{animation:mSlide .22s ease}
 #actionbar.open{animation:mRise .18s ease}
 #tour.open .t-card{animation:mPop .25s ease}
-#toast{transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .2s}
+#toast{transition:transform .22s,opacity .2s}
 .g-node .n-outline{transition:stroke .2s,fill .2s}
 .g-node.selected .n-outline{animation:mSel .3s ease-out}
 .g-node.active-run .n-outline{animation:mGlow 1.2s ease-in-out infinite}

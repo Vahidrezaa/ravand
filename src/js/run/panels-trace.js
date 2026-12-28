@@ -4,7 +4,9 @@ function renderConsole() {
   note.hidden = !R.slowWhy;
   note.textContent = R.slowWhy ? "⚠ این اجرا با مفسر انجام شد، نه کامپایلر، و خیلی کندتر است. دلیل: " + R.slowWhy + "." : "";
   if (S.practice && !S.practice.checked) el.textContent = "(در حالت تمرین پنهان است)";
-  else el.innerHTML = R.lines.slice(-500).map(l => { const s = l.slice(-3000).join(" "); return s.startsWith("✗ ") ? `<bdi dir="rtl">${esc(s)}</bdi>` : esc(s); }).join("\n"); // پیام خطا فارسی است: راست‌به‌چپ
+  else el.innerHTML = R.lines.slice(-500).map(l => { const s = l.slice(-3000).join(" "); if (s.startsWith("✗ ")) return `<bdi dir="rtl">${esc(s)}</bdi>`;
+    // هر خروجیِ فارسی جدا ایزوله می‌شود تا ترتیبِ خروجی‌ها روی یک سطر جابه‌جا نشود
+    return l.slice(-3000).map(v => /[\u0590-\u08FF\uFB50-\uFEFF]/.test(v) ? `<bdi>${esc(v)}</bdi>` : esc(v)).join(" "); }).join("\n"); // پیام خطا فارسی است: راست‌به‌چپ
   el.scrollTop = el.scrollHeight;
 }
 function renderVars() {

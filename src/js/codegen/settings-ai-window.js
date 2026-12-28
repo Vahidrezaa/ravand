@@ -11,7 +11,7 @@ function applySettings(o) {
   SETTINGS = normSettings(o);
   CONVENTIONS.maxSteps = SETTINGS.maxSteps; FAST_TIME = SETTINGS.fastTime; PRINT_DEC = SETTINGS.decimals; CONVENTIONS.print.realMaxDecimals = SETTINGS.decimals;
 }
-const APP_BUILD = "2026-12-28"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
+const APP_BUILD = "2026-12-29"; // با هر انتشار عوض می‌شود؛ «بررسی به‌روزرسانی» با نسخه‌ی روی سایت مقایسه‌اش می‌کند
 async function checkUpdate() {
   if (!/^https?:$/.test(location.protocol)) return toast("بررسی به‌روزرسانی فقط روی نسخه‌ی آنلاین (سایت) کار می‌کند.");
   toast("در حال بررسی…");
@@ -143,8 +143,16 @@ function importText() {
   ed = attachCodeEditor();
   $("#txt-in").focus();
 }
+/* پیام انگلیسیِ JSON.parse را به توضیح فارسی (و اگر شد شمارهٔ خط) تبدیل می‌کند */
+function jsonWhy(e, code) {
+  const m = String(e.message), pos = /position (\d+)/.exec(m), ln = /line (\d+)/.exec(m);
+  const line = ln ? +ln[1] : pos ? code.slice(0, +pos[1]).split("\n").length : 0;
+  const cut = /end of (JSON input|data)|Unterminated/i.test(m) || (pos && +pos[1] >= code.trimEnd().length);
+  if (cut) return "متن ناتمام است (احتمالاً کامل کپی نشده، یا یک « } » یا « ] » یا « \" » کم دارد). کلِ متن را دوباره کپی کنید.";
+  return (line ? "نزدیک خط " + faNum(line) + " " : "") + "ساختار درست نیست؛ ویرگولِ جاافتاده یا اضافه، گیومهٔ « \" » و جفت بودن کروشه‌ها را بررسی کنید.";
+}
 function importProblemJson(code) { // خروجیِ «پرامپت ساخت سؤال» (JSON) → یک تبِ سؤال
-  let d; try { d = JSON.parse(code); } catch (e) { toast("JSON خوانده نشد: " + e.message, "err"); showImportErr(code, "JSON نامعتبر: " + e.message); return true; }
+  let d; try { d = JSON.parse(code); } catch (e) { const why = jsonWhy(e, code); toast("JSON خوانده نشد", "err"); showImportErr(code, "JSON نامعتبر: " + why); return true; }
   if (!d || typeof d !== "object" || !Array.isArray(d.cases)) return false;
   let prog = emptyProg(), warn = "";
   if (typeof d.solution === "string" && d.solution.trim()) { try { prog = parseProgram(importClean(d.solution)); } catch (e) { warn = " (حلِ پیشنهادی خوانده نشد: " + e.message + ")"; } }
