@@ -4,6 +4,24 @@
 const CG_CPP_RES = new Set("alignas alignof and and_eq asm auto bitand bitor bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq NULL EOF stdin stdout stderr cin cout cerr endl string main".split(" "));
 const CG_LIB = new Set("abs labs llabs fabs max min swap count sort find distance left right next prev pow sqrt floor ceil round log log2 log10 exp sin cos tan asin acos atan atan2 sinh cosh tanh y0 y1 j0 j1 yn jn time rand srand div ldiv index rindex remove rename size data end begin list map set vector pair array move copy fill error signal exit abort system printf scanf puts gets getchar putchar malloc free calloc realloc atoi atof strlen strcmp strcpy memcpy memset clock gamma lgamma tgamma erf trunc rint nearbyint fmod fmin fmax hypot cbrt remainder accumulate iota reverse unique merge partition lower_bound upper_bound binary_search equal mismatch search replace transform generate for_each any_of all_of none_of".split(" "));
 const CG_PY_RES = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield math sys Decimal ROUND_HALF_UP main".split(" "));
+/* تابعِ آرایه‌بازگردانی که یکی از پارامترهای خودش را برمی‌گرداند: شماره‌ی آن پارامتر، وگرنه ‎-1 */
+function aliasParam(fns, f, seen = new Set()) {
+  if (!f || !f.retArr || seen.has(f.name)) return -1;
+  seen.add(f.name);
+  let ret = null; walkStmts(f.body, s => { if (s.k === "return" && s.value) ret = s.value; });
+  if (!ret) return -1;
+  const at = name => f.params.findIndex(p => p.isArr && p.name === name);
+  if (ret.k === "var") return at(ret.name);
+  if (ret.k !== "call") return -1;
+  const j = aliasParam(fns, fns.get(ret.name), seen), a = j < 0 ? null : ret.args[j];
+  return a && a.k === "var" ? at(a.name) : -1;
+}
+/* برای فراخوانیِ f(…): متغیرِ آرایه‌ای که نتیجه‌اش همان است (یا null) */
+function aliasRoot(fns, call) {
+  const k = aliasParam(fns, fns.get(call.name)), a = k < 0 ? null : call.args[k];
+  return !a ? null : a.k === "var" ? a : a.k === "call" ? aliasRoot(fns, a) : null;
+}
+
 function genCode(prog, lang, opt) {
   if (!opt || opt.mode !== "exact") return genNat(prog, lang, opt);
   const t = genCode0(prog, lang, opt);
@@ -133,7 +151,10 @@ function genCode0(prog, lang, opt) {
       if (!p) return V(x);
       if (p.isArr) {
         const g = x.k === "call" && userFns.get(x.name);
-        if (!PY && g && g.retArr) return callCode(x) + ".data()"; // وکتورِ موقت تا پایانِ همین فراخوانی زنده است
+        if (!PY && g && g.retArr) { // g(f(A)): اگر f همان پارامترش را برمی‌گرداند، g باید روی خودِ A کار کند (مثل «روند»)، نه روی کپی
+          const root = aliasRoot(userFns, x);
+          return root ? "(" + callCode(x) + ", " + V(root) + ")" : callCode(x) + ".data()"; // وکتورِ موقت تا پایانِ همین فراخوانی زنده است
+        }
         return V(x);
       }
       return cv(V(x), ty(x), p.type);
@@ -186,7 +207,7 @@ function genCode0(prog, lang, opt) {
     /* کلِ آرایه فقط از تابعِ آرایه‌بازگردان مقدار می‌گیرد: B = f() */
     const vf = a.value && a.value.k === "call" && userFns.get(a.value.name);
     if (a.op === "=" && tgt.k === "var" && slot(tgt.name).arr && vf && vf.retArr) {
-      if (PY) return lval(tgt) + " = " + callCode(a.value); // لیست عیناً جایگزین می‌شود
+      if (PY) return "_r = " + callCode(a.value) + "; " + lval(tgt) + "[:len(_r)] = _r"; // کپیِ خانه‌ها؛ «=» دو نام را یک لیست می‌کرد
       if (C) err("بازگشت آرایه از تابع در خروجی C پشتیبانی نمی‌شود؛ C++ یا Python را انتخاب کن.");
       const len = slot(tgt.name).len;
       if (len == null) err(`طول آرایه‌ی «${tgt.name}» معلوم نیست؛ با طول ثابت تعریفش کن تا به C++ تبدیل شود.`);
