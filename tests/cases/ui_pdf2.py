@@ -14,9 +14,11 @@ async def main():
         await pg.click('#exp-parts input[data-part=trace]'); await pg.wait_for_timeout(500)
         print('preview ok', await pg.evaluate('()=>!!document.querySelector("#export-preview img")'), 'EXP.projects',await pg.evaluate('()=>EXP.projects.length'))
         # svg / png downloads
+        await pg.click('.seg[data-key=pv] button[data-v=image]')
         for label in ('SVG','PNG'):
             async with pg.expect_download() as d: await pg.click(f'#modal-foot button:text-is("{label}")')
             dl=await d.value; await dl.save_as('__OUT__/x_'+label.lower()); import os; print(label,os.path.getsize('__OUT__/x_'+label.lower()))
+        await pg.click('.seg[data-key=pv] button[data-v=pages]')
         await pg.evaluate('()=>{window.__pp=0;const o=pdfPrint;window.pdfPrint=()=>{window.__pp++;o()}}');await pg.click('#modal-foot button:text-is("PDF")'); await pg.wait_for_timeout(500)
         print('print called',await pg.evaluate('()=>window.__printed'),'pages',await pg.evaluate('()=>document.querySelectorAll("#print-root .pp").length'))
         await pg.evaluate('()=>window.dispatchEvent(new Event("afterprint"))'); await pg.wait_for_timeout(100)

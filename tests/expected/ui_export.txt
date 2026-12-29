@@ -1,0 +1,13 @@
+portrait one {'pages': 1, 'minScale': True}
+portrait multi {'pages': 2, 'minScale': True}
+landscape one {'pages': 1, 'minScale': True}
+landscape multi {'pages': 2, 'minScale': True}
+cuts inside loop: [True, 0]
+auto short
+col long
+separate ['main', 'f1', 'f2', 'f3']
+zip ['t.zip', True]
+skip f2 ['main', 'f1', 'f3']
+buttons ['PDF', 'PDF تصویری (دانلود مستقیم)']
+buttons ['PNG', 'SVG', 'کپی', 'اشتراک\u200cگذاری']
+errs []

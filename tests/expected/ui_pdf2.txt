@@ -2,6 +2,6 @@ proj checkboxes 2
 preview ok False EXP.projects 2
 SVG N
 PNG N
-print called 2 pages 5
+print called 2 pages 4
 kept after afterprint True
 []

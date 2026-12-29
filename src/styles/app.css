@@ -400,7 +400,13 @@ html[data-theme="dark"] .code-view{--h-k:#c297ff;--h-t:#56d4dd;--h-s:#8ddb8c;--h
 .seg button.active{background:var(--primary);color:#fff;font-weight:700}
 #export-preview{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-m);
   min-height:120px;max-height:320px;overflow:auto;padding:var(--sp2);margin:8px 0 12px}
-#export-preview svg,#export-preview img{max-width:100%;height:auto}
+#export-preview>svg,#export-preview img{max-width:100%;height:auto;display:block;margin:auto;max-height:280px;background:#fff}
+#export-preview figure svg{max-width:100%;background:#fff;display:block}
+.pv-pages figcaption{text-align:center;font-size:11px;opacity:.75;margin-top:2px}
+.exp-chips{display:flex;flex-wrap:wrap;gap:2px 14px;padding:0 4px 6px}
+.exp-more summary{cursor:pointer;font-size:var(--fs-s);font-weight:600;padding:10px 0;color:var(--primary-strong)}
+.exp-only .opt-row,#modal-body .opt-row{flex-wrap:wrap}
+#modal-body .seg{flex-wrap:wrap}
 .pv-pages{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.pv-pages figure{margin:0;flex:0 0 calc(50% - 10px);max-width:260px}.pv-pages svg{width:100%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.25);display:block}.pv-info{text-align:center;font-size:12px;opacity:.8;margin:4px 0}
 .checkline{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:var(--fs-s)}
 .checkline input[type="checkbox"]{width:18px;height:18px;min-height:0;accent-color:var(--primary)}

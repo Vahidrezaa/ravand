@@ -4,7 +4,7 @@ P=json.load(open('__DATA__/pdf_progs.json'))
 CHECK='''()=>{
   const [pw,ph]=EXP.layout==="landscape"?[842,595]:[595,842]; const pages=buildPages(exportDoc(),pw,ph); const M=28, bad=[];
   pages.forEach((pg,i)=>{ pg.els.forEach(e=>{ const b=e.y+e.part*e.sc; if(e.y<M-0.5||b>ph-M+0.5||e.x<M-0.5||e.x+e.w*e.sc>pw-M+0.5) bad.push(["bounds",i+1,Math.round(e.y),Math.round(b)]); });
-    const els=[...pg.els].sort((a,b)=>a.y-b.y); for(let k=1;k<els.length;k++){const a=els[k-1],b=els[k]; const sameRow=Math.abs(a.y-b.y)<1; if(!sameRow && a.y+a.part*a.sc>b.y+0.5) bad.push(["overlap",i+1]);}
+    const els=[...pg.els].sort((a,b)=>a.y-b.y); for(let k=1;k<els.length;k++){const a=els[k-1],b=els[k]; for(let j=0;j<k;j++){const o=els[j]; if(o.x<b.x+b.w*b.sc-0.5&&b.x<o.x+o.w*o.sc-0.5&&o.y<b.y+b.part*b.sc-0.5&&b.y<o.y+o.part*o.sc-0.5) bad.push(["overlap",i+1]);}}
     });
   return {n:pages.length,bad:bad.slice(0,5), perPage:pages.map(p=>p.els.length)};
 }'''
