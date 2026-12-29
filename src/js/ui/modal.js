@@ -13,6 +13,18 @@ document.addEventListener("click", ev => {
   ev.stopPropagation(); ev.preventDefault();
 }, true);
 function armGhost() { if (lastUpPos && Date.now() - lastUpPos.t < 250) ghostClick = { x: lastUpPos.x, y: lastUpPos.y, t: Date.now() }; }
+/* نوارِ عملیاتِ شکل با ضربه‌ی اول باز (یا چیده) می‌شود و ضربه‌ی دومِ «دوبار-لمس» می‌تواند روی دکمه‌ای
+   بیفتد که تازه زیر انگشت آمده. تا ۴۰۰ms، ضربه‌ی همان‌جا روی نوار دکمه را اجرا نمی‌کند و
+   همان دوبار-لمس (ویرایش) حساب می‌شود. برای شیتِ درج هم دوبار-لمسِ «+» نباید شکلی را انتخاب کند. */
+let barGuard = null;
+function guardBar(onDouble = () => {}) { barGuard = lastUpPos && Date.now() - lastUpPos.t < 250 ? { x: lastUpPos.x, y: lastUpPos.y, t: Date.now(), down: false, onDouble } : null; }
+document.addEventListener("pointerdown", () => { if (barGuard) barGuard.down = true; }, true);
+document.addEventListener("click", ev => {
+  const g = barGuard;
+  if (!g || Date.now() - g.t > 400 || !ev.target.closest("#actionbar, #d-tools, #sheet, #sheet-back") || Math.hypot(ev.clientX - g.x, ev.clientY - g.y) > 48) return;
+  ev.stopPropagation(); ev.preventDefault();
+  if (g.down) { barGuard = null; g.onDouble(); } // بدونِ pointerdownِ تازه، «کلیکِ تأخیریِ» همان ضربه‌ی اول است
+}, true);
 let modalOnDismiss = null;
 function openModal(title, html, buttons, onDismiss) {
   closeSheet(); armGhost(); hideHint();
@@ -33,7 +45,7 @@ function openModal(title, html, buttons, onDismiss) {
 function closeModal() { modalOnDismiss = null; $("#modal-back").classList.remove("open"); }
 function dismissModal() { const f = modalOnDismiss; closeModal(); if (f) f(); }
 const hideHint = () => { const h = $("#first-hint"); if (h) h.classList.remove("show"); };
-function openSheet(title, html) { armGhost(); hideHint(); $("#sheet-title").textContent = title; $("#sheet-body").innerHTML = html; $("#sheet").classList.add("open"); $("#sheet-back").style.display = "block"; setTimeout(() => { const box = $("#sheet"); if (box && !box.contains(document.activeElement)) { const b = box.querySelector("button"); if (b) b.focus(); } }, 60); }
+function openSheet(title, html) { armGhost(); guardBar(); hideHint(); $("#sheet-title").textContent = title; $("#sheet-body").innerHTML = html; $("#sheet").classList.add("open"); $("#sheet-back").style.display = "block"; setTimeout(() => { const box = $("#sheet"); if (box && !box.contains(document.activeElement)) { const b = box.querySelector("button"); if (b) b.focus(); } }, 60); }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheet-back").style.display = "none"; }
 const modalOpen = () => $("#modal-back").classList.contains("open");
 /* آیا برنامه‌ی فعلی دستور واقعی دارد؟ (هشدارِ «کنار گذاشته می‌شود» فقط وقت کار واقعی؛ پیام اجرای خالی) */

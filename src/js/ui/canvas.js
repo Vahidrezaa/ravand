@@ -121,15 +121,21 @@ function initCanvasEvents() {
     const plus = t.closest(".plus"), node = t.closest(".g-node") || t.closest(".cm-note"), tg = t.closest(".cm-toggle");
     if (tg) { const st = S.layout.nodes[+tg.dataset.i].stmt; if (st) toggleCmFold(st); return; }
     if (plus) { const slot = S.layout.slots[+plus.dataset.slot]; setTimeout(() => openInsertMenu(slot), 0); return; }
+    /* دوبار-لمس، وقتی بوم بینِ دو ضربه برای نوار بالا رفته و دیگر همان شکل زیر انگشت نیست */
+    const tapNow = Date.now(), moved2 = lastTap.s && tapNow - lastTap.t < 400 && Math.hypot(ev.clientX - lastTap.x, ev.clientY - lastTap.y) < 30
+      && !(node && S.layout.nodes[+node.dataset.i].stmt === lastTap.s);
+    if (moved2 && S.sel === lastTap.s && findCtx(lastTap.s)) { const st = lastTap.s; lastTap = { t: 0, s: null }; if (st.k !== "newline" && !isJump(st)) setTimeout(() => editStmt(st), 0); return; }
     if (node) {
       const stmt = S.layout.nodes[+node.dataset.i].stmt;
       const now = Date.now(), dbl = stmt && lastTap.s === stmt && now - lastTap.t < 400;
-      lastTap = { t: now, s: stmt };
+      lastTap = { t: now, s: stmt, x: ev.clientX, y: ev.clientY };
+      const fresh = S.sel !== stmt;
       if (dbl && node.classList.contains("cm-note")) { S.sel = stmt; S.multi = null; S.anchor = stmt; renderCanvas(); renderActionBar(); setTimeout(() => editComment(stmt), 0); return; }
       if (stmt && (ev.shiftKey || ev.altKey)) { toggleBreakpoint(stmt); return; }
       if (stmt && S.sel && (ev.ctrlKey || ev.metaKey || S.rangeMode)) { S.rangeMode = false; selectRange(S.anchor || S.sel, stmt); return; }
       S.rangeMode = false; S.sel = stmt; S.multi = null; S.anchor = stmt; renderCanvas(); renderActionBar();
       if (dbl) setTimeout(() => editStmt(stmt), 0);
+      else if (fresh && stmt) guardBar(() => { if (S.sel === stmt && stmt.k !== "newline" && !isJump(stmt)) editStmt(stmt); });
       return;
     }
     // کلیک روی خط/پیش‌زمینه: اگر نزدیکِ دایره‌ی درج (+) باشد، همان دایره در نظر گرفته می‌شود.

@@ -301,8 +301,11 @@ function initDraw() {
     if (a.kind === "node") {
       if (D.link) return dconnect(D.link, a.id, null, p);
       const dbl = lastTap.id === a.id && Date.now() - lastTap.t < 400; lastTap = { id: a.id, t: Date.now() };
+      const fresh = D.sel !== a.id;
       D.sel = a.id; D.selEdge = null; drawState();
-      if (dbl) setTimeout(() => editDrawNode(dflow().nodes.find(x => x.id === a.id)), 0);
+      const edit = () => editDrawNode(dflow().nodes.find(x => x.id === a.id));
+      if (dbl) setTimeout(edit, 0);
+      else if (fresh) guardBar(() => { const n = dflow().nodes.find(x => x.id === a.id); if (n && !["start", "end", "connector"].includes(n.type)) edit(); });
       return;
     }
     D.sel = null; D.link = null; D.selEdge = a.kind === "edge" ? a.edge : null; drawState();

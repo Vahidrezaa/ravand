@@ -1,0 +1,8 @@
+editor 20 True True
+editor 40 True True
+editor 60 True True
+editor 80 True True
+draw 60 True 1
+draw 75 True 1
+draw 110 True 1
+[]
