@@ -30,6 +30,7 @@ function pushRecent(name, text, inputs, tests) {
     if (S.ex || !S.prog || !((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length))) return;
     let list = JSON.parse(localStorage.getItem("fc.recent") || "[]");
     if (!Array.isArray(list)) list = [];
+    if (recentGone().some(g => g.name === name && g.text === text)) return; // کاربر همین نسخه را از فهرست حذف کرده
     const cur = list[0];
     if (cur && cur.name === name && cur.text === text && (cur.conv || "course") === CONV.id && JSON.stringify(cur.inputs || []) === JSON.stringify(inputs || [])) return;
     list = list.filter(r => r && r.name !== name);
@@ -42,16 +43,68 @@ function ago(t) { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); i
 function showStart() {
   closeModal(); closeSheet();
   const list = recentList(), box = $("#st-recent");
-  box.innerHTML = list.length ? list.map((r, i) => `<button class="st-link" data-ri="${i}"><span class="st-ic">${ic("doc")}</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
-  $$("#st-recent [data-ri]").forEach(b => b.onclick = () => {
+  box.innerHTML = list.length ? list.map((r, i) => `<div class="st-row"><button class="st-link" data-ri="${i}"><span class="st-ic">${ic("doc")}</span><span><b>${esc(r.name || "بدون نام")}</b><small>${esc(ago(r.t || 0))}</small></span></button><button type="button" class="st-more" aria-haspopup="menu" aria-label="${attr("گزینه‌های " + (r.name || "پروژه"))}" title="گزینه‌ها">⋮</button></div>`).join("") : `<div class="st-empty">هنوز پروژه‌ای ذخیره نشده است. هر فلوچارتی که بسازی، اینجا برای ادامه می‌آید.</div>`;
+  $$("#st-recent [data-ri]").forEach(b => {
     const r = list[+b.dataset.ri]; if (!r) return;
-    try { openInTab(r.name, parseProgram(r.text), r.inputs || [], r.tests, r.conv || "course"); hideStart(); fitToScreen(); } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
+    b.onclick = () => openRecent(r);
+    bindItem(b, { menu: () => recentMenu(r) });
+    const more = b.nextElementSibling; more.onclick = ev => { const m = recentMenu(r); openItemMenu(more, m.title, m.items, ev.detail === 0); };
   });
   const hasWork = S.prog && ((S.prog.main && S.prog.main.body.length) || (S.prog.funcs && S.prog.funcs.length));
   $("#wc-start-t").textContent = hasWork ? "ادامه‌ی «" + (S.name || "پروژه") + "»" : "شروع طراحی";
   $("#wc-start-s").textContent = hasWork ? "بازگشت به بوم" : "بوم خالی";
   try { $("#st-show").checked = localStorage.getItem("fc.nostart") !== "1"; } catch (e) { $("#st-show").checked = true; }
   $("#welcome").classList.remove("hidden"); $("#welcome").scrollTop = 0;
+}
+/* ---------- گزینه‌های پروژه‌ی اخیر ---------- */
+const recentGone = () => { try { const l = JSON.parse(localStorage.getItem("fc.recentGone") || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+function storeRecent(list, gone) {
+  try { localStorage.setItem("fc.recent", JSON.stringify(list.slice(0, 20))); if (gone) localStorage.setItem("fc.recentGone", JSON.stringify(gone.slice(-20))); } catch (e) { toast("ذخیره ممکن نشد (حافظهٔ مرورگر).", "err"); }
+}
+function openRecent(r) {
+  try {
+    const prog = parseProgram(r.text);
+    storeRecent(recentList(), recentGone().filter(g => g.name !== r.name));
+    if (openInTab(r.name, prog, r.inputs || [], r.tests, r.conv || "course")) { hideStart(); fitToScreen(); }
+  } catch (e) { toast("بازکردن این پروژه ممکن نشد.", "err"); }
+}
+function renameRecent(r) {
+  openModal("تغییر نام پروژه", `<div class="form-row"><label>نام تازه</label><input id="rr-name" class="fa" value="${attr(r.name || "")}" spellcheck="false" autocomplete="off"></div>`,
+    [{ label: "ذخیره", primary: true, fn: () => {
+      const v = cleanName($("#rr-name").value), list = recentList();
+      if (!v) return toast("نام پروژه نمی‌تواند خالی باشد.", "err");
+      if (v !== r.name && list.some(x => x.name === v)) return toast("پروژه‌ای با این نام هست.", "err");
+      const rec = list.find(x => x.name === r.name); if (rec) rec.name = v;
+      storeRecent(list, recentGone().filter(g => g.name !== v));
+      /* تبِ بازِ همین پروژه هم هم‌نام می‌شود، وگرنه ذخیره‌ی خودکار نام قبلی را دوباره می‌سازد */
+      for (const t of TABS.list) if (t.id !== TABS.active && t.name === r.name && t.text === r.text) t.name = v;
+      if (S.name === r.name && serializeProgram(S.prog) === r.text) { S.name = v; renderProjectName(); }
+      closeModal(); saveLocal(); showStart();
+    } }, { label: "انصراف", fn: closeModal }]);
+  const i = $("#rr-name"); i.focus(); i.select();
+}
+function duplicateRecent(r) {
+  const list = recentList(), i = list.findIndex(x => x.name === r.name);
+  list.splice(i + 1, 0, { ...r, name: freeName(r.name || "پروژه"), t: Date.now() });
+  storeRecent(list); showStart();
+}
+function deleteRecent(r) {
+  const list = recentList(), i = list.findIndex(x => x.name === r.name); if (i < 0) return;
+  const [rec] = list.splice(i, 1);
+  storeRecent(list, [...recentGone(), { name: rec.name, text: rec.text }]); showStart();
+  toast("«" + (rec.name || "پروژه") + "» از فهرست حذف شد.", "", { label: "برگردان", fn: () => {
+    const l = recentList().filter(x => x.name !== rec.name); l.splice(i, 0, rec);
+    storeRecent(l, recentGone().filter(g => g.name !== rec.name)); if (!$("#welcome").classList.contains("hidden")) showStart();
+  } });
+}
+function recentMenu(r) {
+  return { title: r.name || "بدون نام", items: [
+    { label: "باز کردن", icon: "doc", fn: () => openRecent(r) },
+    { label: "تغییر نام", icon: "pencil", fn: () => renameRecent(r) },
+    { label: "تکثیر", icon: "copy", fn: () => duplicateRecent(r) },
+    { label: "دریافت فایل", icon: "download", fn: () => saveProjectFile(r) },
+    { label: "لینک اشتراک", icon: "link", fn: () => openShare(r) },
+    "-", { label: "حذف از فهرست", icon: "trash", danger: true, fn: () => deleteRecent(r) }] };
 }
 function hideStart() { $("#welcome").classList.add("hidden"); try { localStorage.setItem("fc.seen", "1"); } catch (e) {} }
 function programFrom(d) { return parseProgram(typeof d.text === "string" ? d.text : serializeProgram(d.prog)); }
@@ -94,10 +147,11 @@ function renderProjectName() {
   document.title = (S.name ? S.name + " — " : "") + "روند — فلوچارت‌ساز و اجراکننده";
   if (typeof renderTabbar === "function" && TABS.list.length) renderTabbar();
 }
+const cleanName = v => (v || "").trim().replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ");
 function renameProject() {
   openModal("نام پروژه", `<div class="form-row"><label>نام پروژه (در نام فایل‌های خروجی PNG/SVG/PDF/CSV/TXT/JSON می‌آید)</label><input id="p-name" class="fa" value="${attr(S.name || "")}" spellcheck="false" autocomplete="off"></div>`,
     [{ label: "ذخیره", primary: true, fn: () => {
-        const v = ($("#p-name").value || "").trim().replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ");
+        const v = cleanName($("#p-name").value);
         if (!v) return toast("نام پروژه نمی‌تواند خالی باشد.", "err");
         closeModal(); S.name = v; renderProjectName(); saveLocal(); toast("نام پروژه «" + v + "» ذخیره شد.", "ok");
       } }, { label: "انصراف", fn: closeModal }]);

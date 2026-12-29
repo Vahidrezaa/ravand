@@ -61,7 +61,7 @@ function init() {
     ? `<p style="line-height:2;margin-top:6px">فلوچارت فعلی کنار گذاشته می‌شود. اگر لازم است اول آن را ذخیره کن.</p>` // هشدار فقط وقتی کارِ واقعی هست
     : `<p class="hint" style="margin-top:8px">بوم خالی است؛ هرچه بسازی همین‌جا ذخیره می‌شود.</p>`),
     [{ label: "پروژه‌ی جدید", primary: true, fn: () => { const v = ($("#np-name").value || "").trim() || "پروژه‌ی جدید"; closeModal(); openInTab(v, emptyProg()); } }, { label: "انصراف", fn: closeModal }]));
-  on("#btn-samples", openSamples); on("#btn-open", openProjectFile); on("#btn-tabs", openTabsSheet); on("#btn-save-json", saveProjectFile);
+  on("#btn-samples", openSamples); on("#btn-open", openProjectFile); on("#btn-tabs", openTabsSheet); on("#btn-save-json", () => saveProjectFile());
   on("#btn-rename", renameProject); on("#proj-name", renameProject);
   on("#btn-code", openCode); on("#btn-import-text", importText); on("#btn-settings", openSettings); on("#btn-ai", openAI); on("#btn-codegen", () => openCodegen());
   on("#btn-undo", undo); on("#btn-redo", redo); on("#btn-copy", copySel); on("#btn-paste", pasteClip); on("#btn-delete", delSel);

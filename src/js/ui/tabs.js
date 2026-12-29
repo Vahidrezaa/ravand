@@ -78,16 +78,45 @@ function renderTabbar() {
   bar.classList.toggle("solo", TABS.list.length < 2);
   bar.innerHTML = TABS.list.map(t => {
     const nm = t.id === TABS.active ? (S.name || "بدون نام") : (t.name || "بدون نام");
-    return `<div class="dtab${t.id === TABS.active ? " active" : ""}" role="tab" aria-selected="${t.id === TABS.active}" data-id="${t.id}" title="${attr(nm)}"><span class="dt-name">${esc(nm)}</span><button type="button" class="dt-x" aria-label="بستن تب" data-x="${t.id}">✕</button></div>`;
+    return `<div class="dtab${t.id === TABS.active ? " active" : ""}" role="tab" aria-selected="${t.id === TABS.active}" data-id="${t.id}" title="${attr(nm)}"><span class="dt-name">${esc(nm)}</span>${t.id === TABS.active ? moreDots("گزینه‌های تب") : ""}<button type="button" class="dt-x" aria-label="بستن تب" data-x="${t.id}">✕</button></div>`;
   }).join("") + `<button type="button" class="dtab-new" id="tab-new" title="تب جدید" aria-label="تب جدید">＋</button>`;
   bar.querySelectorAll(".dtab").forEach(d => {
-    d.onclick = ev => { if (ev.target.closest(".dt-x")) return; switchTab(d.dataset.id); };
+    d.onclick = ev => { if (ev.target.closest(".dt-x, [data-a]")) return; switchTab(d.dataset.id); };
+    d.tabIndex = 0; d.onkeydown = ev => { if (ev.key === "Enter" && ev.target === d) { ev.stopPropagation(); switchTab(d.dataset.id); } };
+    const menu = () => tabMenu(d.dataset.id);
+    bindItem(d, { menu, drag: { box: bar, selector: ".dtab", drop: moveTab } });
+    bindDots(d, menu);
     d.onauxclick = ev => { if (ev.button === 1) { ev.preventDefault(); closeTab(d.dataset.id); } };
-    d.ondblclick = ev => { if (!ev.target.closest(".dt-x") && d.dataset.id === TABS.active) renameProject(); };
+    d.ondblclick = ev => { if (!ev.target.closest(".dt-x, [data-a]") && d.dataset.id === TABS.active) renameProject(); };
   });
   bar.querySelectorAll(".dt-x").forEach(b => b.onclick = ev => { ev.stopPropagation(); closeTab(b.dataset.x); });
   $("#tab-new").onclick = newTab;
   const act = bar.querySelector(".dtab.active"); if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function moveTab(from, to) { moveInArray(TABS.list, from, to); renderTabbar(); saveLocal(); }
+function freeName(base) { // نامی که نه در تب‌ها هست و نه در پروژه‌های اخیر (پروژه‌های اخیر با نام شناخته می‌شوند)
+  const used = new Set([...TABS.list.map(t => t.id === TABS.active ? S.name : t.name), ...recentList().map(r => r && r.name)]);
+  let n = base + " (کپی)", k = 2; while (used.has(n)) n = base + " (کپی " + faNum(k++) + ")";
+  return n;
+}
+function duplicateTab(id) {
+  if (TABS.list.length >= MAX_TABS) return toast("حداکثر " + faNum(MAX_TABS) + " تب؛ اول یکی را ببند.", "err");
+  stopRun(); captureTab(activeTab());
+  const i = TABS.list.findIndex(t => t.id === id), src = TABS.list[i]; if (!src) return;
+  const t = { id: tabId(), name: freeName(src.name || "پروژه"), text: src.text, inputs: (src.inputs || []).slice(), tests: src.tests && JSON.parse(JSON.stringify(src.tests)), flow: src.flow, conv: src.conv };
+  TABS.list.splice(i + 1, 0, t); TABS.active = t.id; loadTabRec(t); renderTabbar(); saveLocal();
+}
+function tabMenu(id) {
+  const i = TABS.list.findIndex(t => t.id === id), t = TABS.list[i]; if (!t) return { title: "", items: [] };
+  const name = (id === TABS.active ? S.name : t.name) || "بدون نام", clip = funcClip();
+  return { title: name, items: [
+    { label: "تغییر نام", icon: "pencil", fn: () => { switchTab(id); renameProject(); } },
+    { label: "تکثیر تب", icon: "copy", fn: () => duplicateTab(id) },
+    clip && { label: "چسباندن تابع «" + clip.name + "»", icon: "paste", fn: () => { switchTab(id); pasteFunc(); } },
+    "-", ...moveItems($("#doc-tabs"), i, TABS.list.length, moveTab), "-",
+    TABS.closed.length && { label: "بازکردن تبِ بسته‌شده", icon: "undo", fn: reopenTab },
+    TABS.list.length > 1 && { label: "بستن تب‌های دیگر", icon: "x", fn: () => { switchTab(id); TABS.list.filter(x => x.id !== id).forEach(x => closeTab(x.id)); } },
+    { label: "بستن تب", icon: "x", danger: true, fn: () => closeTab(id) }] };
 }
 /* موبایل: مدیریت تب‌ها از منوی ⋯ */
 function openTabsSheet() {

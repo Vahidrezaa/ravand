@@ -1,6 +1,10 @@
 /* ---------- files, samples, dialogs ---------- */
-function saveProjectFile() {
-  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: hasTestData(S.tests) ? S.tests : undefined, conv: CONV.id, convSpec: convSpec(CONV.id) }, null, 2)], { type: "application/json" }), fileBase() + ".json");
+/* منبعِ خروجی: پروژه‌ی باز، یا یک رکوردِ «پروژه‌های اخیر» */
+const projectData = r => r && typeof r.text === "string" ? { name: r.name, text: r.text, inputs: r.inputs || [], tests: r.tests, conv: r.conv || "course" }
+  : { name: S.name, text: serializeProgram(S.prog), inputs: S.inputs, tests: S.tests, conv: CONV.id };
+function saveProjectFile(rec) {
+  const p = projectData(rec);
+  download(new Blob([JSON.stringify({ app: "flowchart", version: 2, name: p.name, text: p.text, inputs: p.inputs, tests: hasTestData(p.tests) ? p.tests : undefined, conv: p.conv, convSpec: convSpec(p.conv) }, null, 2)], { type: "application/json" }), safeName(p.name) + ".json");
 }
 function readProjectText(name, text) { // متن فایل (json پروژه یا txt برنامه) → {name, prog, inputs}
   const isJson = /^\s*\{/.test(text), d = isJson ? JSON.parse(text) : { text };
@@ -50,8 +54,9 @@ async function streamBytes(bytes, Ctor, fmt, limit) {
   for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (limit && n > limit) throw new Error("حجم لینک بیش از حد بزرگ است."); chunks.push(value); }
   const out = new Uint8Array(n); let o = 0; for (const c of chunks) { out.set(c, o); o += c.length; } return out;
 }
-async function makeShareToken() {
-  return packToken({ n: S.name || "", t: serializeProgram(S.prog), i: S.inputs.slice(0, 50), q: hasTestData(S.tests) && JSON.stringify(S.tests).length < 3000 ? S.tests : undefined, c: CONV.id === "course" ? undefined : CONV.id, cs: convSpec(CONV.id) });
+async function makeShareToken(rec) {
+  const p = projectData(rec);
+  return packToken({ n: p.name || "", t: p.text, i: p.inputs.slice(0, 50), q: hasTestData(p.tests) && JSON.stringify(p.tests).length < 3000 ? p.tests : undefined, c: p.conv === "course" ? undefined : p.conv, cs: convSpec(p.conv) });
 }
 async function packToken(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
@@ -69,14 +74,14 @@ async function unpackToken(tok) {
   else if (!tok.startsWith("u.")) throw new Error("لینک نامعتبر است.");
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-async function openShare() {
-  if (!progHasWork(S.prog)) return toast("فلوچارت خالی است؛ اول چیزی بساز.");
-  let tok; try { tok = await makeShareToken(); } catch (e) { return toast("ساختن لینک ممکن نشد.", "err"); }
+async function openShare(rec) {
+  if (!(rec && typeof rec.text === "string") && !progHasWork(S.prog)) return toast("فلوچارت خالی است؛ اول چیزی بساز.");
+  let tok; try { tok = await makeShareToken(rec); } catch (e) { return toast("ساختن لینک ممکن نشد.", "err"); }
   const url = location.href.split("#")[0] + "#s=" + tok, isFile = location.protocol === "file:", long = url.length > 6000;
   const warn = (isFile ? `<p class="f-warn">${ic("warn")} این برنامه الان از روی فایل روی همین دستگاه باز شده؛ این لینک فقط روی همین دستگاه کار می‌کند. برای دیگران، برنامه باید روی یک آدرس اینترنتی (مثل GitHub Pages) باشد؛ تا آن موقع «ذخیره» (فایل JSON) یا «کپی کد» را بفرست.</p>` : "") +
     (long ? `<p class="f-warn">${ic("warn")} لینک بلند است (${faNum(url.length)} نویسه)؛ بعضی پیام‌رسان‌ها آن را می‌برند. اگر باز نشد، فایل JSON بفرست.</p>` : "");
   const btns = [{ label: "کپی لینک", primary: true, fn: () => { copyText(url); } }];
-  if (navigator.share) btns.push({ label: "اشتراک‌گذاری…", fn: () => navigator.share({ title: S.name || "فلوچارت", url }).catch(() => {}) });
+  if (navigator.share) btns.push({ label: "اشتراک‌گذاری…", fn: () => navigator.share({ title: projectData(rec).name || "فلوچارت", url }).catch(() => {}) });
   btns.push({ label: "بستن", fn: closeModal });
   openModal("لینک اشتراک", `<p>هر کسی این لینک را باز کند، همین فلوچارت (همراه ورودی‌ها و کامنت‌ها) را می‌بیند و خودش تصمیم می‌گیرد باز شود یا نه. چیزی روی سرور ذخیره نمی‌شود؛ خودِ فلوچارت داخل لینک است.</p><textarea id="share-url" class="code-ta" dir="ltr" readonly rows="3" style="width:100%;font-size:12px">${esc(url)}</textarea>${warn}`, btns);
   setTimeout(() => { const t = $("#share-url"); if (t) { t.focus(); t.select(); } }, 80);

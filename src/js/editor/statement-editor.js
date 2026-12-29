@@ -246,19 +246,26 @@ function renderTabs() {
   const tabs = $("#flow-tabs"); tabs.innerHTML = "";
   for (const f of [null, ...S.prog.funcs]) {
     const name = f ? f.name : "main", b = document.createElement("button");
-    b.className = "ftab" + (S.flow === name ? " active" : "");
-    b.innerHTML = `<span dir="ltr">${esc(f ? retText(f) + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">${ic("pencil")}</span><span class="x" role="button" aria-label="حذف تابع" data-a="del" title="حذف تابع">✕</span>` : "");
+    b.className = "ftab" + (f ? " fn" : "") + (S.flow === name ? " active" : "");
+    b.innerHTML = `<span dir="ltr">${esc(f ? retText(f) + " " + funcHeader(f) : "main")}</span>` + (f && S.flow === name ? `<span class="x" role="button" aria-label="ویرایش تابع" data-a="edit" title="ویرایش تابع">${ic("pencil")}</span>` + moreDots("گزینه‌های تابع") : "");
     b.onclick = ev => {
-      const a = ev.target.dataset.a;
-      if (a === "del") return deleteFunc(name);
-      if (a === "edit") return funcDialog(f);
+      if (ev.target.closest('[data-a="edit"]')) return funcDialog(f);
+      if (ev.target.closest('[data-a="menu"]')) return;
       S.flow = name; S.sel = null; refresh(); fitToScreen();
     };
     tabs.appendChild(b);
+    bindItem(b, { menu: () => funcMenu(f), drag: f && { box: tabs, selector: ".ftab.fn", drop: moveFunc } });
+    bindDots(b, () => funcMenu(f));
   }
   const add = document.createElement("button");
   add.className = "btn sm ftab-add"; add.textContent = "+ زیرفلوچارت (تابع)"; add.onclick = () => funcDialog(null);
   tabs.appendChild(add);
+  const clip = funcClip();
+  if (clip) {
+    const pb = document.createElement("button");
+    pb.className = "btn sm ftab-add ftab-paste"; pb.innerHTML = ic("paste") + " چسباندن <bdi>" + esc(clip.name) + "</bdi>"; pb.title = "چسباندن تابعِ کپی‌شده"; pb.onclick = () => pasteFunc();
+    tabs.appendChild(pb);
+  }
 }
 function funcDialog(f) {
   const params = f ? f.params.map(paramText).join(", ") : "";

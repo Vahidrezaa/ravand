@@ -67,20 +67,31 @@ function drawAll() {
   const tabs = $("#d-tabs"); tabs.innerHTML = "";
   D.flows.forEach((f, i) => {
     const b = document.createElement("button");
-    b.className = "ftab" + (i === D.cur ? " active" : "");
-    b.innerHTML = `<span dir="ltr">${esc(i ? `${f.ret} ${f.name}(${f.params})` : "main")}</span>` + (i && i === D.cur ? `<span class="x" data-a="edit">${ic("pencil")}</span><span class="x" data-a="del">✕</span>` : "");
+    b.className = "ftab" + (i ? " fn" : "") + (i === D.cur ? " active" : "");
+    b.innerHTML = `<span dir="ltr">${esc(i ? `${f.ret} ${f.name}(${f.params})` : "main")}</span>` + (i && i === D.cur ? `<span class="x" role="button" aria-label="ویرایش" data-a="edit">${ic("pencil")}</span>` + moreDots("گزینه‌های زیرفلوچارت") : "");
     b.onclick = ev => {
-      const a = ev.target.dataset.a;
-      if (a === "edit") return drawFuncDialog(i);
-      if (a === "del") return openModal("حذف زیرفلوچارت", `<p>«${esc(f.name)}» حذف شود؟</p>`, [{ label: "حذف", primary: true, fn: () => { closeModal(); dpush(); D.flows.splice(i, 1); D.cur = 0; D.sel = null; saveDraw(); drawAll(); drawFit(); } }, { label: "انصراف", fn: closeModal }]);
+      if (ev.target.closest('[data-a="edit"]')) return drawFuncDialog(i);
+      if (ev.target.closest('[data-a="menu"]')) return;
       D.cur = i; D.sel = D.selEdge = D.link = D.bad = null; drawAll(); drawFit();
     };
     tabs.appendChild(b);
+    if (i) {
+      const menu = () => ({ title: f.name, items: [
+        { label: "ویرایش", icon: "pencil", fn: () => drawFuncDialog(i) }, "-", ...moveItems(tabs, i - 1, D.flows.length - 1, moveDrawFlow), "-",
+        { label: "حذف", icon: "trash", danger: true, fn: () => openModal("حذف زیرفلوچارت", `<p>«${esc(f.name)}» حذف شود؟</p>`, [{ label: "حذف", primary: true, fn: () => { closeModal(); dpush(); D.flows.splice(i, 1); D.cur = 0; D.sel = null; saveDraw(); drawAll(); drawFit(); } }, { label: "انصراف", fn: closeModal }]) }] });
+      bindItem(b, { menu, drag: { box: tabs, selector: ".ftab.fn", drop: moveDrawFlow } });
+      bindDots(b, menu);
+    }
   });
   const add = document.createElement("button");
   add.className = "btn sm"; add.textContent = "+ زیرفلوچارت"; add.onclick = () => drawFuncDialog(0);
   tabs.appendChild(add);
   drawPalette(); drawState();
+}
+/* از و به: شماره در میان زیرفلوچارت‌ها (main همیشه اول می‌ماند) */
+function moveDrawFlow(from, to) {
+  dpush(); const cur = D.flows[D.cur]; moveInArray(D.flows, from + 1, to + 1); D.cur = D.flows.indexOf(cur);
+  saveDraw(); drawAll();
 }
 function drawPalette() {
   $("#d-palette").classList.toggle("named", D.names);

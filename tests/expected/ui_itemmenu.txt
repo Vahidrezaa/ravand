@@ -1,0 +1,68 @@
+== touch
+menu: ویرایش تابع , کپی تابع , تکثیر , انتقال به راست , انتقال به چپ , حذف تابع | flow main
+drag fn: quad,hello,sq | flow main
+undo: sq,quad,hello
+paste: sq,quad
+again: sq,quad
+conflict: sq,quad,sq_2,quad_2
+func int sq(int a) {
+  return(a+1)
+}
+func int quad(int a) {
+  return(sq(sq(a)))
+}
+func int sq_2(int a) {
+  return(a*a)
+}
+func int quad_2(int a) {
+  return(sq_2(sq_2(a)))
+}
+main {
+}
+dup fn: sq,quad,sq_2,quad_2,quad_3
+drag tab: دوم*|اول
+tab menu: تغییر نام , تکثیر تب , چسباندن تابع «quad» , انتقال به چپ , بستن تب‌های دیگر , بستن تب
+دوم|دوم (کپی)*|اول
+دوم|اول*
+recent: اول|دوم (کپی)|دوم
+recent menu: باز کردن , تغییر نام , تکثیر , دریافت فایل , لینک اشتراک , حذف از فهرست | start True
+renamed: نام نو|دوم (کپی)|دوم / دوم|نام نو*
+deleted: دوم (کپی)|دوم
+restored: نام نو|دوم (کپی)|دوم
+dup: نام نو|نام نو (کپی)|دوم (کپی)|دوم
+draw: main,g,f cur=f
+errs []
+== mouse
+menu: ویرایش تابع , کپی تابع , تکثیر , انتقال به راست , انتقال به چپ , حذف تابع | flow main
+drag fn: quad,hello,sq | flow main
+undo: sq,quad,hello
+paste: sq,quad
+again: sq,quad
+conflict: sq,quad,sq_2,quad_2
+func int sq(int a) {
+  return(a+1)
+}
+func int quad(int a) {
+  return(sq(sq(a)))
+}
+func int sq_2(int a) {
+  return(a*a)
+}
+func int quad_2(int a) {
+  return(sq_2(sq_2(a)))
+}
+main {
+}
+dup fn: sq,quad,sq_2,quad_2,quad_3
+drag tab: دوم*|اول
+tab menu: تغییر نام , تکثیر تب , چسباندن تابع «quad» , انتقال به چپ , بستن تب‌های دیگر , بستن تب
+دوم|دوم (کپی)*|اول
+دوم|اول*
+recent: اول|دوم (کپی)|دوم
+recent menu: باز کردن , تغییر نام , تکثیر , دریافت فایل , لینک اشتراک , حذف از فهرست | start True
+renamed: نام نو|دوم (کپی)|دوم / دوم|نام نو*
+deleted: دوم (کپی)|دوم
+restored: نام نو|دوم (کپی)|دوم
+dup: نام نو|نام نو (کپی)|دوم (کپی)|دوم
+draw: main,g,f cur=f
+errs []
