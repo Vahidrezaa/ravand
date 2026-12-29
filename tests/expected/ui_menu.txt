@@ -15,5 +15,5 @@ rows 21 sheetH 486.390625
 #btn-conv {'modal': True, 'sheet': False, 'title': 'قرارداد رسم'}
 #btn-loopstyle {'modal': False, 'sheet': False, 'title': 'قرارداد رسم'}
 #btn-theme {'modal': False, 'sheet': False, 'title': 'قرارداد رسم'}
-#btn-settings {'modal': True, 'sheet': False, 'title': 'تنظیمات اجرا'}
+#btn-settings {'modal': True, 'sheet': False, 'title': 'تنظیمات'}
 titles اولی دومی عنوان دستی []

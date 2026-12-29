@@ -5,9 +5,9 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInsta
 addEventListener("appinstalled", () => { deferredInstall = null; syncInstall(); toast("روند نصب شد.", "ok"); });
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") toast("نسخه‌ی تازه‌ی روند دریافت شد.", "ok", { label: "بارگذاری مجدد", fn: () => location.reload() }); });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.type === "updated") toast("نسخه‌ی تازه‌ی روند دریافت شد.", "ok", { label: "بارگذاری مجدد", fn: () => refreshApp() }); });
 }
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded", () => { init(); afterUpdate(); });
 
 // ================= drawing practice: the student draws, the app only checks =================
 const DTYPES = [["start", "شروع"], ["end", "پایان"], ["declare", "تعریف متغیر"], ["input", "ورودی"], ["output", "خروجی"], ["process", "پردازش"],

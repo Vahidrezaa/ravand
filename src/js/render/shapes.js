@@ -1,4 +1,17 @@
 /* size + drawing of one shape. (x = centre, y = top) */
+/* امضای بلندِ تابع از ویرگول‌ها شکسته می‌شود تا سرِ فلوچارت پهن و بزرگ نشود؛ حدِ عرض در تنظیمات است */
+const HEAD_WIDTHS = { narrow: 200, medium: 380, off: Infinity };
+function headerWrap(sig) {
+  const max = HEAD_WIDTHS[typeof SETTINGS === "object" ? SETTINGS.head : "medium"] || 380;
+  const open = sig.indexOf("(");
+  if (textWidth(sig) <= max || open < 0 || sig.length - open <= 2) return [sig];
+  const out = [sig.slice(0, open + 1)];
+  sig.slice(open + 1).split(/(?<=,) /).forEach((part, i) => {
+    const last = out[out.length - 1], joined = last + (i && !last.endsWith("(") ? " " : "") + part;
+    if (textWidth(joined) <= max) out[out.length - 1] = joined; else out.push(part);
+  });
+  return out;
+}
 const svgPoly = (pts, c) => `<polygon class="n-outline" points="${pts.map(p => r1(p[0]) + "," + r1(p[1])).join(" ")}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
 const svgRect = (x, y, w, h, c) => `<rect class="n-outline" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
 const svgEllipse = (x, m, w, h, c) => `<ellipse class="n-outline" cx="${r1(x)}" cy="${r1(m)}" rx="${r1(w / 2)}" ry="${h / 2}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
@@ -25,21 +38,33 @@ const SHAPE_LIB = {
   },
   ellipse(t, role) {
     const clean = t.replace(/^"(.*)"$/, "$1");
-    if (role === "start" && t !== "start") { // سرِ تابع: امضا بالا، start پایین
-      const w = textWidth(t) + 70, h = 64;
+    if (role === "start" && t !== "start") { // سرِ تابع: امضا بالا (در چند سطر اگر بلند باشد)، start پایین
+      const lines = headerWrap(t), n = lines.length;
+      if (n === 1) { // امضای کوتاه: همان شکلِ همیشگی
+        const w = textWidth(t) + 70, h = 64;
+        return { l: w / 2, r: w / 2, h, draw(x, y, c) {
+          const m = y + h / 2;
+          return svgEllipse(x, m, w, h, c) + svgLine([[x - w / 2, m], [x + w / 2, m]], c) + svgText(x, y + h * .3, t, c.text) + svgText(x, y + h * .72, "start", c.text);
+        } };
+      }
+      const h = 46 + 18 * n, half = h / 2;
+      /* بیضی باید هر سطر را در همان ارتفاعی که هست جا بدهد */
+      const w = Math.max(...lines.map((s, k) => { const d = Math.min(0.85, (Math.abs(16 + 18 * k - half) + 6) / half); return (textWidth(s) + 14) / Math.sqrt(1 - d * d); }), 110);
       return { l: w / 2, r: w / 2, h, draw(x, y, c) {
-        const m = y + h / 2;
-        return svgEllipse(x, m, w, h, c) + svgLine([[x - w / 2, m], [x + w / 2, m]], c) + svgText(x, y + h * .3, t, c.text) + svgText(x, y + h * .72, "start", c.text);
+        const div = y + h - 27;
+        const dw = w * Math.sqrt(1 - Math.pow((div - y - half) / half, 2)); // طولِ خطِ جداکننده در همان ارتفاع
+        return svgEllipse(x, y + half, w, h, c) + svgLine([[x - dw / 2, div], [x + dw / 2, div]], c) + lines.map((s, k) => svgText(x, y + 16 + 18 * k, s, c.text)).join("") + svgText(x, div + 13, "start", c.text);
       } };
     }
     return boxShape(t, () => [Math.max(52, textWidth(clean) + 20), 52], (g, c) => svgEllipse(g.x, g.m, g.w, g.h, c));
   },
   stadium(t, role) {
     const clean = t.replace(/^"(.*)"$/, "$1"), two = role === "start" && t !== "start";
-    const w = Math.max(textWidth(clean) + (two ? 60 : 36), 96), h = two ? 60 : 42;
+    const lines = two ? headerWrap(clean) : [clean], n = lines.length;
+    const w = Math.max(Math.max(...lines.map(s => textWidth(s))) + (two ? (n > 1 ? 40 : 60) : 36), 96), h = two ? (n > 1 ? 42 + 18 * n : 60) : 42;
     return { l: w / 2, r: w / 2, h, draw(x, y, c) {
-      const m = y + h / 2, box = `<rect class="n-outline" x="${r1(x - w / 2)}" y="${r1(y)}" width="${r1(w)}" height="${h}" rx="${two ? 24 : h / 2}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
-      return two ? box + svgLine([[x - w / 2, m], [x + w / 2, m]], c) + svgText(x, y + h * .28, clean, c.text) + svgText(x, y + h * .73, "start", c.text) : box + svgText(x, m, clean, c.text);
+      const m = y + h / 2, div = n > 1 ? y + h - 27 : m, box = `<rect class="n-outline" x="${r1(x - w / 2)}" y="${r1(y)}" width="${r1(w)}" height="${h}" rx="${two ? 24 : h / 2}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2"/>`;
+      return two ? box + svgLine([[x - w / 2, div], [x + w / 2, div]], c) + lines.map((s, k) => svgText(x, n > 1 ? y + 16 + 18 * k : y + h * .28, s, c.text)).join("") + svgText(x, n > 1 ? div + 13 : y + h * .73, "start", c.text) : box + svgText(x, m, clean, c.text);
     } };
   },
   hexagon(text) {

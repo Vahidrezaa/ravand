@@ -1,8 +1,8 @@
 default 0.666667 100 7.5
-dec2 0.67 100 7.5 [{"maxSteps":5000,"fastTime":3,"decimals":2},5000,3,"{\"maxSteps\":5000,\"fastTime\":3,\"decimals\":2}"]
+dec2 0.67 100 7.5 [{"maxSteps":5000,"fastTime":3,"decimals":2,"head":"medium"},5000,3,"{\"maxSteps\":5000,\"fastTime\":3,\"decimals\":2,\"head\":\"medium\"}"]
 dec0 1 100 8
 cap -> Page.evaluate: RunError: بیش از ۱٬۰۰۰ گام اجرا شد. اگر حلقه یا بازگشتِ بی‌پایان 
-persist [{"maxSteps":5000,"fastTime":3,"decimals":2},5000,3,2]
+persist [{"maxSteps":5000,"fastTime":3,"decimals":2,"head":"medium"},5000,3,2]
 fast out [["0.667 100 7.5"]]
 ['کپی کد', 'ذخیره .txt', 'خروجی C++ / Python / C', 'هوش مصنوعی', 'بستن']
 1|#include <iostream>|2|using namespace std;|3| |4|int main() {|5|    double x;|6|    int i;|7|    x = 2 / 3.0;|8|    cout << x << " " << 100.0 << " " << 7.5 << " ";|9|    for (i = 0; i < 1000; i++) {|10|        x++;|11|    }|12|    return 0;|13|}

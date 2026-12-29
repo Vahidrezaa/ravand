@@ -1,10 +1,10 @@
 /* ───────── تنظیمات اجرا ───────── */
-const SET_DEF = { maxSteps: 200000, fastTime: 8, decimals: 6 };
+const SET_DEF = { maxSteps: 200000, fastTime: 8, decimals: 6, head: "medium" };
 let SETTINGS = { ...SET_DEF };
 function normSettings(o) {
   o = o || {};
   const n = (v, lo, hi, d) => { v = Math.round(Number(v)); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
-  return { maxSteps: n(o.maxSteps, 1000, 5000000, SET_DEF.maxSteps), fastTime: n(o.fastTime, 1, 60, SET_DEF.fastTime), decimals: n(o.decimals, 0, 10, SET_DEF.decimals) };
+  return { maxSteps: n(o.maxSteps, 1000, 5000000, SET_DEF.maxSteps), fastTime: n(o.fastTime, 1, 60, SET_DEF.fastTime), decimals: n(o.decimals, 0, 10, SET_DEF.decimals), head: ["narrow", "medium", "off"].includes(o.head) ? o.head : SET_DEF.head };
 }
 function loadSettings() { try { return normSettings(JSON.parse(localStorage.getItem("fc.settings") || "{}")); } catch (e) { return { ...SET_DEF }; } }
 function applySettings(o) {
@@ -22,30 +22,47 @@ async function checkUpdate() {
   if (!m) return toast("بررسی انجام نشد.", "err");
   if (m[1] === APP_BUILD) return toast("نسخه‌ی شما به‌روز است (" + APP_BUILD + ").", "ok");
   openModal("نسخه‌ی جدید", `<p style="line-height:2">نسخه‌ی تازه‌تری از «روند» روی سایت هست. با «به‌روزرسانی» صفحه دوباره بارگذاری می‌شود؛ <b>پروژه‌ها، تنظیمات و پیشرفت‌ات پاک نمی‌شوند</b>.</p><p style="line-height:2">نسخه‌ی شما: <bdi>${APP_BUILD}</bdi> — روی سایت: <bdi>${esc(m[1])}</bdi></p>`,
-    [{ label: "به‌روزرسانی", primary: true, fn: refreshApp }, { label: "بعداً", fn: closeModal }]);
+    [{ label: "به‌روزرسانی", primary: true, fn: () => refreshApp(m[1]) }, { label: "بعداً", fn: closeModal }]);
 }
-async function refreshApp() {
+/* نشانیِ تازه (?v=…) حافظه‌ی مرورگر و سرورِ میانی را دور می‌زند؛ بارگذاریِ دوباره‌ی همان نشانی گاهی نسخه‌ی قبلی را می‌داد */
+async function refreshApp(version) {
   try { saveLocal(); } catch (e) {}
+  const url = new URL(location.href);
+  url.searchParams.set("v", typeof version === "string" ? version : String(Date.now()));
   try {
     if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
     if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
     const base = new URL("./", location.href).href;
-    for (const f of ["index.html", "sw.js", "manifest.webmanifest"]) await fetch(base + f, { cache: "reload" }).catch(() => {});
+    for (const f of ["", "index.html", "sw.js", "manifest.webmanifest"]) await fetch(base + f, { cache: "reload" }).catch(() => {});
   } catch (e) {}
-  location.reload();
+  location.replace(url.href);
 }
+/* پس از به‌روزرسانی: نشانی تمیز می‌شود و اگر هنوز نسخه‌ی خواسته‌شده نیامده، راستش را می‌گوییم */
+function afterUpdate() {
+  const url = new URL(location.href), v = url.searchParams.get("v");
+  if (v === null) return;
+  url.searchParams.delete("v");
+  try { history.replaceState(null, "", url.href); } catch (e) {}
+  if (!/^\d+\.\d+/.test(v)) return;
+  if (v === APP_BUILD) toast("روند به نسخه‌ی " + APP_BUILD + " به‌روز شد.", "ok");
+  else toast("سرور هنوز نسخه‌ی قبلی را می‌فرستد؛ چند دقیقه‌ی دیگر دوباره امتحان کن.", "err");
+}
+const HEAD_OPTS = [["narrow", "فشرده (باریک)"], ["medium", "متوسط"], ["off", "همیشه در یک سطر"]];
+function setHead(v) { applySettings({ ...SETTINGS, head: v }); try { localStorage.setItem("fc.settings", JSON.stringify(SETTINGS)); } catch (e) {} renderCanvas(); }
 function openSettings() {
   const q = SETTINGS;
-  openModal("تنظیمات اجرا", `<div class="set-form">
+  openModal("تنظیمات", `<div class="set-form">
+    <div class="form-row"><label>سرِ فلوچارتِ تابع (امضای بلند)</label><select id="set-head">${HEAD_OPTS.map(([v, l]) => `<option value="${v}" ${q.head === v ? "selected" : ""}>${l}</option>`).join("")}</select><small>امضای بلند در چند سطر نوشته می‌شود تا شکلِ «start» خیلی بزرگ نشود. روی بوم و خروجی‌ها اثر دارد.</small></div>
     <div class="form-row"><label>سقف گام در اجرای معمولی</label><input id="set-steps" type="number" min="1000" max="5000000" step="1000" value="${q.maxSteps}" dir="ltr"><small>پیش‌فرض ${SET_DEF.maxSteps.toLocaleString("fa-IR")}. حلقه‌ی بی‌پایان بعد از این تعداد گام متوقف می‌شود.</small></div>
     <div class="form-row"><label>سقف زمان در اجرای سریع (ثانیه)</label><input id="set-time" type="number" min="1" max="60" step="1" value="${q.fastTime}" dir="ltr"><small>پیش‌فرض ${faNum(SET_DEF.fastTime)} ثانیه.</small></div>
     <div class="form-row"><label>حداکثر رقم اعشار در چاپِ عدد real</label><input id="set-dec" type="number" min="0" max="10" step="1" value="${q.decimals}" dir="ltr"><small>پیش‌فرض ${faNum(SET_DEF.decimals)}؛ صفرهای انتها حذف می‌شوند. آزمون‌های ذخیره‌شده با همین قالب سنجیده می‌شوند (تمرین‌های کتاب همیشه با ${faNum(6)} رقم).</small></div>
   </div>`, [{ label: "ذخیره", primary: true, fn: () => {
-    const o = normSettings({ maxSteps: $("#set-steps").value, fastTime: $("#set-time").value, decimals: $("#set-dec").value });
+    const o = normSettings({ maxSteps: $("#set-steps").value, fastTime: $("#set-time").value, decimals: $("#set-dec").value, head: $("#set-head").value });
     applySettings(o); try { localStorage.setItem("fc.settings", JSON.stringify(o)); } catch (e) {}
+    renderCanvas();
     closeModal(); if (typeof renderTests === "function") try { renderTests(); } catch (e) {}
     toast("تنظیمات ذخیره شد.", "ok");
-  } }, { label: "بررسی به‌روزرسانی", fn: () => { closeModal(); checkUpdate(); } }, { label: "بازگشت به پیش‌فرض", fn: () => { applySettings({ ...SET_DEF }); try { localStorage.removeItem("fc.settings"); } catch (e) {} closeModal(); toast("تنظیمات به حالت پیش‌فرض برگشت.", "ok"); } }, { label: "بستن", fn: closeModal }]);
+  } }, { label: "بررسی به‌روزرسانی", fn: () => { closeModal(); checkUpdate(); } }, { label: "بازگشت به پیش‌فرض", fn: () => { applySettings({ ...SET_DEF }); try { localStorage.removeItem("fc.settings"); } catch (e) {} renderCanvas(); closeModal(); toast("تنظیمات به حالت پیش‌فرض برگشت.", "ok"); } }, { label: "بستن", fn: closeModal }]);
 }
 /* ───────── هوش مصنوعی: پرامپت‌ها، کپی خطا، توضیح و باگ‌یابی ───────── */
 const AI_SPEC = "=== ساختار برنامه ===\nfunc نوع نام(پارامترها) {      ← توابع (اختیاری، قبل یا بعد از main)\n  ...\n  return(مقدار)                ← فقط یک return و فقط در انتهای تابع؛ مقدار حتماً داخل پرانتز\n}\nmain {                          ← برنامهٔ اصلی، دقیقاً یکی\n  ...\n}\n- بیرون از main/func هیچ چیزی ننویس (متغیر سراسری وجود ندارد).\n- main هرگز return ندارد.\n- کامنت: // تا آخر خط.\n- سمی‌کالن اختیاری است؛ ننویس.\n\n=== تعریف متغیر ===\n- همهٔ متغیرها با decl، همان ابتدای main یا تابع (بلافاصله بعد از شروع، قبل از هر دستور دیگر) تعریف می‌شوند. داخل if/for/while هرگز decl ننویس. وسط برنامه هم decl ننویس.\n- نوع‌ها فقط: int, real و آرایه (int A[10] / real G[5] با اندازهٔ ثابت عددی، اندیس از صفر). نوع bool/string/char وجود ندارد؛ درست/نادرست را با int (۱ و ۰) بساز.\n- مثال‌ها: decl int a, b, i   |   decl real avg, x = 1.5   |   decl int A[5]   |   decl int B[3] = {1, 2, 3}   |   decl int n = 10, s = 0\n- متغیر بدون مقدار اولیه قبل از مقداردهی خوانده نشود (خطای اجرا). همه‌چیز را قبل از استفاده مقداردهی کن.\n\n=== دستورهای مجاز (فهرست کامل؛ چیز دیگری وجود ندارد) ===\nانتساب:        a = b + 1        A[i] = A[i - 1] * 2\nانتساب مرکب:   s += x   n -= 1   p *= 2   q /= 2   r %= 3\nورودی:         input(n)   input(a, b)   input(A[i])\nخروجی:         output(x)   output(\"جمع =\", s)      (چند مقدار با فاصله چاپ می‌شوند)\nخط جدید:       newline                              (output به‌خودی‌خود به خط بعد نمی‌رود)\nشرط:           if (شرط) { ... } else { ... }        (else اختیاری است)\nحلقه while:    while (شرط) { ... }\nحلقه for:      for (i = 1; i <= n; i = i + 1) { ... }   (هر سه بخش لازم است؛ گام یک انتساب است، مثل i = i + 1 یا i = i - 2)\nفراخوانی:      f(a, b)   یا   c = f(a, b)           (در داخل عبارت هم مجاز است: output(f(x)))\nبازگشت:        return   یا   return(مقدار)         (فقط در تابع؛ پرانتز برای مقدار الزامی است؛ تابعِ آرایه‌بازگردان نامِ آرایه را برمی‌گرداند: return(T))\nدستور توصیفی:  do \"یک کار را به فارسی توضیح بده\"    (فقط اگر کاربر صراحتاً فلوچارت مفهومی خواست)\n\n=== چیزهایی که وجود ندارند (هرگز ننویس) ===\nbreak، continue، else if (به جایش داخل else یک if تودرتو بنویس)، do-while، switch، ++ و --، متغیر سراسری، bool، string، printf/print/scanf/cin/cout، آرایهٔ دوبعدی، اشاره‌گر، کلاس.\n- برای خروج زودهنگام از حلقه از یک متغیر پرچم (flag) استفاده کن و آن را در شرط حلقه بگذار: while (i <= n && found == 0).\n- چند return در یک تابع مجاز نیست: نتیجه را در یک متغیر بریز و در انتها فقط یک بار return(...) کن.\n\n=== عبارت‌ها ===\nعملگرها: + - * / % ^ (یا **) مقایسه‌ها < > <= >= == != و منطقی && || !\n- نتیجهٔ مقایسه ۱ یا ۰ است. توان راست‌به‌چپ است.\n- int / int یعنی تقسیم صحیح (به سمت صفر): 7 / 2 = 3. اگر اعشاری لازم است یکی را real کن: 7 / 2.0.\n- % فقط برای عددهای صحیح است. تقسیم بر صفر خطای اجراست.\n- جزء صحیح (گرد به پایین): [x]\n- توابع آماده: sqrt(x) abs(x) ceil(x) round(x) min(a, b) max(a, b)\n- رشته فقط داخل output و به‌صورت \"...\" مجاز است.\n\n=== نام‌ها ===\n- با حرف انگلیسی یا _ شروع شوند، نه با عدد (x2 درست، 2x غلط). حساس به حروف بزرگ/کوچک.\n- این کلمه‌ها رزرو هستند و برای نام متغیر/تابع مجاز نیستند: if else while for return input output newline int real void func main decl call do sqrt\n- نام تابع‌ها تکراری نباشد. نام‌های max/min/abs/ceil/round/sqrt را برای تابع خودت انتخاب نکن.\n\n=== توابع ===\nfunc int fact(int n) { ... return(r) }\nfunc void fill(int B[100], int n) { ... return }    ← پارامتر آرایه حتماً با طول ثابت عددی (نه [] خالی و نه متغیر) و با ارجاع؛ در فراخوانی فقط نام: fill(A, n)\nfunc int[] squares(int n) { ... return(T) }         ← نوع بازگشتی int[] / real[] یعنی کل آرایه برمی‌گردد؛ در فراخوانی کلش در یک آرایه کپی می‌شود: B = squares(n)، یا مستقیم به پارامتر آرایه: g(squares(n))\n- نوع بازگشتی: int، real، void، int[] یا real[]. بازگشتی (recursion) مجاز است.\n- متغیرهای هر تابع در ابتدای همان تابع decl می‌شوند.\n\n=== مثال برای آشنایی با قالب (فقط الگو؛ از آن کپی نکن) ===\nfunc int fact(int n) {\n  decl int r, i\n  r = 1\n  for (i = 1; i <= n; i = i + 1) {\n    r = r * i\n  }\n  return(r)\n}\n\nmain {\n  decl int x\n  input(x)\n  output(\"فاکتوریل =\", fact(x))\n  newline\n}"; // قواعد زبان؛ همراه «باگ‌یابی» و «کپی خطا» کپی می‌شود

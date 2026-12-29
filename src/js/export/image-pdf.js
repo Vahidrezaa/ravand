@@ -414,7 +414,7 @@ function download(blob, name) {
 const safeName = n => ((n || "").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ").trim()) || "flowchart";
 const fileBase = () => safeName(S.name);
 function openExport() {
-  EXP.projects = null; EXP.skip = new Set(); // هر بار پیش‌فرض: فقط پروژه‌ی فعلی، همه‌ی زیرفلوچارت‌ها
+  EXP.head = SETTINGS.head; EXP.projects = null; EXP.skip = new Set(); // هر بار پیش‌فرض: فقط پروژه‌ی فعلی، همه‌ی زیرفلوچارت‌ها
   const seg = (key, label, opts) => `<div class="opt-row" id="row-${key}"><label>${label}</label><div class="seg" data-key="${key}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(EXP[key]) === v ? "active" : ""}">${t}</button>`).join("")}</div></div>`;
   if (!EXP.date) EXP.date = new Date().toLocaleDateString("fa-IR");
   const field = (k, label) => `<div class="form-row"><label>${label}</label><input class="fa" data-f="${k}" value="${attr(EXP[k])}"></div>`;
@@ -446,6 +446,7 @@ function openExport() {
     check("exp-header", EXP.header, "سربرگ (عنوان، نام، شماره‌ی دانشجویی)") +
     `<div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div>
     <details class="exp-more"><summary>تنظیمات بیشتر</summary>` +
+    (S.prog.funcs.length ? seg("head", "سرِ فلوچارتِ تابع", HEAD_OPTS) : "") +
     seg("ops", "علامت‌های مقایسه", [["ascii", "همان‌طور که نوشته شده (!= == <= >=)"], ["math", "ریاضی (≠ = ≤ ≥)"], ["liga", "لیگاتور فونت"]]) +
     only("image", seg("scale", "کیفیت PNG", [["1", "۱×"], ["2", "۲×"], ["4", "۴×"]]) + seg("bg", "پس‌زمینه", [["white", "سفید"], ["transparent", "شفاف"]]) + seg("svgfont", "فونت در فایل SVG", [["embed", "جاسازی‌شده (همه‌جا درست)"], ["light", "سبک (حجم کم)"]])) +
     check("exp-credit", EXP.credit, "زیر خروجی بنویس «ساخته‌شده با روند»") + `<div id="exp-credit-sub" style="${EXP.credit ? "" : "display:none;"}margin:0 22px 8px">${check("exp-csite", EXP.creditSite !== false, "آدرس سایت (فقط روی نسخه‌ی آنلاین)")}${check("exp-crepo", EXP.creditRepo, "آدرس مخزن گیت‌هاب")}</div></details>`,
@@ -479,7 +480,7 @@ function openExport() {
         `</div>` + (pages.length > MAXP ? `<div class="pv-info">… و ${faNum(pages.length - MAXP)} صفحه‌ی دیگر</div>` : "");
     } catch (e) { host.innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
   };
-  $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; preview(); });
+  $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; if (s.dataset.key === "head") setHead(b.dataset.v); preview(); });
   $$("#exp-parts input").forEach(i => i.onchange = () => { EXP.parts = { ...EXP.parts, [i.dataset.part]: i.checked }; preview(); });
   if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); syncTitle(); preview(); };
   $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); syncTitle(); preview(); });
