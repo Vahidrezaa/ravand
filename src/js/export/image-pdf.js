@@ -1,5 +1,5 @@
 /* ---------- export ---------- */
-const EXP = { comments: true, parts: { main: true, funcs: true, trace: false }, scale: 2, bg: "white", style: "color", layout: "auto", fit: "one", arr: "auto", wrap: true, split: "one", skip: new Set(), header: false, title: "", student: "", sid: "", date: "", svgfont: "embed", ops: "ascii", credit: false, creditSite: true, creditRepo: false, pv: "pages" };
+const EXP = { comments: true, parts: { main: true, funcs: true, trace: false }, scale: 2, bg: "white", style: "color", layout: "auto", fit: "one", arr: "auto", wrap: true, split: "one", skip: new Set(), header: false, hsize: "auto", title: "", student: "", sid: "", date: "", svgfont: "embed", ops: "ascii", credit: false, creditSite: true, creditRepo: false, pv: "pages" };
 function fontCss() {
   let out = "";
   for (const sheet of document.styleSheets) try { for (const r of sheet.cssRules) if (r instanceof CSSFontFaceRule) out += r.cssText; } catch (e) {}
@@ -90,6 +90,14 @@ function textItem(lines, c, size) {
   const w = Math.max(200, ...lines.map(x => textWidth(x) + 60)), h = lines.length * 24 + 4;
   return { inner: lines.map((x, i) => svgText(w / 2, 14 + i * 24, x, c.text, i ? 12 : size || 16)).join(""), w, h };
 }
+/* اندازه‌ی سربرگ (عنوان، نام، شماره، تاریخ). «خودکار» با اندازه‌ی فلوچارت‌ها هماهنگ می‌شود */
+const HEAD_SIZES = { s: 0.65, m: 0.8, l: 1 };
+const headScale = auto => HEAD_SIZES[EXP.hsize] || Math.max(0.65, Math.min(1, auto));
+function sizedHead(b, avail) { // برای تصویر: سربرگ پهن‌تر از خودِ فلوچارت‌ها نشود
+  if (b.w * 0.8 > avail && b.lines) b = textItem(b.lines.flatMap(l => l.split("  |  ")), b.c, 16); // فلوچارتِ باریک: هر مشخصه در یک سطر
+  const f = headScale(avail / b.w);
+  return { ...b, inner: `<g transform="scale(${+f.toFixed(3)})">${b.inner}</g>`, w: b.w * f, h: b.h * f };
+}
 function headerLines(name, multi) { // سربرگ؛ عنوانِ خودکار = نام همان پروژه (در چندپروژه‌ای نام هر کدام جداگانه نوشته می‌شود)
   const title = EXP.title === EXP.titleAuto ? (multi ? "" : name) : EXP.title;
   return [title, [EXP.student && "دانشجو: " + EXP.student, EXP.sid && "شماره دانشجویی: " + EXP.sid, EXP.date && "تاریخ: " + EXP.date].filter(Boolean).join("  |  ")].filter(Boolean);
@@ -119,7 +127,7 @@ function exportDoc(once) { // [{name, items}] — هر پروژه یک بخش؛ 
     }
     if (CONV.custom && names.length) { const cn = textItem(["قرارداد رسم: " + CONV.name + " (تغییریافته از " + convBase(CONV.base).short + ")"], c, 11); cn.glue = true; cn.kind = "head"; items.unshift(cn); }
     if (multi) { const ti = textItem([p.name], c, 18); ti.glue = true; ti.kind = "head"; items.unshift(ti); }
-    if (EXP.header && (!once || !doc.length)) { const lines = headerLines(p.name, multi); if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; hi.info = true; items.unshift(hi); } }
+    if (EXP.header && (!once || !doc.length)) { const lines = headerLines(p.name, multi); if (lines.length) { const hi = textItem(lines, c, 16); hi.glue = true; hi.kind = "head"; hi.info = true; hi.lines = lines; hi.c = c; items.unshift(hi); } }
     // سطرِ کوچکِ بالای صفحه‌های ادامه، تا نام دانشجو روی همه‌ی برگه‌ها باشد
     const run = EXP.header ? [EXP.student, EXP.sid].filter(Boolean) : [];
     doc.push({ name: p.name, items, run: run.length ? run.concat(multi && p.name ? [p.name] : []).join("  |  ") : "" });
@@ -173,7 +181,7 @@ function combinedSvg(transparent, light) {
     const a = arrange(groups.map(g => ({ w: g.w, h: g.h })), aw, ah, mode);
     body = { inner: groups.map((g, i) => `<g transform="translate(${a.pos[i].x},${a.pos[i].y})">${g.inner}</g>`).join(""), w: a.W, h: a.H };
   }
-  return finishImage(stackSvg([...info, body], 20), transparent, light);
+  return finishImage(stackSvg([...info.map(i => sizedHead(i, body.w)), body], 20), transparent, light);
 }
 /* هر فلوچارت (و جدول) یک تصویرِ جدا */
 function separateImages(transparent, light) {
@@ -186,7 +194,8 @@ function separateImages(transparent, light) {
       let name = safeName((doc.length > 1 ? d.name + " - " : "") + key), k = 2;
       while (used.has(name)) name = safeName((doc.length > 1 ? d.name + " - " : "") + key + " " + k++);
       used.add(name);
-      out.push({ name, ...finishImage(stackSvg([...heads, items.length > 1 ? stackSvg(items, 16) : bodySvg(items)], 16), transparent, light) });
+      const body = items.length > 1 ? stackSvg(items, 16) : bodySvg(items);
+      out.push({ name, ...finishImage(stackSvg([...heads.map(h => h.info ? sizedHead(h, body.w) : h), body], 16), transparent, light) });
     }
   }
   return out;
@@ -258,7 +267,9 @@ function buildPages(doc, pw, ph) { // چیدمانِ مشترکِ PDF بردار
     if (charts.length) {
       let pg = newPage(), y = 0, used = false; // used: این صفحه فلوچارت دارد
       if (items.some(i => i.info)) pg.run = ""; // این صفحه خودش سربرگ دارد
-      for (const h of items.filter(i => i.kind === "head")) { const w = Math.ceil(h.w), hh = Math.ceil(h.h), sc = Math.min(1, aw / w); pg.els.push({ inner: h.inner, w, top: 0, part: hh, sc, x: M + (aw - w * sc) / 2, y: M + y }); y += hh * sc + 8; }
+      /* مقیاسِ تقریبیِ فلوچارت‌های این صفحه، تا سربرگِ «خودکار» از آن‌ها خیلی بزرگ‌تر نباشد */
+      const est = EXP.hsize === "auto" && items.some(i => i.info) ? arrangeCharts(EXP.fit === "one" ? charts : [charts[0]], aw, ah - 70, "auto", { wrap: EXP.wrap, enough: 0.7 }).scale : 1;
+      for (const h of items.filter(i => i.kind === "head")) { const w = Math.ceil(h.w), hh = Math.ceil(h.h), sc = Math.min(1, aw / w) * (h.info ? headScale(Math.min(est, PDF_MAX) * 1.1) : 1); pg.els.push({ inner: h.inner, w, top: 0, part: hh, sc, x: M + (aw - w * sc) / 2, y: M + y }); y += hh * sc + 8; }
       if (EXP.fit === "one") y = place(pg, arrangeCharts(charts, aw, ah - y, "auto", { wrap: EXP.wrap, enough: 0.7 }), y, PDF_MAX_ONE);
       else for (let i = 0; i < charts.length;) {
         const fit = (list, room) => arrangeCharts(list, aw, room, "auto", { wrap: EXP.wrap, enough: PDF_MIN + 0.05 }); // فقط وقتی کامل خوانا جا نمی‌شود ستونی کن
@@ -313,8 +324,9 @@ function buildPages(doc, pw, ph) { // چیدمانِ مشترکِ PDF بردار
         const hh = pc.part * pc.sc;
         if (!cur || (cur.y + hh > ah && cur.els.length)) cur = newPage();
         if (it.info) cur.run = "";
-        cur.els.push({ inner: pc.inner, w: pc.w, top: pc.top, part: pc.part, sc: pc.sc, x: M + (aw - pc.w * pc.sc) / 2, y: M + cur.y });
-        cur.y += hh + 10;
+        const sc = it.info ? pc.sc * headScale(0.85) : pc.sc;
+        cur.els.push({ inner: pc.inner, w: pc.w, top: pc.top, part: pc.part, sc, x: M + (aw - pc.w * sc) / 2, y: M + cur.y });
+        cur.y += pc.part * sc + 10;
       }
       glued = !!it.glue;
     }
@@ -414,7 +426,7 @@ function download(blob, name) {
 const safeName = n => ((n || "").replace(/[\\/:*?"<>|]/g, "_").replace(/\s+/g, " ").trim()) || "flowchart";
 const fileBase = () => safeName(S.name);
 function openExport() {
-  EXP.head = SETTINGS.head; EXP.projects = null; EXP.skip = new Set(); // هر بار پیش‌فرض: فقط پروژه‌ی فعلی، همه‌ی زیرفلوچارت‌ها
+  EXP.head = SETTINGS.head; try { EXP.hsize = localStorage.getItem("fc.hsize") || "auto"; } catch {} EXP.projects = null; EXP.skip = new Set(); // هر بار پیش‌فرض: فقط پروژه‌ی فعلی، همه‌ی زیرفلوچارت‌ها
   const seg = (key, label, opts) => `<div class="opt-row" id="row-${key}"><label>${label}</label><div class="seg" data-key="${key}">${opts.map(([v, t]) => `<button data-v="${v}" class="${String(EXP[key]) === v ? "active" : ""}">${t}</button>`).join("")}</div></div>`;
   if (!EXP.date) EXP.date = new Date().toLocaleDateString("fa-IR");
   const field = (k, label) => `<div class="form-row"><label>${label}</label><input class="fa" data-f="${k}" value="${attr(EXP[k])}"></div>`;
@@ -445,6 +457,7 @@ function openExport() {
     (hasComments(S.prog) || TABS.list.length > 1 ? check("exp-cm", EXP.comments !== false, "کامنت‌ها را در خروجی بیاور") : "") +
     check("exp-header", EXP.header, "سربرگ (عنوان، نام، شماره‌ی دانشجویی)") +
     `<div id="exp-fields" class="form-grid" style="${EXP.header ? "" : "display:none"}">${field("title", "عنوان")}${field("student", "نام دانشجو")}${field("sid", "شماره‌ی دانشجویی")}${field("date", "تاریخ")}</div>
+    <div id="exp-hsize" style="${EXP.header ? "" : "display:none"}">${seg("hsize", "اندازه‌ی سربرگ", [["auto", "خودکار"], ["s", "کوچک"], ["m", "متوسط"], ["l", "بزرگ"]])}</div>
     <details class="exp-more"><summary>تنظیمات بیشتر</summary>` +
     (S.prog.funcs.length ? seg("head", "سرِ فلوچارتِ تابع", HEAD_OPTS) : "") +
     seg("ops", "علامت‌های مقایسه", [["ascii", "همان‌طور که نوشته شده (!= == <= >=)"], ["math", "ریاضی (≠ = ≤ ≥)"], ["liga", "لیگاتور فونت"]]) +
@@ -480,7 +493,7 @@ function openExport() {
         `</div>` + (pages.length > MAXP ? `<div class="pv-info">… و ${faNum(pages.length - MAXP)} صفحه‌ی دیگر</div>` : "");
     } catch (e) { host.innerHTML = `<p style="color:var(--danger)">${esc(e.message)}</p>`; }
   };
-  $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; if (s.dataset.key === "head") setHead(b.dataset.v); preview(); });
+  $$("#modal-body .seg button").forEach(b => b.onclick = () => { const s = b.parentElement; [...s.children].forEach(x => x.classList.remove("active")); b.classList.add("active"); EXP[s.dataset.key] = b.dataset.v; if (s.dataset.key === "head") setHead(b.dataset.v); if (s.dataset.key === "hsize") try { localStorage.setItem("fc.hsize", b.dataset.v); } catch {} preview(); });
   $$("#exp-parts input").forEach(i => i.onchange = () => { EXP.parts = { ...EXP.parts, [i.dataset.part]: i.checked }; preview(); });
   if ($("#exp-all")) $("#exp-all").onclick = () => { $$("#exp-projs input").forEach(i => i.checked = true); EXP.projects = $$("#exp-projs input").map(x => x.dataset.p); syncTitle(); preview(); };
   $$("#exp-projs input").forEach(i => i.onchange = () => { EXP.projects = $$("#exp-projs input:checked").map(x => x.dataset.p); syncTitle(); preview(); });
@@ -492,7 +505,7 @@ function openExport() {
   $("#exp-wrap").onchange = e => { EXP.wrap = e.target.checked; preview(); };
   $$("#exp-funcs input").forEach(i => i.onchange = () => { i.checked ? EXP.skip.delete(i.dataset.fn) : EXP.skip.add(i.dataset.fn); preview(); });
   if ($("#exp-cm")) $("#exp-cm").onchange = e => { EXP.comments = e.target.checked; preview(); };
-  $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = EXP.header ? "" : "none"; preview(); };
+  $("#exp-header").onchange = e => { EXP.header = e.target.checked; $("#exp-fields").style.display = $("#exp-hsize").style.display = EXP.header ? "" : "none"; preview(); };
   $$("#exp-fields input").forEach(i => i.oninput = () => { EXP[i.dataset.f] = i.value; preview(); });
   syncTitle(); preview();
 }
